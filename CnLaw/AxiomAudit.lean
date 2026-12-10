@@ -381,6 +381,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDeposit.excess_not_doubled
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
 
+-- SPC Security Guarantee Interpretation Art. 17: invalid third-party security caps
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_le_unable
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_le_half
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_exact_even
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_odd_boundary
+#print axioms CnLaw.Semantics.SecurityGuarantee.guarantor_fault_only_full
+#print axioms CnLaw.Semantics.SecurityGuarantee.creditor_fault_only_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_no_fault_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_fault_le_third
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_exact_multiple
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_remainder
+#print axioms CnLaw.Semantics.SecurityGuarantee.third_le_half
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_monotone
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_example
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_example
+
 -- Civil Code ordinary payment allocation: separate Articles 560 and 561 models
 #print axioms CnLaw.Semantics.ContractDebtAllocation.allocationFor_supported_iff
 #print axioms CnLaw.Semantics.ContractDebtAllocation.agreement_requires_review
