@@ -1290,6 +1290,17 @@ def render_redirect(target: str, label: str) -> str:
 """
 
 
+def phase1_archive_urls(page: str) -> str:
+    """Reproduce the URLs embedded in the published v0.1 snapshot."""
+    return page.replace(
+        "https://github.com/lean-cn-law/lean-cn-law",
+        "https://github.com/YinkaiYu/lean-cn-law",
+    ).replace(
+        "https://lean-cn-law.github.io/",
+        "https://www.yykspace.com/lean-cn-law/",
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build synchronized bilingual site pages (ZH & EN)")
     parser.add_argument("--check", action="store_true", help="Verify generated HTML files are up to date")
@@ -1305,9 +1316,9 @@ def main() -> int:
         d.mkdir(parents=True, exist_ok=True)
 
     outputs: list[tuple[Path, str]] = [
-        (SITE_DIR / "research" / "phase-1.html", render_phase1_research_zh()),
+        (SITE_DIR / "research" / "phase-1.html", phase1_archive_urls(render_phase1_research_zh())),
         (SITE_DIR / "research" / "phase-2.html", render_phase2_research_zh()),
-        (EN_SITE_DIR / "research" / "phase-1.html", render_phase1_research_en()),
+        (EN_SITE_DIR / "research" / "phase-1.html", phase1_archive_urls(render_phase1_research_en())),
         (EN_SITE_DIR / "research" / "phase-2.html", render_phase2_research_en()),
     ]
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
