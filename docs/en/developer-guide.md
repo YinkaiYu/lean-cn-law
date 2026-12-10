@@ -96,7 +96,7 @@ python scripts/verify.py
    - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
-`OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)
+`OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
 
 ---
 

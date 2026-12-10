@@ -6,7 +6,7 @@
   <title>多轮独立复核与收敛记录 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
   <meta name="description" content="围绕法条原文忠实度、Lean 4 形式化与工程严谨性、立法技术规范开展的多轮独立核验与修订归档。">
-  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/docs/audit-log.html">
+  <link rel="canonical" href="https://lean-cn-law.github.io/docs/audit-log.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +140,7 @@
 <h2 id="sec-18">第二阶段（v0.2）公司法第146条第1款减资表决审查记录</h2>
 <ul><li><strong>法条忠实度</strong>。对照 2023 年修订文本第116条及第144–146条，核查同一减资议案、恰有一个类别的权利可能受影响及票权已核定的前提。两场会议分别以出席表决权为分母。已记录的零出席与缺少会议记录有不同结果。</li><li><strong>形式化与工程</strong>。用 Lean 独立证明共用门槛的重构对原第116条函数的所有输入保持等价。另用精确有理数比较生成并核验 1,369 组双会计票，361 组达标、600 组未达标、408 组资料不足或票数矛盾。六条新增定理均已登记，提交 <code>40c0581</code> 的全库审计覆盖 473 条公开定理。</li><li><strong>立法技术与双语站点</strong>。核对两场分别为 210/300 与 59/90、类别股会议恰好 60/90，以及错误合计为 269/390 的示例。两种语言的文档、演示输出及站点数字一致，第一期中英文研究报告与主干逐字节相同。三路独立审查均为 <code>VERDICT: CONVERGED</code>。</li></ul>
 <h2 id="sec-19">《民法典》第1121条第2款社区勘误</h2>
-<p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">反馈 #19</a> 指出，一期“先死亡”谓词忽略了另一方。<a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 <code>a74b04053355</code> 保留编号，现行定性待复核，后续须核实未决分支的解释依据。<a href="../research/phase-1.html#findings">现行报告</a> · <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">发现登记</a></p>
+<p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">反馈 #19</a> 指出，一期“先死亡”谓词忽略了另一方。<a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 <code>a74b04053355</code> 保留编号，现行定性待复核，后续须核实未决分支的解释依据。<a href="../research/phase-1.html#findings">现行报告</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">发现登记</a></p>
 <h2 id="sec-20">《企业破产法》两部配套司法解释联合核验</h2>
 <p>根据<a href="https://github.com/YinkaiYu/lean-cn-law/issues/27" target="_blank" rel="noopener">社区复核 #27</a>与<a href="https://github.com/YinkaiYu/lean-cn-law/issues/21" target="_blank" rel="noopener">讨论 #21</a>，收录2020年修正的《破产法规定（二）》48条与主法施行时尚未审结案件规定16条并固定正文指纹。第24条第3款对返还非正常收入形成的债权已有明文，模型分流各类收入，复用主法第113条第3款的工资基准，区分工资部分和可作普通债权清偿的金额。过渡规定第15条限定于相关未决案件的董监高欠薪。规定（二）第10条明确两种转入程序的参照日，联合模型复用主法回溯窗口，验证日期选择、支持范围及未决分支。返还额低于平均工资基准、其他一般欠薪、参照日及其后行为不在相应证明范围内。<a href="../research/phase-1.html#mapping">条文与证明映射</a></p>
     </article>
@@ -151,7 +151,7 @@
       <div>
         <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
         <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
-          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
         </div>
         <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
@@ -163,7 +163,7 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </div>
   </footer>

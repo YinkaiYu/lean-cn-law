@@ -2,16 +2,16 @@
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**认识 Lean（原理导读）**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**第二期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-2.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://lean-cn-law.github.io/) | [**认识 Lean（原理导读）**](https://lean-cn-law.github.io/docs/about-lean.html) | [**第一期公众报告**](https://lean-cn-law.github.io/public/phase-1.html) | [**第一期研究报告**](https://lean-cn-law.github.io/research/phase-1.html) | [**第二期研究报告**](https://lean-cn-law.github.io/research/phase-2.html) | [**演进路线图**](https://lean-cn-law.github.io/docs/roadmap.html) | [**English**](README_EN.md)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
+[![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
 
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
-目前已完成第一期试点（v0.1，6 部权威文本、284 条）；第二阶段正加速扩展至《民法典》各分编、《公司法》《企业破产法》《刑法》总则及 32 件劳动与民事司法解释。全库现已覆盖 **43 部官方规范文本、2,422 条编号条文 + 1 份无条号批复、594 处体内有效互引 + 1 处历史废止定位、66 个 `.lean` 文件、418 条公开定理与 22 项登记发现**——最新进展与在审工作见 [项目现状与在审队列](docs/STATUS.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://www.yykspace.com/lean-cn-law/research/phase-2.html)。
+目前已完成第一期试点（v0.1，6 部权威文本、284 条）；第二阶段正加速扩展至《民法典》各分编、《公司法》《企业破产法》《刑法》总则及 32 件劳动与民事司法解释。全库现已覆盖 **43 部官方规范文本、2,422 条编号条文 + 1 份无条号批复、594 处体内有效互引 + 1 处历史废止定位、66 个 `.lean` 文件、418 条公开定理与 22 项登记发现**——最新进展与在审工作见 [项目现状与在审队列](docs/STATUS.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
 ---
 
@@ -20,7 +20,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **什么是 Lean 4**：Lean 4 是数学与计算机科学前沿的**交互式定理证明器**（2026 年底，数学家 Levent Alpöge 与 Claude 基于 Lean 4 给出了约 1,700 万行、数日内即获社区机器验真的**黎曼猜想与广义黎曼猜想**完整形式化证明，并进一步推进 **abc 猜想**等数论难题的形式化）。普通软件测试只能检查抽样样例，大语言模型则存在概率幻觉；而 Lean 内核能从底层公理出发，一次性证明一条规则对**无穷多种输入永远成立**，或将藏在极窄临界缝隙（如“月薪多 1 元”）中的反例精准逼出。
 - **什么是法律形式化与边界克制**：将官方成文法中的刚性算式、门槛、顺位与引用关系转译为精确的类型与函数，同时恪守法学“开放纹理（Open Texture）”边界——凡“情节严重”“合理期限”等需要法官衡平裁量的条文，显式标记为保留区，绝不让机器越界替代人工裁量。
 - **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明全库编号连续与体内交叉引用全部有效：第一期基线 284 条 / 90 处互引，全库累计已达 2,422 条 + 1 份批复 / 594 处体内有效互引）→ ③ **精确算术语义层**（禁用浮点数，纯整数“分”/“月”与精确分数 `Frac` 建模，同时证明漏洞反例、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，第一期 91 条基线及全库 418 条公开定理全部通过 `#print axioms` 审计）。
-- **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)。
+- **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://lean-cn-law.github.io/docs/about-lean.html)。
 
 ---
 
@@ -49,24 +49,24 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **死锁必然发生**：只要失权股权超过总表决权的三分之一、且未从分母中扣减，无论注册资本和持股比例怎么分配，守约股东全票赞成也永远过不了关。
 - **补丁彻底有效**：只要司法解释或修法明确把已失权股权从表决权总数中剔除，对任意股权结构，全体守约股东一致同意就一定能顺利通过减资决议。
 
-更多经机器验证的案例与修法建议，见[第二期研究报告](https://www.yykspace.com/lean-cn-law/research/phase-2.html)。
+更多经机器验证的案例与修法建议，见[第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
 ---
 
 ## 三、从入门到深入：在线阅读导览
 
-- **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（支持中英双语切换及电脑、手机端阅读）
-- **零基础入门**：[认识 Lean：什么是 Lean、法律形式化原理与系统架构](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)
+- **在线阅读门户**：[**https://lean-cn-law.github.io/**](https://lean-cn-law.github.io/)（支持中英双语切换及电脑、手机端阅读）
+- **零基础入门**：[认识 Lean：什么是 Lean、法律形式化原理与系统架构](https://lean-cn-law.github.io/docs/about-lean.html)
 - **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例）：
-  - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
+  - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://lean-cn-law.github.io/public/phase-1.html)
 - **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
-  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://www.yykspace.com/lean-cn-law/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
-  - [第二期研究报告（v0.2 进行中）：《企业破产法、公司法、刑法总则与司法解释形式化验证》](https://www.yykspace.com/lean-cn-law/research/phase-2.html)（涵盖现行《企业破产法》、2023 修订《公司法》、《刑法》总则、6 份劳动司法解释、26 件民事司法解释与《劳动合同法》第20条增补）
+  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.github.io/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+  - [第二期研究报告（v0.2 进行中）：《企业破产法、公司法、刑法总则与司法解释形式化验证》](https://lean-cn-law.github.io/research/phase-2.html)（涵盖现行《企业破产法》、2023 修订《公司法》、《刑法》总则、6 份劳动司法解释、26 件民事司法解释与《劳动合同法》第20条增补）
 - **演进规划与治理档案**：
   - [项目现状与在审工作](docs/STATUS.md) · [项目决策记录](docs/decisions.md)
-  - [演进路线图](https://www.yykspace.com/lean-cn-law/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
-  - [多轮独立复核与收敛记录](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
-  - [参与共建与线索提交指南](https://www.yykspace.com/lean-cn-law/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
+  - [演进路线图](https://lean-cn-law.github.io/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
+  - [多轮独立复核与收敛记录](https://lean-cn-law.github.io/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
+  - [参与共建与线索提交指南](https://lean-cn-law.github.io/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
 
 ---
 
@@ -75,15 +75,15 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 欢迎法学研究者、立法工作者、实务律师、财税与人力从业者，以及关注法律细节的读者通过以下方式参与：
 
 ### 方式一：提交线索与法学复核意见
-- **发现法条漏洞或算例冲突**：使用[「法律漏洞线索模板」](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md)，写下涉及的法条、具体数字例子与修改建议即可（如涉及真实案件，请先匿名脱敏）。
-- **对现有结论做“法学把关”**：如果某个问题已有最新司法解释回应，或属于立法有意留白，欢迎通过[「法条忠实性复核模板」](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md)指正。
-- **推荐下一部纳入核验的法律**：通过[「新增法规提名模板」](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md)提名下一批法规。
+- **发现法条漏洞或算例冲突**：使用[「法律漏洞线索模板」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md)，写下涉及的法条、具体数字例子与修改建议即可（如涉及真实案件，请先匿名脱敏）。
+- **对现有结论做“法学把关”**：如果某个问题已有最新司法解释回应，或属于立法有意留白，欢迎通过[「法条忠实性复核模板」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md)指正。
+- **推荐下一部纳入核验的法律**：通过[「新增法规提名模板」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md)提名下一批法规。
 
 ### 方式二：借助 AI 助手参与共建
 直接复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code、Codex 或 Cursor）即可；如果您已有想补充的具体法条或想法，直接附在后面就行：
 
 ```text
-请帮我参与开源项目 https://github.com/YinkaiYu/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、docs/STATUS.md 和 docs/ROADMAP.md，避开已在审的工作，结合路线图主动为我挑一个高价值、可落地的增量贡献方向（例如补齐一部新法规的形式化验证、排查某条法条的边界逻辑，或复核已有发现），向我简单确认后按仓库规范完成修改、跑通全部核验并帮我提交 PR。
+请帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、docs/STATUS.md 和 docs/ROADMAP.md，避开已在审的工作，结合路线图主动为我挑一个高价值、可落地的增量贡献方向（例如补齐一部新法规的形式化验证、排查某条法条的边界逻辑，或复核已有发现），向我简单确认后按仓库规范完成修改、跑通全部核验并帮我提交 PR。
 ```
 
 ---
@@ -103,7 +103,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 我们绝不让机器替法官判断“什么算违背公序良俗”。遇到这类弹性概念时，代码里只留出一个空白接口，现实中到底算不算，完全交给人来认定；但只要法官给出“是”或“否”的结论，后面该怎么走（比如合同无效、财产返还、和其他条款怎么衔接），机器就能严格检查逻辑通不通。
 
-另外，我们也知道再普通的词在极端新案子里都可能产生歧义（比如历史上著名的“番茄算蔬菜还是水果”之争），靠一张词表不可能提前穷举。因此仓库里的模糊词清单只是基础提示，在具体建模时，所有现实定性一律留作外部输入，机器只检查定性之后的推演和计算（详见 [相关讨论 #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)）。
+另外，我们也知道再普通的词在极端新案子里都可能产生歧义（比如历史上著名的“番茄算蔬菜还是水果”之争），靠一张词表不可能提前穷举。因此仓库里的模糊词清单只是基础提示，在具体建模时，所有现实定性一律留作外部输入，机器只检查定性之后的推演和计算（详见 [相关讨论 #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)）。
 
 **Q2：怎么保证 Lean 代码忠实于自然语言法条？如果翻译漏了前提，把正常条文误报成漏洞怎么办？**
 
@@ -111,7 +111,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 所以我们采取**漏斗式把关**。先让 AI 交叉检查翻译，再把模型中找到的反例、算术断崖或冲突引用列出来，附上法条、建模前提和可复现的证明。这样，法学专家和开源社区可以把精力放在具体问题上：这个场景在实务中成立吗？是法条确有需要改进的地方，还是我们翻译时漏掉了前提？
 
-比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/YinkaiYu/lean-cn-law/pull/25)。
+比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/lean-cn-law/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/lean-cn-law/lean-cn-law/pull/25)。
 
 **Q3：这个项目能用来“自动判案”，或者检查过去的判决书对不对吗？**
 
@@ -133,7 +133,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 七、贡献者、版权协议与免责声明
 
-本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核、问题反馈与法规清单核对的贡献者（以下按 GitHub 用户名顺序自动同步，完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
+本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核、问题反馈与法规清单核对的贡献者（以下按 GitHub 用户名顺序自动同步，完整动态名单见 [GitHub Contributors](https://github.com/lean-cn-law/lean-cn-law/graphs/contributors)）：
 
 <!-- contributors:start -->
 <table>
@@ -261,4 +261,4 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 八、Star History
 
-[![GitHub Star 数量随时间的变化](https://api.star-history.com/svg?repos=YinkaiYu/lean-cn-law&type=Date)](https://www.star-history.com/#YinkaiYu/lean-cn-law&Date)
+[![GitHub Star 数量随时间的变化](https://api.star-history.com/svg?repos=lean-cn-law/lean-cn-law&type=Date)](https://www.star-history.com/#lean-cn-law/lean-cn-law&Date)

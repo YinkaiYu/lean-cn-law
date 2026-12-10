@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
-GITHUB_BLOB = "https://github.com/YinkaiYu/lean-cn-law/blob/main"
+GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
 
 ZH_DOC_SPECS = [
     {
@@ -619,7 +619,7 @@ def render_shell(
         footer_note = (
             "<p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>\n"
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="Contributors">\n'
-            '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
+            '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
             "        </div>\n"
             "        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>"
         )
@@ -629,7 +629,7 @@ def render_shell(
             '<a href="../index.html">Portal</a>'
             '<a href="../public/phase-1.html">Phase-1 Public Report</a>'
             '<a href="../research/phase-1.html">Phase-1 Research Report</a>'
-            '<a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>'
+            '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
@@ -642,7 +642,7 @@ def render_shell(
         footer_note = (
             "<p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>\n"
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="共建贡献者">\n'
-            '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
+            '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
             "        </div>\n"
             "        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>"
         )
@@ -652,7 +652,7 @@ def render_shell(
             '<a href="../index.html">门户首页</a>'
             '<a href="../public/phase-1.html">第一期公众报告</a>'
             '<a href="../research/phase-1.html">第一期研究报告</a>'
-            '<a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
+            '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
 
@@ -664,7 +664,7 @@ def render_shell(
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
   <meta name="author" content="{html.escape(author_meta, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/{canonical_rel}">
+  <link rel="canonical" href="https://lean-cn-law.github.io/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

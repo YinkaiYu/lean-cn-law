@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "site" / "assets" / "contributors.json"
 README_PATHS = (ROOT / "README.md", ROOT / "README_EN.md")
 
-DEFAULT_REPO = "YinkaiYu/lean-cn-law"
+DEFAULT_REPO = "lean-cn-law/lean-cn-law"
 DEFAULT_EXCLUDE = (
     "claude",
     "codex",

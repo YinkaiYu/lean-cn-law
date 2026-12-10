@@ -18,7 +18,7 @@
    - 合入 PR #A 之前，先将 PR #B 的 base 重新指向 `main`（`gh pr edit <B> --base main`），合入后在 PR #B 上合并最新 `main` 并清理无关历史提交，再推进 PR #B。
 5. **外部 Fork PR 的 GitHub Actions 核准**
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
-   - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/YinkaiYu/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
+   - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
 
 ---
 
@@ -72,6 +72,7 @@
    - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
+   - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：
    - 在里程碑交付、公开发现勘误或阶段发布时，更新 [`docs/STATUS.md`](STATUS.md)（及英文版 [`docs/en/STATUS.md`](en/STATUS.md)）：锚定已通过核验的 `main` 提交，按该提交的语料清单、骨架统计与公理审计刷新数字，链接在审 Issue/PR，并勾选路线图中已验收的待办。

@@ -9,14 +9,14 @@ Before claiming a provision on the [roadmap](docs/en/ROADMAP.md), check [project
 ## Option 1: Submit Leads and Doctrinal Reviews via GitHub (No Coding Needed)
 
 1. **Report a Suspected Legal Loophole or Calculation Conflict**
-   - Open the [Legal Loophole / Conflict Lead Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md) to submit a lead.
+   - Open the [Legal Loophole / Conflict Lead Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md) to submit a lead.
    - Describe in plain language: **relevant statutory text + concrete trigger scenario (specific salary, tenure, priority rank, or family relationship) + practical impact + your suggested fix**.
    - If your example draws from a real case, please thoroughly anonymize all personal and confidential details (names, employers, case numbers, etc.).
 2. **Conduct Adversarial "Statutory Fidelity" Reviews of Existing Findings**
    - Review [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) (or the Chinese originals under [`docs/`](docs/)).
-   - Use the [Statutory Check & Doctrinal Review Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md) to point out issues already addressed by newer judicial interpretations, areas of intentional legislative discretion, or refinements needed for alignment with PRC legislative drafting specifications.
+   - Use the [Statutory Check & Doctrinal Review Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md) to point out issues already addressed by newer judicial interpretations, areas of intentional legislative discretion, or refinements needed for alignment with PRC legislative drafting specifications.
 3. **Nominate the Next PRC Statutes for Formal Verification**
-   - Use the [New Statute Proposal Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md) to suggest high-impact statutes or regulations with intricate calculations or priority rules (such as the *Company Law*, *Social Insurance Law*, or *Criminal Law* General Provisions).
+   - Use the [New Statute Proposal Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md) to suggest high-impact statutes or regulations with intricate calculations or priority rules (such as the *Company Law*, *Social Insurance Law*, or *Criminal Law* General Provisions).
 
 ---
 
@@ -25,7 +25,7 @@ Before claiming a provision on the [roadmap](docs/en/ROADMAP.md), check [project
 Copy and paste the prompt below to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/YinkaiYu/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a focused PR (do not mix illustrated public reports into a development PR).
+Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a focused PR (do not mix illustrated public reports into a development PR).
 ```
 
 ---

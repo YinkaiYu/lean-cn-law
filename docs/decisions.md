@@ -6,6 +6,12 @@ This log records confirmed choices made by **human maintainers** that shape arch
 
 ---
 
+## 2026-12-11 · 社区组织与项目官网 / Community organization and project website
+
+项目发起人决定将仓库迁入同名 GitHub 组织，使公众可以用社区名称找到项目并参与维护。法律语料、Lean 模型与站点源文件由[项目仓库](https://github.com/lean-cn-law/lean-cn-law)共同维护，[组织官网](https://lean-cn-law.github.io/)以根地址发布双语内容。
+
+The project founder transferred the repository to the GitHub organization of the same name so contributors can find and maintain the project under a shared identity. The [project repository](https://github.com/lean-cn-law/lean-cn-law) holds the legal corpus, Lean models and website sources. The [organization website](https://lean-cn-law.github.io/) publishes both language editions.
+
 ## 2026-12-11 · 单审三维独立审查与人类维护者决策机制 / Single-Reviewer 3D Audit & Human Maintainer Decisions
 
 - **决定（ZH）**：将实质性 PR 的对抗性审查由“三路独立子智能体并行”调整为**一名独立只读审查者（或单个独立子智能体）同步覆盖法定原文忠实度、形式化与工程严谨性、立法技术与双语表达三个维度**，迭代整改至 `VERDICT: CONVERGED` 后合入；同时明确凡涉及项目方向、公开发现定性、稳定接口/生态兼容及发版投稿的重大取舍，必须向人类维护者提问并在此沉淀理由。

@@ -327,7 +327,7 @@
             } else {
               allLink = document.createElement("a");
               allLink.className = "contributor-all";
-              allLink.href = "https://github.com/YinkaiYu/lean-cn-law/graphs/contributors";
+              allLink.href = "https://github.com/lean-cn-law/lean-cn-law/graphs/contributors";
               allLink.target = "_blank";
               allLink.rel = "noopener";
               allLink.textContent = isEn ? "All contributors →" : "全部贡献者 →";

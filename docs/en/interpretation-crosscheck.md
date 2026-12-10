@@ -1,6 +1,6 @@
 # Cross-check of existing findings against 32 judicial texts
 
-Review date: 11 December 2026. For [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21), this pass compared all 22 registered findings with the six labor and personnel texts and 26 civil interpretations in the versioned corpus. The first table gives the scenarios that change when an interpretation applies. The second records the scope checked in each text. For effective dates, official editions and source links see the [labor](labor-judicial-interpretations.md) and [civil](civil-judicial-interpretations.md) inventories. A negative result here is limited to these editions. The [registry](../../results/faults.json) gives the current classifications and proof names. [中文](../interpretation-crosscheck.md)
+Review date: 11 December 2026. For [issue #21](https://github.com/lean-cn-law/lean-cn-law/issues/21), this pass compared all 22 registered findings with the six labor and personnel texts and 26 civil interpretations in the versioned corpus. The first table gives the scenarios that change when an interpretation applies. The second records the scope checked in each text. For effective dates, official editions and source links see the [labor](labor-judicial-interpretations.md) and [civil](civil-judicial-interpretations.md) inventories. A negative result here is limited to these editions. The [registry](../../results/faults.json) gives the current classifications and proof names. [中文](../interpretation-crosscheck.md)
 
 ## Findings and conditional results
 

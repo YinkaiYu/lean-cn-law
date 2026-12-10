@@ -1,6 +1,6 @@
 # Civil Code and related judicial interpretations: corpus and bounded rule checks
 
-This extension addresses [issue #3](https://github.com/YinkaiYu/lean-cn-law/issues/3): 26 promulgated judicial interpretations and **753 numbered articles**. Succession Interpretation I was already present; the [public consultation draft](https://www.court.gov.cn/hudong/xiangqing/516691.html) of Succession Interpretation II is excluded. “Effective” below refers to the **collected edition**: for a revised text it is the amendment's effective date, which does not replace an original effective-date provision retained in the official reprint.
+This extension addresses [issue #3](https://github.com/lean-cn-law/lean-cn-law/issues/3): 26 promulgated judicial interpretations and **753 numbered articles**. Succession Interpretation I was already present; the [public consultation draft](https://www.court.gov.cn/hudong/xiangqing/516691.html) of Succession Interpretation II is excluded. “Effective” below refers to the **collected edition**: for a revised text it is the amendment's effective date, which does not replace an original effective-date provision retained in the official reprint.
 
 ## Edition and source register
 

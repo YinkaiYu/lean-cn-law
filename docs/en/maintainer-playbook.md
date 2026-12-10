@@ -17,7 +17,7 @@ This playbook guides repository maintainers and AI coding agents through PR tria
    - Retarget PR #B to `main` (`gh pr edit <B> --base main`) before or immediately after merging PR #A, merge latest `main` into PR #B, and clean up superseded commits.
 5. **External Fork PR CI Approval**
    - Pushes to external fork PR branches may pause GitHub Actions in `action_required`.
-   - **Security rule**: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via `gh api -X POST repos/YinkaiYu/lean-cn-law/actions/runs/<run_id>/approve`.
+   - **Security rule**: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve`.
 
 ---
 
@@ -72,6 +72,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - `Verify Lean 4 Formalization & Corpus Sync` (`.github/workflows/ci.yml`)
    - `Sync Contributors Wall` (`.github/workflows/contributors.yml`)
    - `Deploy Online Technical Report to GitHub Pages` (`.github/workflows/pages.yml`)
+   - The organization website publishes the project repository’s `site/` directory. Check the [website deployment history](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml) to verify publication.
 
 7. **Status Page & Semantic Releases**:
    - On milestone deliveries, public errata, or research releases, refresh [`STATUS.md`](STATUS.md) and its [Chinese edition](../STATUS.md): pin the verified `main` commit, verify counts against its corpus manifest, skeleton audit, and `AxiomAudit.lean`, link active Issues/PRs, and check off completed roadmap items.

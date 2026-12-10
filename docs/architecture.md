@@ -19,7 +19,7 @@ flowchart LR
 
 ## 二、与 Lexifina 生态的精确对标关系
 
-| 维度 | `lexifina/lean-us-law`（美国法 Lean 4） | `lexifina/china-law`（中国法 Git） | 本仓库 `YinkaiYu/lean-cn-law` |
+| 维度 | `lexifina/lean-us-law`（美国法 Lean 4） | `lexifina/china-law`（中国法 Git） | 本仓库 `lean-cn-law/lean-cn-law` |
 |---|---|---|---|
 | **核心定位** | 美国宪法/USC/CFR 全量 Lean 4 建模与缺陷扫描 | 中国法律/行政法规/司法解释历史 Git 文本仓（`vulnerabilities/` 标明“尚未运行”） | **弥补中国法在 Lean 4 形式化与漏洞验证上的空白**，以发现漏洞与辅助修法为导向 |
 | **结构原语** | `Status`、`Sec`、`Loc`（带 `idx`）、`Ref.ok_sound` | 按 `法律/<名称>/第XXX条.md` 分目录存储 | 完全对齐 `Sec`、`Loc`（`idx` O(1) 核验）、`Ref.ok_sound`，并新增中国《立法法》`NormLevel` |

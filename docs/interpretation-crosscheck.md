@@ -1,6 +1,6 @@
 # 32 件司法解释与现有发现的交叉复核
 
-2026 年 12 月 11 日，围绕 [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)，对照已登记的 22 项发现，逐件检查已收录的 6 件劳动与人事争议解释及批复、26 件民事司法解释。第一张表按发现记录哪些前提会改变判断，第二张表列出每份文本核对的对象。各文本的官方来源、生效日与收录版本见[劳动解释清单](labor-judicial-interpretations.md)和[民事解释清单](civil-judicial-interpretations.md)。“未找到直接规定”的范围限于本轮文本。现行定性与证明名见[发现登记](../results/faults.json)。[English](en/interpretation-crosscheck.md)
+2026 年 12 月 11 日，围绕 [issue #21](https://github.com/lean-cn-law/lean-cn-law/issues/21)，对照已登记的 22 项发现，逐件检查已收录的 6 件劳动与人事争议解释及批复、26 件民事司法解释。第一张表按发现记录哪些前提会改变判断，第二张表列出每份文本核对的对象。各文本的官方来源、生效日与收录版本见[劳动解释清单](labor-judicial-interpretations.md)和[民事解释清单](civil-judicial-interpretations.md)。“未找到直接规定”的范围限于本轮文本。现行定性与证明名见[发现登记](../results/faults.json)。[English](en/interpretation-crosscheck.md)
 
 ## 按发现复核
 

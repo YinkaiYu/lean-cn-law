@@ -1,6 +1,6 @@
 # 项目状态与文档分工
 
-**快照日期**：2026 年 12 月 11 日 · **当前阶段**：第二阶段（v0.2） · [已核验主干快照 `cb34d05`](https://github.com/YinkaiYu/lean-cn-law/tree/cb34d0569f1b241def565ba2e2224a2be9bcb767) · [English](en/STATUS.md)
+**快照日期**：2026 年 12 月 11 日 · **当前阶段**：第二阶段（v0.2） · [已核验主干快照 `cb34d05`](https://github.com/lean-cn-law/lean-cn-law/tree/cb34d0569f1b241def565ba2e2224a2be9bcb767) · [English](en/STATUS.md)
 
 ---
 
@@ -18,13 +18,13 @@
 
 | 工作方向 | 已核验成果 |
 |---|---|
-| 法学复核 | 同时死亡推定模型比较双方有无其他继承人，三人情形另列两种解释。32 件配套司法文本已与全库登记逐项对照，代通知金、同日抵触遗嘱等原判断的依据与现行定性可以追溯。[模型修订](https://github.com/YinkaiYu/lean-cn-law/pull/25) · [司法解释复核清单](interpretation-crosscheck.md) · [现行勘误](https://github.com/YinkaiYu/lean-cn-law/pull/49) |
-| 破产与公司 | 已核验重整分组表决、第 87 条部分强制批准条件、董监高返还特定工资性收入后的债权分层及破产撤销期间的起算点，以及公司减资时股东会和一个受影响类别股会议的双重表决。另对破产法二审稿四组条文作了对照。[第二期研究报告](../site/research/phase-2.html) · [二审稿对照](https://github.com/YinkaiYu/lean-cn-law/pull/52) |
-| 民事与刑事 | 担保顺位、违约金与定金、担保人追偿与保证期间，以及减刑、假释等专题已合入。[四项成果及边界](https://github.com/YinkaiYu/lean-cn-law/issues/34#issuecomment-7601532743) |
-| 税务与备案 | 个税法两张税率附表已收录，可逐档核对综合所得模型。受益所有人信息管理办法第 3 条已核验全部免报条件，包括资本恰为 1,000 万元与高出 1 分的边界。[税率表](https://github.com/YinkaiYu/lean-cn-law/pull/43) · [承诺免报](https://github.com/YinkaiYu/lean-cn-law/pull/46) |
-| 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。立法法模型覆盖部分立法权限、授权条件与规范冲突的裁决路径。[版本沿革](https://github.com/YinkaiYu/lean-cn-law/pull/54) · [立法法核验](https://github.com/YinkaiYu/lean-cn-law/pull/57) |
+| 法学复核 | 同时死亡推定模型比较双方有无其他继承人，三人情形另列两种解释。32 件配套司法文本已与全库登记逐项对照，代通知金、同日抵触遗嘱等原判断的依据与现行定性可以追溯。[模型修订](https://github.com/lean-cn-law/lean-cn-law/pull/25) · [司法解释复核清单](interpretation-crosscheck.md) · [现行勘误](https://github.com/lean-cn-law/lean-cn-law/pull/49) |
+| 破产与公司 | 已核验重整分组表决、第 87 条部分强制批准条件、董监高返还特定工资性收入后的债权分层及破产撤销期间的起算点，以及公司减资时股东会和一个受影响类别股会议的双重表决。另对破产法二审稿四组条文作了对照。[第二期研究报告](../site/research/phase-2.html) · [二审稿对照](https://github.com/lean-cn-law/lean-cn-law/pull/52) |
+| 民事与刑事 | 担保顺位、违约金与定金、担保人追偿与保证期间，以及减刑、假释等专题已合入。[四项成果及边界](https://github.com/lean-cn-law/lean-cn-law/issues/34#issuecomment-7601532743) |
+| 税务与备案 | 个税法两张税率附表已收录，可逐档核对综合所得模型。受益所有人信息管理办法第 3 条已核验全部免报条件，包括资本恰为 1,000 万元与高出 1 分的边界。[税率表](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [承诺免报](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
+| 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。立法法模型覆盖部分立法权限、授权条件与规范冲突的裁决路径。[版本沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
-可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/YinkaiYu/lean-cn-law/issues) 和 [Pull Requests](https://github.com/YinkaiYu/lean-cn-law/pulls)。
+可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。
 
 ## 三、仓库文档体系分工
 

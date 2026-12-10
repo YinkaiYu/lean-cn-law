@@ -6,7 +6,7 @@
   <title>仓库架构与开发者指南 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
   <meta name="description" content="面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。">
-  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/docs/developer-guide.html">
+  <link rel="canonical" href="https://lean-cn-law.github.io/docs/developer-guide.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
         <h1>仓库架构与开发者指南</h1>
         <p class="article-lead">面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。</p>
       </header>
-      <blockquote><p><strong>定位说明</strong>：仓库最高原则与不可妥协红线见根目录 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>；PR 审查与发布维护实操见 <a href="maintainer-playbook.html"><code>docs/maintainer-playbook.md</code></a>；阶段快照与维护者决策见 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/STATUS.md" target="_blank" rel="noopener"><code>docs/STATUS.md</code></a> 与 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener"><code>docs/decisions.md</code></a>。本文档属于仓库普通文档系统，提供目录结构、工具链环境、全量校验流水线以及新增一部中国法律的标准开发步骤。</p></blockquote>
+      <blockquote><p><strong>定位说明</strong>：仓库最高原则与不可妥协红线见根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>；PR 审查与发布维护实操见 <a href="maintainer-playbook.html"><code>docs/maintainer-playbook.md</code></a>；阶段快照与维护者决策见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/STATUS.md" target="_blank" rel="noopener"><code>docs/STATUS.md</code></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener"><code>docs/decisions.md</code></a>。本文档属于仓库普通文档系统，提供目录结构、工具链环境、全量校验流水线以及新增一部中国法律的标准开发步骤。</p></blockquote>
 <hr>
 <h2 id="sec-1">一、目录结构与变更边界</h2>
 <pre><code>lean-cn-law/
@@ -98,12 +98,12 @@
 <hr>
 <h3>固定引用所用的文本版本</h3>
 <p><code>CnLaw.CorpusPosition.pin</code> 接收已有的 <code>Loc</code>，在生成骨架中查找条号及款位，返回含语料 ID、清单 SHA-256、<code>ArticleId</code> 和条内路径的 <code>TextPosition</code>。刑法第十七条之一的条号是 <code>⟨17, 1⟩</code>、路径为 <code>[]</code>；第十七条第一款的条号是 <code>⟨17, 0⟩</code>、路径为 <code>[1]</code>。</p>
-<p><code>CorpusPosition.resolveAt</code> 按指定日期查询仓库已登记的效力时间窗。当前支持条与款；未知文本版本、缺少时间窗的条款和更深的路径返回 <code>unknownTarget</code>。例如《劳动争议司法解释（一）》第 32 条第 1 款的时间窗在 2025 年 9 月 1 日结束，第 2 款仍在窗内。<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/CorpusPosition.lean" target="_blank" rel="noopener">接口与机检算例</a></p>
+<p><code>CorpusPosition.resolveAt</code> 按指定日期查询仓库已登记的效力时间窗。当前支持条与款；未知文本版本、缺少时间窗的条款和更深的路径返回 <code>unknownTarget</code>。例如《劳动争议司法解释（一）》第 32 条第 1 款的时间窗在 2025 年 9 月 1 日结束，第 2 款仍在窗内。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CorpusPosition.lean" target="_blank" rel="noopener">接口与机检算例</a></p>
 <p><code>CorpusPosition.pinPath</code> 在现行或历史文本中校验完整路径。例如《个人所得税法实施条例》第六条第一款第五项第四目的路径为 <code>[1, 5, 4]</code>，同项第五目返回空。生成器读取原文所印的项、目编号；“前条”按本版正文顺序解析。普通条和增设条使用同一 <code>ArticleId</code> 身份，旧的 Python 整数键和 Lean <code>Loc</code> 入口仍可使用。</p>
-<p><code>CorpusPosition.pinAt</code> 先查当日有效的文本版本，再定位该版的条款。《劳动合同法》2007 年文本第 57 条自 2008 年 1 月 1 日生效；即使在 2012 年 12 月 28 日修法决定公布后，直到 2013 年 6 月 30 日仍定位旧版。7 月 1 日起定位修正文本，第 57 条新增的四项可逐项查询。特定合同的过渡安排还需适用修改决定。旧版随清单的 <code>historical_editions</code> 获取、校验，现行覆盖统计只计 <code>corpora</code>。修法事件关联实际改动的四个条号，旧、新位置分别固定正文摘要。<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html" target="_blank" rel="noopener">修法决定</a> · <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/edition_events.json" target="_blank" rel="noopener">事件记录</a></p>
+<p><code>CorpusPosition.pinAt</code> 先查当日有效的文本版本，再定位该版的条款。《劳动合同法》2007 年文本第 57 条自 2008 年 1 月 1 日生效；即使在 2012 年 12 月 28 日修法决定公布后，直到 2013 年 6 月 30 日仍定位旧版。7 月 1 日起定位修正文本，第 57 条新增的四项可逐项查询。特定合同的过渡安排还需适用修改决定。旧版随清单的 <code>historical_editions</code> 获取、校验，现行覆盖统计只计 <code>corpora</code>。修法事件关联实际改动的四个条号，旧、新位置分别固定正文摘要。<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html" target="_blank" rel="noopener">修法决定</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/edition_events.json" target="_blank" rel="noopener">事件记录</a></p>
 <p>通用时间与位置模块只依赖 <code>Kernel</code>。<code>Generated.EditionHistory</code> 从语料清单与事件生成数据，领域语义模块按需导入。新增历史版本时登记文本、效力日期和沿革关系，运行 <code>build_skeleton.py</code> 后核验；其他法律的语义模块无需调整。</p>
 <h2 id="sec-2">二、开发环境与一键校验流水线</h2>
-<ul><li><strong>锁定 Lean 工具链</strong>：参见根目录 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/lean-toolchain" target="_blank" rel="noopener"><code>lean-toolchain</code></a>（纯 Lean 4 <code>v4.36.0</code>，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF <code>\n</code> 换行）。</li><li><strong>Python 环境</strong>：Python 3.10+（所有核心脚本仅依赖 Python 标准库，零第三方依赖）。</li><li><strong>Windows / WSL 环境注意</strong>：在 Windows 开发机上，Lean 工具链位于 WSL（<code>~/.elan/bin</code>），请通过 <code>python scripts/verify.py</code> 统一调用，<strong>切勿并发启动多个 <code>lake build</code> 进程</strong>以免触发 Lake 文件锁冲突。</li></ul>
+<ul><li><strong>锁定 Lean 工具链</strong>：参见根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/lean-toolchain" target="_blank" rel="noopener"><code>lean-toolchain</code></a>（纯 Lean 4 <code>v4.36.0</code>，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF <code>\n</code> 换行）。</li><li><strong>Python 环境</strong>：Python 3.10+（所有核心脚本仅依赖 Python 标准库，零第三方依赖）。</li><li><strong>Windows / WSL 环境注意</strong>：在 Windows 开发机上，Lean 工具链位于 WSL（<code>~/.elan/bin</code>），请通过 <code>python scripts/verify.py</code> 统一调用，<strong>切勿并发启动多个 <code>lake build</code> 进程</strong>以免触发 Lake 文件锁冲突。</li></ul>
 <p>每次提交或提请审查前，请在仓库根目录依次运行：</p>
 <pre><code>python scripts/build_skeleton.py --check
 python scripts/build_site.py --check
@@ -114,7 +114,7 @@ python scripts/verify.py</code></pre>
 <hr>
 <h2 id="sec-3">三、新增一部中国法律的标准流程（5 步 Recipe）</h2>
 <ol><li><strong>收录权威原文</strong>：在 <code>scripts/fetch_corpus.py</code>（或专项配置如 <code>scripts/civil_source_specs.json</code>）中注册新法律的权威来源、效力位阶（<code>norm_level</code>）、路径与生效日期，运行 <code>python scripts/fetch_corpus.py</code> 拉取文本并锁定 SHA-256。</li><li><strong>生成规范骨架</strong>：在 <code>scripts/build_skeleton.py</code> 的 <code>MODULE_NAMES</code> 中添加映射并运行 <code>python scripts/build_skeleton.py</code>，自动生成条号连续性、括号配对、开放纹理统计及<strong>分块 <code>allRefsOk_append</code> 交叉引用内核证明</strong>（无需全局 <code>maxRecDepth</code>）。</li><li><strong>语义精装与边界定理（如适用）</strong>：在 <code>CnLaw/Semantics/&lt;LawName&gt;.lean</code> 中编写可执行模型、性质定理、发现的漏洞定理以及<strong>经证明消除漏洞的修法草案补丁定理</strong>：<ul><li>金额统一用整数“分”（<code>Nat</code>），继承/比例份额用正分母有理数，杜绝浮点误差；</li><li>对返回 <code>Option</code> 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 <code>none</code> 分支与边界值的全称量化定理。</li></ul></li><li><strong>注册审计入口与结构化报表</strong>：将新模块引入 <code>CnLaw.lean</code>、<code>Main.lean</code> 与 <code>CnLaw/AxiomAudit.lean</code>；若存在经严格证明的漏洞或规则盲区，将其登记入 <code>scripts/build_skeleton.py</code> 的 <code>SEMANTIC_FAULTS</code> 并重跑 <code>python scripts/build_skeleton.py</code>。</li><li><strong>双语文档同步与全量核验</strong>：<ul><li>在 <code>docs/findings-for-public.md</code>、<code>docs/amendment-proposals.md</code>、<code>docs/legal-mapping.md</code>（及 <code>docs/en/</code> 英文版）的 <strong><code>&lt;!-- phase:v0.2 --&gt;</code> 标记下方</strong>追加增量内容（保持第一期归档纯度零变动）；</li><li>不要在开发 PR 中混入 <code>site/public/</code> 图文公众报告；</li><li>运行 <code>python scripts/build_site.py</code>（第二期语料与定理计数将通过 <code>compute_repo_metrics()</code> 自动实时聚合，无需手改硬编码数字）；</li><li>依次跑通 <code>build_skeleton.py --check</code>、<code>build_site.py --check</code>、<code>sync_contributors.py --check</code> 与 <code>verify.py</code>。</li></ul></li></ol>
-<p><code>OpenTextureTag</code> 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。<a href="https://github.com/YinkaiYu/lean-cn-law/issues/20" target="_blank" rel="noopener">开放纹理讨论 #20</a></p>
+<p><code>OpenTextureTag</code> 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/20" target="_blank" rel="noopener">开放纹理讨论 #20</a></p>
 <hr>
 <h2 id="sec-4">四、常见工程排障与约定</h2>
 <ul><li><strong>换行符</strong>：Windows 下编辑后务必确保文件为 LF（<code>\n</code>）换行，避免触发 <code>--check</code> 失败或破坏 WSL 下的 <code>lean-toolchain</code>。</li><li><strong>PowerShell 脚本片段</strong>：在 PowerShell 中运行多行 Python 检查脚本时，请使用单引号 Here-String 管道（<code>@&#x27; ... &#x27;@ | python -</code>），避免双引号被 Shell 剥离。</li><li><strong>GFM 原始 HTML 块</strong>：在 Markdown 文件中，原始 HTML 块（如 <code>&lt;table&gt;...&lt;/table&gt;</code> 及其后的 <code>&lt;!-- contributors:end --&gt;</code>）之后必须保留至少一个空行，后续 Markdown 列表才能被 GitHub 正常渲染。</li><li><strong>动态贡献者墙</strong>：网站所有内容页通过 <code>site/assets/app.js</code> 自动读取 <code>site/assets/contributors.json</code> 渲染页脚头像，新增贡献者时无须手改任何 HTML 文件。</li></ul>
@@ -126,7 +126,7 @@ python scripts/verify.py</code></pre>
       <div>
         <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
         <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
-          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
         </div>
         <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
@@ -138,7 +138,7 @@ python scripts/verify.py</code></pre>
         </button>
       </div>
       <div class="footer-links">
-        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </div>
   </footer>
