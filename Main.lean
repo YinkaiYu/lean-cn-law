@@ -11,6 +11,7 @@ open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
+open CnLaw.Semantics.CivilGeneral
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -227,4 +228,17 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println ""
+  IO.println "[13] 《民法典》总则编诉讼时效与期间边界核验（整月绝对时间轴，日历事实由外部确定）"
+  let limitationStart : Month := 0
+  let damage : Month := 0
+  let obstacleStart : Month := 30
+  let obstacleEnd : Month := 35
+  let nominal := nominalEnd limitationStart
+  let absolute := absoluteEnd damage
+  let suspended := suspendedEnd obstacleStart obstacleEnd nominal
+  let protectedUntil := protectedEnd suspended absolute
+  IO.println s!"    - 第188条：起算 {limitationStart} 月，一般时效届满 {nominal} 月；受损 {damage} 月，最长保护届满 {absolute} 月"
+  IO.println s!"    - 第194条：障碍发生于第 {obstacleStart} 月（落在最后六个月窗口），第 {obstacleEnd} 月消除 -> 届满 {suspended} 月；无中止仍为 {nominal} 月"
+  IO.println s!"    - 取两者较早：受保护最后时点 {protectedUntil} 月（min 中止届满 {suspended} 与最长届满 {absolute}）"
   IO.println "======================================================================"

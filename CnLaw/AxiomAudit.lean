@@ -452,3 +452,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 《民法典》总则编诉讼时效与期间边界
+#print axioms CnLaw.Semantics.CivilGeneral.nominal_end_eq
+#print axioms CnLaw.Semantics.CivilGeneral.last_six_start_nominal
+#print axioms CnLaw.Semantics.CivilGeneral.window_lower_boundary
+#print axioms CnLaw.Semantics.CivilGeneral.window_before
+#print axioms CnLaw.Semantics.CivilGeneral.window_upper_excluded
+#print axioms CnLaw.Semantics.CivilGeneral.suspension_end_ge
+#print axioms CnLaw.Semantics.CivilGeneral.suspension_extends
+#print axioms CnLaw.Semantics.CivilGeneral.suspension_no_effect_outside_window
+#print axioms CnLaw.Semantics.CivilGeneral.absolute_end_eq
+#print axioms CnLaw.Semantics.CivilGeneral.protected_end_le_absolute
+#print axioms CnLaw.Semantics.CivilGeneral.interruption_restart_not_earlier
+#print axioms CnLaw.Semantics.CivilGeneral.interruption_restart_strict
+#print axioms CnLaw.Semantics.CivilGeneral.non_limitation_claims
+#print axioms CnLaw.Semantics.CivilGeneral.other_claims_subject
+#print axioms CnLaw.Semantics.CivilGeneral.party_agreement_void
+#print axioms CnLaw.Semantics.CivilGeneral.pre_waiver_void
+#print axioms CnLaw.Semantics.CivilGeneral.exclusive_period_no_suspension
+#print axioms CnLaw.Semantics.CivilGeneral.exclusive_period_no_interruption
+#print axioms CnLaw.Semantics.CivilGeneral.exclusive_period_no_extension
+#print axioms CnLaw.Semantics.CivilGeneral.expired_defense_only_without_performance
+#print axioms CnLaw.Semantics.CivilGeneral.court_cannot_raise_sua_sponte
