@@ -251,3 +251,36 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 十三、《担保制度解释》第十七条无效担保赔偿责任上限（`CnLaw/Semantics/SecurityGuarantee.lean`，第二阶段 v0.2 增量）
+
+本专题对《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》（法释〔2020〕28号，2021-01-01 施行）第十七条作正面核验，不新增 `SEMANTIC_FAULTS`，不改动语料。金额统一以整数“分”计，二分之一与三分之一分别以 `unable / 2`、`unable / 3` 向下取整，不使用浮点数。“债务人不能清偿部分”（`unable`）由外部执行程序或事实认定提供。本模块不建模过错认定、因果关系、部分不能清偿、反担保、追偿，也不处理担保合同无效的其他法律后果。
+
+### 1. 五种法定分支与 `capFen`
+
+| 法定情形 | `LiabilityBasis` 分支 | `capFen`（分） |
+|---|---|---|
+| 主合同有效、担保合同无效；债权人与担保人均有过错（第十七条第一款第一项） | `.mainValidBothFault` | `unable / 2`（不超过二分之一） |
+| 主合同有效、担保合同无效；担保人有过错而债权人无过错（第十七条第一款第二项） | `.mainValidGuarantorFault` | `unable`（全额） |
+| 主合同有效、担保合同无效；债权人有过错而担保人无过错（第十七条第一款第三项） | `.mainValidCreditorFault` | `0` |
+| 主合同无效导致担保合同无效；担保人无过错（第十七条第二款） | `.mainInvalidNoFault` | `0` |
+| 主合同无效导致担保合同无效；担保人有过错（第十七条第二款） | `.mainInvalidGuarantorFault` | `unable / 3`（不超过三分之一） |
+
+### 2. 14 条公开定理映射（均登记于 `CnLaw/AxiomAudit.lean`）
+
+| 定理 | 核验内容 |
+|---|---|
+| `cap_le_unable` | 任一已定性分支的赔偿责任上限均不超过债务人不能清偿部分。 |
+| `both_fault_le_half` | 双方均有过错时，`2 * cap ≤ unable`。 |
+| `both_fault_exact_even` | 不能清偿部分为偶数 `2k` 时，`2 * cap = unable`，二分之一无尾差。 |
+| `both_fault_odd_boundary` | 不能清偿部分为 `2k+1` 时，`cap = k` 且 `2 * cap < unable`。 |
+| `guarantor_fault_only_full` | 担保人有过错而债权人无过错时，`cap = unable`。 |
+| `creditor_fault_only_zero` | 债权人有过错而担保人无过错时，`cap = 0`。 |
+| `main_invalid_no_fault_zero` | 主合同无效且担保人无过错时，`cap = 0`。 |
+| `main_invalid_fault_le_third` | 主合同无效且担保人有过错时，`3 * cap ≤ unable`。 |
+| `main_invalid_exact_multiple` | 不能清偿部分为 `3k` 时，`3 * cap = unable`，三分之一无尾差。 |
+| `main_invalid_remainder` | 不能清偿部分为 `3k+1` 或 `3k+2` 时，`3 * cap < unable`。 |
+| `third_le_half` | 三分之一上限不超过二分之一上限：`unable / 3 ≤ unable / 2`。 |
+| `cap_monotone` | 任一分支的赔偿责任上限关于不能清偿部分单调不减。 |
+| `both_fault_example` | 算例：不能清偿部分 10000 分、双方均有过错时，上限为 5000 分。 |
+| `main_invalid_example` | 算例：不能清偿部分 10000 分、主合同无效且担保人有过错时，上限为 3333 分。 |

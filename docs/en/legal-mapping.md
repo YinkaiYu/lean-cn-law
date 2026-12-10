@@ -251,3 +251,36 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+## XIII. Invalid Security Contract Liability Caps Under Article 17 of the SPC Security System Interpretation (`CnLaw/Semantics/SecurityGuarantee.lean`, Stage II v0.2 Increment)
+
+This topic positively verifies Article 17 of the Supreme People's Court *Interpretation on Several Issues Concerning the Application of the Security System of the Civil Code of the People's Republic of China* (Fa Shi [2020] No. 28, effective 2021-01-01). It adds no `SEMANTIC_FAULTS` and changes no corpus text. Amounts are exact integer fen; one half and one third are represented as `unable / 2` and `unable / 3` with natural-number floor division, never floating point. The “portion the debtor cannot satisfy” (`unable`) is supplied by external enforcement or factual determination. The module does not model fault determination, causation, partial inability to satisfy, counter-security, recourse, or other legal consequences of an invalid security contract.
+
+### 1. Five Statutory Branches and `capFen`
+
+| Statutory situation | `LiabilityBasis` branch | `capFen` (fen) |
+|---|---|---|
+| Main contract valid, security contract invalid; both creditor and guarantor at fault (Art. 17(1)(1)) | `.mainValidBothFault` | `unable / 2` (no more than one half) |
+| Main contract valid, security contract invalid; guarantor at fault, creditor not at fault (Art. 17(1)(2)) | `.mainValidGuarantorFault` | `unable` (full amount) |
+| Main contract valid, security contract invalid; creditor at fault, guarantor not at fault (Art. 17(1)(3)) | `.mainValidCreditorFault` | `0` |
+| Main contract invalid causing the security contract to be invalid; guarantor not at fault (Art. 17(2)) | `.mainInvalidNoFault` | `0` |
+| Main contract invalid causing the security contract to be invalid; guarantor at fault (Art. 17(2)) | `.mainInvalidGuarantorFault` | `unable / 3` (no more than one third) |
+
+### 2. Mapping of the 14 Public Theorems (all registered in `CnLaw/AxiomAudit.lean`)
+
+| Theorem | Verified property |
+|---|---|
+| `cap_le_unable` | Every legally determined branch's cap is at most the portion the debtor cannot satisfy. |
+| `both_fault_le_half` | Where both parties are at fault, `2 * cap ≤ unable`. |
+| `both_fault_exact_even` | When the unsatisfied portion is even `2k`, `2 * cap = unable`, with no remainder. |
+| `both_fault_odd_boundary` | When the unsatisfied portion is `2k+1`, `cap = k` and `2 * cap < unable`. |
+| `guarantor_fault_only_full` | Where only the guarantor is at fault, `cap = unable`. |
+| `creditor_fault_only_zero` | Where only the creditor is at fault, `cap = 0`. |
+| `main_invalid_no_fault_zero` | Where the main contract is invalid and the guarantor is not at fault, `cap = 0`. |
+| `main_invalid_fault_le_third` | Where the main contract is invalid and the guarantor is at fault, `3 * cap ≤ unable`. |
+| `main_invalid_exact_multiple` | When the unsatisfied portion is `3k`, `3 * cap = unable`, with no remainder. |
+| `main_invalid_remainder` | When the unsatisfied portion is `3k+1` or `3k+2`, `3 * cap < unable`. |
+| `third_le_half` | The one-third cap does not exceed the one-half cap: `unable / 3 ≤ unable / 2`. |
+| `cap_monotone` | Every branch's cap is monotone nondecreasing in the unsatisfied portion. |
+| `both_fault_example` | Example: with an unsatisfied portion of 10,000 fen and both parties at fault, the cap is 5,000 fen. |
+| `main_invalid_example` | Example: with an unsatisfied portion of 10,000 fen, an invalid main contract and guarantor fault, the cap is 3,333 fen. |
