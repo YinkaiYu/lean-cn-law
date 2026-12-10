@@ -237,8 +237,12 @@ def main : IO Unit := do
   let nominal := nominalEnd limitationStart
   let absolute := absoluteEnd damage
   let suspended := suspendedEnd obstacleStart obstacleEnd nominal
+  let persistingStart : Month := 20
+  let persistingEnd : Month := 35
+  let persistingSuspended := suspendedEnd persistingStart persistingEnd nominal
   let protectedUntil := protectedEnd suspended absolute
   IO.println s!"    - 第188条：起算 {limitationStart} 月，一般时效届满 {nominal} 月；受损 {damage} 月，最长保护届满 {absolute} 月"
-  IO.println s!"    - 第194条：障碍发生于第 {obstacleStart} 月（落在最后六个月窗口），第 {obstacleEnd} 月消除 -> 届满 {suspended} 月；无中止仍为 {nominal} 月"
+  IO.println s!"    - 第194条：障碍发生在第 {obstacleStart} 月（最后六个月窗口内），第 {obstacleEnd} 月消除 -> 届满 {suspended} 月；无中止仍为 {nominal} 月"
+  IO.println s!"    - 第194条持续障碍：障碍第 {persistingStart} 月发生并持续至第 {persistingEnd} 月（跨越窗口起点），与最后六个月窗口有交集 -> 届满 {persistingSuspended} 月"
   IO.println s!"    - 取两者较早：受保护最后时点 {protectedUntil} 月（min 中止届满 {suspended} 与最长届满 {absolute}）"
   IO.println "======================================================================"

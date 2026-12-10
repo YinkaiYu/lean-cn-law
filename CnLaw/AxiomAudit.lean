@@ -458,7 +458,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilGeneral.last_six_start_nominal
 #print axioms CnLaw.Semantics.CivilGeneral.window_lower_boundary
 #print axioms CnLaw.Semantics.CivilGeneral.window_before
-#print axioms CnLaw.Semantics.CivilGeneral.window_upper_excluded
+#print axioms CnLaw.Semantics.CivilGeneral.persisting_obstacle_suspends
 #print axioms CnLaw.Semantics.CivilGeneral.suspension_end_ge
 #print axioms CnLaw.Semantics.CivilGeneral.suspension_extends
 #print axioms CnLaw.Semantics.CivilGeneral.suspension_no_effect_outside_window

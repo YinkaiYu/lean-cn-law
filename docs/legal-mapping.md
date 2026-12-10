@@ -176,7 +176,7 @@
 
 ### 1. 语料骨架
 
-[`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。合同编与继承编之间的已收录目标按条号分流；未收录的总则编目标保留为外部引用，不冒充已核验目标。全部 526 个条号与 727 款均进入内核骨架。
+[`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。合同编与继承编之间的已收录目标按条号分流；已收录总则编目标转为库内可验证；尚未收录的人格权、婚姻家庭、侵权责任及附则目标保留为外部引用，不冒充已核验目标。全部 526 个条号与 727 款均进入内核骨架。
 
 ### 2. 语义与证明（`CnLaw/Semantics/ContractDeposit.lean`）
 
@@ -226,7 +226,7 @@
 
 以上两模块共45条新增公开定理，均登记于 `CnLaw/AxiomAudit.lean`。分次付款性质只涉及第561条的静态单债余额，未延伸为第560条在顺位变化时的结果不变性。[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)仅作适用边界来源；未自动建模抵销、未到期债务的完整排序或强制执行规则，也不新增 `SEMANTIC_FAULTS`。
 
-## 《民法典》物权编骨架与第278条表决门槛
+## 十三、《民法典》物权编骨架与第278条表决门槛
 
 ### 1. 语料与现行法依据
 
@@ -252,7 +252,7 @@
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
 
-## 《民法典》总则编骨架与诉讼时效/期间映射（第二阶段 v0.2 增量）
+## 十四、《民法典》总则编骨架与诉讼时效/期间映射（第二阶段 v0.2 增量）
 
 ### 1. 语料骨架与引用验证
 
@@ -269,11 +269,11 @@
 | 法定条款项 | 规范主题与边界 | Lean 4 建模符号 | 证明定理 |
 |---|---|---|---|
 | 《民法典》第188条 | 一般时效 36 个月；自权利受损起最长保护 240 个月 | `nominalEnd`, `absoluteEnd` | `nominal_end_eq`, `absolute_end_eq` |
-| 《民法典》第194条 | 最后六个月窗口 `[end-6, end)`；窗口内中止、窗口外无效果、受保护终点取较早者 | `lastSixStart`, `inSuspensionWindow`, `suspendedEnd`, `protectedEnd` | `last_six_start_nominal`, `window_lower_boundary`, `window_before`, `window_upper_excluded`, `suspension_end_ge`, `suspension_extends`, `suspension_no_effect_outside_window`, `protected_end_le_absolute` |
+| 《民法典》第194条 | 障碍区间与最后六个月窗口 `[end-6, end)` 有交集（含持续进入窗口的障碍）时中止；无交集无效果，受保护终点取较早者 | `lastSixStart`, `inSuspensionWindow`, `suspendedEnd`, `protectedEnd` | `last_six_start_nominal`, `window_lower_boundary`, `window_before`, `persisting_obstacle_suspends`, `suspension_end_ge`, `suspension_extends`, `suspension_no_effect_outside_window`, `protected_end_le_absolute` |
 | 《民法典》第195条 | 中断后重新起算 36 个月 | `interruptionEnd` | `interruption_restart_not_earlier`, `interruption_restart_strict` |
 | 《民法典》第196条 | 四类请求权不适用诉讼时效，其余适用 | `ClaimKind`, `subjectToLimitation` | `non_limitation_claims`, `other_claims_subject` |
 | 《民法典》第197条 | 当事人约定时效期间/计算方法/中止中断事由无效；预先放弃时效利益无效 | `limitationAgreementEnforceable`, `preWaiverEffective` | `party_agreement_void`, `pre_waiver_void` |
-| 《民法典》第199条 | 除斥期间自知道或应当知道权利产生之日起算；不适用中止、中断、延长 | `exclusiveEnd`, `exclusiveWithSuspension`, `exclusiveWithInterruption`, `exclusiveWithExtension` | `exclusive_period_no_suspension`, `exclusive_period_no_interruption`, `exclusive_period_no_extension` |
-| 《民法典》第192条、第193条 | 届满后仅于未同意且未自愿履行时可抗辩；法院不得主动适用 | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
+| 《民法典》第199条 | 除法律另有规定外，除斥期间自知道或应当知道权利产生之日起算；不适用中止、中断、延长 | `exclusiveEnd`, `exclusiveWithSuspension`, `exclusiveWithInterruption`, `exclusiveWithExtension` | `exclusive_period_no_suspension`, `exclusive_period_no_interruption`, `exclusive_period_no_extension` |
+| 《民法典》第192条、第193条 | 届满后仅于未同意履行且义务未全部履行时可抗辩（部分履行不消灭未履行部分抗辩，不处理返还）；法院不得主动适用 | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
 
-**适用边界**：法院依第188条第2款对特殊情况的延长、第189—191条的起算特别规则、第198条的仲裁时效以及第199条以外的其他存续期间，均须由外部法律适用判断。第196条仅核验四类请求权标签，具体归类不由本模型自动认定。第197条只表达约定与预先放弃不可执行，不评价既有约定的合同效力或已履行后果。本专题为现行规则的正面实现核验，不新增 `SEMANTIC_FAULTS` 或修法草案。
+**适用边界**：法院依第188条第2款对特殊情况的延长、第189—191条的起算特别规则、第198条的仲裁时效以及第199条以外的其他存续期间，均须由外部法律适用判断。第196条仅核验四类请求权标签，具体归类不由本模型自动认定。第199条以“除法律另有规定外”为前提，特别规定优先。第197条只表达约定与预先放弃不可执行，不评价既有约定的合同效力或已履行后果。本专题为现行规则的正面实现核验，不新增 `SEMANTIC_FAULTS` 或修法草案。当前 `openTexture` 计数为关键词扫描下限；第194条第（五）项、第196条第（四）项、第199条“等权利”等持续型或概括条款仍由人工复核。

@@ -140,3 +140,13 @@ Compared Articles 205–462 against the official Civil Code, including punctuati
 The integration keeps the positive-payment requirement for Articles 560–561 and the two-positive-balances requirement for Article 560. It also retains the conditions on Article 588 claims. The complete audit with both Civil Code Books covers 418 public theorems.
 
 Three independent reviews checked the integrated Article 278 model. The statutory review compared all nine matters and the distinct denominators for participation and consent. Engineering regression tests verified that Article 7 of the condominium interpretation refers to Article 278(1), and Articles 8 and 9 to Article 278(2). The bilingual review checked the worked examples using 120, 80, 45 and 60, distinguished using maintenance funds from raising them, and verified that the Phase 1 archives matched the default branch.
+
+---
+
+## Stage II · Civil Code Book I (General Provisions) and Limitation Boundaries
+
+Articles 1–204 of the official Civil Code were checked article by article; all 204 articles match after whitespace normalization, comprising 204 articles, 299 paragraphs and 78 items. The Book I skeleton adds 2 public theorems verifying contiguous and strictly increasing article numbers; the limitation and period boundaries add 21 public semantic theorems covering Articles 188, 192–197 and 199 on an absolute whole-month time axis, with concrete calendar dates, leap years and statutory-holiday extensions delegated to the external factual layer. Article 194 models suspension when the obstacle interval intersects the final-six-month window, including a persisting obstacle that enters the window.
+
+With Book I ingested, the repository now contains 441 public theorems across 44 official instruments, 2,626 numbered articles plus 1 unnumbered reply, 682 live in-corpus references, 1 historical repealed-paragraph location and 117 external references. The Phase-1 archive pages remain identical to the default branch. This topic positively verifies implementation of current rules and adds no `SEMANTIC_FAULTS` or amendment draft.
+
+The current openTexture counts are a keyword-scan lower bound; persistent or open-ended clauses such as Article 194(5), Article 196(4) and the "and other rights" wording in Article 199 still require manual review.

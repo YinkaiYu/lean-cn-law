@@ -18,6 +18,12 @@ import Init.Omega
 “约定无效”，不评价约定本身的合同效力或已履行后果。第192条、第193条只核验
 抗辩权是否可行使，不判断义务人同意履行或自愿履行的证据及返还后果。
 
+第199条以“除法律另有规定外”为前提：法律对特定存续期间另有规定时，应优先适用
+该特别规定；本模块只核验该条一般规则下除斥期间不适用中止、中断与延长。
+
+第192条中的 `voluntarilyPerformed` 仅表示义务已全部履行。部分履行不消灭未履行
+部分的时效抗辩，本模型也不处理已履行部分的返还请求。
+
 这些证明核验现行规则的实现，不主张存在立法缺陷，也不提出修法方案。
 -/
 
@@ -35,13 +41,15 @@ def absoluteEnd (damage : Nat) : Nat := damage + 240
 /-- 第194条：诉讼时效期间最后六个月的起点。 -/
 def lastSixStart (deadline : Nat) : Nat := deadline - 6
 
-/-- 第194条：时点 `t` 是否落在届满时点 `deadline` 之前的最后六个月窗口内。 -/
-abbrev inSuspensionWindow (t deadline : Nat) : Prop := deadline - 6 ≤ t ∧ t < deadline
+/-- 第194条：障碍区间与届满前最后六个月窗口是否有交集。
+障碍在窗口开始前发生并持续进入窗口的，同样满足本条件。 -/
+abbrev inSuspensionWindow (obstacleStart obstacleEnd deadline : Nat) : Prop :=
+  obstacleStart < deadline ∧ deadline ≤ obstacleEnd + 6
 
-/-- 第194条：障碍发生于最后六个月内时，自障碍消除之日起再满六个月届满；
+/-- 第194条：障碍区间与最后六个月窗口有交集时，自障碍消除之日起再满六个月届满；
 否则不产生中止效果。 -/
 def suspendedEnd (obstacleStart obstacleEnd deadline : Nat) : Nat :=
-  if inSuspensionWindow obstacleStart deadline then obstacleEnd + 6 else deadline
+  if inSuspensionWindow obstacleStart obstacleEnd deadline then obstacleEnd + 6 else deadline
 
 /-- 受保护的最后时点：中止后的届满时点与最长期间届满时点取较早者。 -/
 def protectedEnd (suspended absolute : Nat) : Nat := min suspended absolute
@@ -85,7 +93,9 @@ def exclusiveWithInterruption (start duration _interruption : Nat) : Nat :=
 def exclusiveWithExtension (start duration _extension : Nat) : Nat :=
   exclusiveEnd start duration
 
-/-- 第192条：时效届满后，仅在没有同意履行且没有自愿履行时，义务人仍可提出抗辩。 -/
+/-- 第192条：时效届满后，仅在没有同意履行且义务尚未全部履行时，义务人仍可提出抗辩。
+`voluntarilyPerformed` 仅表示义务已全部履行；部分履行不消灭未履行部分的时效抗辩，
+本模型也不处理已履行部分的返还请求。 -/
 def mayInvokeExpiryDefense
     (expired agreedToPerform voluntarilyPerformed : Bool) : Bool :=
   expired && !agreedToPerform && !voluntarilyPerformed
@@ -100,46 +110,47 @@ theorem last_six_start_nominal (start : Nat) :
   unfold lastSixStart nominalEnd
   rw [Nat.add_sub_assoc (by decide : 6 ≤ 36)]
 
-theorem window_lower_boundary (deadline : Nat) (h : 6 ≤ deadline) :
-    inSuspensionWindow (lastSixStart deadline) deadline := by
-  refine ⟨Nat.le_refl _, ?_⟩
-  exact Nat.sub_lt (Nat.lt_of_lt_of_le (by decide : 0 < 6) h) (by decide : 0 < 6)
+theorem window_lower_boundary (deadline : Nat) (h : 0 < deadline) :
+    inSuspensionWindow (deadline - 6) (deadline - 6) deadline := by
+  refine ⟨?_, ?_⟩
+  · omega
+  · omega
 
-theorem window_before (t deadline : Nat) (h : t < lastSixStart deadline) :
-    ¬ inSuspensionWindow t deadline := by
-  unfold lastSixStart at h
-  rintro ⟨hlo, _hhi⟩
-  exact Nat.not_le_of_gt h hlo
+theorem window_before (obstacleStart obstacleEnd deadline : Nat)
+    (h : obstacleEnd + 6 < deadline) :
+    ¬ inSuspensionWindow obstacleStart obstacleEnd deadline := by
+  rintro ⟨_hstart, hend⟩
+  exact Nat.not_le_of_gt h hend
 
-theorem window_upper_excluded (deadline : Nat) :
-    ¬ inSuspensionWindow deadline deadline := by
-  rintro ⟨_hlo, hlt⟩
-  exact Nat.lt_irrefl deadline hlt
+theorem persisting_obstacle_suspends (obstacleStart obstacleEnd deadline : Nat)
+    (hstart : obstacleStart < deadline - 6)
+    (hend : deadline < obstacleEnd + 6) :
+    deadline < suspendedEnd obstacleStart obstacleEnd deadline := by
+  have hlt : obstacleStart < deadline :=
+    Nat.lt_of_lt_of_le hstart (Nat.sub_le deadline 6)
+  have hle : deadline ≤ obstacleEnd + 6 := Nat.le_of_lt hend
+  have hwin : inSuspensionWindow obstacleStart obstacleEnd deadline := ⟨hlt, hle⟩
+  unfold suspendedEnd
+  rw [ite_eq_left hwin]
+  exact hend
 
 theorem suspension_end_ge (obstacleStart obstacleEnd deadline : Nat)
-    (hwin : inSuspensionWindow obstacleStart deadline)
-    (horder : obstacleStart ≤ obstacleEnd) :
+    (hwin : inSuspensionWindow obstacleStart obstacleEnd deadline) :
     deadline ≤ suspendedEnd obstacleStart obstacleEnd deadline := by
   unfold suspendedEnd
   rw [ite_eq_left hwin]
-  have hlo : deadline - 6 ≤ obstacleStart := hwin.1
-  have hdeadline : deadline ≤ obstacleStart + 6 := (Nat.sub_le_iff_le_add).mp hlo
-  exact Nat.le_trans hdeadline (Nat.add_le_add_right horder 6)
+  exact hwin.2
 
 theorem suspension_extends (obstacleStart obstacleEnd deadline : Nat)
-    (hwin : inSuspensionWindow obstacleStart deadline)
-    (hext : lastSixStart deadline < obstacleEnd) :
+    (hwin : inSuspensionWindow obstacleStart obstacleEnd deadline)
+    (hstrict : deadline < obstacleEnd + 6) :
     deadline < suspendedEnd obstacleStart obstacleEnd deadline := by
   unfold suspendedEnd
   rw [ite_eq_left hwin]
-  unfold lastSixStart at hext
-  by_cases hd : 6 ≤ deadline
-  · exact (Nat.sub_lt_iff_lt_add hd).mp hext
-  · have hdlt : deadline < 6 := Nat.lt_of_not_le hd
-    omega
+  exact hstrict
 
 theorem suspension_no_effect_outside_window (obstacleStart obstacleEnd deadline : Nat)
-    (h : ¬ inSuspensionWindow obstacleStart deadline) :
+    (h : ¬ inSuspensionWindow obstacleStart obstacleEnd deadline) :
     suspendedEnd obstacleStart obstacleEnd deadline = deadline := by
   unfold suspendedEnd
   rw [ite_eq_right h]
