@@ -7,6 +7,7 @@ import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
+import CnLaw.Generated.CivilCodeGeneral
 import CnLaw.Generated.CivilCodeContracts
 import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeProperty

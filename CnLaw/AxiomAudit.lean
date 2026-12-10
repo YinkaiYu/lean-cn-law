@@ -33,6 +33,8 @@ import CnLaw
 #print axioms CnLaw.Generated.income_tax_impl_increasing_ok
 #print axioms CnLaw.Generated.civil_code_contracts_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contracts_increasing_ok
+#print axioms CnLaw.Generated.civil_code_general_numbering_ok
+#print axioms CnLaw.Generated.civil_code_general_increasing_ok
 #print axioms CnLaw.Generated.civil_code_property_numbering_ok
 #print axioms CnLaw.Generated.civil_code_property_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_numbering_ok

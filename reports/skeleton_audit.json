@@ -71,6 +71,24 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "civil_code_general",
+      "title_zh": "中华人民共和国民法典（第一编 总则）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 204,
+      "paragraphs": 299,
+      "items": 78,
+      "open_texture_articles": 67,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 13,
+        "fairnessOrGoodFaith": 3,
+        "reasonableScope": 12,
+        "publicOrderGoodMorals": 8,
+        "discretionaryMay": 41
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_property",
       "title_zh": "中华人民共和国民法典（第二编 物权）",
       "norm_level": "nationalLaw",
@@ -700,17 +718,17 @@
     }
   ],
   "totals": {
-    "corpora_count": 43,
-    "articles": 2422,
+    "corpora_count": 44,
+    "articles": 2626,
     "unnumbered_sections": 1,
-    "paragraphs": 3696,
-    "items": 1127,
-    "open_texture_articles": 861,
+    "paragraphs": 3995,
+    "items": 1205,
+    "open_texture_articles": 928,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 594,
-    "in_scope_resolved_refs": 594,
+    "resolved_refs": 682,
+    "in_scope_resolved_refs": 682,
     "located_historical_refs": 1,
-    "external_refs": 200,
+    "external_refs": 117,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -733,46 +751,6 @@
     }
   ],
   "external_ref_details": [
-    {
-      "source": "civil_code_contracts#art466p1",
-      "target": "civil_code_general#art142",
-      "words": "本法第一百四十二条第一款"
-    },
-    {
-      "source": "civil_code_contracts#art474p1",
-      "target": "civil_code_general#art137",
-      "words": "本法第一百三十七条"
-    },
-    {
-      "source": "civil_code_contracts#art475p1",
-      "target": "civil_code_general#art141",
-      "words": "本法第一百四十一条"
-    },
-    {
-      "source": "civil_code_contracts#art484p1",
-      "target": "civil_code_general#art137",
-      "words": "本法第一百三十七条"
-    },
-    {
-      "source": "civil_code_contracts#art485p1",
-      "target": "civil_code_general#art141",
-      "words": "本法第一百四十一条"
-    },
-    {
-      "source": "civil_code_succession_interp1#art1p2",
-      "target": "civil_code_general#art48",
-      "words": "民法典第四十八条"
-    },
-    {
-      "source": "trade_union_law_interp#art7p1",
-      "target": "civil_code_general#art188",
-      "words": "民法典第一百八十八条"
-    },
-    {
-      "source": "civil_code_time_effect#art6p1",
-      "target": "civil_code_general#art185",
-      "words": "民法典第一百八十五条"
-    },
     {
       "source": "civil_code_time_effect#art16p1",
       "target": "civil_code_tort#art1176",
@@ -804,261 +782,6 @@
       "words": "民法典第一千零五十二条第二款"
     },
     {
-      "source": "civil_code_general_interp#art2p1",
-      "target": "civil_code_general#art10",
-      "words": "民法典第十条"
-    },
-    {
-      "source": "civil_code_general_interp#art3p1",
-      "target": "civil_code_general#art132",
-      "words": "民法典第一百三十二条"
-    },
-    {
-      "source": "civil_code_general_interp#art7p1",
-      "target": "civil_code_general#art27",
-      "words": "民法典第二十七条、第二十八条"
-    },
-    {
-      "source": "civil_code_general_interp#art7p1",
-      "target": "civil_code_general#art28",
-      "words": "民法典第二十七条、第二十八条"
-    },
-    {
-      "source": "civil_code_general_interp#art7p2",
-      "target": "civil_code_general#art27",
-      "words": "民法典第二十七条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_general#art30",
-      "words": "民法典第三十条"
-    },
-    {
-      "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_general#art27",
-      "words": "民法典第二十七条第二款、第二十八条"
-    },
-    {
-      "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_general#art28",
-      "words": "民法典第二十七条第二款、第二十八条"
-    },
-    {
-      "source": "civil_code_general_interp#art9p1",
-      "target": "civil_code_general#art31",
-      "words": "民法典第三十一条第二款、第三十六条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art9p1",
-      "target": "civil_code_general#art36",
-      "words": "民法典第三十一条第二款、第三十六条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art11p1",
-      "target": "civil_code_general#art33",
-      "words": "民法典第三十三条"
-    },
-    {
-      "source": "civil_code_general_interp#art11p2",
-      "target": "civil_code_general#art36",
-      "words": "民法典第三十六条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art12p1",
-      "target": "civil_code_general#art39",
-      "words": "民法典第三十九条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art14p1",
-      "target": "civil_code_general#art40",
-      "words": "民法典第四十条"
-    },
-    {
-      "source": "civil_code_general_interp#art16p1",
-      "target": "civil_code_general#art46",
-      "words": "民法典第四十六条"
-    },
-    {
-      "source": "civil_code_general_interp#art16p2",
-      "target": "civil_code_general#art46",
-      "words": "民法典第四十六条"
-    },
-    {
-      "source": "civil_code_general_interp#art16p3",
-      "target": "civil_code_general#art46",
-      "words": "民法典第四十六条"
-    },
-    {
-      "source": "civil_code_general_interp#art17p1",
-      "target": "civil_code_general#art46",
-      "words": "民法典第四十六条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art18p1",
-      "target": "civil_code_general#art135",
-      "words": "民法典第一百三十五条"
-    },
-    {
-      "source": "civil_code_general_interp#art19p1",
-      "target": "civil_code_general#art147",
-      "words": "民法典第一百四十七条"
-    },
-    {
-      "source": "civil_code_general_interp#art21p1",
-      "target": "civil_code_general#art148",
-      "words": "民法典第一百四十八条、第一百四十九条"
-    },
-    {
-      "source": "civil_code_general_interp#art21p1",
-      "target": "civil_code_general#art149",
-      "words": "民法典第一百四十八条、第一百四十九条"
-    },
-    {
-      "source": "civil_code_general_interp#art22p1",
-      "target": "civil_code_general#art150",
-      "words": "民法典第一百五十条"
-    },
-    {
-      "source": "civil_code_general_interp#art23p1",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_general_interp#art25p1",
-      "target": "civil_code_general#art171",
-      "words": "民法典第一百七十一条、第一百七十二条"
-    },
-    {
-      "source": "civil_code_general_interp#art25p1",
-      "target": "civil_code_general#art172",
-      "words": "民法典第一百七十一条、第一百七十二条"
-    },
-    {
-      "source": "civil_code_general_interp#art26p1",
-      "target": "civil_code_general#art169",
-      "words": "民法典第一百六十九条"
-    },
-    {
-      "source": "civil_code_general_interp#art28p1",
-      "target": "civil_code_general#art172",
-      "words": "民法典第一百七十二条"
-    },
-    {
-      "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_general#art145",
-      "words": "民法典第一百四十五条、第一百七十一条"
-    },
-    {
-      "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_general#art171",
-      "words": "民法典第一百四十五条、第一百七十一条"
-    },
-    {
-      "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_general#art137",
-      "words": "民法典第一百三十七条"
-    },
-    {
-      "source": "civil_code_general_interp#art30p1",
-      "target": "civil_code_general#art181",
-      "words": "民法典第一百八十一条"
-    },
-    {
-      "source": "civil_code_general_interp#art32p1",
-      "target": "civil_code_general#art182",
-      "words": "民法典第一百八十二条"
-    },
-    {
-      "source": "civil_code_general_interp#art34p1",
-      "target": "civil_code_general#art183",
-      "words": "民法典第一百八十三条"
-    },
-    {
-      "source": "civil_code_general_interp#art35p1",
-      "target": "civil_code_general#art188",
-      "words": "民法典第一百八十八条第一款"
-    },
-    {
-      "source": "civil_code_general_interp#art37p1",
-      "target": "civil_code_general#art188",
-      "words": "民法典第一百八十八条第二款"
-    },
-    {
-      "source": "civil_code_general_interp#art38p1",
-      "target": "civil_code_general#art195",
-      "words": "民法典第一百九十五条"
-    },
-    {
-      "source": "civil_code_general_interp#art38p2",
-      "target": "civil_code_general#art195",
-      "words": "民法典第一百九十五条"
-    },
-    {
-      "source": "civil_code_security_interp#art7p1",
-      "target": "civil_code_general#art61",
-      "words": "民法典第六十一条和第五百零四条"
-    },
-    {
-      "source": "civil_code_security_interp#art68p3",
-      "target": "civil_code_general#art146",
-      "words": "民法典第一百四十六条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art1p1",
-      "target": "civil_code_general#art142",
-      "words": "民法典第一百四十二条第一款、第四百六十六条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art11p1",
-      "target": "civil_code_general#art151",
-      "words": "民法典第一百五十一条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art12p4",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art14p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百五十三条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art14p2",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art16p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百五十三条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art17p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百五十三条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art20p1",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art21p1",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art21p1",
-      "target": "civil_code_general#art172",
-      "words": "民法典第一百七十二条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art22p4",
-      "target": "civil_code_general#art172",
-      "words": "民法典第一百七十二条"
-    },
-    {
       "source": "civil_code_family_interp2#art1p1",
       "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
@@ -1072,11 +795,6 @@
       "source": "civil_code_family_interp2#art6p1",
       "target": "civil_code_family#art1092",
       "words": "民法典第一千零六十六条和第一千零九十二条"
-    },
-    {
-      "source": "civil_code_family_interp2#art7p1",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_family_interp2#art7p2",
@@ -1102,11 +820,6 @@
       "source": "civil_code_family_interp2#art13p1",
       "target": "civil_code_family#art1084",
       "words": "民法典第一千零八十四条"
-    },
-    {
-      "source": "civil_code_family_interp2#art15p1",
-      "target": "civil_code_general#art35",
-      "words": "民法典第三十五条"
     },
     {
       "source": "civil_code_family_interp2#art16p2",
@@ -1219,11 +932,6 @@
       "words": "民法典第一千零五十二条"
     },
     {
-      "source": "civil_code_family_interp1#art19p2",
-      "target": "civil_code_general#art152",
-      "words": "民法典第一百五十二条第二款"
-    },
-    {
       "source": "civil_code_family_interp1#art20p1",
       "target": "civil_code_family#art1054",
       "words": "民法典第一千零五十四条"
@@ -1277,11 +985,6 @@
       "source": "civil_code_family_interp1#art44p1",
       "target": "civil_code_family#art1084",
       "words": "民法典第一千零八十四条第三款"
-    },
-    {
-      "source": "civil_code_family_interp1#art62p1",
-      "target": "civil_code_general#art36",
-      "words": "民法典第三十六条第一款"
     },
     {
       "source": "civil_code_family_interp1#art63p1",
@@ -1362,11 +1065,6 @@
       "source": "civil_code_tort_interp1#art2p1",
       "target": "civil_code_tort#art1183",
       "words": "民法典第一千一百八十三条第一款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art7p1",
-      "target": "civil_code_general#art27",
-      "words": "民法典第二十七条第一款、第一千零六十八条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art7p1",
@@ -1479,16 +1177,6 @@
       "words": "民法典第一千一百九十八条第二款、第一千二百五十四条第一款"
     },
     {
-      "source": "civil_criminal_overlap#art18p1",
-      "target": "civil_code_general#art154",
-      "words": "民法典第一百五十四条"
-    },
-    {
-      "source": "civil_criminal_overlap#art19p1",
-      "target": "civil_code_general#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
       "source": "ecological_tort_interp#art5p1",
       "target": "civil_code_tort#art1171",
       "words": "民法典第一千一百七十一条"
@@ -1514,11 +1202,6 @@
       "words": "民法典第一千二百三十五条"
     },
     {
-      "source": "ecological_tort_interp#art23p1",
-      "target": "civil_code_general#art178",
-      "words": "民法典第一百七十八条"
-    },
-    {
       "source": "ecological_punitive_interp#art2p1",
       "target": "civil_code_tort#art1232",
       "words": "民法典第一千二百三十二条"
@@ -1532,11 +1215,6 @@
       "source": "ecological_punitive_interp#art8p2",
       "target": "civil_code_tort#art1184",
       "words": "民法典第一千一百七十九条、第一千一百八十四条"
-    },
-    {
-      "source": "construction_contract_interp2#art5p1",
-      "target": "civil_code_general#art172",
-      "words": "民法典第一百七十二条"
     },
     {
       "source": "traffic_accident_interp2#art2p1",
@@ -1612,81 +1290,6 @@
       "source": "facial_recognition_rules#art15p1",
       "target": "civil_code_personality#art994",
       "words": "民法典第九百九十四条"
-    },
-    {
-      "source": "construction_contract_interp1#art1p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百五十三条第一款"
-    },
-    {
-      "source": "construction_contract_interp1#art1p2",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百五十三条第一款"
-    },
-    {
-      "source": "civil_limitation_interp#art8p1",
-      "target": "civil_code_general#art195",
-      "words": "民法典第一百九十五条"
-    },
-    {
-      "source": "civil_limitation_interp#art14p1",
-      "target": "civil_code_general#art195",
-      "words": "民法典第一百九十五条"
-    },
-    {
-      "source": "private_lending_interp#art10p1",
-      "target": "civil_code_general#art146",
-      "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art10p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art10p1",
-      "target": "civil_code_general#art154",
-      "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art11p1",
-      "target": "civil_code_general#art144",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art11p1",
-      "target": "civil_code_general#art146",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art11p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art11p1",
-      "target": "civil_code_general#art154",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art12p1",
-      "target": "civil_code_general#art144",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art12p1",
-      "target": "civil_code_general#art146",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art12p1",
-      "target": "civil_code_general#art153",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "private_lending_interp#art12p1",
-      "target": "civil_code_general#art154",
-      "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "traffic_accident_interp1#art1p1",

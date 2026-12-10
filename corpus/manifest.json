@@ -76,6 +76,24 @@
       "lines": 179
     },
     {
+      "id": "civil_code_general",
+      "local_file": "corpus/civil_code_general.md",
+      "lawrefbook_path": "民法典/总则.md",
+      "china_law_path": "法律/民法典",
+      "source_url": "https://raw.githubusercontent.com/LawRefBook/Laws/master/%E6%B0%91%E6%B3%95%E5%85%B8/%E6%80%BB%E5%88%99.md",
+      "title_zh": "中华人民共和国民法典（第一编 总则）",
+      "title_en": "Civil Code of the PRC (Book I: General Provisions)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2020-05-28",
+      "amended_date": "2020-05-28",
+      "effective_date": "2021-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "e14c41f3e10bb0e830c379503f9efc5534e6b6f77810650a0c2fa4cdd2e1d867",
+      "bytes": 48754,
+      "lines": 813
+    },
+    {
       "id": "civil_code_property",
       "local_file": "corpus/civil_code_property.md",
       "lawrefbook_path": "民法典/物权编.md",
