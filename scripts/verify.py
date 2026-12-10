@@ -4,8 +4,8 @@
 Runs:
 1. Corpus SHA-256 checksum verification against `corpus/manifest.json`
 2. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
-3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` declarations
-4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
+3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` / `opaque` declarations
+4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem/lemma in `CnLaw/`
    appears in `CnLaw/AxiomAudit.lean`
 5. Full Lean 4.36.0 build (`lake build`)
 6. Executable audit run (`lake exe cnlaw-audit`)
@@ -150,10 +150,11 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
     mutual_re = re.compile(r"^\s*mutual\s*$")
     end_re = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.']+))?\s*$")
     thm_re = re.compile(
-        r"^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+|@\[[^\]]*\]\s+)*(?:theorem)\s+([A-Za-z0-9_.']+)"
+        r"^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+|@\[[^\]]*\]\s+)*"
+        r"(?:theorem|lemma)\s+(«[^»]+»|[^\s:()\[\],]+)"
     )
     priv_thm_re = re.compile(
-        r"^\s*(?:@\[[^\]]*\]\s+)*private\s+(?:(?:protected|noncomputable)\s+)*theorem\s+"
+        r"^\s*(?:@\[[^\]]*\]\s+)*private\s+(?:(?:protected|noncomputable)\s+)*(?:theorem|lemma)\s+"
     )
 
     for line in stripped.splitlines():
@@ -185,7 +186,7 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
             continue
         m_thm = thm_re.match(line)
         if m_thm:
-            name = m_thm.group(1)
+            name = re.sub(r"\.\{[^}]*\}$", "", m_thm.group(1))
             prefix = ".".join(bname for bkind, bname in block_stack if bkind == "ns" and bname)
             full_name = f"{prefix}.{name}" if prefix else name
             public_thms.append(full_name)
@@ -193,21 +194,37 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
     return public_thms
 
 
+SORRY_PAT = re.compile(r"\b(sorry|admit|native_decide)\b")
+# Anchored at declaration position: `constant` is not a Lean 4 command keyword, and
+# an unanchored match would reject legal identifiers such as `def constant := 1`.
+AXIOM_PAT = re.compile(
+    r"^[ \t]*(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*"
+    r"(?:axiom|opaque)\s+",
+    re.MULTILINE,
+)
+
+
+def find_forbidden_proof_placeholders(text: str) -> list[str]:
+    """Return forbidden proof/declaration kinds found after stripping comments and strings."""
+    cleaned = strip_lean_comments_and_strings(text)
+    hits: list[str] = []
+    if SORRY_PAT.search(cleaned):
+        hits.append("sorry/admit/native_decide")
+    if AXIOM_PAT.search(cleaned):
+        hits.append("custom axiom declaration")
+    return hits
+
+
 def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
     bad_hits: list[str] = []
     all_public_theorems: list[str] = []
     file_to_theorems: dict[str, set[str]] = {}
-    sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
-    axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
 
     for f in lean_files:
         raw = f.read_text(encoding="utf-8")
-        cleaned = strip_lean_comments_and_strings(raw)
-        if sorry_pat.search(cleaned):
-            bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit/native_decide")
-        if axiom_pat.search(cleaned):
-            bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
+        for issue in find_forbidden_proof_placeholders(raw):
+            bad_hits.append(f"{f.relative_to(ROOT)}: contains {issue}")
         if f != ROOT / "CnLaw" / "AxiomAudit.lean":
             thms = collect_public_theorems(f)
             all_public_theorems.extend(thms)
@@ -215,7 +232,10 @@ def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
 
     if bad_hits:
         raise RuntimeError("Forbidden proof placeholders found:\n  " + "\n  ".join(bad_hits))
-    print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
+    print(
+        f"Verified {len(lean_files)} Lean files: 0 sorry/admit, "
+        "0 custom axiom/opaque declarations."
+    )
     return all_public_theorems, file_to_theorems
 
 
@@ -224,13 +244,21 @@ def verify_axiom_audit_and_fault_decls(
     file_to_theorems: dict[str, set[str]],
 ) -> None:
     audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited = set(re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE))
+    audited = set(
+        re.findall(
+            r"^\s*#print axioms\s+(\S+)",
+            strip_lean_comments_and_strings(audit_text),
+            flags=re.MULTILINE,
+        )
+    )
 
     missing_audit = [thm for thm in public_theorems if thm not in audited]
     if missing_audit:
         raise RuntimeError(
             "Public theorems missing from CnLaw/AxiomAudit.lean:\n  " + "\n  ".join(missing_audit)
         )
+
+    # Do not reject `#print axioms SomeDef`: auditing a definition is legitimate.
 
     from build_skeleton import SEMANTIC_FAULTS  # noqa: E402
 
