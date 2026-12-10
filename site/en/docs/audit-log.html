@@ -63,6 +63,7 @@
           <li><a href="#sec-12">Civil Code Arts. 586–588: Earnest Money and Cross-Book References</a></li>
           <li><a href="#sec-13">Stage II · Civil Code Articles 560–561: ordinary payment allocation</a></li>
           <li><a href="#sec-14">Stage II · Real Rights Book and Article 278</a></li>
+          <li><a href="#sec-15">Stage II · SPC Security System Interpretation Article 17</a></li>
       </ul>
     </aside>
 
@@ -119,6 +120,9 @@
 <p>Compared Articles 205–462 against the official Civil Code, including punctuation. All 258 articles match after whitespace normalization. The 21 public voting theorems cover both area and headcount, including the positive, negative and invalid outcomes. The cross-reference checks cover Articles 7–9 of the SPC Condominium Ownership Interpretation.</p>
 <p>The integration keeps the positive-payment requirement for Articles 560–561 and the two-positive-balances requirement for Article 560. It also retains the conditions on Article 588 claims. The complete audit with both Civil Code Books covers 418 public theorems.</p>
 <p>Three independent reviews checked the integrated Article 278 model. The statutory review compared all nine matters and the distinct denominators for participation and consent. Engineering regression tests verified that Article 7 of the condominium interpretation refers to Article 278(1), and Articles 8 and 9 to Article 278(2). The bilingual review checked the worked examples using 120, 80, 45 and 60, distinguished using maintenance funds from raising them, and verified that the Phase 1 archives matched the default branch.</p>
+<h2 id="sec-15">Stage II · SPC Security System Interpretation Article 17</h2>
+<p>Article 17 of the Supreme People's Court <em>Interpretation on Several Issues Concerning the Application of the Security System of the Civil Code of the People's Republic of China</em> (Fa Shi [2020] No. 28) was positively verified, adding <code>CnLaw/Semantics/SecurityGuarantee.lean</code>. The <code>LiabilityBasis</code> entry accepts only the five legally determined branches, and <code>capFen</code> computes the liability cap on the “portion the debtor cannot satisfy” in integer fen: where the main contract is valid but the security contract is invalid, the cap is at most one half if both parties are at fault, the full amount if only the guarantor is at fault, and zero if only the creditor is at fault; where an invalid main contract causes the security contract to be invalid, the cap is zero if the guarantor is not at fault and at most one third if the guarantor is at fault. One half and one third use natural-number floor division, never floating point; the unsatisfied portion is supplied by external enforcement or factual determination.</p>
+<p>The increment adds 14 public theorems covering every branch's cap, the exact even/divisible boundaries for one half and one third, the strict odd and remainder boundaries, the fact that the one-third cap does not exceed the one-half cap, and monotonicity in the unsatisfied portion. Three independent reviews confirmed consistency with Article 17 of Fa Shi [2020] No. 28. The model does not determine fault, causation, partial inability to satisfy, counter-security or recourse; it adds no <code>SEMANTIC_FAULTS</code> and changes no corpus text. The cumulative axiom audit now covers 432 public theorems.</p>
     </article>
   </main>
 

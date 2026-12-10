@@ -226,7 +226,7 @@ All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining
 
 The two modules add 45 public theorems, all registered in `CnLaw/AxiomAudit.lean`. Split-payment properties concern only Article 561's static single-debt balances; they do not assert invariance when Article 560 priorities change. [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) is cited only to delimit scope. Set-off, comprehensive ordering of unmatured debts and compulsory enforcement are not automatically modeled. No `SEMANTIC_FAULTS` are added.
 
-## Civil Code Real Rights and Article 278 Voting Thresholds
+## XIII. Civil Code Real Rights and Article 278 Voting Thresholds
 
 ### 1. Corpus and Current-Law Sources
 
@@ -252,7 +252,7 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
 
-## XIII. Invalid Security Contract Liability Caps Under Article 17 of the SPC Security System Interpretation (`CnLaw/Semantics/SecurityGuarantee.lean`, Stage II v0.2 Increment)
+## XIV. Invalid Security Contract Liability Caps Under Article 17 of the SPC Security System Interpretation (`CnLaw/Semantics/SecurityGuarantee.lean`, Stage II v0.2 Increment)
 
 This topic positively verifies Article 17 of the Supreme People's Court *Interpretation on Several Issues Concerning the Application of the Security System of the Civil Code of the People's Republic of China* (Fa Shi [2020] No. 28, effective 2021-01-01). It adds no `SEMANTIC_FAULTS` and changes no corpus text. Amounts are exact integer fen; one half and one third are represented as `unable / 2` and `unable / 3` with natural-number floor division, never floating point. The “portion the debtor cannot satisfy” (`unable`) is supplied by external enforcement or factual determination. The module does not model fault determination, causation, partial inability to satisfy, counter-security, recourse, or other legal consequences of an invalid security contract.
 
