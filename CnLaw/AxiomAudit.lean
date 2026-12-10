@@ -33,10 +33,16 @@ import CnLaw
 #print axioms CnLaw.Generated.income_tax_impl_increasing_ok
 #print axioms CnLaw.Generated.civil_code_contracts_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contracts_increasing_ok
+#print axioms CnLaw.Generated.civil_code_personality_numbering_ok
+#print axioms CnLaw.Generated.civil_code_personality_increasing_ok
+#print axioms CnLaw.Generated.civil_code_family_numbering_ok
+#print axioms CnLaw.Generated.civil_code_family_increasing_ok
 #print axioms CnLaw.Generated.civil_code_property_numbering_ok
 #print axioms CnLaw.Generated.civil_code_property_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_numbering_ok
 #print axioms CnLaw.Generated.civil_code_succession_increasing_ok
+#print axioms CnLaw.Generated.civil_code_tort_numbering_ok
+#print axioms CnLaw.Generated.civil_code_tort_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_interp1_numbering_ok
 #print axioms CnLaw.Generated.civil_code_succession_interp1_increasing_ok
 #print axioms CnLaw.Generated.enterprise_bankruptcy_law_numbering_ok

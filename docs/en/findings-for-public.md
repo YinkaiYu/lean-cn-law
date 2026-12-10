@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462), III (Contracts, Articles 463–988), IV (Personality Rights, Articles 989–1039), V (Marriage and Family, Articles 1040–1118) and VII (Tort Liability, Articles 1164–1258) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -138,11 +138,16 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
 | *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
 | *Civil Code*, Book II (Real Rights) | National Law | 258 | 333 | 97 | 81 (31.4%) | 0 |
-| **v0.2 Increment Subtotal (37 texts)** | — | **2,138 (+1 reply)** | **3,286** | **928** | **776 (+1 node)** | **0** |
-| **Repository Cumulative Total (43 texts)** | — | **2,422 (+1 reply)** | **3,696** | **1,127** | **861 (+1 node)** | **0** |
+| *Civil Code*, Book IV (Personality Rights) | National Law | 51 | 73 | 30 | 22 (43.1%) | 0 |
+| *Civil Code*, Book V (Marriage and Family) | National Law | 79 | 127 | 36 | 30 (38.0%) | 0 |
+| *Civil Code*, Book VII (Tort Liability) | National Law | 95 | 120 | 11 | 36 (37.9%) | 0 |
+| **v0.2 Increment Subtotal (40 texts)** | — | **2,363 (+1 reply)** | **3,606** | **1,005** | **864 (+1 node)** | **0** |
+| **Repository Cumulative Total (46 texts)** | — | **2,647 (+1 reply)** | **4,016** | **1,204** | **949 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 594 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. Another 200 references point to provisions outside the corpus.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **776** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 737 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. Ingesting Books IV (Personality Rights), V (Marriage and Family), and VII (Tort Liability) raised live in-corpus references from 594 to 737 (+143) and reduced references to uningested provisions from 200 to 84 (-116).
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **864** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+
+In addition, skeleton structural verification of Books IV (Personality Rights), V (Marriage and Family), and VII (Tort Liability) of the *Civil Code* is included (not counted in the defect table).
 
 ---
 

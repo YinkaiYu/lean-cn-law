@@ -251,3 +251,15 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+## Civil Code Books IV (Personality Rights), V (Marriage and Family) and VII (Tort Liability) Skeleton Mapping (Stage II v0.2 Increment)
+
+This stage ingests Books IV (Personality Rights, Articles 989–1039), V (Marriage and Family, Articles 1040–1118) and VII (Tort Liability, Articles 1164–1258) of the *Civil Code* from the LawRefBook/Laws mirror and performs skeleton structural verification only—checking contiguous and strictly increasing article numbering and resolvable in-corpus cross-references. It adds no semantic theorems, no `SEMANTIC_FAULTS`, and no amendment drafts; open-textured provisions are tagged as before and reserved for human adjudication.
+
+| Book | Corpus Path | Lean Skeleton Module | Articles / Paragraphs | Numbering Continuity Theorem |
+|---|---|---|---:|---|
+| Book IV — Personality Rights | `corpus/civil_code_personality.md` | `CnLaw.Generated.CivilCodePersonality` | 51 / 73 | `civil_code_personality_numbering_ok` |
+| Book V — Marriage and Family | `corpus/civil_code_family.md` | `CnLaw.Generated.CivilCodeFamily` | 79 / 127 | `civil_code_family_numbering_ok` |
+| Book VII — Tort Liability | `corpus/civil_code_tort.md` | `CnLaw.Generated.CivilCodeTort` | 95 / 120 | `civil_code_tort_numbering_ok` |
+
+Together the three Books comprise 225 articles and 320 paragraphs, paired with 6 skeleton theorems (2 per Book: contiguous `*_numbering_ok` and strictly increasing `*_increasing_ok`), all registered in `CnLaw/AxiomAudit.lean`. This stage is skeleton structural verification only; it does not involve semantic modeling and adds no semantic theorems or defects.

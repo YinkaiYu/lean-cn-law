@@ -7,9 +7,12 @@ import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
-import CnLaw.Generated.CivilCodeContracts
-import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeProperty
+import CnLaw.Generated.CivilCodeContracts
+import CnLaw.Generated.CivilCodePersonality
+import CnLaw.Generated.CivilCodeFamily
+import CnLaw.Generated.CivilCodeSuccession
+import CnLaw.Generated.CivilCodeTort
 import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
 import CnLaw.Generated.CompanyLaw

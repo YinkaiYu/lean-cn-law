@@ -251,3 +251,15 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 《民法典》人格权、婚姻家庭、侵权责任三编骨架映射（第二阶段 v0.2 增量）
+
+本阶段从 LawRefBook/Laws 镜像收录《民法典》第四编人格权（第 989—1039 条）、第五编婚姻家庭（第 1040—1118 条）与第七编侵权责任（第 1164—1258 条）正文，仅作骨架结构核验——核对条号连续、严格递增与体内交叉引用可解析，未新增语义定理，亦未新增 `SEMANTIC_FAULTS` 或修法草案；开放纹理条文照例标记并保留人工裁量。
+
+| 编 | corpus 路径 | Lean 骨架模块 | 条 / 款 | 编号连续性定理 |
+|---|---|---|---:|---|
+| 第四编 人格权 | `corpus/civil_code_personality.md` | `CnLaw.Generated.CivilCodePersonality` | 51 / 73 | `civil_code_personality_numbering_ok` |
+| 第五编 婚姻家庭 | `corpus/civil_code_family.md` | `CnLaw.Generated.CivilCodeFamily` | 79 / 127 | `civil_code_family_numbering_ok` |
+| 第七编 侵权责任 | `corpus/civil_code_tort.md` | `CnLaw.Generated.CivilCodeTort` | 95 / 120 | `civil_code_tort_numbering_ok` |
+
+三编共 225 条、320 款，配套 6 条骨架定理（每编各 2 条：条号连续 `*_numbering_ok` 与严格递增 `*_increasing_ok`），均登记于 `CnLaw/AxiomAudit.lean`。本阶段仅骨架结构核验，不涉语义建模，未新增语义定理/缺陷。
