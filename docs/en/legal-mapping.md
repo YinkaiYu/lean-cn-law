@@ -251,3 +251,29 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+## Civil Code Book I (General Provisions) Skeleton and Limitation/Period Mapping (Stage II v0.2 Increment)
+
+### 1. Corpus Skeleton and Reference Verification
+
+[`corpus/civil_code_general.md`](../../corpus/civil_code_general.md) ingests Articles 1–204 through the prescribed script from the LawRefBook/Laws mirror: **204 articles, 299 paragraphs, and 78 items**. It corresponds to `法律/民法典` in `lexifina/china-law` and to the skeleton module `CnLaw.Generated.CivilCodeGeneral`. `civil_code_general_numbering_ok` and `civil_code_general_increasing_ok` verify contiguous and strictly increasing article numbers. In total the repository now has **682 live in-corpus references**; Book I makes **83** previously external references verifiable in-corpus and contributes **5** live references of its own. All 204 article numbers and 299 paragraphs enter the kernel skeleton.
+
+| Official text | `lexifina/china-law` path | Lean 4 skeleton module | Articles | Paragraphs | Numbering theorem |
+|---|---|---|---:|---:|---|
+| [`corpus/civil_code_general.md`](../../corpus/civil_code_general.md) | `法律/民法典` (Articles 1–204) | `CnLaw.Generated.CivilCodeGeneral` | 204 | 299 | `civil_code_general_numbering_ok` |
+
+### 2. Limitation and Period Boundary Mapping (`CnLaw/Semantics/CivilGeneral.lean`, 21 Public Theorems)
+
+This module uses whole months as an absolute time axis (`Month := Nat`; functions and theorems use the equivalent `Nat`). Concrete calendar dates, leap years, statutory-holiday extensions, and day- or hour-based computation are established by the external factual layer under Articles 200–204. The module verifies only ordering, windows, and upper bounds, and does not replace calendar facts or determine whether a right arose, whether the holder knew or should have known, whether an obstacle actually existed, or whether a defence succeeds in an individual case.
+
+| Statutory provision | Subject and boundary | Lean 4 symbols | Theorems |
+|---|---|---|---|
+| Civil Code Art. 188 | General period of 36 months; maximum protection of 240 months from damage | `nominalEnd`, `absoluteEnd` | `nominal_end_eq`, `absolute_end_eq` |
+| Civil Code Art. 194 | Final-six-month window `[end-6, end)`; suspension inside, no effect outside, earlier protected endpoint | `lastSixStart`, `inSuspensionWindow`, `suspendedEnd`, `protectedEnd` | `last_six_start_nominal`, `window_lower_boundary`, `window_before`, `window_upper_excluded`, `suspension_end_ge`, `suspension_extends`, `suspension_no_effect_outside_window`, `protected_end_le_absolute` |
+| Civil Code Art. 195 | Interruption restarts a 36-month period | `interruptionEnd` | `interruption_restart_not_earlier`, `interruption_restart_strict` |
+| Civil Code Art. 196 | Four categories are not subject to limitation; other claims are | `ClaimKind`, `subjectToLimitation` | `non_limitation_claims`, `other_claims_subject` |
+| Civil Code Art. 197 | Party agreements on period/method/suspension/interruption are ineffective; advance waiver is ineffective | `limitationAgreementEnforceable`, `preWaiverEffective` | `party_agreement_void`, `pre_waiver_void` |
+| Civil Code Art. 199 | Exclusive periods run from knowledge or constructive knowledge; no suspension, interruption, or extension | `exclusiveEnd`, `exclusiveWithSuspension`, `exclusiveWithInterruption`, `exclusiveWithExtension` | `exclusive_period_no_suspension`, `exclusive_period_no_interruption`, `exclusive_period_no_extension` |
+| Civil Code Arts. 192 and 193 | After expiry, defence only without agreement to perform or voluntary performance; courts cannot raise limitation sua sponte | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
+
+**Applicability boundaries**: Judicial extension for special circumstances under Article 188(2), the special starting rules in Articles 189–191, arbitration limitation under Article 198, and exclusive periods other than Article 199 all require external legal determination. Article 196 verifies only the four statutory labels; concrete classification is not automatic. Article 197 models agreements and advance waivers as unenforceable without assessing the contract-law effect of existing agreements or consequences of performance. This topic positively verifies implementation of current rules and adds no `SEMANTIC_FAULTS` or amendment draft.

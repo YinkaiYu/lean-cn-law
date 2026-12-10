@@ -251,3 +251,29 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 《民法典》总则编骨架与诉讼时效/期间映射（第二阶段 v0.2 增量）
+
+### 1. 语料骨架与引用验证
+
+[`corpus/civil_code_general.md`](../corpus/civil_code_general.md) 通过规定脚本从 LawRefBook/Laws 镜像收录第 1—204 条，共 **204 条、299 款、78 项**；对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeGeneral`。`civil_code_general_numbering_ok` 与 `civil_code_general_increasing_ok` 核验条号连续及严格递增。收录总则编后，全库累计 **682 处**体内互引；其中总则编使 **83 处**原外部引用转为库内可验证，自身另有 **5 处**体内引用。全部 204 个条号与 299 款均进入内核骨架。
+
+| 官方文本文件 | `lexifina/china-law` 对应路径 | Lean 4 骨架模块 | 条文数 | 款数 | 编号连续性定理 |
+|---|---|---|---:|---:|---|
+| [`corpus/civil_code_general.md`](../corpus/civil_code_general.md) | `法律/民法典`（第 1—204 条） | `CnLaw.Generated.CivilCodeGeneral` | 204 | 299 | `civil_code_general_numbering_ok` |
+
+### 2. 诉讼时效与期间边界映射（`CnLaw/Semantics/CivilGeneral.lean`，21 条公开定理）
+
+本模块以“整月”为绝对时间轴（`Month := Nat`，函数与定理使用与其等价的 `Nat`）。具体公历对应日、闰年、法定节假日顺延及按日/按小时计算，均由外部事实层依第 200—204 条确定；本模块只核验序关系、窗口与上限，不替代日历事实，也不认定权利发生、当事人是否知道或应当知道、障碍是否实际存在以及个案抗辩是否成立。
+
+| 法定条款项 | 规范主题与边界 | Lean 4 建模符号 | 证明定理 |
+|---|---|---|---|
+| 《民法典》第188条 | 一般时效 36 个月；自权利受损起最长保护 240 个月 | `nominalEnd`, `absoluteEnd` | `nominal_end_eq`, `absolute_end_eq` |
+| 《民法典》第194条 | 最后六个月窗口 `[end-6, end)`；窗口内中止、窗口外无效果、受保护终点取较早者 | `lastSixStart`, `inSuspensionWindow`, `suspendedEnd`, `protectedEnd` | `last_six_start_nominal`, `window_lower_boundary`, `window_before`, `window_upper_excluded`, `suspension_end_ge`, `suspension_extends`, `suspension_no_effect_outside_window`, `protected_end_le_absolute` |
+| 《民法典》第195条 | 中断后重新起算 36 个月 | `interruptionEnd` | `interruption_restart_not_earlier`, `interruption_restart_strict` |
+| 《民法典》第196条 | 四类请求权不适用诉讼时效，其余适用 | `ClaimKind`, `subjectToLimitation` | `non_limitation_claims`, `other_claims_subject` |
+| 《民法典》第197条 | 当事人约定时效期间/计算方法/中止中断事由无效；预先放弃时效利益无效 | `limitationAgreementEnforceable`, `preWaiverEffective` | `party_agreement_void`, `pre_waiver_void` |
+| 《民法典》第199条 | 除斥期间自知道或应当知道权利产生之日起算；不适用中止、中断、延长 | `exclusiveEnd`, `exclusiveWithSuspension`, `exclusiveWithInterruption`, `exclusiveWithExtension` | `exclusive_period_no_suspension`, `exclusive_period_no_interruption`, `exclusive_period_no_extension` |
+| 《民法典》第192条、第193条 | 届满后仅于未同意且未自愿履行时可抗辩；法院不得主动适用 | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
+
+**适用边界**：法院依第188条第2款对特殊情况的延长、第189—191条的起算特别规则、第198条的仲裁时效以及第199条以外的其他存续期间，均须由外部法律适用判断。第196条仅核验四类请求权标签，具体归类不由本模型自动认定。第197条只表达约定与预先放弃不可执行，不评价既有约定的合同效力或已履行后果。本专题为现行规则的正面实现核验，不新增 `SEMANTIC_FAULTS` 或修法草案。
