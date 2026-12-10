@@ -450,3 +450,36 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 法释〔2026〕7号第 5、8、11、12、13 条知识产权惩罚性赔偿
+#print axioms CnLaw.Semantics.IPPunitiveDamages.multiplier_valid_iff
+#print axioms CnLaw.Semantics.IPPunitiveDamages.multiplier_boundaries
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_le_five_times
+#print axioms CnLaw.Semantics.IPPunitiveDamages.valid_punitive_le_five_times
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_increment_le_four_times
+#print axioms CnLaw.Semantics.IPPunitiveDamages.award_eq_base_add_increment
+#print axioms CnLaw.Semantics.IPPunitiveDamages.five_times_attainable
+#print axioms CnLaw.Semantics.IPPunitiveDamages.five_times_plus_one_not_attainable
+#print axioms CnLaw.Semantics.IPPunitiveDamages.over_cap_exceeds
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_part_of_total
+#print axioms CnLaw.Semantics.IPPunitiveDamages.expenses_outside_cap
+#print axioms CnLaw.Semantics.IPPunitiveDamages.expenses_may_push_total_over_cap
+#print axioms CnLaw.Semantics.IPPunitiveDamages.total_expenses_additive
+#print axioms CnLaw.Semantics.IPPunitiveDamages.baseAmount_cases
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_part_independent_of_expenses
+#print axioms CnLaw.Semantics.IPPunitiveDamages.cap_applies_to_every_source
+#print axioms CnLaw.Semantics.IPPunitiveDamages.trade_secret_not_excluded
+#print axioms CnLaw.Semantics.IPPunitiveDamages.other_excluded_without_other_law
+#print axioms CnLaw.Semantics.IPPunitiveDamages.not_excluded_iff
+#print axioms CnLaw.Semantics.IPPunitiveDamages.paid_fine_requires_consideration
+#print axioms CnLaw.Semantics.IPPunitiveDamages.no_paid_fine_no_extra_requirement
+#print axioms CnLaw.Semantics.IPPunitiveDamages.fine_gate_boundaries
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_zero_base
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_monotone_base
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitive_monotone_multiplier
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitiveIfValid_some
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitiveIfValid_none
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitiveIfValid_none_iff
+#print axioms CnLaw.Semantics.IPPunitiveDamages.punitiveIfValid_respects_cap
+#print axioms CnLaw.Semantics.IPPunitiveDamages.multiplier_examples
+#print axioms CnLaw.Semantics.IPPunitiveDamages.total_example

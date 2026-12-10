@@ -251,3 +251,21 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 《知识产权惩罚性赔偿解释》第 5、8、11、12、13 条映射（第二阶段 v0.2 增量）
+
+本专题依据《最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释》（法释〔2026〕7号），核验第 5、8、11、12、13 条中可由整数精确表达的确定性规则，对应 [`CnLaw/Semantics/IPPunitiveDamages.lean`](../CnLaw/Semantics/IPPunitiveDamages.lean)。金额以整数“分”表示，倍数以“十分之一倍”的整数精确表示（`10` = 1.0 倍、`15` = 1.5 倍、`50` = 5.0 倍；十分之一倍是整数化证明的表示选择，法律允许任意非整数倍），总额中间量以“十分之一分”表示。`punitiveTenthFen` 表示第12条“赔偿数额总额”（含基数），不是超出基数的纯惩罚增量；纯增量为 `punitiveIncrementTenthFen`，上限为四倍基数。本专题为正面核验，不新增语料、不新增 `SEMANTIC_FAULTS`，也不提出修法草案。
+
+| 法条 | 规范主题 | Lean 4 符号 | 代表定理 |
+|---|---|---|---|
+| 第11条 | 倍数须在法定范围内确定，可以不是整数；本模型采用单行法 1.0–5.0 倍区间（非第11条明文） | `Multiplier`, `Multiplier.Valid` | `multiplier_valid_iff`, `multiplier_boundaries` |
+| 第12条 | 赔偿数额总额不超过基数五倍；恰好五倍可取，5.1 倍超出；纯惩罚增量不超过四倍基数 | `punitiveTenthFen`, `punitiveIncrementTenthFen` | `punitive_le_five_times`, `five_times_attainable`, `five_times_plus_one_not_attainable`, `punitive_increment_le_four_times`, `award_eq_base_add_increment` |
+| 第12条 | 合理开支在总额之外，不占五倍上限 | `totalWithExpenses` | `expenses_outside_cap`, `expenses_may_push_total_over_cap`, `punitive_part_of_total`, `total_expenses_additive` |
+| 第8条 | 基数为实际损失、违法所得或侵权获利，不含合理开支；三种来源不预设大小关系 | `BaseSource`, `baseAmount` | `baseAmount_cases`, `cap_applies_to_every_source`, `punitive_part_independent_of_expenses` |
+| 第5条 | 本条只排除商业秘密以外的其他不正当竞争行为；商业秘密是否支持仍由《反不正当竞争法》第17条等单行法认定 | `UnfairCompetitionKind`, `notExcludedByArt5` | `not_excluded_iff`, `trade_secret_not_excluded`, `other_excluded_without_other_law` |
+| 第13条 | 同一侵权行为的罚款/罚金已执行完毕时应予考虑，仅建模“是否考虑”的 gate，不虚构折抵公式 | `FineStatus`, `fineConsiderationGate` | `paid_fine_requires_consideration`, `no_paid_fine_no_extra_requirement`, `fine_gate_boundaries` |
+| 第11、12条防御性入口 | 仅合法倍数才计算，否则返回 `none`；返回金额必满足五倍上限 | `punitiveIfValid` | `punitiveIfValid_some`, `punitiveIfValid_none`, `punitiveIfValid_none_iff`, `punitiveIfValid_respects_cap` |
+
+**算例定理**：`multiplier_examples`（基数 10000 分、1.0/1.5/5.0 倍分别为 100000/150000/500000 十分之一分）、`total_example`（基数 10000 分、5.0 倍、开支 1000 分，总额 510000 十分之一分），以及算术性质 `punitive_zero_base`、`punitive_monotone_base`、`punitive_monotone_multiplier`。
+
+**外部法源与适用边界**：1.0–5.0 倍区间来自《著作权法》第54条、《商标法》第63条、《专利法》第71条、《反不正当竞争法》第17条等单行法“一倍以上五倍以下”，这些法源尚未收入本仓语料；本解释第11条本身只规定“在法定范围内确定”。本专题**未建模**故意与情节严重的认定、三种计算基数的证据与成立及其相互关系、法定赔偿不得作为基数、许可使用费参照、罚款或罚金的折抵幅度与公式、合理开支的范围与合理性、不同侵权行为罚款的区分，以及“法律另有规定”的具体情形。上述事项由法律适用与事实认定完成。模型输出仅为规则算术与入口边界，不替代人工裁量，不认定条文存在立法缺陷，也不新增 `SEMANTIC_FAULTS`。
