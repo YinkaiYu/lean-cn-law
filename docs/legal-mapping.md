@@ -251,3 +251,20 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 《生态环境惩罚性赔偿解释》第 8、9、10、11 条映射（第二阶段 v0.2 增量）
+
+本专题对《最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释》（法释〔2026〕16号修改决定）第 8、9、10、11 条中可确定的部分建立整数“分”语义模型，对应 `CnLaw/Semantics/EcologicalPunitiveDamages.lean`，共 36 条公开定理，全部登记于 `CnLaw/AxiomAudit.lean`。下文金额均以分表示（`1 元 = 100 分`），不做浮点或取整近似。
+
+| 法条 | 主题 | Lean 符号 | 代表定理 |
+|---|---|---|---|
+| 第8条 | 惩罚性赔偿基数 = 人身损害赔偿金 + 财产损失数额；加法交换、结合、单调与零基数边界 | `baseFen` | `baseFen_comm`, `baseFen_assoc`, `baseFen_monotone`, `baseFen_eq_zero_iff` |
+| 第9条第1款 | 惩罚性赔偿一般不超过基数二倍；恰好二倍可取、二倍加一分超出 | `punitiveCapFen`, `punitiveWithinCapFen` | `punitiveCapFen_monotone`, `punitiveWithinCapFen_at_cap`, `punitiveWithinCapFen_one_fen_over` |
+| 第9条第1款 | 默认上限校验入口只做上限校验；超限返回 `none`，需外部例外裁量，不代表法律禁止 | `punitiveCheckDefaultCap` | `punitiveCheckDefaultCap_isSome_iff`, `punitiveCheckDefaultCap_none_iff`, `punitiveCheckDefaultCap_base_zero` |
+| 第9条第2款 | 已受行政罚款或刑事罚金不免除惩罚性赔偿，但确定数额时可综合考虑；不改变二倍上限 | `FineOrPenaltyStatus`, `excusedByPriorFineOrPenalty`, `considerationGate`, `punitiveCapAfterPriorPenalty` | `prior_fine_or_penalty_does_not_excuse`, `considerationGate_iff`, `prior_penalty_does_not_change_cap`, `prior_penalty_does_not_change_cap_boundary` |
+| 第10条第1、2款 | 财产不足时民事责任优先于行政、刑事责任；民事责任内部，惩罚性赔偿以外的民事责任优先，惩罚性赔偿最后受偿 | `LiabilityClaims`, `LiabilityDistribution`, `allocateArt10` | `allocateArt10_totalFen`, `allocateArt10_no_overpayment`, `allocateArt10_nonpunitive_before_punitive`, `allocateArt10_punitive_before_public` |
+| 第10条边界与算例 | 财产少一分仍先付非惩罚性民事责任、足额时全部清偿、公法内部顺序无关、具体分配算例 | `allocateArt10`, `LiabilityClaims.swapPublic` | `allocateArt10_short_by_one`, `allocateArt10_exact_nonpunitive`, `allocateArt10_full_when_sufficient`, `allocateArt10_public_order_irrelevant`, `allocateArt10_concrete_shortfall` |
+| 第11条 | 公益诉讼基数 = 服务功能丧失损失 + 永久性损害损失；仍受二倍上限约束 | `publicInterestBaseFen` | `publicInterestBaseFen_eq_baseFen`, `publicInterestBaseFen_monotone`, `publicInterest_punitive_le_cap`, `publicInterest_cap_boundary` |
+| 零基数边界 | 基数为零时，二倍上限内的惩罚性赔偿只能为零 | `punitiveCheckDefaultCap`, `baseFen` | `punitive_zero_when_base_zero` |
+
+**适用边界：**本模型只核验上述条文在已确定数额下的算术与顺位，不判断责任是否成立（违法性、故意、严重后果）、不认定具体数额、不界定或查明“财产”范围、不模拟执行程序与破产分配，也不处理行政罚款与刑事罚金之间的内部顺位。第9条的“一般”属原则性上限，例外由外部裁量；模型不自动放宽上限，也不对“可以综合考虑”虚构折抵或按比例调减公式。本专题验证现行规则的实现边界，不新增 `SEMANTIC_FAULTS`，既有缺陷表保持不变。

@@ -150,7 +150,7 @@
 
 > **版本说明**：本阶段专题四以国家法律法规数据库现行文本——2006 年 8 月 27 日通过、2007 年 6 月 1 日起施行的《中华人民共和国企业破产法》——为对象。该法的修订草案正在全国人大常委会审议过程中（2026 年 8 月二次审议并公开征求意见）；本专题**不对草案文本作任何形式化或评价**，所列问题是否已为草案处理，应以正式公布的文本为准。草案通过后，可按同一流程替换语料并重跑全部证明。专题五承接第一期附注线索，补齐《劳动合同法》第 20 条与《实施条例》第 15 条试用期工资底线的形式化证明。专题六以现行 2023 年修订《中华人民共和国公司法》（2024 年 7 月 1 日起施行，266 条）及 2020 年《民法典担保制度解释》为对象，不对 2025 年 9 月公司法司法解释征求意见稿作形式化或评价。专题七以 2023 年 12 月 29 日《刑法修正案（十二）》修正、2024 年 3 月 1 日起施行的《中华人民共和国刑法》第一编总则（共 103 个官方条号，含增设的第 17 条之一与第 37 条之一）为对象，聚焦同次判决数项普通有期徒刑的并罚区间正面核验。
 
-第一期的 11 项发现之外，第二阶段在 [`results/faults.json`](../results/faults.json) 中新增 **11 项**机器验证结果（全库合计 **22 项**）：**3 项立法技术瑕疵**、**6 项待解释填补的空白**、**2 项制度性差异/阶梯设计**；另附《公司法》第 115 条与第 159 条排期窗口观察、专题七《刑法》第 69 条第 1 款及专题八《担保制度解释》第 57 条的正面核验，以及合同编定金、普通还款抵充和物权编业主表决门槛核验（均不计入缺陷表）。
+第一期的 11 项发现之外，第二阶段在 [`results/faults.json`](../results/faults.json) 中新增 **11 项**机器验证结果（全库合计 **22 项**）：**3 项立法技术瑕疵**、**6 项待解释填补的空白**、**2 项制度性差异/阶梯设计**；另附《公司法》第 115 条与第 159 条排期窗口观察、专题七《刑法》第 69 条第 1 款及专题八《担保制度解释》第 57 条的正面核验，以及合同编定金、普通还款抵充和物权编业主表决门槛核验（均不计入缺陷表）。另有生态环境惩罚性赔偿正面核验（不计入缺陷表）。
 
 ### 专题四：《企业破产法》清偿顺位与表决门槛
 
@@ -398,6 +398,17 @@
 业主资格、开发商未售或未交付部分及同一买受人多套房屋的计数、面积来源、有效参与、代理与票的效力、事项分类以及会议程序，均须先由法律适用和事实认定确定。面积和人数的认定边界参照[最高人民法院建筑物区分所有权纠纷司法解释第8—9条](../corpus/condominium_ownership_interp.md)；该解释已收录，其适用条件由外部核实；仅有通知送达不能据此认定已参与表决。
 
 第279条住宅改为经营性用房所涉有利害关系业主一致同意、第281条紧急维修的特别路径，以及其他适用规则与权利保护要求，不由本模型的第278条算术结论替代。最高人民法院2026年12月4日发布的[第二批涉物业纠纷典型案例](https://www.court.gov.cn/zixun/xiangqing/519391.html)亦提示多数决定仍须尊重少数业主合法权益。因此，模型输出仅为**第278条数量门槛满足与否**，不是整个决议合法有效与否。以上说明依据本次核对的现行文本及已公布解释、案例，不将典型案例当作修改法定比例的新司法解释。
+
+### 生态环境惩罚性赔偿专题：基数、二倍上限与责任顺位（36 条定理，正面核验，不计入缺陷表）
+
+本专题对《最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释》（法释〔2026〕16号修改决定）第 8、9、10、11 条中可确定的部分建立整数“分”语义模型，共 36 条公开定理，见 [`EcologicalPunitiveDamages.lean`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)。它验证现行规则在计算实现中的边界，**不新增 `SEMANTIC_FAULTS`，也不提出修法草案**。
+
+- **第8条：基数由两项相加。** 惩罚性赔偿金的计算基数为“人身损害赔偿金 + 财产损失数额”，模型记作 [`baseFen`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)，并证明加法交换、结合、单调，以及基数为零当且仅当两项均为零（[`baseFen_comm`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)、[`baseFen_assoc`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)、[`baseFen_monotone`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)、[`baseFen_eq_zero_iff`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。
+- **第9条：原则性二倍上限。** “惩罚性赔偿金一般不超过基数的二倍”被写成 [`punitiveCapFen`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean) `baseFen = 2 * baseFen`。恰好等于二倍仍可取（[`punitiveWithinCapFen_at_cap`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)），比二倍多一分即超出（[`punitiveWithinCapFen_one_fen_over`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。条文中的“一般”是原则性上限，例外属于外部裁量；模型**不自动放宽**上限，也不推断任何具体例外，防御性入口 `punitiveCheckDefaultCap` 仅在拟定额不超过二倍时返回该数额，否则返回 `none`（[`punitiveCheckDefaultCap_none_iff`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。
+- **第9条第2款：罚款、罚金不免除，但可综合考量。** 同一行为已受行政罚款或刑事罚金，不因此免除惩罚性赔偿（[`prior_fine_or_penalty_does_not_excuse`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）；确定数额时可以综合考量，模型只提供“可考虑”入口（[`considerationGate`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)，仅在存在罚款或罚金时开启），**不虚构折抵或按比例调减公式**，也不因罚款、罚金改变二倍上限（[`prior_penalty_does_not_change_cap`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。
+- **第10条：财产不足时的责任顺位。** 财产不足以支付时，民事责任先于行政罚款、刑事罚金；民事责任内部，惩罚性赔偿以外的民事责任先受偿，惩罚性赔偿最后受偿。分配瀑布 [`allocateArt10`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean) 被证明满足：受偿总额恰为“可供支付财产”与“责任总额”的较小者（[`allocateArt10_totalFen`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）；任何一项都不超额（[`allocateArt10_no_overpayment`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）；惩罚性赔偿受偿一分钱即表明非惩罚性民事责任已全额清偿（[`allocateArt10_nonpunitive_before_punitive`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）；行政罚款或刑事罚金受偿一分钱即表明民事责任全部清偿（[`allocateArt10_punitive_before_public`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。财产比非惩罚性民事责任少一分时，全部用于该项、后续责任为零（[`allocateArt10_short_by_one`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。算例：财产 150 分，非惩罚性民事责任 100 分、惩罚性赔偿 100 分、行政罚款 50 分、刑事罚金 50 分，则依次受偿 100、50、0、0 分（[`allocateArt10_concrete_shortfall`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。
+- **第11条：公益诉讼基数仍受二倍上限。** 机关或组织作为被侵权人代表时，基数为“服务功能丧失损失 + 永久性损害损失”，记作 [`publicInterestBaseFen`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)，与第8条基数采用相同的加法结构；惩罚性赔偿仍受二倍上限约束（[`publicInterestBaseFen`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)、[`publicInterest_punitive_le_cap`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)）。
+- **未建模的边界。** 责任是否成立（违法性、故意、严重后果）、具体数额认定、“财产”的范围与查明、执行程序与破产分配、行政罚款与刑事罚金之间的内部顺位，以及“一般”“可以”“综合考虑”等需要个案裁量的事项，均不由本模型决定。
 
 ---
 
