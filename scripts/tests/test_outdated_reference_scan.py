@@ -233,6 +233,15 @@ class RealCorpusOutdatedReferenceTests(unittest.TestCase):
 
     def test_every_candidate_is_flagged_for_legal_review(self) -> None:
         self.assertEqual(self.report["review_status"], "needs_legal_review")
+        self.assertTrue(self.report["candidates"])
+        for row in self.report["candidates"]:
+            with self.subTest(row=row):
+                self.assertEqual(row["review_status"], "needs_legal_review")
+
+    def test_disclaimer_states_the_tool_boundary(self) -> None:
+        disclaimer = self.report["disclaimer"]
+        self.assertIn("不构成法律定性", disclaimer)
+        self.assertIn("待人工复核", disclaimer)
 
     def test_scans_only_current_corpora(self) -> None:
         manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))

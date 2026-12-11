@@ -222,6 +222,7 @@ def _candidate(
     base, suffix = _article_key(article)
     label = article_label(article.article_no) if base else "正文（无条号）"
     return {
+        "review_status": REVIEW_STATUS,
         "cited_law": cited_law,
         "cited_law_short": short_title(cited_law),
         "citation_form": citation_form,
@@ -345,8 +346,10 @@ def build_report(root: pathlib.Path = ROOT) -> Dict[str, Any]:
         "generator": "scripts/scan_outdated_references.py",
         "review_status": REVIEW_STATUS,
         "disclaimer": (
-            "确定性筛查候选，不构成法律定性。每一条均须经法学人工复核，"
-            "方可判断其属于 legislativeDefect、interpretiveGap 或 constructiveLeave。"
+            "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；"
+            "发现项仅为待人工复核线索（review_status=needs_legal_review），"
+            "每一条均须经法学人工复核，方可判断其属于 legislativeDefect、"
+            "interpretiveGap 或 constructiveLeave。"
         ),
         "repeal_authority": {
             "corpus_id": REPEAL_AUTHORITY_CORPUS,

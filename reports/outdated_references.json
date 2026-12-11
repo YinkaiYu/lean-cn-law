@@ -2,7 +2,7 @@
   "schema_version": "0.1.0",
   "generator": "scripts/scan_outdated_references.py",
   "review_status": "needs_legal_review",
-  "disclaimer": "确定性筛查候选，不构成法律定性。每一条均须经法学人工复核，方可判断其属于 legislativeDefect、interpretiveGap 或 constructiveLeave。",
+  "disclaimer": "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索（review_status=needs_legal_review），每一条均须经法学人工复核，方可判断其属于 legislativeDefect、interpretiveGap 或 constructiveLeave。",
   "repeal_authority": {
     "corpus_id": "civil_code_supplementary",
     "article": 1260,
@@ -115,6 +115,7 @@
   ],
   "candidates": [
     {
+      "review_status": "needs_legal_review",
       "cited_law": "中华人民共和国民法总则",
       "cited_law_short": "民法总则",
       "citation_form": "bracketed_title",
@@ -130,6 +131,7 @@
       "context": "《中华人民共和国民法总则》施行前，侵害英雄烈士等的姓名、肖像、名誉、荣誉，损害社会公共…"
     },
     {
+      "review_status": "needs_legal_review",
       "cited_law": "中华人民共和国物权法",
       "cited_law_short": "物权法",
       "citation_form": "bare_name_with_context",

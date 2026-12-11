@@ -26,7 +26,7 @@ The script reuses `scripts/parsers.py` to parse provisions and verifies every cu
 
 ## 3. Repealed statutes
 
-Article 1260 lists nine statutes in promulgated order (short titles drop the “中华人民共和国” prefix):
+Article 1260 lists nine statutes in the order they appear in Article 1260 (short titles drop the “中华人民共和国” prefix):
 
 | # | Full title | Short title |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Top-level fields:
 | `schema_version` | Report structure version (currently `0.1.0`) |
 | `generator` | Path of the generating script |
 | `review_status` | Always `needs_legal_review`: candidates are not legally classified |
-| `disclaimer` | Chinese disclaimer: deterministic screening candidates, not a legal determination |
+| `disclaimer` | Disclaimer: this report is a deterministic screen/index, not a legal characterisation, validity judgment, or finding of a defect; every hit is only a lead requiring human review |
 | `repeal_authority` | Repeal authority: corpus ID, article, paragraph |
 | `repealed_laws` | The nine repealed laws with `order`, `title`, `short_title` |
 | `scanned_corpus_count` / `scanned_corpora` | Number and sorted IDs of scanned current corpora |
@@ -73,6 +73,7 @@ Each candidate:
 
 | Field | Meaning |
 | --- | --- |
+| `review_status` | Always `needs_legal_review`: the hit is only a lead for human review, not a legal characterisation, validity judgment, or finding of a defect |
 | `cited_law` / `cited_law_short` | Full and short title of the cited repealed law |
 | `citation_form` | `bracketed_title` or `bare_name_with_context` |
 | `source_corpus_id` / `source_title_zh` / `source_local_file` | The current corpus containing the citation |

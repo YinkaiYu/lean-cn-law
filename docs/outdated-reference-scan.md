@@ -61,7 +61,7 @@ python3 scripts/scan_outdated_references.py --check  # 校验报告与当前语�
 | `schema_version` | 报告结构版本（当前 `0.1.0`） |
 | `generator` | 生成脚本路径 |
 | `review_status` | 恒为 `needs_legal_review`：候选未经法律定性 |
-| `disclaimer` | 中文免责声明：确定性筛查候选，不构成法律定性 |
+| `disclaimer` | 免责声明：本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索 |
 | `repeal_authority` | 废止权威：语料 ID、条号、款号 |
 | `repealed_laws` | 九部被废止法律，含 `order`、`title`、`short_title` |
 | `scanned_corpus_count` / `scanned_corpora` | 已扫描的现行语料数量与 ID（排序） |
@@ -73,6 +73,7 @@ python3 scripts/scan_outdated_references.py --check  # 校验报告与当前语�
 
 | 字段 | 说明 |
 | --- | --- |
+| `review_status` | 恒为 `needs_legal_review`：该条仅为待人工复核线索，未经法律定性、效力判断或漏洞认定 |
 | `cited_law` / `cited_law_short` | 被引用的已废止法律全称与简称 |
 | `citation_form` | `bracketed_title` 或 `bare_name_with_context` |
 | `source_corpus_id` / `source_title_zh` / `source_local_file` | 引用所在的现行语料 |
