@@ -571,6 +571,7 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
+import CnLaw.Semantics.IPPunitiveDamages
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry
