@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.1.0",
+  "generator": "scripts/scan_outdated_references.py",
+  "review_status": "needs_legal_review",
+  "disclaimer": "确定性筛查候选，不构成法律定性。每一条均须经法学人工复核，方可判断其属于 legislativeDefect、interpretiveGap 或 constructiveLeave。",
+  "repeal_authority": {
+    "corpus_id": "civil_code_supplementary",
+    "article": 1260,
+    "paragraph": 1
+  },
+  "repealed_laws": [
+    {
+      "order": 1,
+      "title": "中华人民共和国婚姻法",
+      "short_title": "婚姻法"
+    },
+    {
+      "order": 2,
+      "title": "中华人民共和国继承法",
+      "short_title": "继承法"
+    },
+    {
+      "order": 3,
+      "title": "中华人民共和国民法通则",
+      "short_title": "民法通则"
+    },
+    {
+      "order": 4,
+      "title": "中华人民共和国收养法",
+      "short_title": "收养法"
+    },
+    {
+      "order": 5,
+      "title": "中华人民共和国担保法",
+      "short_title": "担保法"
+    },
+    {
+      "order": 6,
+      "title": "中华人民共和国合同法",
+      "short_title": "合同法"
+    },
+    {
+      "order": 7,
+      "title": "中华人民共和国物权法",
+      "short_title": "物权法"
+    },
+    {
+      "order": 8,
+      "title": "中华人民共和国侵权责任法",
+      "short_title": "侵权责任法"
+    },
+    {
+      "order": 9,
+      "title": "中华人民共和国民法总则",
+      "short_title": "民法总则"
+    }
+  ],
+  "scanned_corpus_count": 52,
+  "scanned_corpora": [
+    "bankruptcy_interp2",
+    "bankruptcy_pending_cases",
+    "beneficial_ownership_measures",
+    "bride_price_rules",
+    "civil_code_contract_general_interp",
+    "civil_code_contracts",
+    "civil_code_family",
+    "civil_code_family_interp1",
+    "civil_code_family_interp2",
+    "civil_code_general",
+    "civil_code_general_interp",
+    "civil_code_personality",
+    "civil_code_property",
+    "civil_code_property_interp1",
+    "civil_code_security_interp",
+    "civil_code_succession",
+    "civil_code_succession_interp1",
+    "civil_code_supplementary",
+    "civil_code_time_effect",
+    "civil_code_tort",
+    "civil_code_tort_interp1",
+    "civil_criminal_overlap",
+    "civil_limitation_interp",
+    "company_law",
+    "condominium_ownership_interp",
+    "construction_contract_interp1",
+    "construction_contract_interp2",
+    "criminal_law_general",
+    "ecological_punitive_interp",
+    "ecological_tort_interp",
+    "enterprise_bankruptcy_law",
+    "facial_recognition_rules",
+    "income_tax_impl",
+    "income_tax_law",
+    "ip_punitive_interp",
+    "labor_contract_law",
+    "labor_contract_law_impl",
+    "labor_dispute_interp1",
+    "labor_dispute_interp2",
+    "legislation_law",
+    "mineral_resources_interp",
+    "online_consumer_interp1",
+    "personal_injury_interp",
+    "private_lending_interp",
+    "property_service_interp",
+    "public_institution_personnel_interp",
+    "public_institution_service_reply",
+    "sale_contract_interp",
+    "trade_union_law_interp",
+    "traffic_accident_interp1",
+    "traffic_accident_interp2",
+    "work_injury_admin_interp"
+  ],
+  "excluded_historical_editions": [
+    "labor_contract_law_2007"
+  ],
+  "candidates": [
+    {
+      "cited_law": "中华人民共和国民法总则",
+      "cited_law_short": "民法总则",
+      "citation_form": "bracketed_title",
+      "source_corpus_id": "civil_code_time_effect",
+      "source_title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "source_local_file": "corpus/civil_code_time_effect.md",
+      "article_label": "第6条",
+      "article_base": 6,
+      "article_suffix": 0,
+      "paragraph": 1,
+      "line": 29,
+      "offset": 0,
+      "context": "《中华人民共和国民法总则》施行前，侵害英雄烈士等的姓名、肖像、名誉、荣誉，损害社会公共…"
+    },
+    {
+      "cited_law": "中华人民共和国物权法",
+      "cited_law_short": "物权法",
+      "citation_form": "bare_name_with_context",
+      "source_corpus_id": "condominium_ownership_interp",
+      "source_title_zh": "最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释",
+      "source_local_file": "corpus/condominium_ownership_interp.md",
+      "article_label": "第19条",
+      "article_base": 19,
+      "article_suffix": 0,
+      "paragraph": 2,
+      "line": 93,
+      "offset": 0,
+      "context": "因物权法施行后实施的行为引起的建筑物区分所有权纠纷案件，适用本解释。"
+    }
+  ],
+  "summary": {
+    "candidate_count": 2,
+    "by_cited_law": {
+      "中华人民共和国民法总则": 1,
+      "中华人民共和国物权法": 1
+    },
+    "by_citation_form": {
+      "bare_name_with_context": 1,
+      "bracketed_title": 1
+    }
+  }
+}
