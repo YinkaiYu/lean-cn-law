@@ -6019,3 +6019,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_trichotomy
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_mutex
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_consistency
+
+-- SecurityGuarantee: v3 resubmission.
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_le_unable
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_le_half
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_exact_even
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_odd_boundary
+#print axioms CnLaw.Semantics.SecurityGuarantee.guarantor_fault_only_full
+#print axioms CnLaw.Semantics.SecurityGuarantee.creditor_fault_only_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_no_fault_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_fault_le_third
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_exact_multiple
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_remainder
+#print axioms CnLaw.Semantics.SecurityGuarantee.third_le_half
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_monotone
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_example
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_example
