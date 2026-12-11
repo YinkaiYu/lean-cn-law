@@ -21,8 +21,9 @@ import Init.Omega
 第199条以“除法律另有规定外”为前提：法律对特定存续期间另有规定时，应优先适用
 该特别规定；本模块只核验该条一般规则下除斥期间不适用中止、中断与延长。
 
-第192条中的 `voluntarilyPerformed` 仅表示义务已全部履行。部分履行不消灭未履行
-部分的时效抗辩，本模型也不处理已履行部分的返还请求。
+第192条中的 `voluntarilyPerformed` 仅表示义务已全部履行。部分履行并不当然消灭
+未履行部分的时效抗辩：部分履行可能同时构成对剩余债务的同意履行，是否构成及范围
+应依其承诺内容认定，本模型不自动推定。本模型也不处理已履行部分的返还请求。
 
 这些证明核验现行规则的实现，不主张存在立法缺陷，也不提出修法方案。
 -/
@@ -57,7 +58,9 @@ def protectedEnd (suspended absolute : Nat) : Nat := min suspended absolute
 /-- 第195条：中断后自中断或有关程序终结时起重新起算三十六个月。 -/
 def interruptionEnd (t : Nat) : Nat := t + 36
 
-/-- 第196条对四类不适用诉讼时效请求权的标签；其余民事请求权归入 `ordinaryClaim`。 -/
+/-- 第196条对四类不适用诉讼时效请求权的标签；其余民事请求权归入 `ordinaryClaim`。
+`returnProperty` 仅指第196条第（二）项的不动产物权及登记动产物权返还请求权；其他
+返还请求是否属于该项，由外部法律判断。 -/
 inductive ClaimKind where
   | stopInfringement
   | returnProperty
@@ -94,8 +97,9 @@ def exclusiveWithExtension (start duration _extension : Nat) : Nat :=
   exclusiveEnd start duration
 
 /-- 第192条：时效届满后，仅在没有同意履行且义务尚未全部履行时，义务人仍可提出抗辩。
-`voluntarilyPerformed` 仅表示义务已全部履行；部分履行不消灭未履行部分的时效抗辩，
-本模型也不处理已履行部分的返还请求。 -/
+`voluntarilyPerformed` 仅表示义务已全部履行。部分履行并不当然消灭未履行部分的时效
+抗辩：部分履行可能同时构成对剩余债务的同意履行，是否构成及范围应依其承诺内容认定，
+本模型不自动推定。本模型也不处理已履行部分的返还请求。 -/
 def mayInvokeExpiryDefense
     (expired agreedToPerform voluntarilyPerformed : Bool) : Bool :=
   expired && !agreedToPerform && !voluntarilyPerformed

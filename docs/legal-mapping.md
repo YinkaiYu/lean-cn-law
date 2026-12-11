@@ -271,9 +271,9 @@
 | 《民法典》第188条 | 一般时效 36 个月；自权利受损起最长保护 240 个月 | `nominalEnd`, `absoluteEnd` | `nominal_end_eq`, `absolute_end_eq` |
 | 《民法典》第194条 | 障碍区间与最后六个月窗口 `[end-6, end)` 有交集（含持续进入窗口的障碍）时中止；无交集无效果，受保护终点取较早者 | `lastSixStart`, `inSuspensionWindow`, `suspendedEnd`, `protectedEnd` | `last_six_start_nominal`, `window_lower_boundary`, `window_before`, `persisting_obstacle_suspends`, `suspension_end_ge`, `suspension_extends`, `suspension_no_effect_outside_window`, `protected_end_le_absolute` |
 | 《民法典》第195条 | 中断后重新起算 36 个月 | `interruptionEnd` | `interruption_restart_not_earlier`, `interruption_restart_strict` |
-| 《民法典》第196条 | 四类请求权不适用诉讼时效，其余适用 | `ClaimKind`, `subjectToLimitation` | `non_limitation_claims`, `other_claims_subject` |
+| 《民法典》第196条 | 四类请求权不适用诉讼时效，其余适用；`returnProperty` 仅指第（二）项不动产物权及登记动产物权返还请求权 | `ClaimKind`, `subjectToLimitation` | `non_limitation_claims`, `other_claims_subject` |
 | 《民法典》第197条 | 当事人约定时效期间/计算方法/中止中断事由无效；预先放弃时效利益无效 | `limitationAgreementEnforceable`, `preWaiverEffective` | `party_agreement_void`, `pre_waiver_void` |
 | 《民法典》第199条 | 除法律另有规定外，除斥期间自知道或应当知道权利产生之日起算；不适用中止、中断、延长 | `exclusiveEnd`, `exclusiveWithSuspension`, `exclusiveWithInterruption`, `exclusiveWithExtension` | `exclusive_period_no_suspension`, `exclusive_period_no_interruption`, `exclusive_period_no_extension` |
-| 《民法典》第192条、第193条 | 届满后仅于未同意履行且义务未全部履行时可抗辩（部分履行不消灭未履行部分抗辩，不处理返还）；法院不得主动适用 | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
+| 《民法典》第192条、第193条 | 届满后仅于未同意履行且义务未全部履行时可抗辩；部分履行不当然消灭未履行部分抗辩，可能构成同意履行，是否构成及范围依承诺内容认定；不处理返还；法院不得主动适用 | `mayInvokeExpiryDefense`, `courtMayRaiseSuaSponte` | `expired_defense_only_without_performance`, `court_cannot_raise_sua_sponte` |
 
-**适用边界**：法院依第188条第2款对特殊情况的延长、第189—191条的起算特别规则、第198条的仲裁时效以及第199条以外的其他存续期间，均须由外部法律适用判断。第196条仅核验四类请求权标签，具体归类不由本模型自动认定。第199条以“除法律另有规定外”为前提，特别规定优先。第197条只表达约定与预先放弃不可执行，不评价既有约定的合同效力或已履行后果。本专题为现行规则的正面实现核验，不新增 `SEMANTIC_FAULTS` 或修法草案。当前 `openTexture` 计数为关键词扫描下限；第194条第（五）项、第196条第（四）项、第199条“等权利”等持续型或概括条款仍由人工复核。
+**适用边界**：法院依第188条第2款对特殊情况的延长、第189—191条的起算特别规则、第198条的仲裁时效以及第199条以外的其他存续期间，均须由外部法律适用判断。第196条仅核验四类请求权标签，具体归类不由本模型自动认定；其中 `returnProperty` 仅指第（二）项不动产物权及登记动产物权返还请求权，其他返还请求是否属于该项由外部法律判断。部分履行是否构成对剩余债务的同意履行，应依其承诺内容认定，不能仅因未全部履行而推定；本模型以外部给定的 `agreedToPerform` 为前提。第199条以“除法律另有规定外”为前提，特别规定优先。第197条只表达约定与预先放弃不可执行，不评价既有约定的合同效力或已履行后果。本专题为现行规则的正面实现核验，不新增 `SEMANTIC_FAULTS` 或修法草案。当前 `openTexture` 计数为关键词扫描下限；第194条第（五）项、第196条第（四）项、第199条“等权利”等持续型或概括条款仍由人工复核。
