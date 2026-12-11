@@ -1,6 +1,7 @@
 {
   "schema_version": "0.1.0",
   "generator": "scripts/extract_definitions.py",
+  "disclaimer": "本报告是对成文法语料中显式法定定义句式的确定性筛查与文本索引，不构成法律定性、效力判断或漏洞认定；所列发现项（含重复、循环与同名标记）仅为待人工复核的线索，具体条款适用仍由外部法律判断。",
   "manifest_sha256": "5b055a30db06f5d7f42ef891d7bc239b2b4017c17f0f5aa82d30c2171986e38f",
   "corpora_count": 52,
   "totals": {

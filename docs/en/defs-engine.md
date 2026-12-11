@@ -17,7 +17,7 @@
 3. **Conservative continuation**: after a definition paragraph, a following paragraph is merged only when it is a legal-fiction or back-reference continuation (`以……论`, `视为`, or a paragraph starting with `前款` / `本条`). An independent normative paragraph stops the definition even if it contains “包括”.
 4. **No synonym merging and no substantive judgement** about whether a definition is correct, and no validity assessment of any provision.
 
-> The output is a **descriptive review aid**, not a legal classification. Repeated terms, cross-law shared terms, and cycles merely flag material for human review.
+> The output is a **deterministic text index and descriptive review aid**, not a legal classification. Extraction only surfaces explicit definition formulas present in the text; repeated terms within a law, cross-law shared terms, and cycles merely flag material for human review and do not constitute a legal classification, validity assessment, or finding of a defect for any provision. The application of a specific provision remains a matter for external legal judgement. The top-level `disclaimer` field records this boundary verbatim.
 
 ## 3. CLI
 
@@ -54,6 +54,7 @@ Exit codes:
 {
   "schema_version": "0.1.0",
   "generator": "scripts/extract_definitions.py",
+  "disclaimer": "<fixed scope statement, see below>",
   "manifest_sha256": "<SHA-256 of the manifest>",
   "corpora_count": 52,
   "totals": { "definitions": 21, "laws_with_definitions": 7 },
@@ -61,6 +62,12 @@ Exit codes:
   "analysis": { ... }
 }
 ```
+
+`disclaimer` is a fixed constant in the script and is byte-identical on every run. It states the nature and limits of the report (the checked-in value is Chinese):
+
+> 本报告是对成文法语料中显式法定定义句式的确定性筛查与文本索引，不构成法律定性、效力判断或漏洞认定；所列发现项（含重复、循环与同名标记）仅为待人工复核的线索，具体条款适用仍由外部法律判断。
+
+In English: this report is a deterministic screening and text index of explicit statutory definition formulas; it is not a legal classification, validity assessment, or finding of a defect. Listed findings (including repetitions, cycles, and same-name markers) are leads for human review only, and the application of any specific provision remains a matter for external legal judgement. Because the field declares the tool's scope, changing its wording requires updating this page and the Chinese page together.
 
 Each `definitions` entry:
 
@@ -99,4 +106,4 @@ They cover positive/negative examples, known real-corpus samples (Company Law ar
 
 ## 7. Not a legal classification
 
-This report is a text-extraction result only. Whether a term legally constitutes a definition, and whether a repetition or cycle warrants an amendment, must be judged independently by qualified people against the official text and legal method; this tool does not replace that judgement.
+This report is a text-extraction and indexing result only. Its top-level `disclaimer` field fixes the scope: the report is a deterministic screening/index, not a legal classification, validity assessment, or finding of a defect, and listed findings are leads for human review only. Whether a term legally constitutes a definition, and whether a repetition or cycle warrants an amendment, must be judged independently by qualified people against the official text and legal method; the application of a specific provision remains a matter for external legal judgement, and this tool does not replace that judgement.

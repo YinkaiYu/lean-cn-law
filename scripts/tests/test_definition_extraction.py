@@ -205,6 +205,13 @@ class DefinitionExtractionTest(unittest.TestCase):
         self.assertEqual(report["corpora_count"], 1)
         self.assertEqual(report["totals"], {"definitions": 1, "laws_with_definitions": 1})
 
+    def test_report_carries_scope_disclaimer(self) -> None:
+        self.write_manifest([self.add_law("第一条 本法所称甲，是指乙。")])
+        disclaimer = self.report()["disclaimer"]
+        self.assertEqual(disclaimer, extractor.DISCLAIMER)
+        for phrase in ("确定性筛查", "不构成法律定性", "待人工复核"):
+            self.assertIn(phrase, disclaimer)
+
     def test_check_mode_accepts_fresh_and_rejects_missing_or_stale(self) -> None:
         output = self.root / "report.json"
         rendered = '{"definitions": []}\n'

@@ -39,6 +39,12 @@ from parsers import (  # noqa: E402
 )
 
 OUTPUT_REL = pathlib.Path("reports") / "legal_definitions.json"
+DISCLAIMER = (
+    "本报告是对成文法语料中显式法定定义句式的确定性筛查与文本索引，"
+    "不构成法律定性、效力判断或漏洞认定；"
+    "所列发现项（含重复、循环与同名标记）仅为待人工复核的线索，"
+    "具体条款适用仍由外部法律判断。"
+)
 MARKERS = ("本法", "本条例", "本办法", "本规定", "本解释", "本细则")
 DEFINITION_RE = re.compile(
     r"(?P<marker>" + "|".join(re.escape(m) for m in MARKERS) + r")所称"
@@ -323,6 +329,7 @@ def build_report(manifest_path: pathlib.Path, root: pathlib.Path | None = None) 
     return {
         "schema_version": "0.1.0",
         "generator": "scripts/extract_definitions.py",
+        "disclaimer": DISCLAIMER,
         "manifest_sha256": _sha256_bytes(manifest_bytes),
         "corpora_count": len(manifest["corpora"]),
         "totals": {"definitions": len(rows), "laws_with_definitions": len({r["law_id"] for r in rows})},
