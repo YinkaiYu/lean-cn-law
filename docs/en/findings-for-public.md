@@ -2344,3 +2344,9 @@ Each request needs its own check. An applicable administrative regulation suppor
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
+
+### Ecological environmental punitive damages: base, two-times cap and liability order (positive verification, not listed as a defect)
+
+This topic positively verifies Articles 8, 9, 10 and 11 of Fa Shi [2026] No. 7 and adds no `SEMANTIC_FAULTS`. Article 8 uses the sum of personal injury and property loss as the base; Article 9 sets a default two-times cap; Article 9(2) provides that an administrative fine or criminal penalty already imposed does not excuse punitive damages but may be considered; Article 10 places civil liability (first non-punitive, then punitive) ahead of public-law liability; Article 11 sets the public-interest base and two-times cap.
+
+Article 10 does not rank administrative fines against criminal penalties. The model reports only the combined public-law recovery and does not split it between fines and penalties; separate amounts require an externally verified allocation. The model and its 35 public theorems are in [`EcologicalPunitiveDamages.lean`](../../CnLaw/Semantics/EcologicalPunitiveDamages.lean), all registered in `CnLaw/AxiomAudit.lean`. Liability, base evidence, intent/seriousness, offset, public-law allocation and enforcement/insolvency remain external.

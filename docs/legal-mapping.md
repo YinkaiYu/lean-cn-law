@@ -4683,3 +4683,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 届满日与中止状态一致、状态三态互斥且穷尽 | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
 
 **建模边界：**本模块仅建模第 194 条的中止门槛（最后六个月内）与满六个月宽限；不建模第 188 条三年普通期间与二十年最长期间、第 189 条分期履行起算、第 190–191 条特殊起算、第 192 条抗辩、第 193 条法院不得主动适用、第 195 条中断、第 196–197 条不适用时效与约定无效、第 198 条仲裁时效、第 199 条除斥期间不适用中止（`CivilTimeLimits.lean` 已建模第 188、192、195(1)、199 条，两者互补）；不建模第 200–204 条末日（节假日顺延）日历规则（已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入）；不建模中止障碍的事实认定。六个月按 180 日（每月 30 日）近似。
+
+## 生态环境惩罚性赔偿：基数、二倍上限与责任顺位（`CnLaw/Semantics/EcologicalPunitiveDamages.lean`，第三阶段 v0.3 增量）
+
+本专题对法释〔2026〕7号第8、9、10、11条作正面核验，不新增 `SEMANTIC_FAULTS`。第8条基数为人身损害与财产损失之和；第9条以二倍为默认上限；第9条第2款明确已受行政罚款或刑事罚金不免除惩罚性赔偿，但可作为综合考量因素；第10条规定民事责任（先惩罚性赔偿以外的民事责任、后惩罚性赔偿）优先于公法责任；第11条规定公益诉讼的基数与二倍上限。
+
+35 条公开定理见模块并登记于 `CnLaw/AxiomAudit.lean`。**责任顺位**：第10条未规定行政罚款与刑事罚金之间的顺位，模型只输出二者合计的公法责任受偿总额，不拆分罚款与罚金各自受偿额；若需要分别数额，必须由外部提供经核实的分配依据，模型不作推定。`allocateArt10_totalFen`、`allocateArt10_no_overpayment`、`allocateArt10_punitive_before_public`、`allocateArt10_public_order_irrelevant` 等证明分配守恒、不超额与顺位边界。
+
+**适用边界**：责任是否成立、基数证据、故意与情节严重、罚款/罚金折抵幅度、公法责任内部分配、执行程序及破产分配均由外部认定；模型只验证已确定数额之间的分配结构。
