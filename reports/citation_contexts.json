@@ -1,0 +1,2084 @@
+{
+  "schema_version": "1",
+  "generator": "scripts/export_citation_contexts.py",
+  "scope": "corpus/manifest.json#corpora (current editions only)",
+  "disclaimer": "Lexical citation index only; no judgment of citation validity, currency, or legal effect.",
+  "totals": {
+    "corpora_scanned": 52,
+    "citations": 151,
+    "distinct_cited_titles": 65,
+    "citing_laws_with_citations": 41
+  },
+  "by_citing_law": [
+    {
+      "law_id": "civil_code_supplementary",
+      "title_zh": "中华人民共和国民法典（附则）",
+      "citations": 9
+    },
+    {
+      "law_id": "company_law",
+      "title_zh": "中华人民共和国公司法",
+      "citations": 8
+    },
+    {
+      "law_id": "ip_punitive_interp",
+      "title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "citations": 8
+    },
+    {
+      "law_id": "facial_recognition_rules",
+      "title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "citations": 7
+    },
+    {
+      "law_id": "labor_dispute_interp1",
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "citations": 7
+    },
+    {
+      "law_id": "civil_code_family_interp1",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "citations": 6
+    },
+    {
+      "law_id": "labor_dispute_interp2",
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "citations": 6
+    },
+    {
+      "law_id": "trade_union_law_interp",
+      "title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "citations": 6
+    },
+    {
+      "law_id": "traffic_accident_interp2",
+      "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "citations": 6
+    },
+    {
+      "law_id": "work_injury_admin_interp",
+      "title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "citations": 6
+    },
+    {
+      "law_id": "civil_code_contract_general_interp",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "citations": 5
+    },
+    {
+      "law_id": "construction_contract_interp2",
+      "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "citations": 5
+    },
+    {
+      "law_id": "civil_criminal_overlap",
+      "title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "citations": 4
+    },
+    {
+      "law_id": "construction_contract_interp1",
+      "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "citations": 4
+    },
+    {
+      "law_id": "ecological_tort_interp",
+      "title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "citations": 4
+    },
+    {
+      "law_id": "mineral_resources_interp",
+      "title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "citations": 4
+    },
+    {
+      "law_id": "online_consumer_interp1",
+      "title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "citations": 4
+    },
+    {
+      "law_id": "personal_injury_interp",
+      "title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "citations": 4
+    },
+    {
+      "law_id": "private_lending_interp",
+      "title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "citations": 4
+    },
+    {
+      "law_id": "traffic_accident_interp1",
+      "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "citations": 4
+    },
+    {
+      "law_id": "civil_code_time_effect",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "citations": 3
+    },
+    {
+      "law_id": "ecological_punitive_interp",
+      "title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+      "citations": 3
+    },
+    {
+      "law_id": "income_tax_impl",
+      "title_zh": "中华人民共和国个人所得税法实施条例",
+      "citations": 3
+    },
+    {
+      "law_id": "labor_contract_law_impl",
+      "title_zh": "中华人民共和国劳动合同法实施条例",
+      "citations": 3
+    },
+    {
+      "law_id": "bankruptcy_interp2",
+      "title_zh": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+      "citations": 2
+    },
+    {
+      "law_id": "bankruptcy_pending_cases",
+      "title_zh": "最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+      "citations": 2
+    },
+    {
+      "law_id": "bride_price_rules",
+      "title_zh": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_code_family_interp2",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_code_general_interp",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_code_security_interp",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_code_tort_interp1",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_limitation_interp",
+      "title_zh": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+      "citations": 2
+    },
+    {
+      "law_id": "income_tax_law",
+      "title_zh": "中华人民共和国个人所得税法",
+      "citations": 2
+    },
+    {
+      "law_id": "public_institution_personnel_interp",
+      "title_zh": "最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "citations": 2
+    },
+    {
+      "law_id": "sale_contract_interp",
+      "title_zh": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+      "citations": 2
+    },
+    {
+      "law_id": "civil_code_property_interp1",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）",
+      "citations": 1
+    },
+    {
+      "law_id": "civil_code_succession_interp1",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+      "citations": 1
+    },
+    {
+      "law_id": "condominium_ownership_interp",
+      "title_zh": "最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释",
+      "citations": 1
+    },
+    {
+      "law_id": "criminal_law_general",
+      "title_zh": "中华人民共和国刑法（第一编 总则）",
+      "citations": 1
+    },
+    {
+      "law_id": "enterprise_bankruptcy_law",
+      "title_zh": "中华人民共和国企业破产法",
+      "citations": 1
+    },
+    {
+      "law_id": "property_service_interp",
+      "title_zh": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "citations": 1
+    }
+  ],
+  "by_cited_title": [
+    {
+      "cited_title": "中华人民共和国民法典",
+      "citations": 31
+    },
+    {
+      "cited_title": "中华人民共和国民事诉讼法",
+      "citations": 24
+    },
+    {
+      "cited_title": "中华人民共和国劳动法",
+      "citations": 6
+    },
+    {
+      "cited_title": "工伤保险条例",
+      "citations": 4
+    },
+    {
+      "cited_title": "中华人民共和国劳动争议调解仲裁法",
+      "citations": 3
+    },
+    {
+      "cited_title": "中华人民共和国劳动合同法",
+      "citations": 3
+    },
+    {
+      "cited_title": "中华人民共和国证券法",
+      "citations": 3
+    },
+    {
+      "cited_title": "中华人民共和国企业破产法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国保险法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国刑事诉讼法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国工会法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国建筑法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国招标投标法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国民法总则",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国消费者权益保护法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国生态环境法典",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国电子商务法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国矿产资源法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国税收征收管理法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国道路交通安全法",
+      "citations": 2
+    },
+    {
+      "cited_title": "婚姻登记管理条例",
+      "citations": 2
+    },
+    {
+      "cited_title": "最高人民法院关于民事诉讼证据的若干规定",
+      "citations": 2
+    },
+    {
+      "cited_title": "最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释",
+      "citations": 2
+    },
+    {
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+      "citations": 2
+    },
+    {
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释",
+      "citations": 2
+    },
+    {
+      "cited_title": "诉讼费用交纳办法",
+      "citations": 2
+    },
+    {
+      "cited_title": "中华人民共和国专利法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国个人所得税法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国个人独资企业法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国企业破产法（试行）",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国会计法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国侵权责任法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国刑法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国反不正当竞争法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国合同法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国商标法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国外交特权与豁免条例",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国婚姻法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国担保法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国收养法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国民法通则",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国治安管理处罚法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国注册会计师法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国物权法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国社会保险法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国种子法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国立法法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国继承法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国网络安全法",
+      "citations": 1
+    },
+    {
+      "cited_title": "中华人民共和国著作权法",
+      "citations": 1
+    }
+  ],
+  "citations": [
+    {
+      "citing_law_id": "bankruptcy_interp2",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "根据",
+      "context_after": "《中华人民共和国企业破产法》等相关法律，结合审判实践，就人民法院审理企业破产案件",
+      "source_file": "corpus/bankruptcy_interp2.md"
+    },
+    {
+      "citing_law_id": "bankruptcy_interp2",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国企业破产法",
+      "context_before": "根据《中华人民共和国民法典》",
+      "context_after": "等相关法律，结合审判实践，就人民法院审理企业破产案件中认定债务人财产相关的法律适",
+      "source_file": "corpus/bankruptcy_interp2.md"
+    },
+    {
+      "citing_law_id": "bankruptcy_pending_cases",
+      "citing_title_zh": "最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国企业破产法",
+      "context_before": "为正确适用",
+      "context_after": "，对人民法院审理企业破产法施行前受理的、施行时尚未审结的企业破产案件具体适用法律",
+      "source_file": "corpus/bankruptcy_pending_cases.md"
+    },
+    {
+      "citing_law_id": "bankruptcy_pending_cases",
+      "citing_title_zh": "最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+      "article": "3",
+      "paragraph": 2,
+      "line_no": 25,
+      "cited_title": "最高人民法院关于审理企业破产案件指定管理人的规定",
+      "context_before": "尚未成立清算组的，人民法院应当依照企业破产法和",
+      "context_after": "及时指定管理人。",
+      "source_file": "corpus/bankruptcy_pending_cases.md"
+    },
+    {
+      "citing_law_id": "bride_price_rules",
+      "citing_title_zh": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理涉彩礼纠纷案件，根据",
+      "context_after": "、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/bride_price_rules.md"
+    },
+    {
+      "citing_law_id": "bride_price_rules",
+      "citing_title_zh": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理涉彩礼纠纷案件，根据《中华人民共和国民法典》、",
+      "context_after": "等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/bride_price_rules.md"
+    },
+    {
+      "citing_law_id": "civil_code_contract_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "同纠纷案件以及非因合同产生的债权债务关系纠纷案件，依法保护当事人的合法权益，根据",
+      "context_after": "、《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_contract_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_contract_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "的债权债务关系纠纷案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》、",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_contract_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_contract_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "article": "3",
+      "paragraph": 3,
+      "line_no": 33,
+      "cited_title": "最高人民法院关于民事诉讼证据的若干规定",
+      "context_before": "当事人主张合同无效或者请求撤销、解除合同等，人民法院认为合同不成立的，应当依据",
+      "context_after": "第五十三条的规定将合同是否成立作为焦点问题进行审理，并可以根据案件的具体情况重新",
+      "source_file": "corpus/civil_code_contract_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_contract_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "article": "28",
+      "paragraph": 3,
+      "line_no": 181,
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释",
+      "context_before": "先受偿的，人民法院不予支持；债务人或者第三人已将财产权利转移至债权人名下的，依据",
+      "context_after": "第六十八条的规定处理。",
+      "source_file": "corpus/civil_code_contract_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_contract_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "article": "30",
+      "paragraph": 3,
+      "line_no": 207,
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释",
+      "context_before": "担保人代为履行债务取得债权后，向其他担保人主张担保权利的，依据",
+      "context_after": "第十三条、第十四条、第十八条第二款等规定处理。",
+      "source_file": "corpus/civil_code_contract_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理婚姻家庭纠纷案件，根据",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理婚姻家庭纠纷案件，根据《中华人民共和国民法典》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": "7",
+      "paragraph": 1,
+      "line_no": 39,
+      "cited_title": "婚姻登记管理条例",
+      "context_before": "（一）1994年2月1日民政部",
+      "context_after": "公布实施以前，男女双方已经符合结婚实质要件的，按事实婚姻处理。",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": "7",
+      "paragraph": 1,
+      "line_no": 41,
+      "cited_title": "婚姻登记管理条例",
+      "context_before": "（二）1994年2月1日民政部",
+      "context_after": "公布实施以后，男女双方符合结婚实质要件的，人民法院应当告知其补办结婚登记。未补办",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": "75",
+      "paragraph": 1,
+      "line_no": 279,
+      "cited_title": "中华人民共和国个人独资企业法",
+      "context_before": "（三）双方均不愿意经营该企业的，按照",
+      "context_after": "等有关规定办理。",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "article": "86",
+      "paragraph": 1,
+      "line_no": 311,
+      "cited_title": "最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释",
+      "context_before": "一条规定的“损害赔偿”，包括物质损害赔偿和精神损害赔偿。涉及精神损害赔偿的，适用",
+      "context_after": "的有关规定。",
+      "source_file": "corpus/civil_code_family_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp2",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理婚姻家庭纠纷案件，根据",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_family_interp2.md"
+    },
+    {
+      "citing_law_id": "civil_code_family_interp2",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理婚姻家庭纠纷案件，根据《中华人民共和国民法典》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_family_interp2.md"
+    },
+    {
+      "citing_law_id": "civil_code_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理民事案件，依法保护民事主体的合法权益，维护社会和经济秩序，根据",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_general_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "件，依法保护民事主体的合法权益，维护社会和经济秩序，根据《中华人民共和国民法典》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_general_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_property_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理物权纠纷案件，根据",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_property_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_security_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确适用",
+      "context_after": "有关担保制度的规定，结合民事审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_security_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_security_interp",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+      "article": "2",
+      "paragraph": 2,
+      "line_no": 17,
+      "cited_title": "最高人民法院关于审理独立保函纠纷案件若干问题的规定",
+      "context_before": "因金融机构开立的独立保函发生的纠纷，适用",
+      "context_after": "。",
+      "source_file": "corpus/civil_code_security_interp.md"
+    },
+    {
+      "citing_law_id": "civil_code_succession_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理继承纠纷案件，根据",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_succession_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国婚姻法",
+      "context_before": "第一千二百六十条 本法自2021年1月1日起施行。",
+      "context_after": "、《中华人民共和国继承法》、《中华人民共和国民法通则》、《中华人民共和国收养法》",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国继承法",
+      "context_before": "第一千二百六十条 本法自2021年1月1日起施行。《中华人民共和国婚姻法》、",
+      "context_after": "、《中华人民共和国民法通则》、《中华人民共和国收养法》、《中华人民共和国担保法》",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国民法通则",
+      "context_before": "自2021年1月1日起施行。《中华人民共和国婚姻法》、《中华人民共和国继承法》、",
+      "context_after": "、《中华人民共和国收养法》、《中华人民共和国担保法》、《中华人民共和国合同法》、",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国收养法",
+      "context_before": "《中华人民共和国婚姻法》、《中华人民共和国继承法》、《中华人民共和国民法通则》、",
+      "context_after": "、《中华人民共和国担保法》、《中华人民共和国合同法》、《中华人民共和国物权法》、",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国担保法",
+      "context_before": "《中华人民共和国继承法》、《中华人民共和国民法通则》、《中华人民共和国收养法》、",
+      "context_after": "、《中华人民共和国合同法》、《中华人民共和国物权法》、《中华人民共和国侵权责任法",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国合同法",
+      "context_before": "《中华人民共和国民法通则》、《中华人民共和国收养法》、《中华人民共和国担保法》、",
+      "context_after": "、《中华人民共和国物权法》、《中华人民共和国侵权责任法》、《中华人民共和国民法总",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国物权法",
+      "context_before": "、《中华人民共和国收养法》、《中华人民共和国担保法》、《中华人民共和国合同法》、",
+      "context_after": "、《中华人民共和国侵权责任法》、《中华人民共和国民法总则》同时废止。",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国侵权责任法",
+      "context_before": "、《中华人民共和国担保法》、《中华人民共和国合同法》、《中华人民共和国物权法》、",
+      "context_after": "、《中华人民共和国民法总则》同时废止。",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_supplementary",
+      "citing_title_zh": "中华人民共和国民法典（附则）",
+      "article": "1260",
+      "paragraph": 1,
+      "line_no": 13,
+      "cited_title": "中华人民共和国民法总则",
+      "context_before": "中华人民共和国合同法》、《中华人民共和国物权法》、《中华人民共和国侵权责任法》、",
+      "context_after": "同时废止。",
+      "source_file": "corpus/civil_code_supplementary.md"
+    },
+    {
+      "citing_law_id": "civil_code_time_effect",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国立法法",
+      "context_before": "根据",
+      "context_after": "《中华人民共和国民法典》等法律规定，就人民法院在审理民事纠纷案件中有关适用民法典",
+      "source_file": "corpus/civil_code_time_effect.md"
+    },
+    {
+      "citing_law_id": "civil_code_time_effect",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "根据《中华人民共和国立法法》",
+      "context_after": "等法律规定，就人民法院在审理民事纠纷案件中有关适用民法典时间效力问题作出如下规定",
+      "source_file": "corpus/civil_code_time_effect.md"
+    },
+    {
+      "citing_law_id": "civil_code_time_effect",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "article": "6",
+      "paragraph": 1,
+      "line_no": 29,
+      "cited_title": "中华人民共和国民法总则",
+      "context_before": "第六条 ",
+      "context_after": "施行前，侵害英雄烈士等的姓名、肖像、名誉、荣誉，损害社会公共利益引起的民事纠纷案",
+      "source_file": "corpus/civil_code_time_effect.md"
+    },
+    {
+      "citing_law_id": "civil_code_tort_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理侵权责任纠纷案件，根据",
+      "context_after": "、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_tort_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_code_tort_interp1",
+      "citing_title_zh": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理侵权责任纠纷案件，根据《中华人民共和国民法典》、",
+      "context_after": "等法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/civil_code_tort_interp1.md"
+    },
+    {
+      "citing_law_id": "civil_criminal_overlap",
+      "citing_title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理涉及刑事犯罪的民事纠纷案件，维护当事人合法权益，根据",
+      "context_after": "《中华人民共和国刑法》《中华人民共和国民事诉讼法》《中华人民共和国刑事诉讼法》等",
+      "source_file": "corpus/civil_criminal_overlap.md"
+    },
+    {
+      "citing_law_id": "civil_criminal_overlap",
+      "citing_title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国刑法",
+      "context_before": "审理涉及刑事犯罪的民事纠纷案件，维护当事人合法权益，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国民事诉讼法》《中华人民共和国刑事诉讼法》等法律规定，结合审判实践",
+      "source_file": "corpus/civil_criminal_overlap.md"
+    },
+    {
+      "citing_law_id": "civil_criminal_overlap",
+      "citing_title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "纠纷案件，维护当事人合法权益，根据《中华人民共和国民法典》《中华人民共和国刑法》",
+      "context_after": "《中华人民共和国刑事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/civil_criminal_overlap.md"
+    },
+    {
+      "citing_law_id": "civil_criminal_overlap",
+      "citing_title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国刑事诉讼法",
+      "context_before": "，根据《中华人民共和国民法典》《中华人民共和国刑法》《中华人民共和国民事诉讼法》",
+      "context_after": "等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/civil_criminal_overlap.md"
+    },
+    {
+      "citing_law_id": "civil_limitation_interp",
+      "citing_title_zh": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确适用法律关于诉讼时效制度的规定，保护当事人的合法权益，依照",
+      "context_after": "《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/civil_limitation_interp.md"
+    },
+    {
+      "citing_law_id": "civil_limitation_interp",
+      "citing_title_zh": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "用法律关于诉讼时效制度的规定，保护当事人的合法权益，依照《中华人民共和国民法典》",
+      "context_after": "等法律的规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/civil_limitation_interp.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "17",
+      "paragraph": 1,
+      "line_no": 83,
+      "cited_title": "中华人民共和国工会法",
+      "context_before": "第十七条 公司职工依照",
+      "context_after": "组织工会，开展工会活动，维护职工合法权益。公司应当为本公司工会提供必要的活动条件",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "110",
+      "paragraph": 4,
+      "line_no": 615,
+      "cited_title": "中华人民共和国证券法",
+      "context_before": "上市公司股东查阅、复制相关材料的，应当遵守",
+      "context_after": "等法律、行政法规的规定。",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "162",
+      "paragraph": 4,
+      "line_no": 933,
+      "cited_title": "中华人民共和国证券法",
+      "context_before": "上市公司收购本公司股份的，应当依照",
+      "context_after": "的规定履行信息披露义务。上市公司因本条第一款第三项、第五项、第六项规定的情形收购",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "164",
+      "paragraph": 1,
+      "line_no": 943,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "第一百六十四条 股票被盗、遗失或者灭失，股东可以依照",
+      "context_after": "规定的公示催告程序，请求人民法院宣告该股票失效。人民法院宣告该股票失效后，股东可",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "194",
+      "paragraph": 3,
+      "line_no": 1069,
+      "cited_title": "中华人民共和国证券法",
+      "context_before": "公司债券的发行和交易应当符合",
+      "context_after": "等法律、行政法规的规定。",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "254",
+      "paragraph": 1,
+      "line_no": 1341,
+      "cited_title": "中华人民共和国会计法",
+      "context_before": "第二百五十四条 有下列行为之一的，由县级以上人民政府财政部门依照",
+      "context_after": "等法律、行政法规的规定处罚：",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "257",
+      "paragraph": 1,
+      "line_no": 1351,
+      "cited_title": "中华人民共和国资产评估法",
+      "context_before": "产评估、验资或者验证的机构提供虚假材料或者提供有重大遗漏的报告的，由有关部门依照",
+      "context_after": "、《中华人民共和国注册会计师法》等法律、行政法规的规定处罚。",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "company_law",
+      "citing_title_zh": "中华人民共和国公司法",
+      "article": "257",
+      "paragraph": 1,
+      "line_no": 1351,
+      "cited_title": "中华人民共和国注册会计师法",
+      "context_before": "虚假材料或者提供有重大遗漏的报告的，由有关部门依照《中华人民共和国资产评估法》、",
+      "context_after": "等法律、行政法规的规定处罚。",
+      "source_file": "corpus/company_law.md"
+    },
+    {
+      "citing_law_id": "condominium_ownership_interp",
+      "citing_title_zh": "最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理建筑物区分所有权纠纷案件，依法保护当事人的合法权益，根据",
+      "context_after": "等法律的规定，结合民事审判实践，制定本解释。",
+      "source_file": "corpus/condominium_ownership_interp.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp1",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "同纠纷案件，依法保护当事人合法权益，维护建筑市场秩序，促进建筑市场健康发展，根据",
+      "context_after": "《中华人民共和国建筑法》《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》",
+      "source_file": "corpus/construction_contract_interp1.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp1",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国建筑法",
+      "context_before": "人合法权益，维护建筑市场秩序，促进建筑市场健康发展，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》等相关法律规定，结合审判",
+      "source_file": "corpus/construction_contract_interp1.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp1",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国招标投标法",
+      "context_before": "秩序，促进建筑市场健康发展，根据《中华人民共和国民法典》《中华人民共和国建筑法》",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/construction_contract_interp1.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp1",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "根据《中华人民共和国民法典》《中华人民共和国建筑法》《中华人民共和国招标投标法》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/construction_contract_interp1.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp2",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "同纠纷案件，依法保护当事人合法权益，维护建筑市场秩序，促进建筑业高质量发展，根据",
+      "context_after": "《中华人民共和国建筑法》《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》",
+      "source_file": "corpus/construction_contract_interp2.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp2",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国建筑法",
+      "context_before": "人合法权益，维护建筑市场秩序，促进建筑业高质量发展，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》等相关法律规定，结合审判",
+      "source_file": "corpus/construction_contract_interp2.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp2",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国招标投标法",
+      "context_before": "秩序，促进建筑业高质量发展，根据《中华人民共和国民法典》《中华人民共和国建筑法》",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/construction_contract_interp2.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp2",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "根据《中华人民共和国民法典》《中华人民共和国建筑法》《中华人民共和国招标投标法》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/construction_contract_interp2.md"
+    },
+    {
+      "citing_law_id": "construction_contract_interp2",
+      "citing_title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "article": "8",
+      "paragraph": 1,
+      "line_no": 29,
+      "cited_title": "保障农民工工资支付条例",
+      "context_before": "第八条 参与工程建设的农民工依据",
+      "context_after": "第二十九条、第三十条、第三十六条、第三十七条关于保障农民工工资支付的规定，请求建",
+      "source_file": "corpus/construction_contract_interp2.md"
+    },
+    {
+      "citing_law_id": "criminal_law_general",
+      "citing_title_zh": "中华人民共和国刑法（第一编 总则）",
+      "article": "38",
+      "paragraph": 4,
+      "line_no": 189,
+      "cited_title": "中华人民共和国治安管理处罚法",
+      "context_before": "违反第二款规定的禁止令的，由公安机关依照",
+      "context_after": "的规定处罚。",
+      "source_file": "corpus/criminal_law_general.md"
+    },
+    {
+      "citing_law_id": "ecological_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国生态环境法典",
+      "context_before": "为妥善审理生态环境侵权纠纷案件，全面加强生态环境保护，正确适用惩罚性赔偿，根据",
+      "context_after": "《中华人民共和国民法典》《中华人民共和国民事诉讼法》等相关法律规定,结合审判实践",
+      "source_file": "corpus/ecological_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "件，全面加强生态环境保护，正确适用惩罚性赔偿，根据《中华人民共和国生态环境法典》",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定,结合审判实践,制定本解释。",
+      "source_file": "corpus/ecological_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "，正确适用惩罚性赔偿，根据《中华人民共和国生态环境法典》《中华人民共和国民法典》",
+      "context_after": "等相关法律规定,结合审判实践,制定本解释。",
+      "source_file": "corpus/ecological_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_tort_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国生态环境法典",
+      "context_before": "为正确审理生态环境侵权责任纠纷案件，依法保护当事人合法权益，根据",
+      "context_after": "《中华人民共和国民法典》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，",
+      "source_file": "corpus/ecological_tort_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_tort_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "环境侵权责任纠纷案件，依法保护当事人合法权益，根据《中华人民共和国生态环境法典》",
+      "context_after": "《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/ecological_tort_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_tort_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "法保护当事人合法权益，根据《中华人民共和国生态环境法典》《中华人民共和国民法典》",
+      "context_after": "等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/ecological_tort_interp.md"
+    },
+    {
+      "citing_law_id": "ecological_tort_interp",
+      "citing_title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "article": "29",
+      "paragraph": 2,
+      "line_no": 137,
+      "cited_title": "最高人民法院关于审理环境侵权责任纠纷案件适用法律若干问题的解释",
+      "context_before": "本解释公布施行后，",
+      "context_after": "（法释〔2015〕12号）同时废止。",
+      "source_file": "corpus/ecological_tort_interp.md"
+    },
+    {
+      "citing_law_id": "enterprise_bankruptcy_law",
+      "citing_title_zh": "中华人民共和国企业破产法",
+      "article": "136",
+      "paragraph": 1,
+      "line_no": 721,
+      "cited_title": "中华人民共和国企业破产法（试行）",
+      "context_before": "第一百三十六条 本法自2007年6月1日起施行，",
+      "context_after": "同时废止。",
+      "source_file": "corpus/enterprise_bankruptcy_law.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "识别技术处理个人信息相关民事案件，保护当事人合法权益，促进数字经济健康发展，根据",
+      "context_after": "《中华人民共和国网络安全法》《中华人民共和国消费者权益保护法》《中华人民共和国电",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国网络安全法",
+      "context_before": "民事案件，保护当事人合法权益，促进数字经济健康发展，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》《中华人民共和国民",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国消费者权益保护法",
+      "context_before": "，促进数字经济健康发展，根据《中华人民共和国民法典》《中华人民共和国网络安全法》",
+      "context_after": "《中华人民共和国电子商务法》《中华人民共和国民事诉讼法》等法律的规定，结合审判实",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国电子商务法",
+      "context_before": "人民共和国民法典》《中华人民共和国网络安全法》《中华人民共和国消费者权益保护法》",
+      "context_after": "《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "共和国网络安全法》《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》",
+      "context_after": "等法律的规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": "6",
+      "paragraph": 1,
+      "line_no": 57,
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+      "context_before": "六条 当事人请求信息处理者承担民事责任的，人民法院应当依据民事诉讼法第六十四条及",
+      "context_after": "第九十条、第九十一条，《最高人民法院关于民事诉讼证据的若干规定》的相关规定确定双",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "facial_recognition_rules",
+      "citing_title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "article": "6",
+      "paragraph": 1,
+      "line_no": 57,
+      "cited_title": "最高人民法院关于民事诉讼证据的若干规定",
+      "context_before": "《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》第九十条、第九十一条，",
+      "context_after": "的相关规定确定双方当事人的举证责任。",
+      "source_file": "corpus/facial_recognition_rules.md"
+    },
+    {
+      "citing_law_id": "income_tax_impl",
+      "citing_title_zh": "中华人民共和国个人所得税法实施条例",
+      "article": "1",
+      "paragraph": 1,
+      "line_no": 17,
+      "cited_title": "中华人民共和国个人所得税法",
+      "context_before": "第一条 根据",
+      "context_after": "(以下简称个人所得税法)，制定本条例。",
+      "source_file": "corpus/income_tax_impl.md"
+    },
+    {
+      "citing_law_id": "income_tax_impl",
+      "citing_title_zh": "中华人民共和国个人所得税法实施条例",
+      "article": "12",
+      "paragraph": 1,
+      "line_no": 77,
+      "cited_title": "中华人民共和国外交特权与豁免条例",
+      "context_before": "规定应予免税的各国驻华使馆、领事馆的外交代表、领事官员和其他人员的所得，是指依照",
+      "context_after": "和《中华人民共和国领事特权与豁免条例》规定免税的所得。",
+      "source_file": "corpus/income_tax_impl.md"
+    },
+    {
+      "citing_law_id": "income_tax_impl",
+      "citing_title_zh": "中华人民共和国个人所得税法实施条例",
+      "article": "12",
+      "paragraph": 1,
+      "line_no": 77,
+      "cited_title": "中华人民共和国领事特权与豁免条例",
+      "context_before": "交代表、领事官员和其他人员的所得，是指依照《中华人民共和国外交特权与豁免条例》和",
+      "context_after": "规定免税的所得。",
+      "source_file": "corpus/income_tax_impl.md"
+    },
+    {
+      "citing_law_id": "income_tax_law",
+      "citing_title_zh": "中华人民共和国个人所得税法",
+      "article": "19",
+      "paragraph": 1,
+      "line_no": 179,
+      "cited_title": "中华人民共和国税收征收管理法",
+      "context_before": "第十九条 纳税人、扣缴义务人和税务机关及其工作人员违反本法规定的，依照",
+      "context_after": "和有关法律法规的规定追究法律责任。",
+      "source_file": "corpus/income_tax_law.md"
+    },
+    {
+      "citing_law_id": "income_tax_law",
+      "citing_title_zh": "中华人民共和国个人所得税法",
+      "article": "20",
+      "paragraph": 1,
+      "line_no": 181,
+      "cited_title": "中华人民共和国税收征收管理法",
+      "context_before": "第二十条 个人所得税的征收管理，依照本法和",
+      "context_after": "的规定执行。",
+      "source_file": "corpus/income_tax_law.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为依法惩处严重侵害知识产权行为，严格落实知识产权惩罚性赔偿制度，根据",
+      "context_after": "、《中华人民共和国著作权法》、《中华人民共和国商标法》、《中华人民共和国专利法》",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国著作权法",
+      "context_before": "侵害知识产权行为，严格落实知识产权惩罚性赔偿制度，根据《中华人民共和国民法典》、",
+      "context_after": "、《中华人民共和国商标法》、《中华人民共和国专利法》、《中华人民共和国反不正当竞",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国商标法",
+      "context_before": "识产权惩罚性赔偿制度，根据《中华人民共和国民法典》、《中华人民共和国著作权法》、",
+      "context_after": "、《中华人民共和国专利法》、《中华人民共和国反不正当竞争法》、《中华人民共和国种",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国专利法",
+      "context_before": "《中华人民共和国民法典》、《中华人民共和国著作权法》、《中华人民共和国商标法》、",
+      "context_after": "、《中华人民共和国反不正当竞争法》、《中华人民共和国种子法》、《中华人民共和国民",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国反不正当竞争法",
+      "context_before": "《中华人民共和国著作权法》、《中华人民共和国商标法》、《中华人民共和国专利法》、",
+      "context_after": "、《中华人民共和国种子法》、《中华人民共和国民事诉讼法》等有关法律规定，结合审判",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国种子法",
+      "context_before": "人民共和国商标法》、《中华人民共和国专利法》、《中华人民共和国反不正当竞争法》、",
+      "context_after": "、《中华人民共和国民事诉讼法》等有关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "人民共和国专利法》、《中华人民共和国反不正当竞争法》、《中华人民共和国种子法》、",
+      "context_after": "等有关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "ip_punitive_interp",
+      "citing_title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "article": "14",
+      "paragraph": 2,
+      "line_no": 77,
+      "cited_title": "最高人民法院关于审理侵害知识产权民事案件适用惩罚性赔偿的解释",
+      "context_before": "本解释施行后，",
+      "context_after": "（法释〔2021〕4号）同时废止。",
+      "source_file": "corpus/ip_punitive_interp.md"
+    },
+    {
+      "citing_law_id": "labor_contract_law_impl",
+      "citing_title_zh": "中华人民共和国劳动合同法实施条例",
+      "article": "1",
+      "paragraph": 1,
+      "line_no": 11,
+      "cited_title": "中华人民共和国劳动合同法",
+      "context_before": "第一条 为了贯彻实施",
+      "context_after": "(以下简称劳动合同法)，制定本条例。",
+      "source_file": "corpus/labor_contract_law_impl.md"
+    },
+    {
+      "citing_law_id": "labor_contract_law_impl",
+      "citing_title_zh": "中华人民共和国劳动合同法实施条例",
+      "article": "36",
+      "paragraph": 1,
+      "line_no": 159,
+      "cited_title": "劳动保障监察条例",
+      "context_before": "对违反劳动合同法和本条例的行为的投诉、举报，县级以上地方人民政府劳动行政部门依照",
+      "context_after": "的规定处理。",
+      "source_file": "corpus/labor_contract_law_impl.md"
+    },
+    {
+      "citing_law_id": "labor_contract_law_impl",
+      "citing_title_zh": "中华人民共和国劳动合同法实施条例",
+      "article": "37",
+      "paragraph": 1,
+      "line_no": 161,
+      "cited_title": "中华人民共和国劳动争议调解仲裁法",
+      "context_before": "十七条 劳动者与用人单位因订立、履行、变更、解除或者终止劳动合同发生争议的，依照",
+      "context_after": "的规定处理。",
+      "source_file": "corpus/labor_contract_law_impl.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理劳动争议案件，根据",
+      "context_after": "《中华人民共和国劳动法》《中华人民共和国劳动合同法》《中华人民共和国劳动争议调解",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "为正确审理劳动争议案件，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国劳动合同法》《中华人民共和国劳动争议调解仲裁法》《中华人民共和国",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动合同法",
+      "context_before": "为正确审理劳动争议案件，根据《中华人民共和国民法典》《中华人民共和国劳动法》",
+      "context_after": "《中华人民共和国劳动争议调解仲裁法》《中华人民共和国民事诉讼法》等相关法律规定，",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动争议调解仲裁法",
+      "context_before": "根据《中华人民共和国民法典》《中华人民共和国劳动法》《中华人民共和国劳动合同法》",
+      "context_after": "《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "民共和国劳动法》《中华人民共和国劳动合同法》《中华人民共和国劳动争议调解仲裁法》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": "33",
+      "paragraph": 2,
+      "line_no": 177,
+      "cited_title": "外国专家证",
+      "context_before": "持有",
+      "context_after": "并取得《外国人来华工作许可证》的外国人，与中华人民共和国境内的用人单位建立用工关",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp1",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "article": "33",
+      "paragraph": 2,
+      "line_no": 177,
+      "cited_title": "外国人来华工作许可证",
+      "context_before": "持有《外国专家证》并取得",
+      "context_after": "的外国人，与中华人民共和国境内的用人单位建立用工关系的，可以认定为劳动关系。",
+      "source_file": "corpus/labor_dispute_interp1.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理劳动争议案件，根据",
+      "context_after": "《中华人民共和国劳动法》《中华人民共和国劳动合同法》《中华人民共和国民事诉讼法》",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "为正确审理劳动争议案件，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国劳动合同法》《中华人民共和国民事诉讼法》《中华人民共和国劳动争议",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动合同法",
+      "context_before": "为正确审理劳动争议案件，根据《中华人民共和国民法典》《中华人民共和国劳动法》",
+      "context_after": "《中华人民共和国民事诉讼法》《中华人民共和国劳动争议调解仲裁法》等相关法律规定，",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "根据《中华人民共和国民法典》《中华人民共和国劳动法》《中华人民共和国劳动合同法》",
+      "context_after": "《中华人民共和国劳动争议调解仲裁法》等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动争议调解仲裁法",
+      "context_before": "《中华人民共和国劳动法》《中华人民共和国劳动合同法》《中华人民共和国民事诉讼法》",
+      "context_after": "等相关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "labor_dispute_interp2",
+      "citing_title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "article": "21",
+      "paragraph": 1,
+      "line_no": 111,
+      "cited_title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "context_before": "第二十一条 本解释自2025年9月1日起施行。",
+      "context_after": "（法释〔2020〕26号）第三十二条第一款同时废止。最高人民法院此前发布的司法解",
+      "source_file": "corpus/labor_dispute_interp2.md"
+    },
+    {
+      "citing_law_id": "mineral_resources_interp",
+      "citing_title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "加强矿产资源和生态环境保护，依法保护当事人合法权益，维护市场秩序和交易安全，根据",
+      "context_after": "、《中华人民共和国矿产资源法》等法律的规定，结合审判实际，制定本解释。",
+      "source_file": "corpus/mineral_resources_interp.md"
+    },
+    {
+      "citing_law_id": "mineral_resources_interp",
+      "citing_title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国矿产资源法",
+      "context_before": "，依法保护当事人合法权益，维护市场秩序和交易安全，根据《中华人民共和国民法典》、",
+      "context_after": "等法律的规定，结合审判实际，制定本解释。",
+      "source_file": "corpus/mineral_resources_interp.md"
+    },
+    {
+      "citing_law_id": "mineral_resources_interp",
+      "citing_title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "article": "23",
+      "paragraph": 1,
+      "line_no": 85,
+      "cited_title": "中华人民共和国矿产资源法",
+      "context_before": "第二十三条 2025年7月1日",
+      "context_after": "施行前的法律事实引起的矿产资源纠纷案件，适用当时的法律、司法解释的规定，但是法律",
+      "source_file": "corpus/mineral_resources_interp.md"
+    },
+    {
+      "citing_law_id": "mineral_resources_interp",
+      "citing_title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "article": "23",
+      "paragraph": 2,
+      "line_no": 87,
+      "cited_title": "最高人民法院关于审理矿业权纠纷案件适用法律若干问题的解释",
+      "context_before": "本解释自2026年2月1日起施行。",
+      "context_after": "（法释〔2017〕12号）同时废止。",
+      "source_file": "corpus/mineral_resources_interp.md"
+    },
+    {
+      "citing_law_id": "online_consumer_interp1",
+      "citing_title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "正确审理网络消费纠纷案件，依法保护消费者合法权益，促进网络经济健康持续发展，根据",
+      "context_after": "《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》《中华人民共和国民",
+      "source_file": "corpus/online_consumer_interp1.md"
+    },
+    {
+      "citing_law_id": "online_consumer_interp1",
+      "citing_title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国消费者权益保护法",
+      "context_before": "，依法保护消费者合法权益，促进网络经济健康持续发展，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国电子商务法》《中华人民共和国民事诉讼法》等法律规定，结合审判实践",
+      "source_file": "corpus/online_consumer_interp1.md"
+    },
+    {
+      "citing_law_id": "online_consumer_interp1",
+      "citing_title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国电子商务法",
+      "context_before": "经济健康持续发展，根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》",
+      "context_after": "《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/online_consumer_interp1.md"
+    },
+    {
+      "citing_law_id": "online_consumer_interp1",
+      "citing_title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "人民共和国民法典》《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》",
+      "context_after": "等法律规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/online_consumer_interp1.md"
+    },
+    {
+      "citing_law_id": "personal_injury_interp",
+      "citing_title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理人身损害赔偿案件，依法保护当事人的合法权益，根据",
+      "context_after": "《中华人民共和国民事诉讼法》等有关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/personal_injury_interp.md"
+    },
+    {
+      "citing_law_id": "personal_injury_interp",
+      "citing_title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "正确审理人身损害赔偿案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》",
+      "context_after": "等有关法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/personal_injury_interp.md"
+    },
+    {
+      "citing_law_id": "personal_injury_interp",
+      "citing_title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "article": "3",
+      "paragraph": 1,
+      "line_no": 21,
+      "cited_title": "工伤保险条例",
+      "context_before": "身损害，劳动者或者其近亲属向人民法院起诉请求用人单位承担民事赔偿责任的，告知其按",
+      "context_after": "的规定处理。",
+      "source_file": "corpus/personal_injury_interp.md"
+    },
+    {
+      "citing_law_id": "personal_injury_interp",
+      "citing_title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "article": "23",
+      "paragraph": 1,
+      "line_no": 91,
+      "cited_title": "最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释",
+      "context_before": "第二十三条 精神损害抚慰金适用",
+      "context_after": "予以确定。",
+      "source_file": "corpus/personal_injury_interp.md"
+    },
+    {
+      "citing_law_id": "private_lending_interp",
+      "citing_title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理民间借贷纠纷案件，根据",
+      "context_after": "《中华人民共和国民事诉讼法》《中华人民共和国刑事诉讼法》等相关法律之规定，结合审",
+      "source_file": "corpus/private_lending_interp.md"
+    },
+    {
+      "citing_law_id": "private_lending_interp",
+      "citing_title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理民间借贷纠纷案件，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国刑事诉讼法》等相关法律之规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/private_lending_interp.md"
+    },
+    {
+      "citing_law_id": "private_lending_interp",
+      "citing_title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国刑事诉讼法",
+      "context_before": "确审理民间借贷纠纷案件，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》",
+      "context_after": "等相关法律之规定，结合审判实践，制定本规定。",
+      "source_file": "corpus/private_lending_interp.md"
+    },
+    {
+      "citing_law_id": "private_lending_interp",
+      "citing_title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "article": "17",
+      "paragraph": 1,
+      "line_no": 79,
+      "cited_title": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+      "context_before": "第十七条 依据",
+      "context_after": "第一百七十四条第二款之规定，负有举证责任的原告无正当理由拒不到庭，经审查现有证据",
+      "source_file": "corpus/private_lending_interp.md"
+    },
+    {
+      "citing_law_id": "property_service_interp",
+      "citing_title_zh": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理物业服务纠纷案件，依法保护当事人的合法权益，根据",
+      "context_after": "等法律规定，结合民事审判实践，制定本解释。",
+      "source_file": "corpus/property_service_interp.md"
+    },
+    {
+      "citing_law_id": "public_institution_personnel_interp",
+      "citing_title_zh": "最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "为了正确审理事业单位与其工作人员之间的人事争议案件，根据",
+      "context_after": "的规定，现对有关问题规定如下：",
+      "source_file": "corpus/public_institution_personnel_interp.md"
+    },
+    {
+      "citing_law_id": "public_institution_personnel_interp",
+      "citing_title_zh": "最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "article": "1",
+      "paragraph": 1,
+      "line_no": 11,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "第一条 事业单位与其工作人员之间因辞职、辞退及履行聘用合同所发生的争议，适用",
+      "context_after": "的规定处理。",
+      "source_file": "corpus/public_institution_personnel_interp.md"
+    },
+    {
+      "citing_law_id": "sale_contract_interp",
+      "citing_title_zh": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理买卖合同纠纷案件，根据",
+      "context_after": "《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/sale_contract_interp.md"
+    },
+    {
+      "citing_law_id": "sale_contract_interp",
+      "citing_title_zh": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "为正确审理买卖合同纠纷案件，根据《中华人民共和国民法典》",
+      "context_after": "等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/sale_contract_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "理涉及工会经费和财产、工会工作人员权利的民事案件，维护工会和职工的合法权益，根据",
+      "context_after": "《中华人民共和国工会法》和《中华人民共和国民事诉讼法》等法律的规定，现就有关法律",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国工会法",
+      "context_before": "会工作人员权利的民事案件，维护工会和职工的合法权益，根据《中华人民共和国民法典》",
+      "context_after": "和《中华人民共和国民事诉讼法》等法律的规定，现就有关法律的适用问题解释如下：",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "维护工会和职工的合法权益，根据《中华人民共和国民法典》《中华人民共和国工会法》和",
+      "context_after": "等法律的规定，现就有关法律的适用问题解释如下：",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": "2",
+      "paragraph": 2,
+      "line_no": 15,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "工会法第十八条规定的“个人严重过失”，是指具有",
+      "context_after": "第二十五条第（二）项、第（三）项或者第（四）项规定的情形。",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": "8",
+      "paragraph": 1,
+      "line_no": 29,
+      "cited_title": "诉讼费用交纳办法",
+      "context_before": "第八条 工会组织就工会经费的拨缴向人民法院申请支付令的，应当按照",
+      "context_after": "第十四条的规定交纳申请费；督促程序终结后，工会组织另行起诉的，按照《诉讼费用交纳",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "trade_union_law_interp",
+      "citing_title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "article": "8",
+      "paragraph": 1,
+      "line_no": 29,
+      "cited_title": "诉讼费用交纳办法",
+      "context_before": "费用交纳办法》第十四条的规定交纳申请费；督促程序终结后，工会组织另行起诉的，按照",
+      "context_after": "第十三条规定的财产案件受理费标准交纳诉讼费用。",
+      "source_file": "corpus/trade_union_law_interp.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp1",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理道路交通事故损害赔偿案件，根据",
+      "context_after": "《中华人民共和国道路交通安全法》《中华人民共和国保险法》《中华人民共和国民事诉讼",
+      "source_file": "corpus/traffic_accident_interp1.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp1",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国道路交通安全法",
+      "context_before": "为正确审理道路交通事故损害赔偿案件，根据《中华人民共和国民法典》",
+      "context_after": "《中华人民共和国保险法》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，",
+      "source_file": "corpus/traffic_accident_interp1.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp1",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国保险法",
+      "context_before": "通事故损害赔偿案件，根据《中华人民共和国民法典》《中华人民共和国道路交通安全法》",
+      "context_after": "《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/traffic_accident_interp1.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp1",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "《中华人民共和国民法典》《中华人民共和国道路交通安全法》《中华人民共和国保险法》",
+      "context_after": "等法律的规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/traffic_accident_interp1.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民法典",
+      "context_before": "为正确审理道路交通事故损害赔偿案件，根据",
+      "context_after": "、《中华人民共和国道路交通安全法》、《中华人民共和国保险法》、《中华人民共和国民",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国道路交通安全法",
+      "context_before": "为正确审理道路交通事故损害赔偿案件，根据《中华人民共和国民法典》、",
+      "context_after": "、《中华人民共和国保险法》、《中华人民共和国民事诉讼法》等法律规定，结合审判实践",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国保险法",
+      "context_before": "故损害赔偿案件，根据《中华人民共和国民法典》、《中华人民共和国道路交通安全法》、",
+      "context_after": "、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国民事诉讼法",
+      "context_before": "人民共和国民法典》、《中华人民共和国道路交通安全法》、《中华人民共和国保险法》、",
+      "context_after": "等法律规定，结合审判实践，制定本解释。",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": "5",
+      "paragraph": 2,
+      "line_no": 27,
+      "cited_title": "机动车交通事故责任强制保险条例",
+      "context_before": "成他人损害，被侵权人主张保险人在交强险责任限额范围内承担赔偿责任的，人民法院依照",
+      "context_after": "第四十三条的规定，比照适用该条例予以支持。",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "traffic_accident_interp2",
+      "citing_title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "article": "7",
+      "paragraph": 1,
+      "line_no": 33,
+      "cited_title": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "context_before": "故致残后，又因其他原因在道路交通事故损害赔偿案件诉讼期间死亡，赔偿权利人主张按照",
+      "context_after": "第十二条关于残疾赔偿金赔偿的标准计算残疾赔偿金的，人民法院应予支持。",
+      "source_file": "corpus/traffic_accident_interp2.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国社会保险法",
+      "context_before": "为正确审理工伤保险行政案件，根据",
+      "context_after": "《中华人民共和国劳动法》《中华人民共和国行政诉讼法》《工伤保险条例》及其他有关法",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国劳动法",
+      "context_before": "为正确审理工伤保险行政案件，根据《中华人民共和国社会保险法》",
+      "context_after": "《中华人民共和国行政诉讼法》《工伤保险条例》及其他有关法律、行政法规规定，结合行",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "中华人民共和国行政诉讼法",
+      "context_before": "确审理工伤保险行政案件，根据《中华人民共和国社会保险法》《中华人民共和国劳动法》",
+      "context_after": "《工伤保险条例》及其他有关法律、行政法规规定，结合行政审判实际，制定本规定。",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": null,
+      "paragraph": null,
+      "line_no": 9,
+      "cited_title": "工伤保险条例",
+      "context_before": "《中华人民共和国社会保险法》《中华人民共和国劳动法》《中华人民共和国行政诉讼法》",
+      "context_after": "及其他有关法律、行政法规规定，结合行政审判实际，制定本规定。",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": "1",
+      "paragraph": 1,
+      "line_no": 11,
+      "cited_title": "工伤保险条例",
+      "context_before": "第一条 人民法院审理工伤认定行政案件，在认定是否存在",
+      "context_after": "第十四条第（六）项“本人主要责任”、第十六条第（二）项“醉酒或者吸毒”和第十六条",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    },
+    {
+      "citing_law_id": "work_injury_admin_interp",
+      "citing_title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "article": "1",
+      "paragraph": 3,
+      "line_no": 15,
+      "cited_title": "工伤保险条例",
+      "context_before": "",
+      "context_after": "第十六条第（一）项“故意犯罪”的认定，应当以刑事侦查机关、检察机关和审判机关的生",
+      "source_file": "corpus/work_injury_admin_interp.md"
+    }
+  ]
+}
