@@ -407,6 +407,8 @@ Two examples: with an unsatisfied portion of 10,000 fen (RMB 100), a valid main 
 
 This topic does not determine whether fault exists, causation, partial inability to satisfy, counter-security or recourse, and does not address other legal consequences of an invalid security contract; those facts and the scope of liability require external legal and evidentiary determination.
 
+**Special-regime note**: This model only computes the liability cap after the Article 17 conditions have been legally established. Where the debtor's act of entering into the main contract constitutes a crime, Article 21 of the [SPC Provisions on Several Issues Concerning the Trial of Civil Dispute Cases Involving Criminal Offences](https://www.court.gov.cn/zixun/xiangqing/512441.html) (Fa Shi [2026] No. 19, effective 2026-09-22) separately governs rescission of the security contract, the guarantor's fault, and mitigation of liability, while Article 24 addresses conflicts with earlier judicial interpretations. Such cases must first determine the validity of the security contract, fault, and the scope of liability under those Provisions before entering this model.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
