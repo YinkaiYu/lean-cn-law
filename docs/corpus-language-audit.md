@@ -6,7 +6,6 @@
 
 本工具对 `corpus/manifest.json` 中 `corpora` 列出的**现行语料**逐字节做确定性筛查，产出可复现的机器可读索引，供维护者在修订语料前定位编码与排版问题：
 
-- UTF-8 解码失败；
 - 字节序标记（BOM）；
 - CRLF 换行；
 - 制表符；
@@ -20,6 +19,8 @@
 
 **边界声明**：本工具只做确定性的字符级筛查与索引，**不做任何文本改写**，也**不构成任何法律定性**。它不判断条文含义、不区分立法瑕疵与司法解释空间，发现项仅是待人工复核的线索。
 
+**免责声明（disclaimer）**：报告顶层固定包含中英双语 `disclaimer` 字段，内容为：“本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索。 This report is a deterministic screening/index; it does not constitute legal characterisation, validity assessment, or defect determination, and findings are leads for human review only.”该字段由工具常量确定性生成，不随语料内容变化。
+
 ## 二、失效即停（fail-closed）
 
 对 manifest 与每个语料严格校验，任一不满足即报错并以非零码退出：
@@ -32,6 +33,8 @@
 - 字节数 `bytes` 不匹配；
 - UTF-8 解码失败；
 - 行数 `lines` 不匹配。
+
+**注意**：UTF-8 解码失败属于上述 fail-closed 中止条件，工具会直接报错并以非零码退出，**不会**把它记为报告中的 finding。报告只登记解码成功后检测到的编码与排版线索。
 
 ## 三、命令行
 
@@ -52,6 +55,7 @@ python3 scripts/audit_corpus_language.py --check
 ```json
 {
   "schema_version": "0.1.0",
+  "disclaimer": "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索。 …",
   "scope": "corpus/manifest.json#corpora (current editions only; historical_editions excluded)",
   "corpora_scanned": 52,
   "kinds": ["bom", "crlf", "tab", "zero_width", "control_char",
@@ -94,3 +98,4 @@ python3 -m unittest discover -s scripts/tests -p 'test_corpus_language_audit.py'
 - 只读：不修改任何语料，不改写文本；修正编码或排版须由维护者在上游语料上完成并重新生成报告。
 - 只扫描现行语料，历史归档不可被本工具触碰。
 - 发现项是筛查线索，不构成法律结论；是否属立法瑕疵、司法解释空间或有意留白，须另行人工审查。
+- 报告顶层 `disclaimer` 字段固定声明工具边界，任何消费方都应将其与发现项一并阅读，不得据发现项直接作出法律定性、效力判断或漏洞认定。

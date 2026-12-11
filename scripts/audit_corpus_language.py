@@ -8,7 +8,8 @@ line, column, kind and a short context.  The historical editions are not
 scanned.
 
 This is a screening and indexing tool only: it never rewrites text and it does
-not make any legal characterisation of the findings.
+not make any legal characterisation of the findings.  Every report carries a
+deterministic top-level ``disclaimer`` recording this boundary.
 
 Supports ``--check`` to verify that the committed report is byte-identical to a
 fresh run without touching the disk.
@@ -64,6 +65,13 @@ ASCII_DIGIT_RE = re.compile(r"[0-9]")
 CONSECUTIVE_SPACES_RE = re.compile(r" {2,}")
 
 CONTEXT_RADIUS = 20
+
+DISCLAIMER = (
+    "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；"
+    "发现项仅为待人工复核线索。 This report is a deterministic screening/index; "
+    "it does not constitute legal characterisation, validity assessment, or defect "
+    "determination, and findings are leads for human review only."
+)
 
 
 class AuditError(RuntimeError):
@@ -291,6 +299,7 @@ def build_report(manifest: Dict[str, Any], root: pathlib.Path = ROOT) -> Dict[st
     kinds_with_findings = {k: v for k, v in by_kind.items() if v}
     return {
         "schema_version": "0.1.0",
+        "disclaimer": DISCLAIMER,
         "scope": "corpus/manifest.json#corpora (current editions only; historical_editions excluded)",
         "corpora_scanned": len(manifest["corpora"]),
         "kinds": list(KIND_ORDER),

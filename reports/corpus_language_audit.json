@@ -1,5 +1,6 @@
 {
   "schema_version": "0.1.0",
+  "disclaimer": "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索。 This report is a deterministic screening/index; it does not constitute legal characterisation, validity assessment, or defect determination, and findings are leads for human review only.",
   "scope": "corpus/manifest.json#corpora (current editions only; historical_editions excluded)",
   "corpora_scanned": 52,
   "kinds": [

@@ -72,6 +72,17 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(report["totals"]["findings"], 0)
         self.assertEqual(report["by_kind"], {})
 
+    def test_report_carries_deterministic_disclaimer(self):
+        raw = self.write("corpus/clean.md", "第一条 甲。\n".encode("utf-8"))
+        manifest = self.manifest([entry("clean", "corpus/clean.md", raw)])
+        report = audit.build_report(manifest, self.root)
+        self.assertEqual(report["disclaimer"], audit.DISCLAIMER)
+        self.assertIn("不构成法律定性、效力判断或漏洞认定", report["disclaimer"])
+        self.assertIn("待人工复核线索", report["disclaimer"])
+        self.assertEqual(
+            audit.render_report(report), audit.render_report(audit.build_report(manifest, self.root))
+        )
+
     def test_dirty_corpus_reports_each_kind_with_position(self):
         text = (
             "\ufeff第一条 甲 乙。 \r\n"

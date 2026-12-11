@@ -6,7 +6,6 @@
 
 This tool byte-level screens every **current corpus** listed under `corpora` in `corpus/manifest.json` and produces a reproducible, machine-readable index so maintainers can locate encoding and typography problems before revising the corpus:
 
-- UTF-8 decoding failures;
 - byte order marks (BOM);
 - CRLF line endings;
 - tab characters;
@@ -20,6 +19,8 @@ This tool byte-level screens every **current corpus** listed under `corpora` in 
 
 **Scope statement**: the tool performs deterministic character-level screening and indexing only. It **never rewrites text** and **makes no legal characterisation** of any kind. It does not interpret provisions and does not distinguish legislative defects from interpretive gaps; findings are leads for human review.
 
+**Disclaimer**: the report always carries a top-level bilingual `disclaimer` field: "本报告是确定性筛查/索引，不构成法律定性、效力判断或漏洞认定；发现项仅为待人工复核线索。 This report is a deterministic screening/index; it does not constitute legal characterisation, validity assessment, or defect determination, and findings are leads for human review only." The field is generated deterministically from a tool constant and does not vary with corpus content.
+
 ## 2. Fail-closed validation
 
 The manifest and every corpus are validated strictly; any failure aborts with a non-zero exit code:
@@ -32,6 +33,8 @@ The manifest and every corpus are validated strictly; any failure aborts with a 
 - `bytes` size mismatch;
 - UTF-8 decoding failure;
 - `lines` line-count mismatch.
+
+**Note**: a UTF-8 decoding failure is a fail-closed abort condition: the tool errors out with a non-zero exit code and **never** records it as a finding. Only anomalies detected after successful decoding appear in the report.
 
 ## 3. CLI
 
@@ -52,6 +55,7 @@ python3 scripts/audit_corpus_language.py --check
 ```json
 {
   "schema_version": "0.1.0",
+  "disclaimer": "This report is a deterministic screening/index; it does not constitute legal characterisation, validity assessment, or defect determination, and …",
   "scope": "corpus/manifest.json#corpora (current editions only; historical_editions excluded)",
   "corpora_scanned": 52,
   "kinds": ["bom", "crlf", "tab", "zero_width", "control_char",
@@ -94,3 +98,4 @@ Coverage: clean corpus has no findings; dirty corpus reports each kind with line
 - Read-only: it modifies no corpus and rewrites no text; fixing encoding or typography is done by maintainers on the upstream corpus, after which the report is regenerated.
 - Only current corpora are scanned; historical archives are never touched by this tool.
 - Findings are screening leads, not legal conclusions; whether something is a legislative defect, an interpretive gap, or an intentional leave must be reviewed by humans separately.
+- The top-level `disclaimer` field fixes the tool boundary; consumers must read it together with the findings and must not use findings to make legal characterisations, validity assessments, or defect determinations.
