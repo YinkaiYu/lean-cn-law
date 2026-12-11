@@ -517,6 +517,48 @@ The structural audit follows the printed headings. Article 497(1)(1) refers to B
 
 Articles 1171 and 1172 cover separate tortious acts causing the same injury. Article 1171 imposes joint and several liability if each act was sufficient to cause the entire injury. Under Article 1172, the actors bear their respective shares if those shares can be determined, and otherwise divide liability equally. `independent_sufficiency_controls` and `separate_acts_fallback` check this boundary. In the equal-share case with three actors, each actor's fraction is one third. The number of actors, joint conduct, causation, individual sufficiency and whether shares can be assessed are factual inputs. [Model and theorems](../../CnLaw/Semantics/MultipleTortfeasors.lean)
 
+## Civil Code Articles 1176, 1198 and 1217: self-risk, safety obligations and good-Samaritan rides (`CnLaw/Semantics/TortLiabilityBoundaries.lean`, Stage II v0.2 Increment)
+
+This topic positively verifies Articles 1176, 1198 and 1217 of the Civil Code. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. Boolean labels represent facts established externally; the concrete proportion of “corresponding supplementary liability” or “mitigation”, fault, causation, whether an activity carries “a certain risk”, the nature of the premises, whether a vehicle is non-commercial, and whether a ride is free all remain external legal and evidentiary determinations.
+
+### 1. Article 1176: self-risk
+
+`selfRiskParticipantOutcome` enters this article only when voluntary participation, a risky activity and injury caused by another participant are all established; otherwise it returns `otherLawApplies`. Where those premises hold and the other participant has neither intent nor gross negligence, the outcome is exemption (`noLiability`); where intent or gross negligence exists, ordinary tort rules apply (`ordinaryLiability`).
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete exemption condition | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| Intent/gross negligence blocks exemption | same | `selfRisk_exception_blocks_exemption` |
+| Organizer governed separately by Articles 1198–1201 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. Article 1198: safety obligations
+
+`safetyObligationOutcome` distinguishes: outside the covered premises/actors, other rules apply (`otherLawApplies`); where a third party caused the harm and the safety duty was breached, supplementary liability (`supplementaryLiability`); where no third party caused the harm and the duty was breached, direct liability (`ordinaryLiability`); and where the duty was performed, no liability under this article (`noLiability`). `recourseAgainstThirdParty` permits recourse only for supplementary liability.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Direct liability condition | `safetyObligationOutcome` | `safety_direct_iff` |
+| Supplementary liability condition | same | `safety_supplementary_iff` |
+| Performing the duty bars liability under this article | same | `safety_no_liability_iff` |
+| Third-party causation never produces direct liability | same | `third_party_never_direct` |
+| Recourse after supplementary liability | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. Article 1217: good-Samaritan rides
+
+`goodSamaritanRideOutcome` requires all four premises: non-commercial vehicle, traffic accident, free ride, and liability on the vehicle side. Where they hold and there is neither intent nor gross negligence, liability is reduced (`reducedLiability`); where intent or gross negligence exists, it is not reduced (`ordinaryLiability`); where the premises fail, this article does not apply (`otherLawApplies`). The article provides only for mitigation, not exemption; `ride_never_exempts` proves that no input produces `noLiability`.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete mitigation condition | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| Intent/gross negligence blocks mitigation | same | `ride_exception_blocks_reduction` |
+| This article never exempts | same | `ride_never_exempts` |
+
+### 4. Cross-article boundaries
+
+`fault_blocks_self_risk_and_ride_leniency` proves that intent or gross negligence blocks both the Article 1176 exemption and the Article 1217 mitigation. The organizer route in Article 1176(2), the safety obligation in Article 1198 and the good-Samaritan ride in Article 1217 are three independent entry points and cannot substitute for one another; organizer liability still requires separate analysis under Articles 1198–1201.
+
+This topic does not determine the degree of risk, intent or gross negligence, causation, the nature of the premises, commercial/free status, or the concrete extent of “corresponding” liability or “mitigation”; those facts and assessments remain external.
+
 ## Full text of the Civil Code, including the supplementary provisions
 
 The published ranges are I, 1–204; II, 205–462; III, 463–988; IV, 989–1039; V, 1040–1118; VI, 1119–1163; VII, 1164–1258; and supplementary provisions, 1259–1260. `CnLaw.CivilCode.complete_numbering` joins the eight actual Lean corpora and proves that their 1,260 articles run from 1 in unit steps. [Whole-Code proof](../../CnLaw/CivilCode.lean)

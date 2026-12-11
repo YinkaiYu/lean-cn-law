@@ -570,6 +570,18 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 ---
 
+### Topic 10: Civil Code Articles 1176, 1198 and 1217 — Self-Risk, Safety Obligations and Good-Samaritan Rides (Positive Verification, Not Listed as a Defect)
+
+This topic provides a positive Lean 4 verification of three liability boundaries in the Civil Code's tort liability book. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. The model only determines the liability label after the factual and legal premises (risk, premises, commercial operation, free ride, fault and causation) have been established externally; the concrete extent of “corresponding supplementary liability” and “mitigation” remains a case-specific assessment.
+
+- **Article 1176 (self-risk)**: This article applies only where voluntary participation, an activity carrying a certain risk, and injury caused by another participant are all established. Where the other participant has neither intent nor gross negligence, that participant is exempt; where intent or gross negligence exists, ordinary tort rules apply. The organizer's liability is not automatically excluded by the exemption between participants and remains governed by Articles 1198–1201.
+- **Article 1198 (safety obligations)**: Where no third party caused the harm, an operator, manager or mass-activity organizer who breaches the safety duty and causes harm bears direct liability. Where a third party caused the harm and the safety duty was breached, the operator, manager or organizer bears corresponding supplementary liability and may seek recourse against the third party. Performing the duty bars liability under this article.
+- **Article 1217 (good-Samaritan ride)**: Where a non-commercial vehicle, a traffic accident, a free ride and liability on the vehicle side are all established, liability is mitigated absent intent or gross negligence, and is not mitigated where intent or gross negligence exists. The article provides only for mitigation, not exemption; the model proves that no input produces “no liability”.
+
+Examples: a voluntary participant injured by another participant without intent or gross negligence is exempt as against that participant; gross negligence by the other participant blocks the self-risk exemption. A third party causing harm while the operator breaches the safety duty produces supplementary liability. A non-commercial, free ride with vehicle-side liability and no intent or gross negligence is mitigated; gross negligence by the vehicle user blocks mitigation.
+
+The model and its 17 public theorems are in [`TortLiabilityBoundaries.lean`](../../CnLaw/Semantics/TortLiabilityBoundaries.lean), all registered in `CnLaw/AxiomAudit.lean`.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

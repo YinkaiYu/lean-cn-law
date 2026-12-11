@@ -912,6 +912,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
 
+-- Civil Code tort liability boundaries: self-risk, safety obligation and good-Samaritan ride.
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_noLiability_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_exception_blocks_exemption
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.organizerRoute_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_direct_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_supplementary_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_no_liability_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.third_party_never_direct
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.recourse_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_reduced_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_exception_blocks_reduction
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_never_exempts
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.fault_blocks_self_risk_and_ride_leniency
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_gross_negligence_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_supplementary_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_reduced_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_gross_negligence_example
+
 #print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
 #print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
 #print axioms CnLaw.Semantics.CivilCodeSupplement.exact_endpoint

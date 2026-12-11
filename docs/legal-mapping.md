@@ -517,6 +517,48 @@
 
 第1171条与第1172条均涉及分别实施侵权、造成同一损害。各人的侵权行为均足以造成全部损害时，第1171条规定连带责任。属于第1172条的按份责任时，能确定责任大小则各自承担相应责任，难以确定则平均承担。 `independent_sufficiency_controls` 与 `separate_acts_fallback` 核验两条交界。三人平均承担时每人份额为1/3。人数、共同实施、因果关系、行为是否各自充分及相应份额能否确定，均由个案认定。[模型与定理](../CnLaw/Semantics/MultipleTortfeasors.lean)
 
+## 《民法典》第1176、1198、1217条：自甘风险、安全保障义务与好意同乘（`CnLaw/Semantics/TortLiabilityBoundaries.lean`，第二阶段 v0.2 增量）
+
+本专题对《民法典》第一千一百七十六条、第一千一百九十八条、第一千二百一十七条作正面核验，不新增 `SEMANTIC_FAULTS`，不主张立法缺陷，也不提出修法方案。模型使用布尔标签表示已经外部认定的事实；“相应补充责任”“减轻”的具体比例、过错与因果关系、活动是否属于“具有一定风险的文体活动”、场所性质、机动车是否营运、搭乘是否无偿等，均由外部法律适用与证据认定提供。
+
+### 1. 第1176条：自甘风险
+
+`selfRiskParticipantOutcome` 只在“自愿参加 + 活动具有一定风险 + 因其他参加者行为受损”三项前提均成立时进入本条；其他情形返回 `otherLawApplies`。前提成立且其他参加者无故意、无重大过失时免责（`noLiability`）；有故意或重大过失时按一般侵权规则处理（`ordinaryLiability`）。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 免责完整条件 | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| 故意/重大过失阻断免责 | 同上 | `selfRisk_exception_blocks_exemption` |
+| 组织者另依第1198—1201条 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. 第1198条：安全保障义务
+
+`safetyObligationOutcome` 区分：未覆盖主体/场所时交回其他规则（`otherLawApplies`）；第三人行为造成损害且未尽安全保障义务时承担补充责任（`supplementaryLiability`）；无第三人行为且未尽义务时承担直接责任（`ordinaryLiability`）；已尽义务时不承担本条责任（`noLiability`）。`recourseAgainstThirdParty` 仅在补充责任时允许向第三人追偿。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 直接责任条件 | `safetyObligationOutcome` | `safety_direct_iff` |
+| 补充责任条件 | 同上 | `safety_supplementary_iff` |
+| 已尽义务不承担本条责任 | 同上 | `safety_no_liability_iff` |
+| 第三人原因不产生直接责任 | 同上 | `third_party_never_direct` |
+| 补充责任后的追偿 | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. 第1217条：好意同乘
+
+`goodSamaritanRideOutcome` 要求非营运机动车、交通事故、无偿搭乘、属于机动车一方责任四项前提均成立；前提成立且无故意/重大过失时减轻责任（`reducedLiability`），有故意/重大过失时不减轻（`ordinaryLiability`），前提不成立时本条不适用（`otherLawApplies`）。该条只规定“减轻”，不规定免责，`ride_never_exempts` 证明本条任何输入都不会产生 `noLiability`。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 减责完整条件 | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| 故意/重大过失阻断减责 | 同上 | `ride_exception_blocks_reduction` |
+| 本条不免责 | 同上 | `ride_never_exempts` |
+
+### 4. 跨条边界
+
+`fault_blocks_self_risk_and_ride_leniency` 证明：故意或重大过失同时阻断第1176条免责与第1217条减责。第1176条第2款的组织者责任、第1198条的场所/活动安全保障义务与第1217条的好意同乘是三条独立入口，不能互相替代；组织者是否承担责任仍须另依第1198—1201条判断。
+
+本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。
+
 ## 《民法典》七编与附则的全文核验
 
 第一编1—204、第二编205—462、第三编463—988、第四编989—1039、第五编1040—1118、第六编1119—1163、第七编1164—1258，附则1259—1260。 `CnLaw.CivilCode.complete_numbering` 连接八份真实语料的 Lean 骨架，证明首条为1、其后每条递增1，合计1260条。[全编证明](../CnLaw/CivilCode.lean)
