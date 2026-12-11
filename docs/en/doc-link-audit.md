@@ -1,18 +1,19 @@
 # Documentation Relative-Link Audit
 
-`scripts/audit_doc_links.py` is a deterministic static screening tool that checks whether relative links in repository documentation point at files and heading anchors that actually exist, and validates this repository's corpus manifest fail-closed. This page covers its goal, CLI, report schema and boundaries. [中文](../doc-link-audit.md)
+`scripts/audit_doc_links.py` is a deterministic static screening tool that checks whether relative links in repository documentation point at files and heading anchors that actually exist, and validates this repository's corpus manifest fail-closed. It is a **pure checker**: by default it writes no report, and its result depends only on the current documentation. This page covers its goal, CLI, report schema and boundaries. [中文](../doc-link-audit.md)
 
 ---
 
 ## 1. Goal
 
-- **Deterministic**: identical repository content always produces a byte-identical report, so `--check` can compare it in CI.
-- **Indexable**: broken files, broken anchors and external links are listed separately for retrieval and maintenance.
+- **Deterministic**: identical repository content always produces a byte-identical result, so the check is reproducible locally and in CI.
+- **Full coverage**: every current documentation page is scanned; there is no filename exclusion list, so no page is silently left unaudited.
+- **Pure check**: no report that necessarily goes stale as pages are added or removed is committed to the repository; a report is only written when the caller explicitly requests it.
 - **Fail-closed**: a missing manifest field, a missing corpus file, a SHA-256 mismatch or a parse failure aborts with an error instead of being skipped silently.
 
 ## 2. Scope
 
-By default it scans these Markdown files:
+By default it scans the following Markdown files, all of them with no exceptions:
 
 - `docs/*.md`
 - `docs/en/*.md`
@@ -27,26 +28,29 @@ Only current corpora (`corpora`) are validated; `historical_editions` are not sc
 3. Every other target is resolved as a relative path against the source file's directory.
 4. A missing target file is recorded under `broken_file`.
 5. When a target carries `#anchor` and resolves to a Markdown file, the anchor is checked against GitHub-style heading slugs; line anchors `#L12`/`#L12-L34` are accepted.
-6. Broken links **do not** make the command fail; `--check` only verifies that the committed report is current.
+6. If any `broken_file` or `broken_anchor` entry exists, the command fails with a non-zero exit code and writes a summary to standard error.
+
+Targets that escape the repository root are recorded in `broken_file[].resolved` as **normalized relative POSIX paths** (for example `../outside/missing.md`). They never start with `/` and never contain machine-specific absolute paths, so results are identical across machines and parent directories.
 
 ## 4. CLI
 
 ```bash
-python3 scripts/audit_doc_links.py          # write/overwrite reports/doc_links.json
-python3 scripts/audit_doc_links.py --check  # regenerate and compare byte-for-byte; non-zero on drift
+python3 scripts/audit_doc_links.py             # scan every page and check links (same as --check)
+python3 scripts/audit_doc_links.py --check     # identical to the default
+python3 scripts/audit_doc_links.py --json PATH # also write the full report to PATH (optional, never committed)
 ```
 
 Exit codes:
 
 | Code | Meaning |
 |---:|---|
-| 0 | Success (default mode wrote the report; `--check` matched the committed report) |
-| 1 | `--check`: report is stale and must be regenerated |
-| 2 | Fail-closed error: unreadable input, corpus validation failure or missing report |
+| 0 | Pass: no broken files or anchors found |
+| 1 | A `broken_file` or `broken_anchor` entry was found; a summary was written to standard error |
+| 2 | Fail-closed error: unreadable input, corpus validation failure or unwritable report |
 
 ## 5. Report Schema
 
-The report is written to [`reports/doc_links.json`](../../reports/doc_links.json) with `ensure_ascii=False`, `indent=2` and a single trailing newline.
+Nothing is written by default. Only when `--json <path>` is passed is the full report written to that path with `ensure_ascii=False`, `indent=2` and a single trailing newline, for reproduction and debugging. **No link-audit report is committed** to the repository.
 
 ```json
 {
@@ -67,7 +71,7 @@ The report is written to [`reports/doc_links.json`](../../reports/doc_links.json
     "broken_anchor": 0
   },
   "broken_file": [
-    { "source": "docs/x.md", "line": 3, "target": "../missing.md", "resolved": "missing.md" }
+    { "source": "docs/x.md", "line": 3, "target": "../../missing.md", "resolved": "../missing.md" }
   ],
   "broken_anchor": [
     { "source": "docs/x.md", "line": 4, "target": "y.md#bad", "anchor": "bad" }

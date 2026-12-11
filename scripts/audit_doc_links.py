@@ -18,8 +18,12 @@ about any statute.
 
 Usage::
 
-    python3 scripts/audit_doc_links.py           # write reports/doc_links.json
-    python3 scripts/audit_doc_links.py --check   # verify the committed report
+    python3 scripts/audit_doc_links.py              # check all docs, fail on broken links
+    python3 scripts/audit_doc_links.py --check      # same as above
+    python3 scripts/audit_doc_links.py --json PATH  # also write the full report
+
+No report is committed to the repository, so the result never drifts as pages
+are added or removed.  The tool is a pure checker.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -35,7 +40,6 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPORT_PATH = pathlib.Path("reports") / "doc_links.json"
 MANIFEST_PATH = pathlib.Path("corpus") / "manifest.json"
 
 ROOT_DOC_FILES = (
@@ -44,23 +48,6 @@ ROOT_DOC_FILES = (
     "README_EN.md",
     "CONTRIBUTING.md",
     "CONTRIBUTING_EN.md",
-)
-
-# M3.2 audit pages are independent contributions that may land in any order.
-# Excluding them by file name keeps this report stable across those branches.
-EXCLUDED_DOC_NAMES = frozenset(
-    {
-        "defs-engine.md",
-        "outdated-reference-scan.md",
-        "citation-context-export.md",
-        "corpus-language-audit.md",
-        "doc-link-audit.md",
-        "manifest-source-audit.md",
-        "open-texture-export.md",
-        "legal-date-audit.md",
-        "statute-title-audit.md",
-        "section-heading-index.md",
-    }
 )
 
 REQUIRED_CORPUS_FIELDS = ("id", "local_file", "sha256")
@@ -299,16 +286,8 @@ def validate_corpus(root: pathlib.Path) -> Dict[str, object]:
 
 
 def default_doc_files(root: pathlib.Path) -> List[pathlib.Path]:
-    files = [
-        path
-        for path in sorted((root / "docs").glob("*.md"))
-        if path.name not in EXCLUDED_DOC_NAMES
-    ]
-    files += [
-        path
-        for path in sorted((root / "docs" / "en").glob("*.md"))
-        if path.name not in EXCLUDED_DOC_NAMES
-    ]
+    files = sorted((root / "docs").glob("*.md"))
+    files += sorted((root / "docs" / "en").glob("*.md"))
     files += [root / name for name in ROOT_DOC_FILES]
     return files
 
@@ -372,9 +351,7 @@ def audit_links(root: pathlib.Path, files: Sequence[pathlib.Path]) -> Dict[str, 
                         "source": rel_source,
                         "line": line,
                         "target": target,
-                        "resolved": resolved.relative_to(root.resolve()).as_posix()
-                        if _is_within(root, resolved)
-                        else resolved.as_posix(),
+                        "resolved": _display_path(root, resolved),
                     }
                 )
                 continue
@@ -418,12 +395,18 @@ def audit_links(root: pathlib.Path, files: Sequence[pathlib.Path]) -> Dict[str, 
     }
 
 
-def _is_within(root: pathlib.Path, path: pathlib.Path) -> bool:
+def _display_path(root: pathlib.Path, path: pathlib.Path) -> str:
+    """Return a normalized relative POSIX path, never starting with ``/``.
+
+    Paths that escape the repository root keep their ``..`` segments so the
+    result stays identical regardless of where the checkout lives.
+    """
+    root_resolved = root.resolve()
     try:
-        path.relative_to(root.resolve())
-        return True
+        return path.relative_to(root_resolved).as_posix()
     except ValueError:
-        return False
+        relative = os.path.relpath(str(path), str(root_resolved))
+        return pathlib.PurePosixPath(relative.replace(os.sep, "/")).as_posix()
 
 
 def build_report(root: pathlib.Path = ROOT) -> Dict[str, object]:
@@ -458,7 +441,12 @@ def main(argv: Optional[Sequence[str]] = None, root: pathlib.Path = ROOT) -> int
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Regenerate the report and fail if it differs from the committed file.",
+        help="Scan all documentation and fail on broken links (this is the default).",
+    )
+    parser.add_argument(
+        "--json",
+        metavar="PATH",
+        help="Also write the full JSON report to PATH (optional; never committed).",
     )
     args = parser.parse_args(argv)
 
@@ -468,43 +456,41 @@ def main(argv: Optional[Sequence[str]] = None, root: pathlib.Path = ROOT) -> int
         print("audit_doc_links: {}".format(exc), file=sys.stderr)
         return 2
 
-    rendered = render_report(report)
-    report_path = root / REPORT_PATH
+    summary = report["summary"]
 
-    if args.check:
+    if args.json:
+        json_path = pathlib.Path(args.json)
         try:
-            committed = report_path.read_bytes()
+            json_path.parent.mkdir(parents=True, exist_ok=True)
+            json_path.write_bytes(render_report(report))
         except OSError as exc:
             print(
-                "audit_doc_links: cannot read {}: {}".format(REPORT_PATH, exc),
+                "audit_doc_links: cannot write {}: {}".format(args.json, exc),
                 file=sys.stderr,
             )
             return 2
-        if committed != rendered:
+
+    counts = (
+        "{files_scanned} files, {internal_links} internal links, "
+        "{broken_file} broken files, {broken_anchor} broken anchors, "
+        "{external_links_skipped} external links skipped"
+    ).format(**summary)
+
+    if summary["broken_file"] or summary["broken_anchor"]:
+        print("audit_doc_links: FAILED: " + counts, file=sys.stderr)
+        for entry in report["broken_file"]:
             print(
-                "audit_doc_links: {} is stale; run python3 scripts/audit_doc_links.py".format(
-                    REPORT_PATH
-                ),
+                "  broken file: {source}:{line}: {target} -> {resolved}".format(**entry),
                 file=sys.stderr,
             )
-            return 1
-        print("audit_doc_links: {} is up to date.".format(REPORT_PATH))
-        return 0
+        for entry in report["broken_anchor"]:
+            print(
+                "  broken anchor: {source}:{line}: {target} (#{anchor})".format(**entry),
+                file=sys.stderr,
+            )
+        return 1
 
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_bytes(rendered)
-    summary = report["summary"]
-    print(
-        "audit_doc_links: {} files, {} internal links, {} broken files, "
-        "{} broken anchors, {} external links skipped -> {}".format(
-            summary["files_scanned"],
-            summary["internal_links"],
-            summary["broken_file"],
-            summary["broken_anchor"],
-            summary["external_links_skipped"],
-            REPORT_PATH,
-        )
-    )
+    print("audit_doc_links: OK: " + counts)
     return 0
 
 
