@@ -1,0 +1,2393 @@
+{
+  "schema_version": 1,
+  "tool": "scripts/audit_doc_links.py",
+  "scope": {
+    "files": [
+      "docs/ROADMAP.md",
+      "docs/STATUS.md",
+      "docs/amendment-proposals.md",
+      "docs/architecture.md",
+      "docs/audit-log.md",
+      "docs/civil-judicial-interpretations.md",
+      "docs/commercial-rules.md",
+      "docs/decisions.md",
+      "docs/developer-guide.md",
+      "docs/doc-link-audit.md",
+      "docs/external-identifiers.md",
+      "docs/findings-for-public.md",
+      "docs/interpretation-crosscheck.md",
+      "docs/labor-judicial-interpretations.md",
+      "docs/legal-mapping.md",
+      "docs/legislation-foundations.md",
+      "docs/legislation-law.md",
+      "docs/legislation-local.md",
+      "docs/legislation-npc.md",
+      "docs/legislation-review.md",
+      "docs/maintainer-playbook.md",
+      "docs/rule-pairs.md",
+      "docs/en/ROADMAP.md",
+      "docs/en/STATUS.md",
+      "docs/en/amendment-proposals.md",
+      "docs/en/audit-log.md",
+      "docs/en/civil-judicial-interpretations.md",
+      "docs/en/commercial-rules.md",
+      "docs/en/developer-guide.md",
+      "docs/en/doc-link-audit.md",
+      "docs/en/findings-for-public.md",
+      "docs/en/interpretation-crosscheck.md",
+      "docs/en/labor-judicial-interpretations.md",
+      "docs/en/legal-mapping.md",
+      "docs/en/legislation-foundations.md",
+      "docs/en/legislation-law.md",
+      "docs/en/legislation-local.md",
+      "docs/en/legislation-npc.md",
+      "docs/en/legislation-review.md",
+      "docs/en/maintainer-playbook.md",
+      "docs/en/rule-pairs.md",
+      "AGENTS.md",
+      "README.md",
+      "README_EN.md",
+      "CONTRIBUTING.md",
+      "CONTRIBUTING_EN.md"
+    ]
+  },
+  "corpus": {
+    "manifest": "corpus/manifest.json",
+    "current_corpora": 52,
+    "sha256_verified": 52,
+    "parsed": 52
+  },
+  "summary": {
+    "files_scanned": 46,
+    "internal_links": 1457,
+    "external_links_skipped": 387,
+    "broken_file": 0,
+    "broken_anchor": 0
+  },
+  "broken_file": [],
+  "broken_anchor": [],
+  "skipped_external": [
+    {
+      "source": "CONTRIBUTING.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "line": 17,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md"
+    },
+    {
+      "source": "CONTRIBUTING_EN.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md"
+    },
+    {
+      "source": "CONTRIBUTING_EN.md",
+      "line": 17,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md"
+    },
+    {
+      "source": "CONTRIBUTING_EN.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/about-lean.html"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/roadmap.html"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/public/phase-1.html"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-1.html"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-2.html"
+    },
+    {
+      "source": "README.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-2.html"
+    },
+    {
+      "source": "README.md",
+      "line": 23,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/about-lean.html"
+    },
+    {
+      "source": "README.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-2.html"
+    },
+    {
+      "source": "README.md",
+      "line": 58,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/"
+    },
+    {
+      "source": "README.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/about-lean.html"
+    },
+    {
+      "source": "README.md",
+      "line": 61,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/public/phase-1.html"
+    },
+    {
+      "source": "README.md",
+      "line": 63,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-1.html"
+    },
+    {
+      "source": "README.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/research/phase-2.html"
+    },
+    {
+      "source": "README.md",
+      "line": 67,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/roadmap.html"
+    },
+    {
+      "source": "README.md",
+      "line": 68,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/audit-log.html"
+    },
+    {
+      "source": "README.md",
+      "line": 69,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/docs/contributing.html"
+    },
+    {
+      "source": "README.md",
+      "line": 78,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md"
+    },
+    {
+      "source": "README.md",
+      "line": 79,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md"
+    },
+    {
+      "source": "README.md",
+      "line": 80,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md"
+    },
+    {
+      "source": "README.md",
+      "line": 93,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "README.md",
+      "line": 94,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "README.md",
+      "line": 95,
+      "scheme": "https",
+      "target": "https://github.com/laubeing-droid/legal-math-modeling"
+    },
+    {
+      "source": "README.md",
+      "line": 106,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/20"
+    },
+    {
+      "source": "README.md",
+      "line": 114,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "README.md",
+      "line": 114,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "README.md",
+      "line": 122,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "README.md",
+      "line": 136,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/graphs/contributors"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/about-lean.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/roadmap.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/public/phase-1.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-1.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 5,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-2.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-2.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 23,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/about-lean.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-2.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 58,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/about-lean.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 61,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/public/phase-1.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 63,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-1.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/research/phase-2.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 67,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/roadmap.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 68,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/audit-log.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 69,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/en/docs/contributing.html"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 77,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 77,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 77,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 88,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 89,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 90,
+      "scheme": "https",
+      "target": "https://github.com/laubeing-droid/legal-math-modeling"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 101,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/20"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 109,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 109,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 117,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "README_EN.md",
+      "line": 131,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/graphs/contributors"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 41,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 41,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/49"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 47,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/milestone/1"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 50,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/69"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 50,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/75"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 51,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/34#issuecomment-7601532743"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/72"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/74"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 53,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/77"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 57,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/43"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/55"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 65,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 66,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/68"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 74,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 74,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 89,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/54"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 89,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/57"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 91,
+      "scheme": "https",
+      "target": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 97,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/14"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 98,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 116,
+      "scheme": "https",
+      "target": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf"
+    },
+    {
+      "source": "docs/ROADMAP.md",
+      "line": 168,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/52"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/milestone/1"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/tree/dbb68f9c6253caa1d966506c0b6b54d8a5a8d85e"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/49"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 25,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/43"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/46"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/54"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/57"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues"
+    },
+    {
+      "source": "docs/STATUS.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pulls"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 45,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/amendment-proposals.md#企业破产法二审稿对照四项已登记发现"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 94,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 106,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/attachment.pdf"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/flcasm/"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/info/"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 144,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/5681.html"
+    },
+    {
+      "source": "docs/amendment-proposals.md",
+      "line": 147,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/architecture.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "docs/architecture.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "docs/audit-log.md",
+      "line": 125,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+    },
+    {
+      "source": "docs/audit-log.md",
+      "line": 179,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/audit-log.md",
+      "line": 179,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/audit-log.md",
+      "line": 183,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/21"
+    },
+    {
+      "source": "docs/audit-log.md",
+      "line": 183,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/3"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/hudong/xiangqing/516691.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 9,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/shenpan/xiangqing/282051.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 10,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/347221.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282101.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282721.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/452771.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 15,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282071.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 16,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/443891.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 17,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/512441.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 18,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/508041.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/508041.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 20,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/504221.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/499051.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/497911.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 23,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/487001.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 24,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/423442.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 25,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/357071.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 26,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/348031.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/315851.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282111.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 29,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 31,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 32,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 33,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/civil-judicial-interpretations.md",
+      "line": 34,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2024/art_6580c00811be45bfa304c1273b74e294.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1727"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 38,
+      "scheme": "https",
+      "target": "https://www.yuxi.gov.cn/yxszfxxgk/tzgg2122/20260922/1681738.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 55,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/83802.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 57,
+      "scheme": "https",
+      "target": "https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf#page=4"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://bjsupervision.gov.cn/ttxw/202611/t20261106_90576.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html"
+    },
+    {
+      "source": "docs/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://lean-cn-law.github.io/"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 24,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/30"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 26,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/30"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 32,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 32,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/decisions.md",
+      "line": 39,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/139"
+    },
+    {
+      "source": "docs/developer-guide.md",
+      "line": 54,
+      "scheme": "https",
+      "target": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html"
+    },
+    {
+      "source": "docs/developer-guide.md",
+      "line": 112,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/20"
+    },
+    {
+      "source": "docs/developer-guide.md",
+      "line": 133,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 41,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 41,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/49"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 47,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/milestone/1"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 50,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/69"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 50,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/75"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 51,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/34#issuecomment-7601532743"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/72"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/74"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 53,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/77"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 57,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/43"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 64,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/55"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 65,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 66,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/68"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 74,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 74,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 88,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/54"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 88,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/57"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 90,
+      "scheme": "https",
+      "target": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 96,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/14"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 97,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 115,
+      "scheme": "https",
+      "target": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf"
+    },
+    {
+      "source": "docs/en/ROADMAP.md",
+      "line": 167,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/52"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/milestone/1"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/tree/dbb68f9c6253caa1d966506c0b6b54d8a5a8d85e"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/49"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 25,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/71"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/43"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/46"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/54"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/57"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues"
+    },
+    {
+      "source": "docs/en/STATUS.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pulls"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 45,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/amendment-proposals.md#enterprise-bankruptcy-law-second-reading-draft-four-registered-findings"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 94,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 106,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/attachment.pdf"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/flcasm/"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 138,
+      "scheme": "http",
+      "target": "http://www.npc.gov.cn/flcaw/flca/ff8081819ff541ea01a03d7b3d7e4871/info/"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 144,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/5681.html"
+    },
+    {
+      "source": "docs/en/amendment-proposals.md",
+      "line": 147,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/en/audit-log.md",
+      "line": 124,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+    },
+    {
+      "source": "docs/en/audit-log.md",
+      "line": 178,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/en/audit-log.md",
+      "line": 178,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/en/audit-log.md",
+      "line": 182,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/21"
+    },
+    {
+      "source": "docs/en/audit-log.md",
+      "line": 182,
+      "scheme": "https",
+      "target": "https://github.com/YinkaiYu/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/3"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/hudong/xiangqing/516691.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 9,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/shenpan/xiangqing/282051.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 10,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/347221.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282101.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282721.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/452771.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 15,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282071.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 16,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/443891.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 17,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/512441.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 18,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/508041.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/508041.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 20,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/504221.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/499051.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 22,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/497911.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 23,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/487001.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 24,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/423442.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 25,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/357071.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 26,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/348031.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/315851.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282111.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 29,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 30,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 31,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 32,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 33,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/civil-judicial-interpretations.md",
+      "line": 34,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2024/art_6580c00811be45bfa304c1273b74e294.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 28,
+      "scheme": "https",
+      "target": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1727"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 38,
+      "scheme": "https",
+      "target": "https://www.yuxi.gov.cn/yxszfxxgk/tzgg2122/20260922/1681738.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 55,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/83802.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 57,
+      "scheme": "https",
+      "target": "https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf#page=4"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://bjsupervision.gov.cn/ttxw/202611/t20261106_90576.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html"
+    },
+    {
+      "source": "docs/en/commercial-rules.md",
+      "line": 59,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html"
+    },
+    {
+      "source": "docs/en/developer-guide.md",
+      "line": 54,
+      "scheme": "https",
+      "target": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html"
+    },
+    {
+      "source": "docs/en/developer-guide.md",
+      "line": 112,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/20"
+    },
+    {
+      "source": "docs/en/developer-guide.md",
+      "line": 133,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 166,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 170,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 171,
+      "scheme": "https",
+      "target": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 212,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/5681.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 212,
+      "scheme": "https",
+      "target": "https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 234,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 275,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 277,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/431252.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 277,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 289,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 414,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 442,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 472,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/519391.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 476,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 476,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 490,
+      "scheme": "https",
+      "target": "https://www.shupl.edu.cn/xbbjb/2019/1022/c2265a65095/page.htm"
+    },
+    {
+      "source": "docs/en/findings-for-public.md",
+      "line": 494,
+      "scheme": "https",
+      "target": "https://www.tzfyw.gov.cn/InfoPub/ArticleView.aspx?ID=6843"
+    },
+    {
+      "source": "docs/en/interpretation-crosscheck.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/21"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 9,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282121.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 10,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/507301.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/6775.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://hrss.jl.gov.cn/ldgx/tjzc/201608/t20160823_2400001.html"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://wb.flk.npc.gov.cn/sfjs/PDF/6b998f9a96c6466692ce4a76e1f7002d.pdf"
+    },
+    {
+      "source": "docs/en/labor-judicial-interpretations.md",
+      "line": 16,
+      "scheme": "https",
+      "target": "https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8091677/index.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 70,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/commercial-rules.md"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 110,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 152,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/commercial-rules.md"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 190,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 202,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://jiwei.yantai.gov.cn/art/2015/11/28/art_5737_151619.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://lawdb.cncourt.org/show.php?fid=29455"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://www.spp.gov.cn/spp/zdgz/201507/t20150709_101031.shtml"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 208,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 208,
+      "scheme": "https",
+      "target": "https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 219,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 239,
+      "scheme": "https",
+      "target": "https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 239,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 273,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 281,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 299,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/519391.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 305,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 305,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 341,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/33"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 343,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 350,
+      "scheme": "https",
+      "target": "https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 350,
+      "scheme": "https",
+      "target": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 468,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legislation-law.md"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 486,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 506,
+      "scheme": "https",
+      "target": "https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 512,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/civil_structure_refs.json"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 524,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/en/legal-mapping.md",
+      "line": 524,
+      "scheme": "https",
+      "target": "https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html"
+    },
+    {
+      "source": "docs/en/legislation-foundations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/en/legislation-law.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/en/legislation-local.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/en/legislation-npc.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://wb.flk.npc.gov.cn/flfg/PDF/e4ab62be00d1476d97f65aaa5b56c336.pdf"
+    },
+    {
+      "source": "docs/en/legislation-npc.md",
+      "line": 46,
+      "scheme": "https",
+      "target": "https://www.nxrd.gov.cn/zt/qzclqszn/202409/t20240913_921686.html"
+    },
+    {
+      "source": "docs/en/legislation-review.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/en/maintainer-playbook.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "docs/en/maintainer-playbook.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "docs/en/maintainer-playbook.md",
+      "line": 76,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml"
+    },
+    {
+      "source": "docs/en/rule-pairs.md",
+      "line": 7,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+    },
+    {
+      "source": "docs/en/rule-pairs.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/en/rule-pairs.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://book.catala-lang.org/en/2-2-conditionals-exceptions.html"
+    },
+    {
+      "source": "docs/en/rule-pairs.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/14#issuecomment-7601123280"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 7,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/法律/劳动合同法/README.md"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 7,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/法律/劳动合同法/第047条.md"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/faults.jsonl"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=1268B4207AA570B873C65A92448DB830"
+    },
+    {
+      "source": "docs/external-identifiers.md",
+      "line": 27,
+      "scheme": "https",
+      "target": "https://std.samr.gov.cn/gb/search/gbDetailed?id=0484C1C2FB8F6AD2E06397BE0A0A3835"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 166,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 170,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/19"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 171,
+      "scheme": "https",
+      "target": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 212,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/5681.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 212,
+      "scheme": "https",
+      "target": "https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 234,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 275,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 277,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/431252.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 277,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 289,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 414,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 442,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 472,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/519391.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 476,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 476,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 493,
+      "scheme": "https",
+      "target": "https://www.shupl.edu.cn/xbbjb/2019/1022/c2265a65095/page.htm"
+    },
+    {
+      "source": "docs/findings-for-public.md",
+      "line": 497,
+      "scheme": "https",
+      "target": "https://www.tzfyw.gov.cn/InfoPub/ArticleView.aspx?ID=6843"
+    },
+    {
+      "source": "docs/interpretation-crosscheck.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/21"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 9,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282121.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 10,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 11,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/507301.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 12,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/282621.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 13,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/6775.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://hrss.jl.gov.cn/ldgx/tjzc/201608/t20160823_2400001.html"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 14,
+      "scheme": "https",
+      "target": "https://wb.flk.npc.gov.cn/sfjs/PDF/6b998f9a96c6466692ce4a76e1f7002d.pdf"
+    },
+    {
+      "source": "docs/labor-judicial-interpretations.md",
+      "line": 16,
+      "scheme": "https",
+      "target": "https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8091677/index.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 70,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 110,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 152,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 190,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 202,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://jiwei.yantai.gov.cn/art/2015/11/28/art_5737_151619.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://lawdb.cncourt.org/show.php?fid=29455"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 206,
+      "scheme": "https",
+      "target": "https://www.spp.gov.cn/spp/zdgz/201507/t20150709_101031.shtml"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 208,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 208,
+      "scheme": "https",
+      "target": "https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 219,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 239,
+      "scheme": "https",
+      "target": "https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 239,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 273,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/419382.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 281,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 299,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/519391.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 305,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 305,
+      "scheme": "https",
+      "target": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 341,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/33"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 343,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/27"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 350,
+      "scheme": "https",
+      "target": "https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 350,
+      "scheme": "https",
+      "target": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 468,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legislation-law.md"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 486,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 506,
+      "scheme": "https",
+      "target": "https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 512,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/civil_structure_refs.json"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 524,
+      "scheme": "https",
+      "target": "https://www.court.gov.cn/zixun/xiangqing/233181.html"
+    },
+    {
+      "source": "docs/legal-mapping.md",
+      "line": 524,
+      "scheme": "https",
+      "target": "https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html"
+    },
+    {
+      "source": "docs/legislation-foundations.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/legislation-law.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/legislation-local.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/legislation-npc.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://wb.flk.npc.gov.cn/flfg/PDF/e4ab62be00d1476d97f65aaa5b56c336.pdf"
+    },
+    {
+      "source": "docs/legislation-npc.md",
+      "line": 46,
+      "scheme": "https",
+      "target": "https://www.nxrd.gov.cn/zt/qzclqszn/202409/t20240913_921686.html"
+    },
+    {
+      "source": "docs/legislation-review.md",
+      "line": 3,
+      "scheme": "https",
+      "target": "https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html"
+    },
+    {
+      "source": "docs/maintainer-playbook.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/china-law"
+    },
+    {
+      "source": "docs/maintainer-playbook.md",
+      "line": 52,
+      "scheme": "https",
+      "target": "https://github.com/lexifina/lean-us-law"
+    },
+    {
+      "source": "docs/maintainer-playbook.md",
+      "line": 76,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml"
+    },
+    {
+      "source": "docs/rule-pairs.md",
+      "line": 7,
+      "scheme": "https",
+      "target": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+    },
+    {
+      "source": "docs/rule-pairs.md",
+      "line": 19,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/pull/25"
+    },
+    {
+      "source": "docs/rule-pairs.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://book.catala-lang.org/en/2-2-conditionals-exceptions.html"
+    },
+    {
+      "source": "docs/rule-pairs.md",
+      "line": 21,
+      "scheme": "https",
+      "target": "https://github.com/lean-cn-law/lean-cn-law/issues/14#issuecomment-7601123280"
+    }
+  ]
+}
