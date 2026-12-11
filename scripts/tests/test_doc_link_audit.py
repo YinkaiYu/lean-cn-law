@@ -193,6 +193,45 @@ class DocLinkAuditTest(unittest.TestCase):
         code, _, _ = self.run_cli("--check")
         self.assertEqual(code, 1)
 
+    def test_m32_audit_pages_do_not_change_report(self):
+        self.file("docs/source.md", "[ok](target.md)\n")
+        self.file("docs/target.md", "# T\n")
+        code, _, err = self.run_cli()
+        self.assertEqual(code, 0, err)
+        baseline = (self.root / audit.REPORT_PATH).read_bytes()
+
+        pages = [
+            ("docs/defs-engine.md", "[absent](missing-zh.md)\n"),
+            ("docs/en/defs-engine.md", "[absent](missing-en.md)\n"),
+            ("docs/doc-link-audit.md", "[absent](missing-self.md)\n"),
+            ("docs/en/doc-link-audit.md", "[absent](missing-self-en.md)\n"),
+        ]
+        created = []
+        for rel, text in pages:
+            created.append(self.file(rel, text))
+        code, _, err = self.run_cli("--check")
+        self.assertEqual(code, 0, err)
+        self.run_cli()
+        self.assertEqual((self.root / audit.REPORT_PATH).read_bytes(), baseline)
+
+        for path in created:
+            path.unlink()
+        code, _, err = self.run_cli("--check")
+        self.assertEqual(code, 0, err)
+        self.run_cli()
+        self.assertEqual((self.root / audit.REPORT_PATH).read_bytes(), baseline)
+
+    def test_exclusion_applies_only_under_docs_and_docs_en(self):
+        self.file("docs/section-heading-index.md", "")
+        self.file("docs/en/section-heading-index.md", "")
+        self.file("docs/STATUS.md", "")
+        self.file("docs/en/STATUS.md", "")
+        names = [p.relative_to(self.root).as_posix() for p in audit.default_doc_files(self.root)]
+        self.assertNotIn("docs/section-heading-index.md", names)
+        self.assertNotIn("docs/en/section-heading-index.md", names)
+        self.assertIn("docs/STATUS.md", names)
+        self.assertIn("docs/en/STATUS.md", names)
+
 
 class CorpusValidationTest(unittest.TestCase):
     def setUp(self):

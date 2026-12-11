@@ -12,7 +12,6 @@
       "docs/commercial-rules.md",
       "docs/decisions.md",
       "docs/developer-guide.md",
-      "docs/doc-link-audit.md",
       "docs/external-identifiers.md",
       "docs/findings-for-public.md",
       "docs/interpretation-crosscheck.md",
@@ -32,7 +31,6 @@
       "docs/en/civil-judicial-interpretations.md",
       "docs/en/commercial-rules.md",
       "docs/en/developer-guide.md",
-      "docs/en/doc-link-audit.md",
       "docs/en/findings-for-public.md",
       "docs/en/interpretation-crosscheck.md",
       "docs/en/labor-judicial-interpretations.md",
@@ -58,8 +56,8 @@
     "parsed": 52
   },
   "summary": {
-    "files_scanned": 46,
-    "internal_links": 1457,
+    "files_scanned": 44,
+    "internal_links": 1449,
     "external_links_skipped": 387,
     "broken_file": 0,
     "broken_anchor": 0

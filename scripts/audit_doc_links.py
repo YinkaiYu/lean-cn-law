@@ -46,6 +46,23 @@ ROOT_DOC_FILES = (
     "CONTRIBUTING_EN.md",
 )
 
+# M3.2 audit pages are independent contributions that may land in any order.
+# Excluding them by file name keeps this report stable across those branches.
+EXCLUDED_DOC_NAMES = frozenset(
+    {
+        "defs-engine.md",
+        "outdated-reference-scan.md",
+        "citation-context-export.md",
+        "corpus-language-audit.md",
+        "doc-link-audit.md",
+        "manifest-source-audit.md",
+        "open-texture-export.md",
+        "legal-date-audit.md",
+        "statute-title-audit.md",
+        "section-heading-index.md",
+    }
+)
+
 REQUIRED_CORPUS_FIELDS = ("id", "local_file", "sha256")
 
 SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*:")
@@ -282,8 +299,16 @@ def validate_corpus(root: pathlib.Path) -> Dict[str, object]:
 
 
 def default_doc_files(root: pathlib.Path) -> List[pathlib.Path]:
-    files = sorted((root / "docs").glob("*.md"))
-    files += sorted((root / "docs" / "en").glob("*.md"))
+    files = [
+        path
+        for path in sorted((root / "docs").glob("*.md"))
+        if path.name not in EXCLUDED_DOC_NAMES
+    ]
+    files += [
+        path
+        for path in sorted((root / "docs" / "en").glob("*.md"))
+        if path.name not in EXCLUDED_DOC_NAMES
+    ]
     files += [root / name for name in ROOT_DOC_FILES]
     return files
 
