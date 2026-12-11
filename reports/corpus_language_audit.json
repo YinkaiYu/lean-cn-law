@@ -1,0 +1,284 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "corpus/manifest.json#corpora (current editions only; historical_editions excluded)",
+  "corpora_scanned": 52,
+  "kinds": [
+    "bom",
+    "crlf",
+    "tab",
+    "zero_width",
+    "control_char",
+    "trailing_whitespace",
+    "consecutive_spaces",
+    "mixed_digit_width"
+  ],
+  "totals": {
+    "findings": 0,
+    "laws_with_findings": 0,
+    "kinds_with_findings": 0
+  },
+  "by_kind": {},
+  "by_law": {
+    "labor_contract_law": {
+      "title_zh": "中华人民共和国劳动合同法",
+      "source_file": "corpus/labor_contract_law.md",
+      "findings": 0
+    },
+    "labor_contract_law_impl": {
+      "title_zh": "中华人民共和国劳动合同法实施条例",
+      "source_file": "corpus/labor_contract_law_impl.md",
+      "findings": 0
+    },
+    "income_tax_law": {
+      "title_zh": "中华人民共和国个人所得税法",
+      "source_file": "corpus/income_tax_law.md",
+      "findings": 0
+    },
+    "income_tax_impl": {
+      "title_zh": "中华人民共和国个人所得税法实施条例",
+      "source_file": "corpus/income_tax_impl.md",
+      "findings": 0
+    },
+    "civil_code_property": {
+      "title_zh": "中华人民共和国民法典（第二编 物权）",
+      "source_file": "corpus/civil_code_property.md",
+      "findings": 0
+    },
+    "civil_code_contracts": {
+      "title_zh": "中华人民共和国民法典（第三编 合同）",
+      "source_file": "corpus/civil_code_contracts.md",
+      "findings": 0
+    },
+    "civil_code_succession": {
+      "title_zh": "中华人民共和国民法典（第六编 继承）",
+      "source_file": "corpus/civil_code_succession.md",
+      "findings": 0
+    },
+    "civil_code_succession_interp1": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+      "source_file": "corpus/civil_code_succession_interp1.md",
+      "findings": 0
+    },
+    "enterprise_bankruptcy_law": {
+      "title_zh": "中华人民共和国企业破产法",
+      "source_file": "corpus/enterprise_bankruptcy_law.md",
+      "findings": 0
+    },
+    "company_law": {
+      "title_zh": "中华人民共和国公司法",
+      "source_file": "corpus/company_law.md",
+      "findings": 0
+    },
+    "labor_dispute_interp1": {
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "source_file": "corpus/labor_dispute_interp1.md",
+      "findings": 0
+    },
+    "labor_dispute_interp2": {
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "source_file": "corpus/labor_dispute_interp2.md",
+      "findings": 0
+    },
+    "public_institution_service_reply": {
+      "title_zh": "最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
+      "source_file": "corpus/public_institution_service_reply.md",
+      "findings": 0
+    },
+    "trade_union_law_interp": {
+      "title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "source_file": "corpus/trade_union_law_interp.md",
+      "findings": 0
+    },
+    "work_injury_admin_interp": {
+      "title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "source_file": "corpus/work_injury_admin_interp.md",
+      "findings": 0
+    },
+    "public_institution_personnel_interp": {
+      "title_zh": "最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "source_file": "corpus/public_institution_personnel_interp.md",
+      "findings": 0
+    },
+    "legislation_law": {
+      "title_zh": "中华人民共和国立法法",
+      "source_file": "corpus/legislation_law.md",
+      "findings": 0
+    },
+    "civil_code_time_effect": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+      "source_file": "corpus/civil_code_time_effect.md",
+      "findings": 0
+    },
+    "civil_code_general_interp": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+      "source_file": "corpus/civil_code_general_interp.md",
+      "findings": 0
+    },
+    "civil_code_property_interp1": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）",
+      "source_file": "corpus/civil_code_property_interp1.md",
+      "findings": 0
+    },
+    "civil_code_security_interp": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+      "source_file": "corpus/civil_code_security_interp.md",
+      "findings": 0
+    },
+    "civil_code_contract_general_interp": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+      "source_file": "corpus/civil_code_contract_general_interp.md",
+      "findings": 0
+    },
+    "civil_code_family_interp2": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+      "source_file": "corpus/civil_code_family_interp2.md",
+      "findings": 0
+    },
+    "civil_code_family_interp1": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+      "source_file": "corpus/civil_code_family_interp1.md",
+      "findings": 0
+    },
+    "civil_code_tort_interp1": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+      "source_file": "corpus/civil_code_tort_interp1.md",
+      "findings": 0
+    },
+    "civil_criminal_overlap": {
+      "title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+      "source_file": "corpus/civil_criminal_overlap.md",
+      "findings": 0
+    },
+    "ecological_tort_interp": {
+      "title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+      "source_file": "corpus/ecological_tort_interp.md",
+      "findings": 0
+    },
+    "ecological_punitive_interp": {
+      "title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+      "source_file": "corpus/ecological_punitive_interp.md",
+      "findings": 0
+    },
+    "construction_contract_interp2": {
+      "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+      "source_file": "corpus/construction_contract_interp2.md",
+      "findings": 0
+    },
+    "traffic_accident_interp2": {
+      "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+      "source_file": "corpus/traffic_accident_interp2.md",
+      "findings": 0
+    },
+    "ip_punitive_interp": {
+      "title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+      "source_file": "corpus/ip_punitive_interp.md",
+      "findings": 0
+    },
+    "mineral_resources_interp": {
+      "title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+      "source_file": "corpus/mineral_resources_interp.md",
+      "findings": 0
+    },
+    "bride_price_rules": {
+      "title_zh": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+      "source_file": "corpus/bride_price_rules.md",
+      "findings": 0
+    },
+    "personal_injury_interp": {
+      "title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "source_file": "corpus/personal_injury_interp.md",
+      "findings": 0
+    },
+    "online_consumer_interp1": {
+      "title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+      "source_file": "corpus/online_consumer_interp1.md",
+      "findings": 0
+    },
+    "facial_recognition_rules": {
+      "title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+      "source_file": "corpus/facial_recognition_rules.md",
+      "findings": 0
+    },
+    "construction_contract_interp1": {
+      "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+      "source_file": "corpus/construction_contract_interp1.md",
+      "findings": 0
+    },
+    "civil_limitation_interp": {
+      "title_zh": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+      "source_file": "corpus/civil_limitation_interp.md",
+      "findings": 0
+    },
+    "sale_contract_interp": {
+      "title_zh": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+      "source_file": "corpus/sale_contract_interp.md",
+      "findings": 0
+    },
+    "private_lending_interp": {
+      "title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "source_file": "corpus/private_lending_interp.md",
+      "findings": 0
+    },
+    "condominium_ownership_interp": {
+      "title_zh": "最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释",
+      "source_file": "corpus/condominium_ownership_interp.md",
+      "findings": 0
+    },
+    "property_service_interp": {
+      "title_zh": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "source_file": "corpus/property_service_interp.md",
+      "findings": 0
+    },
+    "traffic_accident_interp1": {
+      "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+      "source_file": "corpus/traffic_accident_interp1.md",
+      "findings": 0
+    },
+    "criminal_law_general": {
+      "title_zh": "中华人民共和国刑法（第一编 总则）",
+      "source_file": "corpus/criminal_law_general.md",
+      "findings": 0
+    },
+    "beneficial_ownership_measures": {
+      "title_zh": "受益所有人信息管理办法",
+      "source_file": "corpus/beneficial_ownership_measures.md",
+      "findings": 0
+    },
+    "bankruptcy_interp2": {
+      "title_zh": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+      "source_file": "corpus/bankruptcy_interp2.md",
+      "findings": 0
+    },
+    "bankruptcy_pending_cases": {
+      "title_zh": "最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+      "source_file": "corpus/bankruptcy_pending_cases.md",
+      "findings": 0
+    },
+    "civil_code_general": {
+      "title_zh": "中华人民共和国民法典（第一编 总则）",
+      "source_file": "corpus/civil_code_general.md",
+      "findings": 0
+    },
+    "civil_code_personality": {
+      "title_zh": "中华人民共和国民法典（第四编 人格权）",
+      "source_file": "corpus/civil_code_personality.md",
+      "findings": 0
+    },
+    "civil_code_family": {
+      "title_zh": "中华人民共和国民法典（第五编 婚姻家庭）",
+      "source_file": "corpus/civil_code_family.md",
+      "findings": 0
+    },
+    "civil_code_tort": {
+      "title_zh": "中华人民共和国民法典（第七编 侵权责任）",
+      "source_file": "corpus/civil_code_tort.md",
+      "findings": 0
+    },
+    "civil_code_supplementary": {
+      "title_zh": "中华人民共和国民法典（附则）",
+      "source_file": "corpus/civil_code_supplementary.md",
+      "findings": 0
+    }
+  },
+  "findings": []
+}
