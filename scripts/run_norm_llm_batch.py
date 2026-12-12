@@ -18,8 +18,10 @@ agent-extracted `cnlaw.norm.v1` batches and emit Lean 4 coverage proofs.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import concurrent.futures
 import json
+from http.client import HTTPException
 import os
 import sys
 import urllib.request
@@ -29,10 +31,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from norm_batch import KINDS, SCHEMA, compile_lines, render_lean  # noqa: E402
-from norm_sources import CorpusIndex  # noqa: E402
+from norm_batch import KINDS, SCHEMA, compile_lines, render_lean, unique_object  # noqa: E402
+from norm_sources import CorpusIndex, Rejection  # noqa: E402
+from parsers import article_parts  # noqa: E402
 
-PROMPT_VERSION = "cnlaw-norm-extract-v1.0"
+PROMPT_VERSION = "cnlaw-norm-extract-v1.1"
 SYSTEM_PROMPT = f"""You are a strict PRC statutory norm extractor for Lean 4 formalization.
 Given one official PRC statutory article (with its exact corpus id, sha256, article number,
 paragraph numbers, and verbatim Chinese text), extract every distinct normative rule as a JSON
@@ -51,7 +54,7 @@ STRICT ANTI-HALLUCINATION RULES:
 6. Return ONLY a valid JSON object: `{{"rules": [ ... ]}}`."""
 
 
-def call_openai_compat(base_url: str, api_key: str, model: str, user_prompt: str) -> list[dict[str, Any]]:
+def call_openai_compat(base_url: str, api_key: str, model: str, user_prompt: str) -> list[Any]:
     payload = json.dumps({
         "model": model,
         "temperature": 0.0,
@@ -71,17 +74,24 @@ def call_openai_compat(base_url: str, api_key: str, model: str, user_prompt: str
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=90) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
-    content = body["choices"][0]["message"]["content"]
-    parsed = json.loads(content)
-    rules = parsed.get("rules", []) if isinstance(parsed, dict) else []
-    return [r for r in rules if isinstance(r, dict)]
+        body = json.loads(resp.read().decode("utf-8"), object_pairs_hook=unique_object)
+    choices = body.get("choices") if isinstance(body, dict) else None
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+        raise Rejection("invalid_response", "choices")
+    choice = choices[0]
+    if choice.get("finish_reason", "stop") != "stop":
+        raise Rejection("incomplete_response", "finish_reason")
+    message = choice.get("message")
+    if not isinstance(message, dict) or not isinstance(message.get("content"), str):
+        raise Rejection("invalid_response", "message.content")
+    content = message["content"]
+    parsed = json.loads(content, object_pairs_hook=unique_object)
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("rules"), list):
+        raise Rejection("expected_list", "rules")
+    return parsed["rules"]
 
 
-def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path: Path | None) -> int:
-    index = CorpusIndex()
-    raw_lines = jsonl_path.read_text(encoding="utf-8").splitlines()
-    result = compile_lines(raw_lines, index)
+def write_results(result: dict, emit_lean_path: Path | None, report_path: Path | None) -> int:
     if report_path:
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -93,6 +103,11 @@ def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path
     rate = (counts["accepted"] / total * 100.0) if total else 0.0
     print(f"Fail-Closed Norm Compiler: {counts['accepted']}/{total} accepted ({rate:.1f}%), {counts['rejected']} rejected: {counts['by_reason']}")
     return 0 if counts["accepted"] > 0 and counts["rejected"] == 0 else 1
+
+
+def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path: Path | None) -> int:
+    with jsonl_path.open(encoding="utf-8") as lines:
+        return write_results(compile_lines(lines, CorpusIndex()), emit_lean_path, report_path)
 
 
 def main() -> int:
@@ -123,30 +138,67 @@ def main() -> int:
         if cid not in index.parsed:
             raise ValueError(f"Unknown corpus id: {cid}")
         sha = index.meta[cid]["sha256"]
-        for art_no, art in sorted(index.parsed[cid].items(), key=lambda kv: str(kv[0])):
+        for art_no, art in sorted(index.parsed[cid].items(), key=lambda kv: article_parts(kv[0])):
+            article, suffix = article_parts(art_no)
+            request = dict(corpus=cid, sha256=sha, article=article, suffix=suffix, as_of=args.as_of)
             body = "\n".join(f"[款{p.para_no}] {p.text}" + ("\n" + "\n".join(p.items) if p.items else "") for p in art.paragraphs)
             prompt = (
-                f"corpus: {cid}\nsha256: {sha}\nas_of: {args.as_of}\narticle: {art_no}\n"
+                f"corpus: {cid}\nsha256: {sha}\nas_of: {args.as_of}\narticle: {article}\nsuffix: {suffix}\n"
                 f"model: {model}\nprompt: {PROMPT_VERSION}\n\nTEXT:\n{body}"
             )
-            jobs.append((cid, art_no, prompt))
+            jobs.append((request, prompt))
 
     extracted_lines: list[str] = []
+    requests_by_line = {}
+    records = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = [pool.submit(call_openai_compat, base_url, api_key, model, pr) for _, _, pr in jobs]
-        for fut in concurrent.futures.as_completed(futs):
-            for rule in fut.result():
-                rule.setdefault("schema", SCHEMA)
-                rule.setdefault("model", model)
-                rule.setdefault("prompt", PROMPT_VERSION)
-                rule.setdefault("as_of", args.as_of)
-                rule.setdefault("refs", [])
+        # Submit all jobs first. Consume in request order, regardless of completion order.
+        futures = [pool.submit(call_openai_compat, base_url, api_key, model, prompt)
+                   for _, prompt in jobs]
+        for (request, _), future in zip(jobs, futures, strict=True):
+            record = dict(request=request, lines=[])
+            records.append(record)
+            try:
+                rules = future.result()
+            except Rejection as exc:
+                record.update(status="failed", error=exc.code, field=exc.field)
+                continue
+            except (OSError, HTTPException, ValueError, RecursionError) as exc:
+                record.update(status="failed", error=type(exc).__name__)
+                continue
+            record["status"] = "covered" if rules else "empty"
+            for rule in rules:
+                if isinstance(rule, dict):
+                    rule.setdefault("schema", SCHEMA)
+                    rule.setdefault("model", model)
+                    rule.setdefault("prompt", PROMPT_VERSION)
+                    rule.setdefault("as_of", args.as_of)
+                # Keep malformed entries for line-level rejection by the same compiler.
                 extracted_lines.append(json.dumps(rule, ensure_ascii=False))
+                number = len(extracted_lines)
+                requests_by_line[number] = request
+                record["lines"].append(number)
+
+    result = compile_lines(extracted_lines, index, requests_by_line=requests_by_line)
+    rejected = {entry["line"] for entry in result["rejected"]}
+    for record in records:
+        if rejected.intersection(record["lines"]):
+            record["status"] = "failed"
+        if record["status"] == "failed" and not args.out_report:
+            print(json.dumps(record), file=sys.stderr)
+    counts = Counter(record["status"] for record in records)
+    result["jobs"] = records
+    result["job_counts"] = dict(total=len(records), covered=counts["covered"],
+                                empty=counts["empty"], failed=counts["failed"])
+    print(f"Article jobs: {counts['covered']}/{len(records)} covered, "
+          f"{counts['empty']} empty, {counts['failed']} failed")
 
     out_jsonl = args.out_jsonl or (ROOT / "results" / "norm_pilot" / "extracted.jsonl")
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    out_jsonl.write_text("\n".join(extracted_lines) + "\n", encoding="utf-8", newline="\n")
-    return run_validate_only(out_jsonl, args.emit_lean, args.out_report)
+    out_jsonl.write_text("".join(line + "\n" for line in extracted_lines),
+                         encoding="utf-8", errors="backslashreplace", newline="\n")
+    status = write_results(result, args.emit_lean, args.out_report)
+    return 1 if counts["failed"] else status
 
 
 if __name__ == "__main__":
