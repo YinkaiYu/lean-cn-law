@@ -258,6 +258,7 @@ import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPartition
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemption
 import CnLaw.Semantics.CivilCommercial.Property.CollectiveDistributionRemedies
+import CnLaw.Semantics.CivilCommercial.Property.InvalidSecurityLiability
 import CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisition
 import CnLaw.Semantics.CivilCommercial.Property.MixedJointGuarantee
 import CnLaw.Semantics.CivilCommercial.Property.MortgagePriority
@@ -571,7 +572,6 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
-import CnLaw.Semantics.SecurityGuarantee
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry

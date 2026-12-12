@@ -2354,6 +2354,6 @@
 
 本专题对《民法典担保制度解释》第十七条的五种已定性分支作 Lean 4 正面核验，不新增 `SEMANTIC_FAULTS`。模型以整数“分”计算不能清偿部分的赔偿上限：主合同有效、担保合同无效时，双方均有过错不超过二分之一，担保人有过错而债权人无过错为全额，债权人有过错而担保人无过错为零；主合同无效导致担保合同无效时，担保人无过错为零，担保人有过错不超过三分之一。
 
-算例：不能清偿部分 10,000 分，双方均有过错时上限为 5,000 分；主合同无效且担保人有过错时上限为 3,333 分（三分之一向下取整）。模型与 14 条公开定理见 [`SecurityGuarantee.lean`](../CnLaw/Semantics/SecurityGuarantee.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。
+算例：不能清偿部分 10,000 分，双方均有过错时上限为 5,000 分；主合同无效且担保人有过错时上限为 3,333 分（三分之一向下取整）。模型与 14 条公开定理见 [`InvalidSecurityLiability.lean`](../CnLaw/Semantics/CivilCommercial/Property/InvalidSecurityLiability.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。
 
 本专题不判断过错、因果关系、部分不能清偿、反担保或追偿；债务人订约构成犯罪时，应先适用法释〔2026〕19号第21、24条确定担保合同效力、过错与责任范围，再进入本模型。
