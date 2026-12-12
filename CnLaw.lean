@@ -273,6 +273,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.Basic
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
+import CnLaw.Semantics.CivilCommercial.Tort.EcologicalPunitiveDamages
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
 import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages
@@ -571,7 +572,6 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
-import CnLaw.Semantics.EcologicalPunitiveDamages
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry

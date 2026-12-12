@@ -2354,4 +2354,4 @@
 
 本专题对法释〔2026〕7号第8、9、10、11条作 Lean 4 正面核验，不新增 `SEMANTIC_FAULTS`。第8条基数为人身损害与财产损失之和；第9条默认二倍上限；第9条第2款明确已受罚款或罚金不免除惩罚性赔偿，但可作为综合考量；第10条规定民事责任（先非惩罚性、后惩罚性）优先于公法责任；第11条规定公益诉讼基数与二倍上限。
 
-第10条未规定行政罚款与刑事罚金之间的顺位，模型只输出公法责任受偿总额，不拆分罚款与罚金各自受偿额；分别数额须由外部提供经核实的分配依据。模型与 35 条公开定理见 [`EcologicalPunitiveDamages.lean`](../CnLaw/Semantics/EcologicalPunitiveDamages.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。责任成立、基数证据、故意/情节严重、折抵幅度、公法内部分配及执行/破产均由外部认定。
+第10条未规定行政罚款与刑事罚金之间的顺位，模型只输出公法责任受偿总额，不拆分罚款与罚金各自受偿额；分别数额须由外部提供经核实的分配依据。模型与 35 条公开定理见 [`EcologicalPunitiveDamages.lean`](../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。责任成立、基数证据、故意/情节严重、折抵幅度、公法内部分配及执行/破产均由外部认定。
