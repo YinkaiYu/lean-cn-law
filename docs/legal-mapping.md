@@ -5434,3 +5434,34 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 5–11、23–24 条：多场景分流、受偿封顶、先行减免与追偿对比具体算例 | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
 
 **建模边界：**与既有 `Tort/MultipleTortfeasors.lean`（《民法典》一般数人侵权第 1168、1170–1172 条）条文正交、分工互补；不建模生态环境修复方案选择、污染物种类浓度排放量鉴定与第 24 条各裁量因素的具体权重。
+
+---
+
+## 《企业破产法》重整/和解减免债务豁免与破产程序终结（`CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第四十三条第四款、第九十四条、第一百零六条、第一百二十条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 94 条、第 106 条：重整计划与和解协议执行完毕免责、未完毕不免责及双轨对称 | `DebtReliefTrack`, `PlanExecutionStatus`, `DebtReliefCase`, `evaluateDebtDischarge` | `art94_reorg_completed_discharges_reduced`, `art106_compromise_completed_discharges_reduced`, `art94_art106_incomplete_no_discharge`, `art94_art106_track_symmetry` |
+| 第 94 条、第 106 条：减免债务守恒、原债务总额守恒及未核定 `Option Nat` 保留 | `DischargeBreakdown`, `evaluateDebtDischarge` | `art94_art106_reduction_conservation`, `art94_art106_total_debt_conservation`, `art94_art106_unspecified_amount_preserves_none` |
+| 第 43 条第 4 款、第 120 条第 1、2 款：财产不足破产费用、无财产可供分配、最后分配完结且提交报告提请终结 | `TerminationPetitionInput`, `isInsufficientForExpenses`, `administratorMustPetitionTermination` | `art43_insufficient_for_expenses_triggers_termination`, `art43_exact_expenses_not_insufficient`, `art120_no_distributable_assets_triggers_termination`, `art120_final_distribution_requires_report` |
+| 第 43 条第 4 款、第 120 条第 3 款：十五日裁定期间（次日起算闭区间）与终结公告义务 | `courtRulingWithin15Days`, `announcementRequiredOnTermination` | `art43_120_ruling_deadline_excludes_request_day`, `art43_120_ruling_deadline_bounds`, `art43_120_termination_requires_announcement` |
+| 第 43、94、106、120 条：减免豁免、费用不足 1 分分化与十五日闭区间具体算例 | `evaluateDebtDischarge`, `administratorMustPetitionTermination`, `courtRulingWithin15Days` | `art94_art106_discharge_concrete`, `art43_120_termination_and_15day_concrete` |
+
+**建模边界：**与既有 `Bankruptcy/Basic.lean`、`Compromise.lean`、`ReorganizationPlan.lean` 及 `SupplementaryFiling.lean` 条文正交、分工互补；不建模未申报债权补充分配（第 56 条）、破产程序终结后二年内追加分配（第 123 条）及保证人和其他连带债务人继续承担清偿责任的例外（第 92 条第 3 款、第 101 条、第 124 条）；个案适用的十五日期间末日休假日顺延须另行核定。
+
+---
+
+## 《企业破产法》破产无效行为与管理人追回权（`CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第三十三条、第三十四条、第一百二十八条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 33 条：涉及债务人财产要件、逃避债务隐匿转移、虚构或承认不真实债务及无追溯期限限制 | `DebtorPropertyActKind`, `VoidActRecord`, `isVoidAct` | `art33_requires_debtor_property`, `art33_item1_conceal_transfer_evasion_void`, `art33_item1_without_evasion_not_void`, `art33_item2_fabricated_debt_void`, `art33_item2_untrue_debt_void`, `art33_no_lookback_period_limit` |
+| 第 34 条：管理人追回权、可追回金额核定、未核定 `Option Nat` 保留及破产财产回填守恒 | `administratorHasRecoveryRight`, `recoverableAmountFen`, `EstateRestoration`, `applyRecovery` | `art34_void_act_triggers_recovery`, `art34_non_void_no_art33_recovery`, `art34_recovery_amount_exact`, `art34_non_void_recovery_zero`, `art34_unspecified_property_preserves_none`, `art34_estate_restoration_conservation` |
+| 第 128 条：损害债权人利益时法定代表人和其他直接责任人员赔偿责任 | `responsiblePersonnelLiable` | `art128_responsible_personnel_liability`, `art128_no_harm_no_personal_liability` |
+| 第 33、34、128 条：受理日前 1,000 日转移财产追回、财产回填与责任人员赔偿具体算例 | `isVoidAct`, `recoverableAmountFen`, `applyRecovery`, `responsiblePersonnelLiable` | `art33_34_evasion_and_no_lookback_concrete`, `art34_128_restoration_and_liability_concrete` |
+
+**建模边界：**与既有 `Bankruptcy/Basic.lean`（第 31、32 条可撤销行为）条文正交、分工互补；不建模“为逃避债务”主观恶意的举证责任与事实认定、虚构债务的会计审计事实、第 123 条破产程序终结后二年内追加分配及执行回转程序。
