@@ -12,6 +12,15 @@ import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
+import CnLaw.Semantics.CivilCommercial.Contracts.ConsignorInstructions
+import CnLaw.Semantics.CivilCommercial.Contracts.ConsultingOutcome
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentSecret
+import CnLaw.Semantics.CivilCommercial.Contracts.GiftDefect
+import CnLaw.Semantics.CivilCommercial.Contracts.JointPatent
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseRepair
+import CnLaw.Semantics.CivilCommercial.Contracts.RouteFreight
+import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -1530,6 +1539,15 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
+  CnLaw.Semantics.WarehousePickup.demoOutput
+  CnLaw.Semantics.GiftDefect.demoOutput
+  CnLaw.Semantics.LeaseRepair.demoOutput
+  CnLaw.Semantics.RouteFreight.demoOutput
+  CnLaw.Semantics.ConsignorInstructions.demoOutput
+  CnLaw.Semantics.JointPatent.demoOutput
+  CnLaw.Semantics.DevelopmentSecret.demoOutput
+  CnLaw.Semantics.ConsultingOutcome.demoOutput
+  CnLaw.Semantics.CustodyCollection.demoOutput
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
   CnLaw.Semantics.LeaseCasualty.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
