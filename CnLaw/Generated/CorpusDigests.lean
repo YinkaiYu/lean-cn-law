@@ -131,6 +131,7 @@ def corpusDigest? : String → Option String
   | "social_insurance_administration_article_31" => some "947280219babfc2b23e553ef0c470c82fd1b867f9adc1303a2f2322a8b490ec0"
   | "pension_fund_investment" => some "0ff86090c5bf4306101b4276d40e3bb8edc2f1dc5076b1ad09be0fe2866194ac"
   | "work_injury_regulation_article_25" => some "1c8e830b2ccaf873badfa59ac15562937d9e492337425efd6286a09262de30fc"
+  | "sme_payment_regulation" => some "b8caaa77c49423bc2de6bfa4e2972173f3532d12e465f87ce4da6059cde02b90"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

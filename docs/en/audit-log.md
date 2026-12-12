@@ -596,3 +596,11 @@ An independent review used exact fractions to check all 29,791 combinations with
 ## Security and applications for court enforcement of social insurance arrears
 
 [Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.
+
+## Counting periods and checking feedback evidence for SME payments (#1255–#1259)
+
+Independent read-only reviewer `review_one` checked tree `067456798780f978c56d05dcc674c063ac3fd4c8` against State Council Order No. 802, SPC Reply Fa Shi (2024) No. 11 and the bilingual mapping, recomputed the corpus hash and checked 66 semantic and two skeleton theorems. The first review requested changes. A 30-day period starting at day 100 rejected day 129 as the deadline. The payment and confirmation date checks now explicitly cover only next-day counting. Other conventions require separate review. The earlier model accepted feedback on day 29 for a result formed on day 31. Feedback predating the result or sent while it was still outstanding now flags a conflict and preserves all three records. The approved nominal period cannot exceed 90 days. Any rollover requires separate legal verification.
+
+On revised tree `53938e56a52c1804e7cf5d2b83f5cd3b718075cb`, `review_one` retested the counterexamples and `review_two` independently checked all 29 changed paths, 67 semantic theorems and two skeleton theorems. Both confirmed that conflicts preserve evidence, same-day feedback can be timely and the bilingual text matches the counting conventions. Both returned `VERDICT: CONVERGED`. This record refers to the review tree before upstream PR #1016 was integrated.
+
+During integration, a fresh review of Article 25(2) found no verified authority to roll over beyond the 90-day handling ceiling. The model now sends a day-91 deadline for further review.

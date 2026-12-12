@@ -8,6 +8,83 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 保障中小企业款项支付条例（国务院令第802号）
+#print axioms CnLaw.Generated.sme_payment_regulation_numbering_ok
+#print axioms CnLaw.Generated.sme_payment_regulation_increasing_ok
+
+#print axioms CnLaw.SmeComplaint.extension_approved_iff
+#print axioms CnLaw.SmeComplaint.ordinary_when_extension_excluded
+#print axioms CnLaw.SmeComplaint.unverified_extension_facts
+#print axioms CnLaw.SmeComplaint.invalid_duration_iff
+#print axioms CnLaw.SmeComplaint.approved_handling_limit
+#print axioms CnLaw.SmeComplaint.handling_limit_bounds
+#print axioms CnLaw.SmeComplaint.effective_limit_iff
+#print axioms CnLaw.SmeComplaint.effective_limit_unverified_iff
+#print axioms CnLaw.SmeComplaint.event_boundary
+#print axioms CnLaw.SmeComplaint.dated_event_iff
+#print axioms CnLaw.SmeComplaint.transfer_timely_iff
+#print axioms CnLaw.SmeComplaint.handling_before_receipt
+#print axioms CnLaw.SmeComplaint.handling_independent_of_transfer
+#print axioms CnLaw.SmeComplaint.handling_effective_limit_iff
+#print axioms CnLaw.SmeComplaint.inconsistent_iff
+#print axioms CnLaw.SmeComplaint.received_assessment
+#print axioms CnLaw.SmeComplaint.unresolved_extension
+
+#print axioms CnLaw.SmeFinancing.confirmationPeriod_iff
+#print axioms CnLaw.SmeFinancing.mem_matchingRecords_iff
+#print axioms CnLaw.SmeFinancing.assess_iff
+#print axioms CnLaw.SmeFinancing.assess_perm
+#print axioms CnLaw.SmeFinancing.unrelated_records
+#print axioms CnLaw.SmeFinancing.confirmed_on_due_day
+#print axioms CnLaw.SmeFinancing.unknown_request
+
+#print axioms CnLaw.SmeInterest.later_fixings_irrelevant
+#print axioms CnLaw.SmeInterest.excluded_ruling
+#print axioms CnLaw.SmeInterest.missing_facts
+#print axioms CnLaw.SmeInterest.zero_base
+#print axioms CnLaw.SmeInterest.evidence_gap
+#print axioms CnLaw.SmeInterest.statutory_iff
+#print axioms CnLaw.SmeInterest.contract_floor
+#print axioms CnLaw.SmeInterest.bp_boundary
+#print axioms CnLaw.SmeInterest.one_fen
+
+#print axioms CnLaw.SmeBalance.undisputed_due_balance_iff
+#print axioms CnLaw.SmeBalance.overpayment_iff
+#print axioms CnLaw.SmeBalance.due_and_attribution_boundaries
+#print axioms CnLaw.SmeBalance.dispute_effect_boundaries
+#print axioms CnLaw.SmeBalance.balance_cons_ok_iff
+#print axioms CnLaw.SmeBalance.balance_exists_iff
+#print axioms CnLaw.SmeBalance.independent_dispute_amount_irrelevant
+#print axioms CnLaw.SmeBalance.delay_reason_barred_iff
+#print axioms CnLaw.SmeBalance.delay_agreement_requires_review_iff
+#print axioms CnLaw.SmeBalance.delay_agreement_unverified_iff
+
+#print axioms CnLaw.SmePayment.source_provisions
+#print axioms CnLaw.SmePayment.classifyScope_public_iff
+#print axioms CnLaw.SmePayment.classifyScope_large_iff
+#print axioms CnLaw.SmePayment.classifyScope_excluded_iff
+#print axioms CnLaw.SmePayment.classifyScope_unknown_iff
+#print axioms CnLaw.SmePayment.selectTerm_public_default
+#print axioms CnLaw.SmePayment.selectTerm_public_agreement_iff
+#print axioms CnLaw.SmePayment.selectTerm_public_above_cap_iff
+#print axioms CnLaw.SmePayment.selectTerm_large_default
+#print axioms CnLaw.SmePayment.selectTerm_large_agreement_iff
+#print axioms CnLaw.SmePayment.selectTerm_large_reasonableness
+#print axioms CnLaw.SmePayment.selectTerm_agreement_unverified_iff
+#print axioms CnLaw.SmePayment.selectStart_delivery
+#print axioms CnLaw.SmePayment.selectStart_settlement
+#print axioms CnLaw.SmePayment.selectStart_inspection_pass
+#print axioms CnLaw.SmePayment.selectStart_inspection_delay
+#print axioms CnLaw.SmePayment.selectStart_iff
+#print axioms CnLaw.SmePayment.selectStart_unavailable
+#print axioms CnLaw.SmePayment.checkPaymentTerms_excluded
+#print axioms CnLaw.SmePayment.checkPaymentTerms_scope_unverified
+#print axioms CnLaw.SmePayment.checkPaymentTerms_third_party
+#print axioms CnLaw.SmePayment.checkPaymentTerms_ok_iff
+#print axioms CnLaw.SmePayment.confirmDueDay_ok_iff
+#print axioms CnLaw.SmePayment.confirmDueDay_missing_iff
+#print axioms CnLaw.SmePayment.confirmDueDay_before_unadjusted_due_iff
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff

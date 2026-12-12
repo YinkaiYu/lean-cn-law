@@ -1005,6 +1005,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Which amounts remain due when part of a purchase is disputed?
+
+Of a CNY 1 million purchase, CNY 200,000 is disputed without affecting performance of the rest. The other CNY 800,000 is due and CNY 300,000 has been paid against it. Article 15 of the SME payment regulation leaves CNY 500,000 payable promptly. Changing the independent disputed amount leaves this balance unchanged. If payment allocation is unclear, the deduction cannot yet be made. [Line-by-line calculation and proof](../../CnLaw/Semantics/Economic/SmePayments/SmePaymentBalance.lean)
+
+A government organ normally has 30 days from delivery absent other terms. For agreed progress settlements, look for the date both parties confirmed the amount. An SME's receivables financing request for debt confirmation starts a separate 30-day period. A complaint must be forwarded within ten working days of formal acceptance. The handling department's 30 days start on receipt. An approved 15-day extension reaches day 45. The overall ceiling is 90 days. These examples assume the revision effective 1 June 2025 applies and no calendar rollover occurs.
+
+For a separate CNY 100,000 debt ten days overdue, confirmed absence of an agreed rate yields CNY 500 at five ten-thousandths per day under Article 17. With a hypothetical one-year LPR of 300 basis points at signing, an agreed 299 basis points only establishes a shortfall. Judicial treatment after invalidation of a third-party payment condition is outside scope. These checks do not determine overall validity or final damages. [Interest calculation and proof](../../CnLaw/Semantics/Economic/SmePayments/SmeInterest.lean)
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.

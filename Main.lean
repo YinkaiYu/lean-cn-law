@@ -1306,7 +1306,22 @@ private def showCoreReport : IO Unit := do
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
 
+private def showSmePayments : IO Unit := do
+  let scope := SmePayment.classifyScope .ordinary .agencyOrInstitution .sme
+  let term := SmePayment.checkPaymentTerms scope .absent .noAgreement (.delivery (some 100))
+  let balance := SmeBalance.assessBalance
+    [⟨80000000, .undisputed (some true) (some 30000000)⟩, ⟨20000000, .disputed (some true)⟩]
+  let request : SmeFinancing.FinancingCase := ⟨⟨1, 1, 1⟩, some 100, 131, true⟩
+  let confirmation := SmeFinancing.assess request some [⟨request.key, some 130⟩]
+  let interest := SmeInterest.assess .ordinary (some 10000000) (some 10) .absent none
+  let transfer := SmeComplaint.assessTransfer ⟨some, some⟩ (.accepted (.occurred 10))
+  IO.println "《保障中小企业款项支付条例》单项核验（例中无顺延，转交期内每日均为工作日）"
+  IO.println s!"  机关无另约的起算日与期限 {repr term}，无争议到期余额（分）{repr balance}"
+  IO.println s!"  第30日确权 {repr confirmation}，第10个工作日转交 {repr transfer}"
+  IO.println s!"  10万元迟延10日，未约定利率（单位为万分之一分）{repr interest}"
+
 def main : IO Unit := do
+  showSmePayments
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution

@@ -68,6 +68,7 @@ import CnLaw.Generated.Economic.IitTransitionNotice
 import CnLaw.Generated.Economic.IncomeTaxImpl
 import CnLaw.Generated.Economic.IncomeTaxLaw
 import CnLaw.Generated.Economic.PersonalPensionTaxNotice
+import CnLaw.Generated.Economic.SmePaymentRegulation
 import CnLaw.Generated.EditionHistory
 import CnLaw.Generated.NationalAudit310
 import CnLaw.Generated.Procedural.CivilCriminalOverlap
@@ -344,6 +345,11 @@ import CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform
 import CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 import CnLaw.Semantics.Economic.PersonalInformation.Deletion
+import CnLaw.Semantics.Economic.SmePayments.SmeComplaint
+import CnLaw.Semantics.Economic.SmePayments.SmeFinancing
+import CnLaw.Semantics.Economic.SmePayments.SmeInterest
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentBalance
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentTerms
 import CnLaw.Semantics.Economic.Taxation.AdvertisingCarryforward
 import CnLaw.Semantics.Economic.Taxation.BusinessEntertainmentAdjustment
 import CnLaw.Semantics.Economic.Taxation.DomesticAnnualFinalTax
