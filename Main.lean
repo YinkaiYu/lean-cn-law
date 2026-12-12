@@ -35,6 +35,11 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionPrice
+import CnLaw.Semantics.Economic.SmePayments.SmeComplaint
+import CnLaw.Semantics.Economic.SmePayments.SmeFinancing
+import CnLaw.Semantics.Economic.SmePayments.SmeInterest
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentBalance
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentTerms
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -1444,6 +1449,20 @@ private def showOnlineAuctionChecks : IO Unit := do
   let transfer := disposition .soldBuyer .frozenByProvider clock
   IO.println s!"次日10时05分 · 其他竞买人解冻 {repr (checkDepositDisposition release (some 122700))}，买受人划转 {repr (checkDepositDisposition transfer (some 122700))}"
 
+private def showSmePayments : IO Unit := do
+  let scope := SmePayment.classifyScope .ordinary .agencyOrInstitution .sme
+  let term := SmePayment.checkPaymentTerms scope .absent .noAgreement (.delivery (some 100))
+  let balance := SmeBalance.assessBalance
+    [⟨80000000, .undisputed (some true) (some 30000000)⟩, ⟨20000000, .disputed (some true)⟩]
+  let request : SmeFinancing.FinancingCase := ⟨⟨1, 1, 1⟩, some 100, 131, true⟩
+  let confirmation := SmeFinancing.assess request some [⟨request.key, some 130⟩]
+  let interest := SmeInterest.assess .ordinary (some 10000000) (some 10) .absent none
+  let transfer := SmeComplaint.assessTransfer ⟨some, some⟩ (.accepted (.occurred 10))
+  IO.println "《保障中小企业款项支付条例》单项核验（例中无顺延，转交期内每日均为工作日）"
+  IO.println s!"  机关无另约的起算日与期限 {repr term}，无争议到期余额（分）{repr balance}"
+  IO.println s!"  第30日确权 {repr confirmation}，第10个工作日转交 {repr transfer}"
+  IO.println s!"  10万元迟延10日，未约定利率（单位为万分之一分）{repr interest}"
+
 def main : IO Unit := do
   CnLaw.Semantics.CustodyTransfer.demoOutput
   CnLaw.Semantics.MandateDirectBinding.demoOutput
@@ -1458,6 +1477,7 @@ def main : IO Unit := do
   showCoreReport
   showMaternityLeave
   showOnlineAuctionChecks
+  showSmePayments
   showPersonalPensionRecontribution
   showSocialRegistration
   showWageSuccession

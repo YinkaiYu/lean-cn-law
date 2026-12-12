@@ -2148,6 +2148,29 @@ SPECS.extend([
 ])
 
 
+SPECS.append(CorpusSpec(
+    id="sme_payment_regulation",
+    local_file="sme_payment_regulation.md",
+    lawrefbook_path="",
+    china_law_path="",
+    title_zh="保障中小企业款项支付条例",
+    title_en="Regulation on Ensuring Payments to Small and Medium-sized Enterprises",
+    norm_level="adminRegulation",
+    department="Economic",
+    enacted_date="2020-07-05",
+    amended_date="2025-03-17",
+    effective_date="2025-06-01",
+    expected_start_article=1,
+    document_number="中华人民共和国国务院令第802号",
+    official_source=OfficialSource(
+        url="https://www.mee.gov.cn/zcwj/gwywj/202503/t20250325_1104643.shtml",
+        body_selector="class:TRS_Editor",
+        start_marker="（2020年7月5日中华人民共和国国务院令第728号公布",
+        end_marker="第三十七条 本条例自2025年6月1日起施行。",
+        expected_text_sha256="394cc74ad4dad39541c226b0783b95fe7ccbfdcf61b22bb356313f01d3fcc508",
+    ),
+))
+
 SPECS.extend(pinned_specs(CorpusSpec))
 
 

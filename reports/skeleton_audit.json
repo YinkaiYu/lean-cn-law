@@ -1997,18 +1997,34 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "sme_payment_regulation",
+      "title_zh": "保障中小企业款项支付条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 37,
+      "paragraphs": 62,
+      "items": 9,
+      "open_texture_articles": 14,
+      "open_texture_breakdown": {
+        "reasonableScope": 11,
+        "discretionaryMay": 3,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4880,
+    "corpora_count": 131,
+    "articles": 4917,
     "unnumbered_sections": 10,
-    "paragraphs": 7379,
-    "items": 2594,
-    "open_texture_articles": 1671,
+    "paragraphs": 7441,
+    "items": 2603,
+    "open_texture_articles": 1685,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1204,
-    "in_scope_resolved_refs": 1204,
+    "resolved_refs": 1206,
+    "in_scope_resolved_refs": 1206,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

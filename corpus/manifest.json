@@ -2787,6 +2787,26 @@
       "lines": 249,
       "department": "Procedural",
       "document_number": "法释〔2016〕18号"
+    },
+    {
+      "id": "sme_payment_regulation",
+      "local_file": "corpus/sme_payment_regulation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202503/t20250325_1104643.shtml",
+      "title_zh": "保障中小企业款项支付条例",
+      "title_en": "Regulation on Ensuring Payments to Small and Medium-sized Enterprises",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2020-07-05",
+      "amended_date": "2025-03-17",
+      "effective_date": "2025-06-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "b8caaa77c49423bc2de6bfa4e2972173f3532d12e465f87ce4da6059cde02b90",
+      "bytes": 15682,
+      "lines": 161,
+      "department": "Economic",
+      "document_number": "中华人民共和国国务院令第802号"
     }
   ],
   "historical_editions": [

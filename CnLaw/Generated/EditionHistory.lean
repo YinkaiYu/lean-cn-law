@@ -110,6 +110,7 @@ def versions : List Version := [
   ⟨"shanghai_resident_pension_measures", "shanghai_resident_pension_measures", "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752", 20240501, some (20290501, .expired)⟩,
   ⟨"shanghai_resident_pension_subsidy", "shanghai_resident_pension_subsidy", "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e", 20240501, some (20290501, .expired)⟩,
   ⟨"shenzhen_wage_payment", "shenzhen_wage_payment", "3e391ce31c840448372a95beb0d8cd963023bd4f483342feec5d26abe933da6d", 20251205, none⟩,
+  ⟨"sme_payment_regulation", "sme_payment_regulation", "b8caaa77c49423bc2de6bfa4e2972173f3532d12e465f87ce4da6059cde02b90", 20250601, none⟩,
   ⟨"social_insurance_administration_article_18", "social_insurance_administration_article_18", "5d808aac25e6ae0b5116edfe17400272139bb2123800f45ca8e6b037be96a7e0", 20231201, none⟩,
   ⟨"social_insurance_administration_article_24", "social_insurance_administration_article_24", "ee7d349624ca7fed7e6a8dd08db110a5642605d7f2c160862b2de276d13a2cf8", 20231201, none⟩,
   ⟨"social_insurance_administration_article_31", "social_insurance_administration_article_31", "947280219babfc2b23e553ef0c470c82fd1b867f9adc1303a2f2322a8b490ec0", 20231201, none⟩,
