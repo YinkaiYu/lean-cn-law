@@ -52,6 +52,14 @@ class PureParserAndArtifactTests(unittest.TestCase):
                 lo, hi, *_ = extract(good)[0]
                 self.assertEqual(extract(prefix + good), [(lo, hi, len(prefix), len(prefix + good), good)])
 
+    def test_witness_amounts_never_round_through_binary_floats(self) -> None:
+        self.assertEqual(z3s.format_yuan_zh(2**53 + 1), "90,071,992,547,409.93元")
+        self.assertEqual(z3s.format_yuan_zh(-1), "-0.01元")
+        self.assertEqual(z3s.format_frac_yuan_zh(Fraction(1000000)), "1万元")
+        self.assertEqual(z3s.format_frac_yuan_zh(Fraction(1, 2)), "0.00元（精确值 1/200 元）")
+        self.assertEqual(z3s.format_frac_yuan_zh(Fraction(199, 2)), "1.00元（精确值 199/200 元）")
+        self.assertIsNone(z3s.parse_yuan_fen("1.005", "元"))
+
     def test_chinese_numeral_and_yuan_parsing(self) -> None:
         self.assertEqual(z3s.parse_cn_number("五"), Fraction(5))
         self.assertEqual(z3s.parse_cn_number("十五"), Fraction(15))

@@ -342,6 +342,12 @@ def parse_fraction_groups(den_str: str | None, num_str: str | None, mult_str: st
     return None
 
 
+def _yuan_decimal(fen: int) -> str:
+    yuan, cents = divmod(abs(fen), 100)
+    sign = "-" if fen < 0 else ""
+    return f"{sign}{yuan:,}.{cents:02d}元"
+
+
 def format_yuan_zh(fen: int) -> str:
     """Format exact integer fen cleanly in Chinese yuan units."""
     if fen % 10000000000 == 0 and fen >= 10000000000:
@@ -350,7 +356,7 @@ def format_yuan_zh(fen: int) -> str:
         return f"{fen // 1000000}万元"
     if fen % 100 == 0:
         return f"{fen // 100:,}元"
-    return f"{fen / 100:,.2f}元"
+    return _yuan_decimal(fen)
 
 
 def format_frac_yuan_zh(fen_frac: Fraction) -> str:
@@ -358,9 +364,8 @@ def format_frac_yuan_zh(fen_frac: Fraction) -> str:
     if fen_frac.denominator == 1:
         return format_yuan_zh(int(fen_frac.numerator))
     yuan = fen_frac / 100
-    if yuan.denominator == 1:
-        return f"{yuan.numerator:,}元"
-    return f"{float(yuan):,.2f}元（精确值 {yuan.numerator}/{yuan.denominator} 元）"
+    # Round ties to even only for display. The exact witness stays in the suffix.
+    return f"{_yuan_decimal(round(fen_frac))}（精确值 {yuan.numerator}/{yuan.denominator} 元）"
 
 
 def format_rate_zh(rate: Fraction) -> str:
