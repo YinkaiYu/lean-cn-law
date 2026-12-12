@@ -1,0 +1,5 @@
+## When does an oral renunciation in court take effect?
+
+Suppose succession opens at time 2. At time 5, before the estate is dealt with or divided, an heir orally renounces the inheritance in court and signs the court record. Assuming other requirements hold and the heir remains able to perform statutory duties, the renunciation takes effect from time 2. Without the heir's signature, the record alone cannot establish renunciation. If renunciation makes it impossible to perform a statutory duty, even a signed renunciation is invalid.
+
+Suppose the heir then seeks to retract a valid renunciation while no litigation is pending. Before disposal the court decides whether to recognize retraction on the reasons given. After disposal it refuses recognition. A first declaration made after division concerns ownership. [Succession Interpretation I, Articles 32–37](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [Model and proofs](../../../../CnLaw/Semantics/CivilCommercial/Succession/HeirRenunciation.lean)

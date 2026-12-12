@@ -27,3 +27,6 @@ name = "CnLawNational"
 [[lean_exe]]
 name = "cnlaw-audit"
 root = "Main"
+
+[[lean_lib]]
+name = "CnLawNormVerify"
