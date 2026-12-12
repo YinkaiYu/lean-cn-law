@@ -2361,3 +2361,8 @@
 - **第 197 条第 1 款时效期间约定无效**：“诉讼时效的期间、计算方法以及中止、中断的事由由法律规定，当事人约定无效。”约定延长（约定期限长于法定）或者约定缩短（约定期限短于法定）的，约定均无效——以 `periodAgreementValid` 作两态判定，未约定（`none`）有效、约定延长或缩短无效（[`art197_agreement_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_extension_invalid`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_shortening_invalid`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_extension_shortening_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）；实际适用的期间长度恒等于法定期间，约定不改变期间（[`art197_effective_period_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_effective_period_invariant`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
 - **第 197 条第 2 款预先放弃无效**：“当事人对诉讼时效利益的预先放弃无效。”预先放弃的无效、未预先放弃的有效（[`art197_advance_waiver_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_advance_waiver_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）；约定有效与否的判定两态穷尽（[`art197_agreement_exhaustive`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
 - **清单与约定无效的衔接**：第 196 条的豁免定性仅由四项清单构成要件决定，不因第 197 条所称期间约定而改变（[`art196_exempt_independent_of_period_agreement`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
+
+
+### 第 27 条：放弃优惠及 36 个月限制
+
+适用路径、同一优惠、放弃和起始期间由外部核实；仅在证据已确定的范围检查 36 个月限制。小规模例外不自动恢复优惠。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatPreferenceWaiver.lean)

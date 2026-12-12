@@ -344,6 +344,7 @@ import CnLaw.Semantics.Economic.Taxation.VatInputCredit
 import CnLaw.Semantics.Economic.Taxation.VatInputTransfer
 import CnLaw.Semantics.Economic.Taxation.VatMixedUseEquipment
 import CnLaw.Semantics.Economic.Taxation.VatMonthlySmallPolicy
+import CnLaw.Semantics.Economic.Taxation.VatPreferenceWaiver
 import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment

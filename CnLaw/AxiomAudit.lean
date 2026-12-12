@@ -6041,3 +6041,13 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_iff
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_concrete
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exempt_independent_of_period_agreement
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.outside
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.small_iff
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.barred_iff
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.elapsed_iff
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.refused_iff
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.transition
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.last_month
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.first_after
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.third_anniversary
+#print axioms CnLaw.Semantics.VatPreferenceWaiver.before_start
