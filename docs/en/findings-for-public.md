@@ -2484,6 +2484,14 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
+### Intellectual-property punitive damages: base, multiplier and the five-times cap (positive verification, not listed as a defect)
+
+This topic positively verifies Articles 5, 8, 11, 12 and 13 of Fa Shi [2026] No. 7 and adds no `SEMANTIC_FAULTS`. Article 8 uses actual loss, illegal gains or infringement profit as the base and excludes reasonable expenses; Article 12 caps the total at five times the base, with reasonable expenses outside that total; Article 11 permits a non-integer multiplier; Article 5 excludes only unfair-competition conduct other than trade-secret infringement; Article 13 requires consideration of fines or penalties already executed when setting the multiplier.
+
+The 2025 revision of the *Anti-Unfair Competition Law* took effect on 15 October 2025 and moved the trade-secret punitive-damages basis to Article 22(3) (formerly Article 17); the old Article 17 now concerns cooperation with investigations. The model represents multipliers in integer tenths for exact proofs and does not claim that the law permits only tenths. The model and its 31 public theorems are in [`PunitiveDamages.lean`](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/PunitiveDamages.lean), all registered in `CnLaw/AxiomAudit.lean`. Intent, seriousness, base evidence, offset, reasonable expenses and “otherwise provided by law” remain external.
+
+---
+
 ### Civil Code General Part Verification: Exemption Claim Lists and Invalidity of Limitation-Period Agreements (Arts. 196-197)
 
 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean` provides a positive Lean 4 verification of Civil Code Arts. 196 and 197 (20 public theorems, no new defect entries). Corpus source: `corpus/civil_code_general.md` lines 781-789 (Art. 196, all four items) and 791-793 (Art. 197, both paragraphs), quoted verbatim. **Article-number correction (first of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the rules "the period, calculation method, and causes of suspension/interruption of limitation are governed by law, and party agreements are void" and "an advance waiver of limitation benefits is void" are laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat — it only connects Art. 197's invalidity of agreements. Non-overlapping and complementary to `CivilTimeLimits.lean` (Arts. 188, 192, 195(1), 199); complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement) — this module handles the Art. 196 lists and Art. 197 invalidity of agreements, not suspension, commencement, or expiry.

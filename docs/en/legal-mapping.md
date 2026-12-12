@@ -4891,6 +4891,16 @@ Corpus source: `corpus/civil_code_general.md` (Art. 194, lines 757–769, Chapte
 
 ---
 
+## Intellectual-property punitive damages: base, multiplier and cap (v0.3 increment)
+
+This topic positively verifies Articles 5, 8, 11, 12 and 13 of Fa Shi [2026] No. 7 and adds no `SEMANTIC_FAULTS`. Article 8 uses actual loss, illegal gains or infringement profit as the base and excludes reasonable expenses; Article 12 caps total punitive damages at five times the base, with reasonable expenses outside that total; Article 11 permits a non-integer multiplier within the statutory range; Article 5 excludes only unfair-competition conduct other than trade-secret infringement, unless another law provides otherwise; Article 13 requires consideration of fines or penalties already executed when setting the multiplier.
+
+The module contains 31 public theorems, all registered in `CnLaw/AxiomAudit.lean`. Multipliers are represented in integer tenths (50 means 5.0×) and intermediate amounts in tenths of a fen, avoiding floating point. Tenths are a proof representation choice; the law permits values such as 1.25×, which the model does not represent.
+
+**Source version**: the 2025 revision of the *Anti-Unfair Competition Law* took effect on 15 October 2025 and moved the trade-secret punitive-damages basis to Article 22(3) (formerly Article 17); the old Article 17 now concerns cooperation with investigations. This module uses Article 22(3) as the current external statutory range. Intent, seriousness, evidence for the three bases, fine/penalty offset, reasonable expenses and other “otherwise provided by law” cases remain external.
+
+---
+
 ## Civil Code Exemption Claim Lists and Invalidity of Limitation-Period Agreements (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean`)
 
 Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197, lines 791-793; both articles quoted verbatim). **Article-number correction (third of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the invalidity of agreements and of advance waiver is laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat. Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
