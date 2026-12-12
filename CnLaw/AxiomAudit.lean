@@ -6002,3 +6002,15 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete
+
+-- 《核安全法》第93条定义谓词（认领 #1249 后续草稿）
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearAccident_iff
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearAccident_requires_source
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearAccident_boundary_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearSafetyEquipment_iff
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_equipment_requires_safety_function
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearSafetyEquipment_boundary_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_spentFuel_iff
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_spentFuel_boundary_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_shutdown_iff
+#print axioms CnLaw.Semantics.NuclearSafetyDefinitions.art93_shutdown_boundary_concrete

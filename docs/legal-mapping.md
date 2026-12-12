@@ -4666,3 +4666,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 具体算例：紧急救助致害 vs 非紧急、重大过失两态、金额悬崖 | `RescueFacts` | `art184_emergency_two_states_concrete`, `art184_gross_negligence_two_states_concrete`, `art184_amount_cliff_concrete` |
 
 **建模边界：**本模块不建模一般侵权责任的过错要件、违法性、因果关系与损害事实认定；不建模同批侵权矩阵（#36–#40 教育机构、医疗、环境、动物致害、高空抛物）与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）的特别规则；不建模第 182 条紧急避险、第 183 条保护他人民事权益致自己受损的补偿、第 186 条责任竞合择一（同批 `victim-choice-election` 专题）与第 185 条英烈保护；不建模“自愿”的反面（法定或约定义务）之具体认定、紧急与否的事实认定、重大过失的事实认定，以及受助人损害金额的核定——本模块仅以布尔与 `Option Nat` 参数承载既定结论。日期以日序号表示；本条不涉及期间，期间口径与 `CivilTimeLimits.lean` 一致。
+
+---
+
+## 《核安全法》第 93 条用语定义专题（CnLaw/Semantics/NuclearSafetyDefinitions.lean）
+
+定位与认领：本模块为《核安全法》专题在 PR-1 模块 `CnLaw/Semantics/NuclearSafetyCore.lean` 之后的 follow-up stacked draft series，置于同一 meta claim [#1249](https://github.com/lean-cn-law/lean-cn-law/issues/1249) 之下。文本来源为仓内骨架 `CnLawNational/N/Administrative/S066/Part002.lean` 第 93 条（i_170–i_179 共 10 项 = 第 1 款导语 + 9 个定义用语），已逐项积极核对款号、归属条文 `s_93` 与 definition 类别，正向核验通过（positive verification）。共 10 条公开定理。
+
+| 法定条款项 / 问题组 | 建模符号 | 证明定理 |
+|---|---|---|
+| 核事故（第 93 条第 2 款）：来源合取结构为「来源四项至少一项（核燃料、放射性产物、放射性废物、运入运出核设施的核材料）∧（危害类型至少一项（放射性、毒害性、爆炸性、其他危害性）∨ 一系列事故）」；无来源者永不构成核事故，「或者」读作含括析取（单次危害事故与一系列事故可并存） | `NuclearAccidentFacts`, `isNuclearAccident` | `art93_nuclearAccident_iff`, `art93_nuclearAccident_requires_source`, `art93_nuclearAccident_boundary_concrete` |
+| 核安全设备（第 93 条第 5 款）：「在核设施中使用 ∧ 执行核安全功能 ∧ 为设备」三条件合取；不执行核安全功能者永不构成（与子类标记无关）。「包括核安全机械设备和核安全电气设备」为说明性列举，子类标记全假时三条件齐备仍成立、仅有子类标记而核心条件不备不成立——标记本身不产生资格 | `NuclearSafetyEquipmentFacts`, `isNuclearSafetyEquipment` | `art93_nuclearSafetyEquipment_iff`, `art93_equipment_requires_safety_function`, `art93_nuclearSafetyEquipment_boundary_concrete` |
+| 乏燃料（第 93 条第 6 款）：「核燃料 ∧ 在反应堆堆芯内受过辐照 ∧ 从堆芯永久卸出」三条件合取；边界算例逐一翻转任一字段（非核燃料、未受辐照、未永久卸出）即不成立 | `SpentFuelFacts`, `isSpentFuel` | `art93_spentFuel_iff`, `art93_spentFuel_boundary_concrete` |
+| 停闭（第 93 条第 7 款）：「已经停止运行 ∧ 不再启动」合取；翻转其一（已经停止但仍将启动，或尚未停止但不再启动）均不成立 | `ShutdownFacts`, `isShutdown` | `art93_shutdown_iff`, `art93_shutdown_boundary_concrete` |
+
+**其余 5 个定义用语的处置：**核设施营运单位（第 93 条第 4 款）已在 PR-1 `NuclearSafetyCore` B 组建模（`OperatorFacts`/`isNuclearOperator`，锚 i_173 并衔接第 79、85 条），本模块只作交叉引用、不重复定义；纵深防御（第 3 款）为以手段与目的界定的描述性机制用语，不是许可证/罚则可直接归入的主体或对象类别，不建模；退役（第 8 款）为过程—结果描述用语，「等」字使列举非封闭、结果条件依赖外部标准，不建模（与停闭的先后关系文本未明言，本模块不臆断）；经验反馈（第 9 款）为信息处理活动程序描述、尾部为目的条款，所指为活动而非归类对象，不建模；托运人（第 10 款）条件本身可拆，但本节选限 4 个与许可状态/设备准入/燃料全周期/事故触发直接衔接的用语，托运人留待运输章后续模块以同法补建。
+
+**建模边界：**各 `Facts` 布尔字段均为定义文本条件的外部认定参数，模块只刻画条件组合；不主张词与词之间的不交/排斥关系（如乏燃料与放射性废物、核材料分类之间），未发现定义文本自身的重叠矛盾，不作任何缺陷断言。
