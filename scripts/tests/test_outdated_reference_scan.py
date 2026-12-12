@@ -267,6 +267,9 @@ class RealCorpusOutdatedReferenceTests(unittest.TestCase):
             with self.subTest(row=row):
                 self.assertIn(needle, row["context"])
 
+    def test_generated_report_is_checked_in_and_up_to_date(self) -> None:
+        self.assertEqual(scan.run(ROOT, check=True), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

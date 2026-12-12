@@ -55,7 +55,7 @@
       "short_title": "民法总则"
     }
   ],
-  "scanned_corpus_count": 129,
+  "scanned_corpus_count": 130,
   "scanned_corpora": [
     "administrative_penalty_law",
     "annual_leave_measures",
@@ -133,6 +133,7 @@
     "occupational_annuity_measures",
     "older_unemployed_pension_notice",
     "online_consumer_interp1",
+    "online_judicial_auction",
     "pension_fund_investment",
     "pension_system_transition",
     "pension_transfer_measures",
