@@ -314,6 +314,7 @@ import CnLaw.Semantics.InstitutionProbation
 import CnLaw.Semantics.InstitutionRetirement
 import CnLaw.Semantics.InsuranceDisclosure
 import CnLaw.Semantics.InsuranceSubrogation
+import CnLaw.Semantics.IpPunitiveDamages
 import CnLaw.Semantics.JointDebtRecourse
 import CnLaw.Semantics.JuvenileConditionalNonprosecution
 import CnLaw.Semantics.JuvenileRecord

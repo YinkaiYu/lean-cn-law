@@ -1410,4 +1410,5 @@ def main : IO Unit := do
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   CnLaw.Semantics.VictimChoiceElection.demoOutput
   CnLaw.Semantics.ForceMajeureExemption.demoOutput
+  CnLaw.Semantics.IpPunitiveDamages.demoOutput
   IO.println "======================================================================"
