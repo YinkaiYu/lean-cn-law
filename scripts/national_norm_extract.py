@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import collections
 import concurrent.futures
+import hashlib
 import json
 import os
 import pathlib
@@ -462,29 +463,84 @@ def load_keys(keys_file: pathlib.Path | None) -> dict[str, dict[str, str]]:
     return out
 
 
-def load_done_repair_items(repair_path: pathlib.Path) -> tuple[set[str], set[tuple[str, str, int]]]:
-    """Load already-attempted Pass 2 repair item IDs and covered paragraphs from repair.jsonl."""
-    done_items: set[str] = set()
-    covered: set[tuple[str, str, int]] = set()
-    if not repair_path.is_file():
-        return done_items, covered
-    for line in repair_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        try:
-            rec = json.loads(line)
-        except Exception:
-            continue
-        if rec.get("status") != "ok":
-            continue
-        if isinstance(rec.get("repair_id"), str):
-            done_items.add(rec["repair_id"])
-        for iid in rec.get("item_ids", []) or []:
-            if isinstance(iid, str):
-                done_items.add(iid)
-        for n in rec.get("accepted", []):
-            covered.add((n["law_id"], n["article"], n["para"]))
-    return done_items, covered
+def append_checkpoint(path: pathlib.Path, record: dict[str, Any]) -> None:
+    """Called under _WRITE_LOCK. Never join a new row to an unterminated previous one."""
+    line = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+    with path.open("a+b") as fh:
+        if fh.tell():
+            fh.seek(-1, os.SEEK_END)
+            if fh.read(1) != b"\n":
+                line = b"\n" + line
+        fh.write(line)
+
+
+def current_checkpoints(
+    path: pathlib.Path,
+    jobs: list[dict[str, Any]],
+    id_key: str,
+    sources: dict[str, tuple[Any, ...]],
+) -> dict[str, dict[str, Any]]:
+    """Bind each job to its source and exact input. Keep unrelated history append-only."""
+    expected = {}
+    for job in jobs:
+        lid = job["law_id"]
+        requested = job.get("missing_map")
+        articles = {art_key(a.article_no): a for a in job["articles"]}
+        paragraphs = {
+            (ak, p.para_no): (p.text, p.items)
+            for ak, art in articles.items() for p in art.paragraphs
+            if requested is None or p.para_no in requested[ak]
+        }
+        payload = [
+            SCHEMA, PROMPT_VERSION, SYSTEM_PROMPT, id_key, sources[lid], lid, job["title_zh"],
+            [(ak, num, text, items) for (ak, num), (text, items) in paragraphs.items()],
+        ]
+        job["request_sha256"] = hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
+        expected[job[id_key]] = (job, articles, paragraphs)
+
+    done = {}
+    if not path.is_file():
+        return done
+    skipped = 0
+    with path.open("rb") as fh:
+        for line in fh:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                skipped += 1
+                continue
+            if not isinstance(rec, dict) or rec.get("status") != "ok":
+                continue
+            key = rec.get(id_key)
+            if not isinstance(key, str) or key not in expected:
+                continue
+            job, articles, paragraphs = expected[key]
+            lid = job["law_id"]
+            if (
+                rec.get("request_sha256") != job["request_sha256"]
+                or rec.get("law_id") != lid
+                or rec.get("item_ids") != job.get("item_ids")
+                or not isinstance(rec.get("accepted"), list)
+            ):
+                skipped += 1
+                continue
+            for norm in rec["accepted"]:
+                if not isinstance(norm, dict) or norm.get("law_id") != lid:
+                    break
+                try:
+                    clean, _ = validate_norm(norm, lid, articles)
+                except ValueError:
+                    break
+                if (clean is None or (clean["article"], clean["para"]) not in paragraphs
+                        or any(norm.get(k) != v for k, v in clean.items())):
+                    break
+            else:
+                done[key] = rec
+                continue
+            skipped += 1
+    if skipped:
+        log(f"{path.name}: ignored {skipped} stale or unverifiable checkpoints.")
+    return done
 
 
 def run_extraction(args: argparse.Namespace) -> int:
@@ -521,18 +577,12 @@ def run_extraction(args: argparse.Namespace) -> int:
     ckpt_path = out_dir / "batches.jsonl"
     repair_path = out_dir / "repair.jsonl"
 
-    done_batches: dict[str, dict[str, Any]] = {}
-    if ckpt_path.is_file():
-        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-                if rec.get("status") == "ok":
-                    done_batches[rec["batch_id"]] = rec
-            except Exception:
-                pass
-
+    sources = {
+        lid: (index_data.get("pinned_mirror_commit"), meta["mirror_path"], meta.get("sha256"),
+              getattr(live_by_path[meta["mirror_path"]], "sha256", None), meta.get("effective_date"))
+        for lid, meta in meta_by_law.items()
+    }
+    done_batches = current_checkpoints(ckpt_path, batches, "batch_id", sources)
     pending = [b for b in batches if b["batch_id"] not in done_batches]
     total_arts = sum(len(b["articles"]) for b in batches)
     log(
@@ -585,8 +635,7 @@ def run_extraction(args: argparse.Namespace) -> int:
                                 "article_keys": [art_key(a.article_no) for a in batch["articles"]],
                             }
                             with _WRITE_LOCK:
-                                with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                                    fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                                append_checkpoint(ckpt_path, rec_out)
                                 stats["err"] += 1
                             continue
                     else:
@@ -599,8 +648,7 @@ def run_extraction(args: argparse.Namespace) -> int:
                             "article_keys": [art_key(a.article_no) for a in batch["articles"]],
                         }
                         with _WRITE_LOCK:
-                            with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                                fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                            append_checkpoint(ckpt_path, rec_out)
                             stats["err"] += 1
                         continue
 
@@ -622,14 +670,14 @@ def run_extraction(args: argparse.Namespace) -> int:
                     "status": "ok",
                     "provider": used_provider,
                     "model": used_model,
+                    "request_sha256": batch["request_sha256"],
                     "article_keys": [art_key(a.article_no) for a in batch["articles"]],
                     "accepted": accepted,
                     "rejected_count": len(rejected),
                     "rejected_reasons": dict(collections.Counter(r["reason"].split(":")[0] for r in rejected)),
                 }
                 with _WRITE_LOCK:
-                    with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                        fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                    append_checkpoint(ckpt_path, rec_out)
                     done_batches[bid] = rec_out
                     stats["ok"] += 1
                     stats["accepted"] += len(accepted)
@@ -666,9 +714,6 @@ def run_extraction(args: argparse.Namespace) -> int:
         for n in rec.get("accepted", []):
             covered_paras.add((n["law_id"], n["article"], n["para"]))
 
-    done_repair_items, repair_covered = load_done_repair_items(repair_path)
-    covered_paras.update(repair_covered)
-
     missing_articles: list[dict[str, Any]] = []
     seen_missing_ids: set[str] = set()
     for b in batches:
@@ -676,7 +721,7 @@ def run_extraction(args: argparse.Namespace) -> int:
         for art in b["articles"]:
             ak = art_key(art.article_no)
             rid = f"{lid}__{ak}"
-            if rid in seen_missing_ids or rid in done_repair_items:
+            if rid in seen_missing_ids:
                 continue
             full_art = art_maps[lid][ak]
             miss_ps = [p for p in full_art.paragraphs if p.text.strip() and (lid, ak, p.para_no) not in covered_paras]
@@ -691,27 +736,26 @@ def run_extraction(args: argparse.Namespace) -> int:
                 })
 
     log(f"Pass 2 check: {len(missing_articles)} articles have uncovered paragraphs needing targeted repair.")
-    if missing_articles and not args.skip_repair:
+    by_law: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for item in missing_articles:
+        by_law[item["law_id"]].append(item)
+    repair_jobs: list[dict[str, Any]] = []
+    for lid, items in by_law.items():
+        for i in range(0, len(items), 4):
+            grp = items[i : i + 4]
+            repair_jobs.append({
+                "repair_id": f"{lid}_r{i // 4:03d}",
+                "law_id": lid,
+                "title_zh": grp[0]["title_zh"],
+                "articles": [g["article"] for g in grp],
+                "missing_map": {art_key(g["article"].article_no): g["missing_paras"] for g in grp},
+                "item_ids": [g["repair_id"] for g in grp],
+            })
+    done_repairs = current_checkpoints(repair_path, repair_jobs, "repair_id", sources)
+    repair_jobs = [job for job in repair_jobs if job["repair_id"] not in done_repairs]
+    if repair_jobs and not args.skip_repair:
         repair_provider = "deepseek" if "deepseek" in keys else "step"
         repair_cfg = keys[repair_provider]
-        # Group up to 5 missing articles per statute into small repair calls for speed + precision!
-        by_law: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
-        for item in missing_articles:
-            by_law[item["law_id"]].append(item)
-
-        repair_jobs: list[dict[str, Any]] = []
-        for lid, items in by_law.items():
-            for i in range(0, len(items), 4):
-                grp = items[i : i + 4]
-                repair_jobs.append({
-                    "repair_id": f"{lid}_r{i // 4:03d}",
-                    "law_id": lid,
-                    "title_zh": grp[0]["title_zh"],
-                    "articles": [g["article"] for g in grp],
-                    "missing_map": {art_key(g["article"].article_no): g["missing_paras"] for g in grp},
-                    "item_ids": [g["repair_id"] for g in grp],
-                })
-
         rq: queue.Queue[dict[str, Any]] = queue.Queue()
         for rj in repair_jobs:
             rq.put(rj)
@@ -753,12 +797,13 @@ def run_extraction(args: argparse.Namespace) -> int:
                         "repair_id": job["repair_id"],
                         "law_id": lid,
                         "item_ids": job["item_ids"],
+                        "request_sha256": job["request_sha256"],
                         "status": "ok",
                         "accepted": accepted,
                     }
                     with _WRITE_LOCK:
-                        with repair_path.open("a", encoding="utf-8", newline="\n") as fh:
-                            fh.write(json.dumps(out, ensure_ascii=False) + "\n")
+                        append_checkpoint(repair_path, out)
+                        done_repairs[job["repair_id"]] = out
                         rstats["done"] += 1
                         rstats["accepted"] += len(accepted)
                 except Exception as e:
@@ -783,18 +828,8 @@ def run_extraction(args: argparse.Namespace) -> int:
     # Consolidate deduplicated verified norms
     all_norms: list[dict[str, Any]] = []
     seen_keys: set[tuple[str, str, int, str, str]] = set()
-    for p in (ckpt_path, repair_path):
-        if not p.is_file():
-            continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-            except Exception:
-                continue
-            if rec.get("status") != "ok":
-                continue
+    for current in (done_batches, done_repairs):
+        for rec in current.values():
             for n in rec.get("accepted", []):
                 dk = (n["law_id"], n["article"], n["para"], n["kind"], norm_ws(n["quote"])[:40])
                 if dk not in seen_keys:
