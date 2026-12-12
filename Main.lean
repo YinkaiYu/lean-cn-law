@@ -18,6 +18,8 @@ import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
 import CnLaw.Semantics.CivilCommercial.Contracts.SafePowerSupply
 import CnLaw.Semantics.CivilCommercial.Contracts.LoanRepaymentTerm
 import CnLaw.Semantics.CivilCommercial.Contracts.TenantDeath
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkChangeLoss
+import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentTime
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw.Semantics.CivilCommercial.Contracts.ConsignorInstructions
@@ -1431,6 +1433,8 @@ def main : IO Unit := do
   CnLaw.Semantics.SafePowerSupply.demoOutput
   CnLaw.Semantics.LoanRepaymentTerm.demoOutput
   CnLaw.Semantics.TenantDeath.demoOutput
+  CnLaw.Semantics.WorkChangeLoss.demoOutput
+  CnLaw.Semantics.SalePaymentTime.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
