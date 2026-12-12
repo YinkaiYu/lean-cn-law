@@ -1,0 +1,3 @@
+## Can a livestream operator rely on saying “I am not the seller”?
+
+A consumer suffers harm from buying goods by clicking in a livestream. The operator proves it clearly disclosed its own non-seller status but fails to prove that it identified the seller. The court should support the claim for seller liability against the operator. Proof of both disclosures calls for further assessment. A third-party platform unable to provide effective contact information for the operator can face a compensation claim and seek recourse against the operator after paying. See Articles 12–14 of the SPC provisions on online consumer disputes (I) and `contact_example` in [LivestreamDisclosure.lean](../../../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/LivestreamDisclosure.lean).
