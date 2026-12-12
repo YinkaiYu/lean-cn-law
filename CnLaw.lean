@@ -274,6 +274,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficCompensationOrder
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficVictimReservation
+import CnLaw.Semantics.CompanyAcceleratedCapital
 import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 import CnLaw.Semantics.Constitutional.Legislation.Authority
 import CnLaw.Semantics.Constitutional.Legislation.CommitteeBills
