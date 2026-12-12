@@ -5470,6 +5470,37 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.review_once_no_stay
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.medical_boundary
 
+-- State Council Order No. 481, Arts. 10, 13, 14, 17, 20 and 36.
+#print axioms CnLaw.Generated.litigation_fee_measures_numbering_ok
+#print axioms CnLaw.Generated.litigation_fee_measures_increasing_ok
+#print axioms CnLaw.Semantics.CourtFees.sources_valid
+#print axioms CnLaw.Semantics.CourtFees.property_tiers
+#print axioms CnLaw.Semantics.CourtFees.property_mono
+#print axioms CnLaw.Semantics.CourtFees.execution_tiers
+#print axioms CnLaw.Semantics.CourtFees.execution_mono
+#print axioms CnLaw.Semantics.CourtFees.preservationRaw_tiers
+#print axioms CnLaw.Semantics.CourtFees.preservationRaw_mono
+#print axioms CnLaw.Semantics.CourtFees.appeal_basis
+#print axioms CnLaw.Semantics.CourtFees.missing_basis
+#print axioms CnLaw.Semantics.CourtFees.execution_due
+#print axioms CnLaw.Semantics.CourtFees.execution_status
+#print axioms CnLaw.Semantics.CourtFees.preservation_cap
+#print axioms CnLaw.Semantics.CourtFees.actual_only
+#print axioms CnLaw.Semantics.CourtFees.order_triple
+#print axioms CnLaw.Semantics.CourtFees.order_cases
+#print axioms CnLaw.Semantics.CourtFees.divorceSurcharge_eq_zero_iff
+#print axioms CnLaw.Semantics.CourtFees.divorceSurcharge_above
+#print axioms CnLaw.Semantics.CourtFees.personalityRightsSurcharge_eq_zero_iff
+#print axioms CnLaw.Semantics.CourtFees.personalityRightsSurcharge_middle
+#print axioms CnLaw.Semantics.CourtFees.personalityRightsSurcharge_above
+#print axioms CnLaw.Semantics.CourtFees.personalFee_invalidLocalBase_iff
+#print axioms CnLaw.Semantics.CourtFees.personalFee_unknownAmount
+#print axioms CnLaw.Semantics.CourtFees.personalFee_notInvolved
+#print axioms CnLaw.Semantics.CourtFees.personalFee_exact
+#print axioms CnLaw.Semantics.CourtFees.personalFee_range
+#print axioms CnLaw.Semantics.CourtFees.personalFee_exact_within_range
+#print axioms CnLaw.Semantics.CourtFees.personalFee_range_endpoints
+
 -- Criminal Law, Arts. 76–77
 #print axioms CnLaw.Semantics.CriminalProbation.new_iff
 #print axioms CnLaw.Semantics.CriminalProbation.omitted_iff

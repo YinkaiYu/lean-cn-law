@@ -146,9 +146,12 @@ APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一�
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
 # Number of unnumbered continuation blocks under a printed item in a pinned edition.
-# Art. 5(i) has four tier blocks. Art. 5(ii) remains a sibling, and the final
-# month-count sentence is an independent paragraph applying to both items.
-ITEM_CONTINUATION_COUNTS = {("enterprise_pension_survivor_measures", 5, 1, 1): 4}
+ITEM_CONTINUATION_COUNTS = {
+    # Art. 5(i) has four tier blocks. The final month-count sentence applies to both items.
+    ("enterprise_pension_survivor_measures", 5, 1, 1): 4,
+    # The unnumbered rate schedule belongs to Art. 14(ii), before Art. 14(iii).
+    ("litigation_fee_measures", 14, 1, 2): 1,
+}
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [

@@ -162,6 +162,7 @@
           <li><a href="#sec-111">Futures hedging by basic pension insurance funds</a></li>
           <li><a href="#sec-112">Employee seats on an enterprise annuity council</a></li>
           <li><a href="#sec-113">Security and applications for court enforcement of social insurance arrears</a></li>
+          <li><a href="#sec-114">Litigation fees under Articles 10, 13, 14, 17, 20 and 36 (#1237–#1241)</a></li>
       </ul>
     </aside>
 
@@ -443,6 +444,15 @@
 <p>An independent review used exact fractions to check all 29,791 combinations with each role count from 0 to 30. The minimum, the requirement for both sides to be represented and the boundary for adding one outside member agreed with the model.</p>
 <h2 id="sec-113">Security and applications for court enforcement of social insurance arrears</h2>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/657" target="_blank" rel="noopener">Issue #657</a> checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.</p>
+<h2 id="sec-114">Litigation fees under Articles 10, 13, 14, 17, 20 and 36 (#1237–#1241)</h2>
+<p>Base commit <code>292db5af2e172cbaec4a995b969f6b674f4a8c99</code>. The lead Codex agent handled schedules, procedural facts and integration. Agent <code>source</code> registered Order No. 481 and <code>personal</code> implemented divorce and personality rights fees. Two independent reviewers had no drafting role and worked read-only. All four subagents used gpt-6.2-sol at medium reasoning effort. Tree IDs below exclude this entry.</p>
+<ul><li>In round one, <code>review_one</code> checked all 56 articles against the court publication and independently compared 12,574 rational calculations on <code>e3cd6025</code>. The reviewer flagged the distinction between an open objection period and confirmed absence of objection, and between statutory endpoints and local charges. Recheck of <code>58815ffc</code> passed both structure tests, both Lean modules and all 27 axiom checks.</li><li>In round two, <code>review_two</code> started on <code>d7fc8631</code>, checked the revisions and requested clearer English on the excess over CNY 200,000 in divorce cases. The semantic and mapping tree <code>1f5f037f5a8f3781c024a2e04b8c013925f669a3</code> passed source comparison, Lean recompilation, seven independent calculations for each of 70 amounts and checks of unresolved facts.</li></ul>
+<p>The repository inventory subsequently identified two missing audit entries for generated numbering and increasing-order proofs. Tree <code>a1ea6d4a</code> added both, bringing the total to 29 including the 27 semantic theorems.</p>
+<p>Both reviewers returned <code>VERDICT: CONVERGED</code>. The review covers ordinary statutory charges and makes no finding of a legislative defect.</p>
+<h3>Review on the submission base</h3>
+<p>The topic was integrated on <code>e6870387c3a28fdc67532212a3344a3701b6450b</code>. The contract rules, entry points and documentation from #1495, #1500 and #1501 were preserved. The fee text was placed after the Phase 3 marker, and its axiom entries were placed with neighboring civil procedure entries. Both independent reviewers used gpt-6.2-sol at medium reasoning effort.</p>
+<ul><li>In round one, <code>integration_review1</code> found a missing final newline in the axiom audit on <code>f636d238</code>. The newline was restored. On <code>1c0df499e4b54bc170df20dfd2d6aa7ebcbe386e</code>, byte comparisons using <code>git show</code> recovered the original four Markdown files and axiom audit after removing the fee blocks. Checks passed for 158 generated skeleton files and 20 site pages.</li><li>In round two, <code>integration_review2</code> checked the same corrected tree independently. Removing the added blocks recovered the upstream bilingual research pages and axiom audit. Each of the 29 new theorems was registered once. The Lean sources of the three upstream topics matched byte for byte. Skeleton, site, import registry and diff checks passed.</li></ul>
+<p>Both rounds returned <code>VERDICT: CONVERGED</code>.</p>
     </article>
   </main>
 

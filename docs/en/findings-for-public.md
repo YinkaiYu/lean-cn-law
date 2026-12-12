@@ -1005,6 +1005,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Which amount determines the litigation fee?
+
+Under the ordinary [litigation fee rules](https://ipc.court.gov.cn/zh-cn/news/view-399.html), a CNY 500,000 property claim costs CNY 8,800 at first instance. A sole appellant contesting CNY 100,000 pays CNY 2,300. In another case the claim is CNY 1 million but only CNY 100,000 is preserved, giving a CNY 1,020 preservation fee. Preserving CNY 895,999.99 gives exactly CNY 4,999.99995. One more fen reaches the CNY 5,000 cap. No collection rounding is assumed.
+
+Dividing CNY 300,000 in a divorce adds CNY 500, giving CNY 550–800 while the local rate is unknown. CNY 120,000 in personality rights damages adds CNY 600. Domestic enforcement of CNY 500,000 costs CNY 7,400 payable after enforcement. The application fee for a CNY 100,000 payment order is CNY 2,300/3. An objection alone cannot shift liability to the applicant. Its causal role in ending the procedure must be established. [Rules and scope](legal-mapping.md#bases-and-liability-for-litigation-fees)
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
