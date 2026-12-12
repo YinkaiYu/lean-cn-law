@@ -32,6 +32,9 @@ import CnLaw.Semantics.CivilCommercial.Contracts.JointPatent
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseRepair
 import CnLaw.Semantics.CivilCommercial.Contracts.RouteFreight
 import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
+import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
+import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionNotice
+import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionPrice
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -1426,6 +1429,21 @@ private def showCoreReport : IO Unit := do
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
 
+open CnLaw.Semantics.OnlineAuctionPrice CnLaw.Semantics.OnlineAuctionNotice
+  CnLaw.Semantics.OnlineAuctionDeposit in
+private def showOnlineAuctionChecks : IO Unit := do
+  IO.println s!"网络司法拍卖（分）· 评估价100万元首拍下限 {minimumFirstPrice 100000000}，前价70万元再拍下限 {minimumRepeatPrice 70000000}"
+  IO.println s!"动产公告提前日数 · 首拍 {firstNoticeDays .movable}，再拍 {repeatNoticeDays .movable}"
+  let holder := assessRecipient 10 ⟨.knownPreemptionHolder, false,
+    some ⟨.written, some 7⟩, none, .didNotParticipate⟩
+  IO.println s!"公告前三日获通知的优先购买权人未参拍 · {repr holder.preemption}"
+  let due := assessDeposit (some 100000000) 10000000 (.enforcementApplicant (some 6000000))
+  IO.println s!"起拍100万元、保证金10万元、申请执行人债权6万元 · {repr due}"
+  let clock : AuctionClock := ⟨some 36000, some 36300⟩
+  let release := disposition .soldOtherBidder .frozenByProvider clock
+  let transfer := disposition .soldBuyer .frozenByProvider clock
+  IO.println s!"次日10时05分 · 其他竞买人解冻 {repr (checkDepositDisposition release (some 122700))}，买受人划转 {repr (checkDepositDisposition transfer (some 122700))}"
+
 def main : IO Unit := do
   CnLaw.Semantics.CustodyTransfer.demoOutput
   CnLaw.Semantics.MandateDirectBinding.demoOutput
@@ -1439,6 +1457,7 @@ def main : IO Unit := do
   CnLaw.Semantics.LoanUseSupervision.demoOutput
   showCoreReport
   showMaternityLeave
+  showOnlineAuctionChecks
   showPersonalPensionRecontribution
   showSocialRegistration
   showWageSuccession
