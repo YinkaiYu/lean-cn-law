@@ -1,3 +1,4 @@
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw
 
 open CnLaw
@@ -1377,6 +1378,7 @@ private def showCoreReport : IO Unit := do
   showCivilDemos
 
 def main : IO Unit := do
+  CnLaw.Semantics.CustodyTransfer.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
