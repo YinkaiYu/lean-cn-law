@@ -85,15 +85,20 @@ def parse_cn_numeral(s: str) -> Optional[int]:
 
 @dataclass(frozen=True, order=True)
 class ArticleId:
-    """Official numbered article, ordered by base then suffix as in Lean."""
+    """Keep the printed dotted component verbatim, including leading zeroes."""
     base: int
     suffix: int = 0
+    dot: str = ""
 
     def __post_init__(self) -> None:
         if self.base <= 0 or self.suffix < 0:
             raise ValueError("条号的基本号须为正数，后缀须为非负数")
+        if self.dot and (self.suffix or not re.fullmatch(r"[0-9]+", self.dot)):
+            raise ValueError("点号条文不能带增设后缀，点后须为数字")
 
     def __str__(self) -> str:
+        if self.dot:
+            return f"{self.base}.{self.dot}"
         return f"{self.base}_{self.suffix}" if self.suffix else str(self.base)
 
 
@@ -102,18 +107,30 @@ ArticleNumber = Union[int, ArticleId]
 
 def article_parts(number: ArticleNumber) -> tuple[int, int]:
     if isinstance(number, ArticleId):
+        if number.dot:
+            raise ValueError(f"点号条文不能投影为普通条号：{number}")
         return number.base, number.suffix
     return number, 0
 
 
+def article_sort_key(number: ArticleNumber) -> tuple[int, int, str]:
+    """Stable report ordering only. Never infer adjacency from this key."""
+    if isinstance(number, ArticleId):
+        return number.base, number.suffix, number.dot
+    return number, 0, ""
+
+
 def article_label(number: ArticleNumber) -> str:
+    if isinstance(number, ArticleId) and number.dot:
+        return f"第{number}条"
     base, suffix = article_parts(number)
     return f"第{base}条之{suffix}" if suffix else f"第{base}条"
 
 
 NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
-ARTICLE_LABEL = rf"第{NUMERAL}条(?:之{NUMERAL})?"
-ARTICLE_LABEL_RE = re.compile(rf"第({NUMERAL})条(?:之({NUMERAL}))?")
+DOTTED = r"[1-9][0-9]*\.[0-9]+"
+ARTICLE_LABEL = rf"第(?:{DOTTED}条(?!之{NUMERAL})|{NUMERAL}条(?:之{NUMERAL})?)"
+ARTICLE_LABEL_RE = re.compile(rf"第(?:({NUMERAL})条(?:之({NUMERAL}))?|({DOTTED})条)")
 ARTICLE_RE = re.compile(rf"^(?P<label>{ARTICLE_LABEL})(?:\s+(?P<body>.*))?$")
 ENUMERATED_PROVISION_RE = re.compile(r"^(?P<label>[一二三四五六七八九十]+)、\s*\S.*$")
 
@@ -122,6 +139,9 @@ def parse_article_identity(label: str) -> ArticleId:
     match = ARTICLE_LABEL_RE.fullmatch(label)
     if not match:
         raise ValueError(f"条号格式无效：{label}")
+    if match.group(3):
+        part, dot = match.group(3).split(".")
+        return ArticleId(int(part), dot=dot)
     base = parse_cn_numeral(match.group(1))
     if not base:
         raise ValueError(f"条号中的基本条号无效：{label}")
@@ -136,7 +156,7 @@ def parse_article_identity(label: str) -> ArticleId:
 def parse_article_label(label: str) -> ArticleNumber:
     """Keep ordinary integer keys for callers of the legacy article map."""
     number = parse_article_identity(label)
-    return number if number.suffix else number.base
+    return number if number.suffix or number.dot else number.base
 
 
 ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
@@ -178,6 +198,10 @@ class Article:
     open_texture: List[str]
     source_file: str
     line_no: int
+
+    @property
+    def reserved(self) -> bool:
+        return self.full_text == "保留"
 
     @property
     def full_text(self) -> str:
@@ -707,7 +731,7 @@ ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
 ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
-    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（(?P<document_number>法释〔[0-9]{{4}}〕[0-9]+号)）)?"
+    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES}|本规则(?=第{DOTTED}条))》?(?:（(?P<document_number>法释〔[0-9]{{4}}〕[0-9]+号)）)?"
     rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
 # The traffic regulation uses unqualified article numbers after these verbs
@@ -741,6 +765,78 @@ def article_range(
             yield ArticleId(base, suffix) if suffix else base
 
 
+@dataclass(frozen=True)
+class Coverage:
+    """Independently checked heading sequence for one corpus edition and span."""
+    corpus: str
+    scope: str
+    headings: tuple[ArticleNumber, ...]
+    unused: frozenset[ArticleNumber] = frozenset()
+    inactive: frozenset[ArticleNumber] = frozenset()
+
+
+class ArticleMap(dict):
+    """One source span. Losing the evidence (e.g. by slicing) fails closed."""
+
+    def __init__(self, articles: list[Article], scope: str, coverage: Coverage | None = None,
+                 reason: str = "未核验覆盖"):
+        super().__init__((a.article_no, a) for a in articles)
+        if len(self) != len(articles):
+            raise ValueError("同一作用域内条号重复")
+        self.scope = scope
+        self.coverage = coverage
+        self.reason = reason
+
+    def coverage_error(self, corpus: str) -> str:
+        evidence = self.coverage
+        if evidence is None:
+            return self.reason or "未核验覆盖"
+        if not corpus or not self.scope or evidence.scope != self.scope or evidence.corpus != corpus:
+            return "版本或作用域不符"
+        if any(a.law_id != corpus or a.article_no != k for k, a in self.items()):
+            return "版本或条号不符"
+        if (tuple(self) != evidence.headings or not self.keys().isdisjoint(evidence.unused)
+                or not evidence.inactive.issubset(self)):
+            return "解析缺口或顺序不符"
+        return ""
+
+    def lookup(self, corpus: str, number: ArticleNumber) -> str:
+        article = self.get(number)
+        if article and article.law_id == corpus:
+            return "reserved" if article.reserved else "present"
+        if self.coverage and self.coverage.corpus == corpus and self.coverage.scope == self.scope:
+            if number in self.coverage.headings:
+                return "gap"
+        if not self.coverage_error(corpus) and number in self.coverage.unused:
+            return "unused"
+        return "unknown"
+
+    def predecessors(self, corpus: str, *, live_only: bool = False) -> dict:
+        if self.coverage_error(corpus):
+            return {}
+        result = {}
+        previous = None
+        for number, article in self.items():
+            if previous is not None:
+                result[number] = previous
+            if not live_only or (article.paragraphs and not article.reserved
+                                 and number not in self.coverage.inactive):
+                previous = number
+        return result
+
+
+# Existing complete, checksum-pinned single-file editions with relative citations.
+# The inventory is an independent import check, not a rule for inferring adjacency.
+PINNED_SPANS = {**CIVIL_CODE_BOOK_RANGES, "company_law": (1, 266)}
+
+
+def pinned_article_map(corpus: str, articles: list[Article]) -> dict:
+    if corpus not in PINNED_SPANS:
+        return {a.article_no: a for a in articles}
+    first, last = PINNED_SPANS[corpus]
+    return ArticleMap(articles, "body", Coverage(corpus, "body", tuple(range(first, last + 1))))
+
+
 def extract_refs_for_corpus(
     statute_articles: Dict[str, Dict[ArticleNumber, Article]],
     *,
@@ -756,7 +852,7 @@ def extract_refs_for_corpus(
     for law_id, art_map in statute_articles.items():
         suffixes = {}
         for number in art_map:
-            if isinstance(number, ArticleId):
+            if isinstance(number, ArticleId) and number.suffix:
                 suffixes[number.base] = max(suffixes.get(number.base, 0), number.suffix)
         last_suffix[law_id] = suffixes
 
@@ -791,16 +887,10 @@ def extract_refs_for_corpus(
         refs.append(ref)
 
     for law_id, art_map in statute_articles.items():
-        printed = list(art_map)
-        predecessor = {}
-        for previous, current in zip(printed, printed[1:]):
-            base, suffix = article_parts(previous)
-            next_base, next_suffix = article_parts(current)
-            if ((next_base == base and next_suffix == suffix + 1)
-                    or (next_base == base + 1 and next_suffix == 0)):
-                predecessor[current] = previous
+        span = art_map if isinstance(art_map, ArticleMap) else None
+        predecessor = span.predecessors(law_id) if span else {}
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
-        for art_no in sorted(art_map, key=article_parts):
+        for art_no in sorted(art_map, key=article_sort_key):
             art = art_map[art_no]
             paragraph_numbers = {p.para_no for p in art.paragraphs}
             for para in art.paragraphs:
@@ -814,7 +904,7 @@ def extract_refs_for_corpus(
                 for m in chain(CLAUSE_GROUP_RE.finditer(para_text), implicit_refs):
                     statute_kw = m.groupdict().get("statute", "本条例")
                     scope_mismatch = False
-                    if statute_kw in SELF_SCOPE_WORDS:
+                    if statute_kw in SELF_SCOPE_WORDS or statute_kw == "本规则":
                         target_law = law_id
                         permitted = [expected_self_kw] if isinstance(expected_self_kw, str) else expected_self_kw
                         if permitted is not None and statute_kw not in permitted:
@@ -836,6 +926,15 @@ def extract_refs_for_corpus(
                                 targets.append((last_art, t_para))
                             else:
                                 end = parse_article_label(sm["end"])
+                                if any(isinstance(n, ArticleId) and n.dot for n in (last_art, end)):
+                                    # Retain the printed start as a nominal address for diagnostics.
+                                    append_ref(ExtractedRef(
+                                        law_id, art_no, para.para_no, target_law, last_art, None,
+                                        m.group(0), resolved=False,
+                                        resolution_note=f"点号区间待核：{sm.group(0)}",
+                                    ))
+                                    last_art = end
+                                    continue
                                 for number in article_range(last_art, end, suffixes):
                                     targets.append((number, t_para if number == end else None))
                                 last_art = end
@@ -843,7 +942,8 @@ def extract_refs_for_corpus(
                             targets.append((last_art, parse_cn_numeral(sm["para_only"])))
 
                     for t_art, t_para in targets:
-                        base, _ = article_parts(t_art)
+                        # Dotted addresses never enter ordinary whole-code or external ranges.
+                        base = 0 if isinstance(t_art, ArticleId) and t_art.dot else article_parts(t_art)[0]
                         if whole_code:
                             target_law = civil_code_target(base)
                         target_map = statute_articles.get(target_law, {})
@@ -867,6 +967,9 @@ def extract_refs_for_corpus(
                             if t_art not in target_map:
                                 resolved = False
                                 note = f"Target article {target_law}#{t_art} not found"
+                            elif target_map[t_art].reserved:
+                                resolved = False
+                                note = f"Target article {target_law}#{t_art} reserved"
                             elif t_para is not None and not any(
                                 p.para_no == t_para for p in target_map[t_art].paragraphs
                             ):
@@ -970,7 +1073,14 @@ def extract_refs_for_corpus(
                     t_para = parse_cn_numeral(m.group(1)) if m.group(1) else None
                     if t_art == 0 or t_art not in art_map:
                         resolved = False
-                        note = f"前条 target {t_art} missing in {law_id}"
+                        reason = span.coverage_error(law_id) if span else "未核验覆盖"
+                        note = f"前条待核：{reason or '区段起点'}"
+                    elif t_art in span.coverage.inactive:
+                        resolved = False
+                        note = f"前条待核：{t_art} 不适用"
+                    elif art_map[t_art].reserved or not art_map[t_art].paragraphs:
+                        resolved = False
+                        note = f"前条待核：{t_art} 保留或无正文"
                     elif t_para is not None and not any(p.para_no == t_para for p in art_map[t_art].paragraphs):
                         resolved = False
                         note = f"前条 target paragraph {law_id}#{t_art}p{t_para} not found"

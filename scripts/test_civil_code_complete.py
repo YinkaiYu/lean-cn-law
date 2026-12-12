@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 import unittest
 
-from parsers import ARTICLE_LABEL, civil_code_target, extract_refs_for_corpus, parse_article_label, parse_single_markdown
+from parsers import (ARTICLE_LABEL, ArticleMap, Coverage, civil_code_target, extract_refs_for_corpus,
+                     parse_article_label, parse_single_markdown)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +30,8 @@ class CompleteCivilCodeTests(unittest.TestCase):
             rel = f"corpus/{law_id}.md"
             cls.books[law_id] = parse_single_markdown(law_id, ROOT / rel, rel)
         cls.refs = extract_refs_for_corpus({
-            law_id: {a.article_no: a for a in articles} for law_id, articles in cls.books.items()
+            law_id: ArticleMap(cls.books[law_id], "body", Coverage(law_id, "body", tuple(range(first, last + 1))))
+            for law_id, first, last in BOOKS
         })
 
     def test_physical_text_follows_the_promulgated_order(self):

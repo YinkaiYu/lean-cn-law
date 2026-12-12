@@ -363,6 +363,7 @@ def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> N
 
 
 def main() -> int:
+    from test_article_order import lean_article_order_checks
     from tax_schedules import comprehensive_schedule_check
     from norm_batch import CorpusIndex, compile_lines, render_lean
     from retirement_appendices import CORPUS_ID, lean_appendix_checks
@@ -381,6 +382,7 @@ def main() -> int:
     run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
     public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems, audited_decls)
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=lean_article_order_checks())
     index = CorpusIndex()
     with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
         batch = compile_lines(candidates, index)

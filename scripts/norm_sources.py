@@ -8,7 +8,7 @@ import re
 from corpus_checksums import read_verified_corpus
 from dated_references import collect_dated_reference_data, collect_repeal_rows
 from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, UNNUMBERED_PARSERS, article_parts,
-                     parse_china_law_dir, parse_cn_numeral, parse_single_markdown)
+                     parse_china_law_dir, parse_cn_numeral, parse_single_markdown, pinned_article_map)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,7 +85,8 @@ class CorpusIndex:
         self.parsed = {}
         self.line_data = {}
         for law, entry in self.meta.items():
-            for source, data in read_verified_corpus(root, entry).items():
+            verified = read_verified_corpus(root, entry)
+            for source, data in verified.items():
                 raw = self.raw[source] = data.decode("utf-8")
                 lines = raw.splitlines(keepends=True)
                 offset = 0
@@ -99,12 +100,14 @@ class CorpusIndex:
             if kind == "per_article_dir":
                 articles = parse_china_law_dir(law, path, rel_root=root)
             elif kind in ("single_md", "enumerated_md"):
-                articles = parse_single_markdown(law, path, entry["local_file"], enumerated=kind == "enumerated_md")
+                articles = parse_single_markdown(law, path, entry["local_file"],
+                                                 source_bytes=verified[entry["local_file"]],
+                                                 enumerated=kind == "enumerated_md")
             elif kind in UNNUMBERED_PARSERS:
                 articles = UNNUMBERED_PARSERS[kind](law, path, entry["local_file"])
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
-            self.parsed[law] = {a.article_no: a for a in articles}
+            self.parsed[law] = pinned_article_map(law, articles)
             for art in articles:
                 key = (law, *article_parts(art.article_no))
                 if key in self.articles:

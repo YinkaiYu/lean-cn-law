@@ -8,12 +8,12 @@ import re
 import sys
 from typing import Iterable
 
-from parsers import Article, ArticleNumber, CIVIL_CODE_PARTS, ExtractedRef, article_parts
+from parsers import Article, ArticleNumber, CIVIL_CODE_PARTS, DOTTED, ExtractedRef, article_sort_key
 
 
 INDEX_PATH = Path("reports/citation_index.json")
 SCHEMA_VERSION = 1
-ARTICLE_KEY_RE = re.compile(r"[1-9][0-9]*(?:_[1-9][0-9]*)?|unnumbered|missing")
+ARTICLE_KEY_RE = re.compile(rf"{DOTTED}|[1-9][0-9]*(?:_[1-9][0-9]*)?|unnumbered|missing")
 INSTRUMENT_IDS = {
     **dict.fromkeys(CIVIL_CODE_PARTS, "civil_code"),
     "criminal_law_general": "criminal_law",
@@ -23,10 +23,7 @@ Endpoint = tuple[str, ArticleNumber, int | None]
 
 
 def article_key(number: ArticleNumber) -> str:
-    base, suffix = article_parts(number)
-    if base == 0:
-        return "unnumbered"
-    return f"{base}_{suffix}" if suffix else str(base)
+    return str(number) if number else "unnumbered"
 
 
 def target_key(article: str, paragraph: int | None) -> str:
@@ -40,9 +37,9 @@ def has_location(corpus: dict | None, article: str, paragraph: int | None) -> bo
 
 def reference_order(ref: ExtractedRef) -> tuple:
     return (
-        ref.target_law_id, *article_parts(ref.target_article),
+        ref.target_law_id, *article_sort_key(ref.target_article),
         -1 if ref.target_para is None else ref.target_para,
-        ref.source_law_id, *article_parts(ref.source_article), ref.source_para,
+        ref.source_law_id, *article_sort_key(ref.source_article), ref.source_para,
         ref.is_external, ref.resolved, ref.resolution_note,
     )
 
@@ -59,8 +56,8 @@ def render_citation_index(
     for entry in sorted(editions, key=lambda entry: entry["id"]):
         corpus_id = entry["id"]
         articles = {}
-        for number, article in sorted(statutes[corpus_id].items(), key=lambda item: article_parts(item[0])):
-            articles[article_key(number)] = sorted(p.para_no for p in article.paragraphs)
+        for number, article in sorted(statutes[corpus_id].items(), key=lambda item: article_sort_key(item[0])):
+            articles[article_key(number)] = [] if article.reserved else sorted(p.para_no for p in article.paragraphs)
             for paragraph in article.paragraphs:
                 paragraphs[corpus_id, number, paragraph.para_no] = (article.source_file, paragraph.line_no)
         instrument = entry.get("historical_edition_of", corpus_id)
@@ -148,11 +145,11 @@ def query(index: dict, corpus_id: str, article: str, paragraph: int | None) -> d
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", help="target corpus ID from corpus/manifest.json or a recorded citation")
-    parser.add_argument("article", help="target article (e.g. 55 or 133_1), unnumbered, or missing")
+    parser.add_argument("article", help="target article (e.g. 55, 133_1 or 91.3), unnumbered, or missing")
     parser.add_argument("--paragraph", type=int, help="exact paragraph or unnumbered section; omit for the whole article")
     args = parser.parse_args()
     if not ARTICLE_KEY_RE.fullmatch(args.article):
-        parser.error("article must be a positive number, base_suffix, unnumbered, or missing")
+        parser.error("article must be a positive number, base_suffix, dotted, unnumbered, or missing")
     if args.paragraph is not None and args.paragraph < 0:
         parser.error("paragraph must be positive (0 can query a recorded unresolved target)")
 

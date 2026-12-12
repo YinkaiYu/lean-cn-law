@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from parsers import Article, ArticleId, Paragraph, extract_refs_for_corpus, parse_china_law_dir, parse_single_markdown
+from parsers import Article, ArticleId, ArticleMap, Coverage, Paragraph, extract_refs_for_corpus, parse_china_law_dir, parse_single_markdown
 from build_skeleton import (
     check_article_numbering,
     check_criminal_general_inventory,
@@ -58,8 +58,9 @@ class ArticleIdTests(unittest.TestCase):
             "第十七条之二 参见前条第二款。\n"
             "第十八条 参见前条和本法第十七条之一至第十七条之二。"
         )
-        refs = extract_refs_for_corpus({"criminal_law_general": law})
         one, two = ArticleId(17, 1), ArticleId(17, 2)
+        evidence = Coverage("criminal_law_general", "fixture", (17, one, two, 18))
+        refs = extract_refs_for_corpus({"criminal_law_general": ArticleMap(list(law.values()), "fixture", evidence)})
         self.assertEqual([r.target_article for r in refs if r.source_article == 17], [17, one, two, 18])
         self.assertEqual([(r.target_article, r.target_para) for r in refs if r.source_article == one], [(17, None), (one, 1)])
         self.assertEqual([(r.target_article, r.target_para) for r in refs if r.source_article == two], [(one, 2)])
