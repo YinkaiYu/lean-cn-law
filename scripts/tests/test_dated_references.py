@@ -163,6 +163,60 @@ class DatedReferencesTest(unittest.TestCase):
         self.assertNotIn('.corpus "unlinked"', output)
         self.assertIn('.corpus "older"', output)
 
+    def test_repeal_location_fields_checked_before_lookup(self):
+        row = dict(article=1, paragraph=1, path=[1], authority_id="basis", authority_article=1)
+        # No index operations are possible until every field passes validation.
+        statutes = object()
+
+        def reject(candidate, field):
+            edition = dict(id="law", repealed_paragraphs=[candidate])
+            with self.subTest(candidate=candidate):
+                with self.assertRaisesRegex(ValueError, rf"law.*\b{field}\b"):
+                    collect_repeal_rows([edition], statutes, {"law"})
+
+        for field in ("article", "paragraph", "authority_id", "authority_article"):
+            reject({k: v for k, v in row.items() if k != field}, field)
+            for value in (None, True, False, 1.0, 0, -1, [], {}):
+                reject(dict(row, **{field: value}), field)
+        for field in ("article", "paragraph", "authority_article"):
+            reject(dict(row, **{field: "1"}), field)
+        for field in ("article", "authority_article"):
+            for value in (ArticleId(True, 1), ArticleId(1, 1.0), ArticleId(1, False)):
+                reject(dict(row, **{field: value}), field)
+        for value in ("", " "):
+            reject(dict(row, authority_id=value), "authority_id")
+        for path in (None, "1", [True], [1.0], [1, False], [1, 0], [1, -1], [2]):
+            reject(dict(row, path=path), "path")
+
+    def test_direct_repeal_window_checks_article_before_lookup(self):
+        self.r[0]["article"] = []
+        with self.assertRaisesRegex(ValueError, "older.*article"):
+            self.output()
+
+    def test_repeal_scope_and_inserted_article_keys(self):
+        target, basis = ArticleId(17, 1), ArticleId(21, 2)
+        section = S(paragraphs=[S(para_no=1)], child_paths=[[1, 2, 3]])
+        statutes = {"law": {target: section}, "basis": {basis: S()}}
+        row = dict(article=target, paragraph=1, authority_id="basis", authority_article=basis)
+
+        def collect(candidate):
+            edition = dict(id="law", repealed_paragraphs=[candidate])
+            return collect_repeal_rows([edition], statutes, {"law"})
+
+        for candidate in (row, dict(row, path=[1])):
+            self.assertEqual(collect(candidate), ([dict(candidate, law_id="law")], {("law", target, 1)}))
+        for path in ([], (1, 2, 3)):
+            candidate = dict(row, path=path)
+            self.assertEqual(collect(candidate), ([dict(candidate, law_id="law")], set()))
+        for field, value in (("article", 17), ("paragraph", 2), ("path", [1, 2, 4]),
+                             ("authority_id", "missing"), ("authority_article", 21)):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, rf"law.*\b{field}\b"):
+                collect(dict(row, **{field: value}))
+
+        statutes["law"][target] = S(paragraphs=[S(para_no=1)])
+        with self.assertRaisesRegex(ValueError, "law.*path"):
+            collect(dict(row, path=[1, 2, 3]))
+
     def test_collects_deep_repeals_without_marking_parent_citations(self):
         self.s["older"][32] = S(
             paragraphs=[S(para_no=1), S(para_no=2)], child_paths=[[1, 1], [1, 2]]

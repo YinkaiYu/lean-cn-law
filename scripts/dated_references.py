@@ -2,7 +2,7 @@
 from datetime import date
 import json
 
-from parsers import CHAIN_TOKEN_RE, CLAUSE_GROUP_RE, child_paths
+from parsers import CHAIN_TOKEN_RE, CLAUSE_GROUP_RE, article_parts, child_paths
 
 
 END_REASON_BY_EVENT = {
@@ -35,22 +35,54 @@ def repeal_path(row):
     return tuple(raw_path)
 
 
-def _validate_path(row, article_obj):
-    p = row["paragraph"]
+def _repeal_location(row):
+    """Check all location fields before using them as keys or comparing positions."""
+    for field in ("article", "authority_article"):
+        base, suffix = article_parts(row.get(field))
+        if type(base) is not int or base <= 0 or type(suffix) is not int or suffix < 0:
+            raise ValueError(f"Invalid or missing {field}: {row.get(field)!r}")
+    paragraph = row.get("paragraph")
+    if type(paragraph) is not int or paragraph <= 0:
+        raise ValueError(f"Invalid or missing paragraph: {paragraph!r}")
+    authority = row.get("authority_id")
+    if not isinstance(authority, str) or not authority.strip():
+        raise ValueError(f"Invalid or missing authority_id: {authority!r}")
     path = repeal_path(row)
-    if any(isinstance(step, bool) or not isinstance(step, int) or step <= 0 for step in path):
+    if any(type(step) is not int or step <= 0 for step in path):
         raise ValueError(f"Invalid structural path {path!r} for {row}")
-    if len(path) >= 1 and path[0] != p:
-        raise ValueError(f"Structural path {path!r} disagrees with paragraph {p} for {row}")
-    if len(path) >= 2:
-        if hasattr(article_obj, "child_paths"):
-            known_children = {tuple(cp) for cp in article_obj.child_paths}
-        elif all(hasattr(para, "text") for para in article_obj.paragraphs):
-            known_children = {tuple(cp) for cp in child_paths(article_obj)}
-        else:
-            known_children = None
-        if known_children is not None and path not in known_children:
-            raise ValueError(f"Unknown deep structural path {path!r} for {row}")
+    if path and path[0] != paragraph:
+        raise ValueError(f"Structural path {path!r} disagrees with paragraph {paragraph} for {row}")
+    return path
+
+
+def _validate_deep_path(path, article_obj):
+    if len(path) < 2:
+        return
+    if hasattr(article_obj, "child_paths"):
+        children = article_obj.child_paths
+    elif all(hasattr(para, "items") for para in article_obj.paragraphs):
+        children = child_paths(article_obj)
+    else:
+        children = ()
+    if not any(tuple(child) == path for child in children):
+        raise ValueError(f"Unknown deep structural path {path!r}")
+
+
+def _check_repeal(row, statutes, corpus_id):
+    if not isinstance(row, dict):
+        raise ValueError("Expected a repeal record")
+    path = _repeal_location(row)
+    section = statutes.get(corpus_id, {}).get(row["article"])
+    if section is None:
+        raise ValueError(f"Missing target article {row['article']}")
+    if not any(p.para_no == row["paragraph"] for p in section.paragraphs):
+        raise ValueError(f"Missing target paragraph {row['paragraph']} in article {row['article']}")
+    _validate_deep_path(path, section)
+    authority = row["authority_id"]
+    if authority not in statutes:
+        raise ValueError(f"Unknown authority_id {authority!r}")
+    if row["authority_article"] not in statutes[authority]:
+        raise ValueError(f"Missing authority_article {row['authority_article']} in {authority}")
     return path
 
 
@@ -60,16 +92,12 @@ def collect_repeal_rows(editions, statutes, current_ids):
     legacy_locations = set()
     for edition in editions:
         corpus_id = edition["id"]
-        for row in edition.get("repealed_paragraphs", []):
+        for index, row in enumerate(edition.get("repealed_paragraphs", [])):
+            try:
+                path = _check_repeal(row, statutes, corpus_id)
+            except ValueError as exc:
+                raise ValueError(f"{corpus_id} repealed_paragraphs[{index}]: {exc}") from exc
             article, paragraph = row["article"], row["paragraph"]
-            section = statutes[corpus_id].get(article)
-            if section is None:
-                raise ValueError(f"Missing target article for repeal: {row}")
-            path = _validate_path(row, section)
-            if not any(p.para_no == paragraph for p in section.paragraphs):
-                raise ValueError(f"Missing target paragraph for repeal: {row}")
-            if row["authority_article"] not in statutes.get(row["authority_id"], {}):
-                raise ValueError(f"Missing authority article for repeal: {row}")
             if corpus_id in current_ids and path == (paragraph,):
                 legacy_locations.add((corpus_id, article, paragraph))
             rows.append({**row, "law_id": corpus_id})
@@ -192,12 +220,15 @@ def collect_dated_reference_data(
     legacy_cutoffs = {}
     prepared_rows = []
     for row in repeal_rows:
-        law, a, p = row["law_id"], row["article"], row["paragraph"]
+        law = row["law_id"]
         if law not in all_by_id:
             raise ValueError(f"Unknown edition {law!r} for {row}")
-        article_obj = statutes[law][a]
-        path = _validate_path(row, article_obj)
-        target_key = norm(law, a, p)
+        try:
+            path = _check_repeal(row, statutes, law)
+        except ValueError as exc:
+            raise ValueError(f"{law}: {exc}") from exc
+        p = row["paragraph"]
+        target_key = norm(law, row["article"], p)
         base, suffix = target_key[1], target_key[2]
         prov_key = (law, base, suffix, path)
         if prov_key in provision_cutoffs:
@@ -234,9 +265,6 @@ def collect_dated_reference_data(
         corpus_end = corpus_endings.get(law)
         if corpus_end is not None and change > corpus_end[0]:
             raise ValueError(f"Provision repeal date exceeds edition end for {row}")
-        parsed_target = {para.para_no for para in statutes[law][a].paragraphs}
-        if p not in parsed_target:
-            raise ValueError(f"Missing target paragraph for {row}")
         reason = row.get("end_reason", "repealed")
         if reason not in VALID_END_REASONS:
             raise ValueError(f"Invalid end_reason {reason!r} for {row}")
