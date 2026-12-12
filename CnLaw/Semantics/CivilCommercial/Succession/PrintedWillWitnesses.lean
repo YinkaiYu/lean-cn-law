@@ -191,4 +191,8 @@ theorem identity_boundaries :
     check { d with present := witness 0 :: d.present } = none := by
   decide
 
+/-- 同样的逐页人数，调换顺序与替换见证人产生不同结果。 -/
+def demoOutput : IO Unit := do
+  IO.println s!"    - 打印遗嘱，第一页甲乙，第二页乙甲 {repr (check (twoPages [2, 1]))}，第二页甲丙 {repr (check (twoPages [1, 3]))}"
+
 end CnLaw.Semantics.PrintedWillWitnesses
