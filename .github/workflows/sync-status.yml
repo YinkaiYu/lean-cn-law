@@ -157,7 +157,7 @@ jobs:
           fi
 
       - name: Upload status sync patch artifact (fallback)
-        if: steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
+        if: (success() || failure()) && steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
         id: upload
         uses: actions/upload-artifact@v4
         with:

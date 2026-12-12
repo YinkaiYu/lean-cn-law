@@ -125,12 +125,12 @@ jobs:
           if [ -n "$existing_pr" ]; then
             gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
               --title "chore(contributors): sync equal contributor wall" \
-              --body "Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions)."
+              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).'
             pr_num="$existing_pr"
           else
             pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head bot/sync-contributors \
               --title "chore(contributors): sync equal contributor wall" \
-              --body "Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).")"
+              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).')"
             pr_num="${pr_url##*/}"
           fi
           gh pr merge "$pr_num" --repo "$GITHUB_REPOSITORY" --auto --squash || true
@@ -154,7 +154,7 @@ jobs:
           fi
 
       - name: Upload contributor wall patch artifact (fallback)
-        if: steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
+        if: (success() || failure()) && steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
         id: upload
         uses: actions/upload-artifact@v4
         with:
