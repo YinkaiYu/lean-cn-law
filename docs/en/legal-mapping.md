@@ -4997,3 +4997,47 @@ Corpus sources: `corpus/civil_code_tort.md` (Arts. 1195-1197, lines 99-109) and 
 | Arts. 1195-1197 & Art. 201(1): concrete `decide` examples for 30,000 + 20,000 yuan damage tiers and day 100-116 counter-notice window | `platformJointLiabilityAmountFen`, `isWithinCounterNoticeWindow`, `mustTerminateMeasures` | `art1195_1197_damage_and_notice_concrete`, `art1196_fifteen_day_window_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of preliminary evidence, timeliness, necessary measures, or actual/constructive knowledge; Art. 203 holiday end-day extension (parameterized separately via `Calendar` in `CivilTimeLimits.lean`); and doubled damages for malicious wrongful notices under E-Commerce Law. Art. 1196(2) specifies a reasonable period, parameterized as `windowDays` with a 15-day default matching E-Commerce Law Art. 43. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code School Dual-Track Liability and Third-Party Supplementary Recourse (`CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1199-1201, lines 115-119, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1199-1200: dual-track allocation between presumed fault (no capacity) and fault liability (limited capacity), plus study/living scope | `StudentCapacity`, `DutyProofState`, `SchoolInjuryCase`, `evaluateSchoolLiability` | `art1199_no_capacity_proved_fulfilled_exempt`, `art1199_no_capacity_unproved_liable`, `art1199_no_capacity_breached_liable`, `art1200_limited_capacity_breached_liable`, `art1200_limited_capacity_unproved_exempt`, `art1199_art1200_unproved_dual_track_divergence`, `art1199_art1200_outside_period_not_governed` |
+| Art. 1201: external third-party direct liability, institutional supplementary liability iff management breach, and recourse right | `HarmSource`, `thirdPartyDirectLiable`, `canSchoolRecourseThirdParty`, `schoolRecourseCeilingFen` | `art1201_third_party_always_direct_liable`, `art1201_school_supplementary_iff_breach`, `art1201_recourse_iff_paid_supplementary` |
+| Art. 1201: payment waterfall conservation, gap/cap bounds, recourse equality, and `Option Nat` unspecified-amount preservation | `ThirdPartySettlement`, `effectiveThirdPartyPaidFen`, `computeSchoolSupplementaryFen`, `computeRemainingLossFen` | `art1201_payment_waterfall_conserved`, `art1201_supplementary_bounded_by_gap_and_cap`, `art1201_recourse_equals_supplementary_paid`, `art1201_unspecified_total_or_cap_none` |
+| Arts. 1199-1201: concrete `decide` examples covering dual-track divergence and a 100,000 yuan third-party supplementary settlement | `evaluateSchoolLiability`, `computeSchoolSupplementaryFen`, `canSchoolRecourseThirdParty` | `art1199_art1200_dual_track_concrete`, `art1201_third_party_supplementary_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: spatial-temporal boundaries of study/living periods, factual adjudication of educational/management duty fulfillment, discretionary proportioning of supplementary liability, or itemized personal injury calculations. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217), `MultipleTortfeasors.lean` (Arts. 1168, 1170-1172), and `PersonalInjuryDamages.lean`.
+
+---
+
+## Civil Code Medical Presumed Fault and Three Statutory Immunities (`CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1222 lines 175-181, Art. 1224 lines 185-193, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1222(1)-(3): three presumed-fault grounds, partition count conservation, and single-ground sufficiency | `PresumedFaultGround`, `PresumedFaultProfile`, `hasPresumedFault`, `presumedFaultCount`, `unpresumedFaultCount` | `art1222_three_grounds_conserved`, `art1222_ground_partition_conserved`, `art1222_each_single_ground_presumes_fault` |
+| Art. 1224(1)-(2): three statutory immunities count conservation, items (2)/(3) exemption, item (1) no-fault exemption vs. concurrent-fault corresponding liability, and exhaustive trichotomy | `ImmunityGround`, `ImmunityProfile`, `MedicalDamageCase`, `hasEffectiveMedicalFault`, `evaluateMedicalLiability` | `art1224_three_grounds_conserved`, `art1224_ground_partition_conserved`, `art1224_item2_emergency_exempt`, `art1224_item3_medical_level_exempt`, `art1224_item1_no_fault_exempt`, `art1224_item1_with_fault_corresponding_liability`, `art1224_no_immunity_with_fault_full_liability`, `art1224_no_immunity_no_fault_exempt`, `art1224_outcome_exhaustive` |
+| Art. 1224: loss allocation conservation and `Option Nat` unspecified-loss preservation | `payableCompensationFen`, `patientBorneLossFen` | `art1224_loss_allocation_conserved`, `art1224_unspecified_loss_preserved_none` |
+| Arts. 1222 & 1224: concrete `decide` examples at 200,000 yuan verifying all immunity boundaries, 40% corresponding liability, presumed fault, and `none` preservation | `evaluateMedicalLiability`, `payableCompensationFen`, `patientBorneLossFen` | `art1222_art1224_immunity_boundaries_concrete`, `art1222_presumed_fault_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: clinical standard-of-care adjudication, factual relevance of medical records, expert evaluation of emergency reasonable care or contemporary medical science, or discretionary proportioning under Art. 1224(2). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `PersonalInjuryDamages.lean`, `SchoolLiabilityDualTrack`, and `EnvironmentalThreeImmunities`.
+
+---
+
+## Civil Code Environmental Burden Inversion and Third-Party Recourse (`CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1230 line 211, Art. 1233 line 217, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1230: three inverted-burden defense proofs, partition conservation, unproved full liability, no-causation/exemption, mitigation-only, exhaustive trichotomy, loss conservation, and `Option Nat` preservation | `EnvironmentalDefenseProof`, `DefenseProofProfile`, `EnvironmentalDisputeCase`, `evaluateEnvironmentalLiability`, `actorPayableFen`, `unborneLossFen` | `art1230_three_defenses_conserved`, `art1230_defense_partition_conserved`, `art1230_no_proof_full_liability`, `art1230_proved_no_causation_exempt`, `art1230_proved_statutory_exemption_exempt`, `art1230_proved_mitigation_only_mitigated`, `art1230_outcome_exhaustive`, `art1230_loss_allocation_conserved`, `art1230_unspecified_loss_preserved_none` |
+| Art. 1233: third-party fault dual claim election, post-payment recourse right, no-payment bar, ultimate liability conservation, and `Option Nat` preservation | `ClaimTarget`, `ThirdPartyPollutionCase`, `canVictimClaim`, `tortfeasorRecourseCeilingFen`, `victimRemainingClaimFen`, `hasTortfeasorRecourseRight` | `art1233_third_party_fault_both_targets_claimable`, `art1233_tortfeasor_paid_recourse_exists`, `art1233_no_payment_no_recourse`, `art1233_recourse_and_remaining_conserved`, `art1233_unspecified_damage_or_payment_none` |
+| Arts. 1230 & 1233: concrete `decide` examples at 500,000 yuan verifying inverted burden of proof, dual election, full/partial recourse, and `none` preservation | `evaluateEnvironmentalLiability`, `actorPayableFen`, `canVictimClaim`, `tortfeasorRecourseCeilingFen` | `art1230_burden_inversion_concrete`, `art1233_third_party_election_and_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: itemized statutory exemption/mitigation catalogs in special environmental statutes, case-by-case causation appraisal and evidentiary standards, discretionary mitigation percentages, multi-polluter apportionment (Art. 1231), punitive damages (Art. 1232), or ecological restoration liability (Arts. 1234-1235). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `SchoolLiabilityDualTrack`, and `MedicalThreeImmunities`.
