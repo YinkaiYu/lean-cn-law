@@ -32,7 +32,12 @@ from national_norm_extract import (  # noqa: E402
     validate_norm,
 )
 from parsers import Article, Paragraph  # noqa: E402
-from verify_national import collect_declared_theorems, national_lean_files, parse_audit_file  # noqa: E402
+from verify_national import (  # noqa: E402
+    collect_declared_theorems,
+    collect_native_national_theorems,
+    national_lean_files,
+    parse_audit_file,
+)
 
 
 class TestNationalLayer12(unittest.TestCase):
@@ -101,6 +106,36 @@ class TestNationalLayer12(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(parse_audit_file(fake_audit), {"Real.Thm"})
+
+    def test_national_native_audit_matches_public_theorems_exactly_once(self) -> None:
+        module = "CnLawNational.S.Example"
+        first, second = f"{module}.first", f"{module}.second"
+
+        def collect(audited):
+            inventory = {
+                "theorems": [{"name": name, "module": module} for name in (first, second)],
+                "audited": audited,
+            }
+            with mock.patch("verify_national.run_native_inventory_query", return_value=inventory):
+                return collect_native_national_theorems([module])
+
+        self.assertEqual(collect([second, first]), ([first, second], {first, second}))
+        # Nat.add has a valid axiom-free Lean output but is not a theorem of this layer.
+        for commands, reason, name in (
+            ([first, second, "Nat.add"], "unexpected", "Nat.add"),
+            ([second, first, first], "duplicate", first),
+            ([first], "missing", second),
+        ):
+            with self.subTest(commands=commands):
+                with self.assertRaises(RuntimeError) as caught:
+                    collect(commands)
+                self.assertIn(reason, str(caught.exception))
+                self.assertIn(name, str(caught.exception))
+
+        with self.assertRaises(RuntimeError) as caught:
+            collect([first, "Nat.add"])
+        self.assertIn(second, str(caught.exception))
+        self.assertIn("Nat.add", str(caught.exception))
 
     def test_sec_name_and_format(self) -> None:
         self.assertEqual(sec_name_for(47), "s_47")
@@ -237,6 +272,47 @@ class TestNationalLayer12(unittest.TestCase):
         raw = '```json\n{"norms": [{"article": "1"}]}\n```'
         parsed = extract_json_object(raw)
         self.assertEqual(len(parsed["norms"]), 1)
+
+    def test_validate_norm_rejects_unicode_superscript_para(self) -> None:
+        art = Article(
+            law_id="cn_06_015",
+            article_no=47,
+            header_raw="第四十七条",
+            paragraphs=[Paragraph(para_no=1, text="经济补偿按劳动者在本单位工作的年限支付。", line_no=3)],
+            open_texture=[],
+            source_file="法律/劳动合同法/第47条.md",
+            line_no=1,
+        )
+        res, err = validate_norm(
+            {
+                "article": "47",
+                "para": "²",
+                "kind": "duty",
+                "who": "用人单位",
+                "what": "支付补偿",
+                "quote": "经济补偿按劳动者在本单位工作的年限支付。",
+            },
+            "cn_06_015",
+            {"47": art},
+        )
+        self.assertIsNone(res)
+        self.assertEqual(err, "invalid_para")
+
+    def test_layer2_norm_coverage_report_and_exports_present(self) -> None:
+        cov_path = ROOT / "reports" / "national_300_norm_coverage.json"
+        self.assertTrue(cov_path.is_file(), "Missing reports/national_300_norm_coverage.json")
+        cov = json.loads(cov_path.read_text(encoding="utf-8"))
+        t = cov["totals"]
+        self.assertEqual(t["statutes_total"], 300)
+        self.assertEqual(t["statutes_with_norms"], 300)
+        self.assertGreaterEqual(t["article_coverage_pct"], 99.0)
+        self.assertGreaterEqual(t["paragraph_coverage_pct"], 99.0)
+        self.assertGreaterEqual(t["norms_compiled"], 45000)
+        self.assertEqual(t["rejected_at_compile"], {})
+        self.assertEqual(len(cov["by_department"]), len(DEPT_SPECS))
+        self.assertTrue((ROOT / "CnLawNational" / "N" / "Index.lean").is_file())
+        self.assertTrue((ROOT / "results" / "national_300_norms" / "numeric_penalty_catalog.jsonl").is_file())
+        self.assertTrue((ROOT / "results" / "national_300_norms" / "norm_tension_candidates.jsonl").is_file())
 
 
 if __name__ == "__main__":

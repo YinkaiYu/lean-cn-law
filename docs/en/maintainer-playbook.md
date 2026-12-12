@@ -7,11 +7,12 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 1. **Draft PR Policy**
    - Never merge, close, or silently take over a PR that is still marked `Draft`.
    - Leave concrete, actionable guidance in a single maintainer comment (e.g., splitting out illustrated public reports or eliminating global `maxRecDepth` overrides) and wait for the contributor to mark the PR `Ready for review`.
-2. **Separate Dev PRs from Illustrated Public Reports**
-   - Engineering and formalization PRs (`corpus/`, `CnLaw/`, `scripts/`, `docs/findings-for-public.md`, `docs/legal-mapping.md`, `docs/amendment-proposals.md`) must **not** bundle illustrated public reports (`site/public/`). Keep popular-science reports in dedicated PRs or issues so formal verification never stalls on editorial layout.
-3. **Preserve Phase-1 Archive Purity**
-   - For Stage II (v0.2) and later increments, all new sections in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) **must go below `<!-- phase:v0.2 -->`**.
-   - Confirm before merge that `site/research/phase-1.html` and `site/en/research/phase-1.html` remain free of unintended diffs against `main`.
+2. **Separate Dev PRs from Public Reports, Enforce Batch Granularity & Isolate Hotspots**
+   - Engineering and formalization PRs (`corpus/`, `CnLaw/`, `scripts/`, `docs/mapping/`) must **not** bundle illustrated public reports (`site/public/`). Keep popular-science reports in dedicated PRs or issues so formal verification never stalls on editorial layout.
+   - **Thematic batching & zero-conflict isolation**: Guide contributors to batch related provisions of the same statute, chapter, or legal topic into one thematic PR or a Stacked PR chain (except when proving an independent statutory defect or fixing a targeted bug). Direct task claiming to [GitHub Projects](https://github.com/orgs/lean-cn-law/projects/1) and design debates to [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) instead of single-article claim Issues. Topic PRs touch only their own modules and `docs/{,en/}mapping/<dept>/` shards—never global generated registries—and pass `--check-topic` cleanly.
+3. **Preserve Published Archive Purity**
+   - Place incremental documentation updates below the active stage marker in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`), preferring departmental shards under `docs/{,en/}mapping/<dept>/`.
+   - Confirm before merge that frozen Phase-1 and Phase-2 research and public archive HTML files remain free of unintended diffs against `main`.
 4. **Stacked PR Merge Safety**
    - If another open PR (PR #B) targets the branch of an earlier PR (PR #A), **never pass `--delete-branch` when merging PR #A**.
    - Retarget PR #B to `main` (`gh pr edit <B> --base main`) before or immediately after merging PR #A, merge latest `main` into PR #B, and clean up superseded commits.
@@ -77,8 +78,8 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 5. **Standard local verification sequence**:
    ```sh
    python scripts/build_skeleton.py --check
-   python scripts/sync_registry.py --all --check
-   python scripts/build_site.py --check
+   python scripts/sync_registry.py --check-topic
+   python scripts/build_site.py --check-topic
    python scripts/sync_contributors.py --check
    python scripts/check_department_builds.py
    python scripts/verify.py
@@ -90,6 +91,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - The organization website publishes the project repository’s `site/` directory. Check the [website deployment history](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml) to verify publication.
 
 7. **Status Page & Semantic Releases**:
+   - `sync-status.yml` (`Sync Status & Generated Registries`) runs on every `main` merge, at minute 17 of each UTC hour, and on manual dispatch. It runs `python3 scripts/sync_registry.py --all` and `python3 scripts/build_site.py`, validates a strict file allowlist (`CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `docs/{,en/}legal-mapping.md`, `docs/{,en/}STATUS.md`, `README*.md`, `site/{,en/}index.html`, and `site/{,en/}research/phase-3.html`—never touching Lean proof code or frozen Phase-1/2 archive pages), and writes back to `main` with `[skip ci]` loop protection. If branch protection blocks direct push, it falls back cleanly to a single rolling sync PR (`bot/sync-status`) and uploads the backup patch artifact. When `ORG_PAGES_DISPATCH_TOKEN` is configured, it dispatches `Publish community website` on `lean-cn-law/lean-cn-law.github.io`; otherwise the org site's 30-minute schedule publishes automatically.
    - On milestone deliveries, public errata, or research releases, refresh [`STATUS.md`](STATUS.md) and its [Chinese edition](../STATUS.md): pin the verified `main` commit, verify counts against its corpus manifest, skeleton audit, and `AxiomAudit.lean`, link active Issues/PRs, and check off completed roadmap items.
    - Group release deliverables in GitHub Milestones and tag verified commits semantically (`v0.x.0` for new domains/capabilities, `v0.x.y` for errata fixes); human maintainers decide the initial formal tag and compatibility commitment.
 
@@ -126,8 +128,8 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
 
 ## 6. Domain-Matched Review Routing & Public-Report Editorial Standards
 
-1. **Route Substantive Legal Triage Only to Legal-Domain Reviewers**:
-   - PRs and Issues involving contested doctrinal readings, hard case-law calibration, or public defect reclassifications must be routed **exclusively to legally trained maintainers/owners (e.g., `@Penryn-wu`, `@taohuang1998th-droid`, `@Nimm0ny`, `@maix00`) and domain scholars**, never to physics/engineering maintainers (such as `@LianghongMo`).
+1. **Route Substantive Legal Triage Only to Legal-Domain Reviewers (via `.github/CODEOWNERS`)**:
+   - PRs and Issues involving contested doctrinal readings, hard case-law calibration, or public defect reclassifications (such as items labeled `legal-review` or `defect-lead`) must be routed **exclusively to legally trained maintainers and domain scholars listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS)**, never to physics or pure-engineering maintainers.
    - Pure engineering infrastructure PRs, as well as unambiguous statutory models backed by official judicial interpretations that pass consolidated 3-track audit, may be finalized and merged directly by engineering maintainers.
 2. **Public Report & Editorial Visual Restraint**:
    - **Book-editorial restraint**: Follow the portal's `Noto Serif SC` + `Cormorant Garamond` aesthetic; avoid AIGC-style promo stat cards, never bake titles inside SVG graphics (place titles in `<figcaption>`), and avoid dense fine-print explanatory manuals inside figures or prose (match [`site/figures/labor-severance-cliff.svg`](../../site/figures/labor-severance-cliff.svg)).
