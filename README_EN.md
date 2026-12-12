@@ -19,8 +19,8 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 | Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100.0%** | All **300 / 300** active PRC national laws completed **100%** structural baseline checks and **100.00%** rule formalization (**23,256 / 23,257** articles, **48,546** rights, duties, and penalty rules) |
-| **In-Depth Statute-by-Statute Verification** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 major legal branches**: **103** laws & regulations, **4,842** articles, and **6,492** machine-verified rule logic checks (**16 / 300** national laws, **35** judicial interpretations, **14** administrative regulations, and **38** departmental & local rules) |
-| **Legal Issues Found & Expert Verification** | `███████░░░` **73%** (core reviewed) | **50** issues mathematically verified and confirmed (**16 / 22** deep-audit items reviewed with 6 under review, plus **34** proved across the 300-law audit); **393** blind-screened candidates await legal-expert review (**148** high-priority), with **799** false alarms and intentional legislative discretion already filtered out |
+| **In-Depth Statute-by-Statute Verification** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 major legal branches**: **104** laws & regulations, **4,880** articles, and **7,623** machine-verified rule logic checks (**16 / 300** national laws, **36** judicial interpretations, **14** administrative regulations, and **38** departmental & local rules) |
+| **Legal Issues Found & Expert Verification** | `███████░░░` **73%** (core reviewed) | **16 / 22** deep-audit items reviewed (6 under review); **34** issues mathematically proved across the 300-law static & semantic audits; **36** numeric/boundary issues found by the Z3 solver (**22** provisions mathematically proved, including **6** exclusive discoveries); **393** blind-screened candidates await legal-expert review (**148** high-priority), with **799** false alarms and intentional legislative discretion already filtered out |
 <!-- status-summary:end -->
 
 Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.github.io/en/).
@@ -179,6 +179,12 @@ This project is co-built equally by the open-source community. We sincerely than
 <table>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/Acfufu">
+        <img src="https://avatars.githubusercontent.com/u/73582072?u=8ff21e4368d09c9a2f83e36b59b9cc31b9cb0627&amp;v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
+        <sub><b>@Acfufu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/alan-yahya">
         <img src="https://avatars.githubusercontent.com/u/67372285?v=4&amp;s=96" width="64" height="64" alt="alan-yahya" /><br />
         <sub><b>@alan-yahya</b></sub>
@@ -202,14 +208,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Athanasy-uni</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/ChenfaZheng">
         <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
         <sub><b>@ChenfaZheng</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
@@ -234,14 +240,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@HDH666</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/jiashenggu">
         <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
         <sub><b>@jiashenggu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/King-ty">
         <img src="https://avatars.githubusercontent.com/u/56447783?v=4&amp;s=96" width="64" height="64" alt="King-ty" /><br />
@@ -266,14 +272,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@LianghongMo</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Luminous50">
         <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
         <sub><b>@Luminous50</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
@@ -298,14 +304,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Nimm0ny</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Penryn-wu">
         <img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="64" height="64" alt="Penryn-wu" /><br />
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
@@ -330,14 +336,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
         <sub><b>@Sierror0908</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/taohuang1998th-droid">
         <img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="64" height="64" alt="taohuang1998th-droid" /><br />
@@ -362,14 +368,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@w1ndz321</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
         <sub><b>@weartem13</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/WenjieChenfromChina">
         <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
@@ -394,14 +400,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
         <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
