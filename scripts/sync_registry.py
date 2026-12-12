@@ -536,16 +536,15 @@ def replace_mapping_shards_block(text: str, assembled: str, label: str) -> str:
 
 
 def render_legal_mapping(root: Path = ROOT, *, lang: str) -> str:
-    """Render docs/{,en/}legal-mapping.md with assembled department shards (backward compatible)."""
+    """Render docs/{,en/}legal-mapping.md with assembled department shards (auto-appends markers if absent)."""
     rel = "docs/legal-mapping.md" if lang == "zh" else "docs/en/legal-mapping.md"
     path = root / rel
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     assembled = assemble_mapping_shards(root, lang=lang)
     if MAPPING_SHARDS_START in text or MAPPING_SHARDS_END in text:
         return replace_mapping_shards_block(text, assembled, rel)
-    if assembled:
-        return text.rstrip("\n") + f"\n\n---\n\n{assembled}\n"
-    return text
+    base = text.rstrip("\n") + f"\n\n{MAPPING_SHARDS_START}\n{MAPPING_SHARDS_END}\n"
+    return replace_mapping_shards_block(base, assembled, rel)
 
 
 _STATUTE_PART_SUFFIX_RE = re.compile(r"（(?:第[^）]*(?:编|部分|条)[^）]*|附则)）$")
@@ -1205,15 +1204,13 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
         if not mapping_path.exists():
             continue
         cur_text = mapping_path.read_text(encoding="utf-8").replace("\r\n", "\n")
-        if MAPPING_SHARDS_START not in cur_text and MAPPING_SHARDS_END not in cur_text:
-            continue
         expected_mapping = render_legal_mapping(root, lang=lang)
-        # Verify idempotence on the rendered mapping text
+        # Verify idempotence on the rendered mapping text (including when markers are auto-appended).
         if replace_mapping_shards_block(
             expected_mapping, assemble_mapping_shards(root, lang=lang), rel
         ) != expected_mapping:
             raise ValueError(f"Non-deterministic mapping assembly for {rel}")
-        if base:
+        if base and (MAPPING_SHARDS_START in cur_text or MAPPING_SHARDS_END in cur_text):
             prev_text = _git_show_optional(root, base, rel)
             if prev_text is not None and MAPPING_SHARDS_START in prev_text and MAPPING_SHARDS_END in prev_text:
                 prev_norm = prev_text.replace("\r\n", "\n")

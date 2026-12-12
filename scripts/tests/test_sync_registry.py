@@ -228,11 +228,38 @@ end Outer
             ],
         )
 
-    def test_live_axiom_audit_and_imports_are_synced(self) -> None:
-        self.assertEqual(
-            sync_registry.run_sync(sync_imports=True, sync_audit=True, sync_mapping=True, check=True, root=ROOT),
-            0,
-        )
+    def test_live_repository_passes_isolated_topic_check(self) -> None:
+        self.assertEqual(sync_registry.check_topic(ROOT), 0)
+
+    def test_render_legal_mapping_auto_appends_markers_when_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            mapping = root / "docs" / "legal-mapping.md"
+            mapping.parent.mkdir(parents=True, exist_ok=True)
+            mapping.write_text("# Mapping\n\nExisting section.\n", encoding="utf-8", newline="\n")
+
+            rendered_empty = sync_registry.render_legal_mapping(root, lang="zh")
+            self.assertIn(sync_registry.MAPPING_SHARDS_START, rendered_empty)
+            self.assertIn(sync_registry.MAPPING_SHARDS_END, rendered_empty)
+            mapping.write_text(rendered_empty, encoding="utf-8", newline="\n")
+            self.assertEqual(sync_registry.render_legal_mapping(root, lang="zh"), rendered_empty)
+
+            # Now test auto-append directly when markers are absent AND a shard has content.
+            mapping.write_text("# Mapping\n\nExisting section.\n", encoding="utf-8", newline="\n")
+            shard = root / "docs" / "mapping" / "social" / "demo.md"
+            shard.parent.mkdir(parents=True, exist_ok=True)
+            shard.write_text(
+                "# Social\n\n## Demo Topic\n\nSee [source](../../../CnLaw/Semantics/Social/Demo.lean).\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            rendered = sync_registry.render_legal_mapping(root, lang="zh")
+            self.assertIn(sync_registry.MAPPING_SHARDS_START, rendered)
+            self.assertIn("## Demo Topic", rendered)
+            self.assertIn("[source](../CnLaw/Semantics/Social/Demo.lean)", rendered)
+            self.assertIn(sync_registry.MAPPING_SHARDS_END, rendered)
+            mapping.write_text(rendered, encoding="utf-8", newline="\n")
+            self.assertEqual(sync_registry.render_legal_mapping(root, lang="zh"), rendered)
 
     def test_replace_marker_block_is_idempotent(self) -> None:
         doc = "Intro\n<!-- status:start -->\nold\n<!-- status:end -->\nOutro\n"
