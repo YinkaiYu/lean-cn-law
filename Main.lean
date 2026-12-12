@@ -1559,4 +1559,19 @@ def main : IO Unit := do
   CnLaw.Semantics.ContractorPaymentRetention.demoOutput
   CnLaw.Semantics.BillLimitationPeriods.demoOutput
   CnLaw.Semantics.DepositInsuranceCap.demoOutput
+  CnLaw.Semantics.UrbanMaintenanceTaxRates.demoOutput
+  CnLaw.Semantics.UrbanLandUseTaxBrackets.demoOutput
+  IO.println CnLaw.Semantics.PropertyTaxRates.demoOutput
+  IO.println CnLaw.Semantics.LandAppreciationSuperRate.demoOutput
+  IO.println CnLaw.Semantics.StampTaxSchedules.demoOutput
+  CnLaw.Semantics.RdSuperDeduction.demoOutput
+  IO.println CnLaw.Semantics.DeedTaxRateBand.demoOutput
+  CnLaw.Semantics.VehicleVesselTax.demoOutput
+  CnLaw.Semantics.CivilAppealPeriods.demoOutput
+  CnLaw.Semantics.CivilRetrialWindow.demoOutput
+  CnLaw.Semantics.ArbitrationAwardSetAside.demoOutput
+  CnLaw.Semantics.ServiceOfProcessPeriods.demoOutput
+  CnLaw.Semantics.EvidenceExchangeDeadline.demoOutput
+  CnLaw.Semantics.MediationConfirmationProcedure.demoOutput
+  CnLaw.Semantics.ExportControlFineJump.demoOutput
   IO.println "======================================================================"
