@@ -3739,6 +3739,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.noRule_iff
 #print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.age_capacity_boundaries
 
+#print axioms CnLaw.Semantics.WorkActivity.independent_iff
+#print axioms CnLaw.Semantics.WorkActivity.recognition_iff
+#print axioms CnLaw.Semantics.WorkActivity.evidence_review_iff
+#print axioms CnLaw.Semantics.WorkActivity.evidence_distinction
+#print axioms CnLaw.Semantics.WorkActivity.event_suffices
+#print axioms CnLaw.Semantics.WorkActivity.outside_event_iff
+#print axioms CnLaw.Semantics.WorkActivity.between_sites_iff
+#print axioms CnLaw.Semantics.WorkActivity.away_iff
+#print axioms CnLaw.Semantics.WorkActivity.work_need_without_assignment
+#print axioms CnLaw.Semantics.WorkActivity.denial_iff
+#print axioms CnLaw.Semantics.WorkActivity.denial_review_iff
+#print axioms CnLaw.Semantics.WorkActivity.meeting_and_personal_activity
+
 -- 《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素（含第十六条第（一）项故意犯罪排除及法释〔2014〕9号第一条、第六条）
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.forty_eight_hour_boundary_anchors
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.deemed_within_window_iff

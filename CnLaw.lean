@@ -615,6 +615,7 @@ import CnLaw.Semantics.Social.WorkInjury.ShanghaiAssistiveReview
 import CnLaw.Semantics.Social.WorkInjury.ShanghaiAwayDevice
 import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
+import CnLaw.Semantics.Social.WorkInjury.WorkActivity
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
 

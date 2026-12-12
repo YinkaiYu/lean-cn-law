@@ -1823,6 +1823,12 @@ Under Part V, item (5) of Shanghai Notice No. 4 of 2024, payments stop for recip
 
 Insured people may apply once they reach pension age. Suppose the transfer has been completed on application. Eight years in the former small-town scheme and seven non-overlapping years in the resident scheme count as 15 years in the resident scheme. The former small-town pension pool transfers RMB 0. The total alone does not establish entitlement to benefits. [Shanghai Notice No. 4 of 2024, Part X(2) and model](legal-mapping.md#crediting-former-small-town-pension-periods-in-shanghais-resident-scheme)
 
+## Does a trip to an assigned meeting settle whether an injury qualifies?
+
+Article 5 of the [Work Injury Insurance Administrative Case Provisions](https://www.court.gov.cn/fabu/xiangqing/6775.html) distinguishes the trip from the activity at the time of injury. A court should uphold the authority’s finding that a trip to an assigned meeting was a period away on duty. If an injury occurred during a separate personal activity unrelated to work or the meeting, the court should also uphold the authority’s refusal to recognize that injury. This second conclusion requires checking the connection to work or the meeting.
+
+Article 4 separately addresses injuries at employer-organized events. For an event organized by another entity, item 2 also requires the employer to have directed the worker to attend.
+
 ## Which standard applies to a work injury device fitted outside Shanghai?
 
 A worker whose injury and need for an ordinary device have been confirmed in Shanghai is stationed in another province. With the Shanghai social insurance agency’s consent, the worker obtains the device in compliance with the rules from a contracted provider there. A hypothetical Shanghai catalogue standard of CNY 3,000 yields a standard of 300,000 fen. The actual payment requires separate assessment. Switching to a non-contracted provider puts the cost on the worker. Lack of consent alone does not establish personal liability.

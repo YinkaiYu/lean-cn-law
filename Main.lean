@@ -1351,6 +1351,7 @@ def main : IO Unit := do
   CnLaw.Semantics.InstitutionRetirement.demoOutput
   CnLaw.Semantics.InstitutionDiscipline.demoOutput
   showGuangdongInjuryExit
+  CnLaw.Semantics.WorkActivity.demoOutput
   showFundReportClock
   CnLaw.Semantics.SmallClaims.demoOutput
   CnLaw.Semantics.BeijingFundReward.demoOutput

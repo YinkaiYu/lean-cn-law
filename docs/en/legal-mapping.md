@@ -2445,6 +2445,19 @@ For hypothetical monthly rates of CNY 2,500 at the place of performance and CNY 
 - `only_assigned_employer` proves that even with additional employers the result is B alone, excluding A and joint allocation.
 - `pending_iff` covers all unresolved cases. Duplicate records cannot establish a second employer. An unconfirmed work injury, insufficient employment evidence, no employer task, an ambiguous assignment or a task for an unlisted employer yields `none`. This leaves liability open under other rules. Fact-finding is external. Items (2)–(5), recourse and benefit payments are outside scope.
 
+## Work injuries, periods away on duty and unrelated personal activities
+
+[WorkActivity](../../CnLaw/Semantics/Social/WorkInjury/WorkActivity.lean) checks Articles 4–5 of the [Supreme People's Court Provisions on Administrative Cases Involving Work Injury Insurance](https://www.court.gov.cn/fabu/xiangqing/6775.html) (Fa Shi [2014] No. 9, effective September 1, 2014). Each check concerns judicial support for a particular determination already made by the social insurance authority.
+
+| Determination | Listed grounds for judicial support |
+| --- | --- |
+| Article 4(1)–(2), recognizing an injury | Injury during work hours at the workplace with no evidence from the employer or authority proving a non-work cause. Injury while attending an employer-organized event or an event organized by another entity on the employer’s instructions also suffices independently. |
+| Article 4(3)–(4), recognizing an injury | During work hours, injury due to work while traveling within a reasonable area between duty-related sites, or another duty-related injury within a reasonable area. |
+| Article 5, first paragraph, finding a period away on duty | Assigned or work-required duties outside the workplace, travel for assigned study or meetings, or other travel required by work. |
+| Article 5, second paragraph, declining recognition | Injury during that period in a personal activity unrelated to work or the assigned study or meeting. |
+
+An unresolved evidence inquiry differs from a finding that the specified proof is absent. Evidence, connection to duties and reasonable geographic limits are assessed externally. Both `recognition` and `denial` assume an injury occurred. `review` flags an unresolved material fact. Missing a listed ground does not establish support for the opposite determination.
+
 ## Work injury recognition filing periods and overlapping delays
 
 The 2010 revision of the Regulation on Work Injury Insurance took effect on 1 January 2011. The corpus contains all of Article 17, and the model checks only its first two paragraphs. The SPC Provisions on Administrative Cases Concerning Work Injury Insurance (SPC Interpretation [2014] No. 9) took effect on 1 September 2014. The model reuses the existing corpus for Article 7. It does not decide which version applies to a historical case. [Regulation, Article 17](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [State Council Order No. 586](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html) · [SPC Provisions, Article 7](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [Regulation excerpt](../../corpus/work_injury_regulation_article_17.md) · [SPC corpus](../../corpus/work_injury_admin_interp.md)
