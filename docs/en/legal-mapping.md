@@ -6947,6 +6947,25 @@ Read Articles 207–208 of the [Civil Procedure Law](https://ipc.court.gov.cn/zh
 `passes` checks one item at a time. `reasons_never_pass` excludes challenges to reasons alone. `operative_iff` and `mediation_iff` retain only operative terms of judgments or rulings and mediation outcomes determining civil rights and obligations. Status terms and non-contentious proceedings (including special, payment order, public notice and bankruptcy proceedings) are excluded. For effective adjudications the bars also cover unregistered right holders in Art. 57 representative cases and victims of the conduct in Art. 58 public interest cases. We read adjudications in Art. 295(3)–(4) as judgments and rulings. This reading alone cannot establish that a mediation instrument is actionable.
 
 The screen covers only these conditions. It excludes from its input domain the retrial route following rejection of an enforcement objection under Art. 301(2). It decides neither docketing under Art. 291 nor merits under Art. 298 and identifies no legislative defect.
+
+---
+
+## Ten Newly Proved Topics from the 300-Statute M3.4 Z3 Numeric & Boundary Solver
+
+In December 2026, the deterministic Z3 `4.15.4` numeric and boundary solver (`scripts/national_z3_sweep.py`, pinned to `lexifina/china-law@8cfb75cfc5`) audited all 300 active PRC national laws (23,258 articles/body units, 37,894 paragraphs, ingesting 6,937 Layer-2 numeric/penalty rules and 2,079 norm-tension candidates). It achieved **5/5 (100.0%)** recall on known numeric benchmarks and surfaced **36** high-confidence findings, including **6 Z3-exclusive** defects missed by earlier dual-LLM sweeps. For **10 new, non-overlapping topics covering 22 statutory provisions** (zero overlap with `NationalSweepDiscoveries.lean`), pure Lean 4.36.0 models prove exact counterexamples, universal inversion/unsat/conflict bands, and monotone or conflict-free amendment patches (**38 public theorems**, all audited in `CnLaw/AxiomAudit.lean`). [Lean model](../../CnLaw/Findings/NationalZ3Discoveries.lean) · [National Z3 audit report](../../reports/national_300_z3_audit.md) · [Machine-readable findings](../../results/national_300_z3/z3_findings.json) · [Solver engine](../../scripts/national_z3_sweep.py)
+
+| Statutes & Provisions | Defect Class & Verified Scope | Public Theorems (`CnLaw.Semantics.NationalZ3Discoveries.*`) |
+|---|---|---|
+| [Z3-Exclusive] *Organic Law of the Local People's Congresses and Local People's Governments* (2022) Art. 27(1) × Art. 29(3) | Standing-committee candidate-excess ratio `[1/10, 1/5]` (mandated for re-elections by Art. 29(3) without a small-seat carve-out) has no natural-number solution for `seats ∈ {1, 2, 3, 4}`; proved solvable iff `seats ≥ 5`, and patched rule (+1 candidate for `1–4` seats) is always solvable. | `localOrg_art27_art29_small_seats_unsat`, `localOrg_art27_art29_solvable_iff`, `localOrg_art27_art29_patched_always_solvable` |
+| *Measures for the Election of PLA Deputies to People's Congresses* (2021) Art. 19(2) | Regular PLA congress election ratio `[1/5, 1/2]` has no natural-number solution for `1` seat (Art. 30(2) only patches re-elections); contrasted with unique solution `3` for `2` seats, and single-seat patch (`2` candidates) is proved always solvable. | `plaElection_art19_one_seat_unsat`, `plaElection_art19_two_seats_unique`, `plaElection_art19_patched_always_solvable` |
+| *Commercial Banking Law* (2015) Art. 73(2), Art. 79(1) | Fine ceiling halves from RMB 500,000 at RMB 49,999 illegal gain to RMB 250,000 at RMB 50,000 (inverted across `[50k, 100k)`); both Option A (100k threshold) and Option B (250k fixed cap) are proved monotone. | `commercialBank_art73_art79_ceiling_inversion_witness`, `commercialBank_art73_art79_inversion_band`, `commercialBank_art73_art79_patchA_monotone`, `commercialBank_art73_art79_patchB_monotone` |
+| *Mineral Resources Law* (2024 Rev., eff. 2025-07-01) Art. 67(1) | Unlicensed-extraction fine cap drops from RMB 500,000 at RMB 99,999 market value to RMB 300,000 at RMB 100,000 (inverted across `[100k, 500k/3)`); `max(500k, 3v)` patch is proved monotone. | `mineral_art67_ceiling_inversion_witness`, `mineral_art67_inversion_band`, `mineral_art67_patched_monotone` |
+| *Wildlife Protection Law* (2022 Rev., eff. 2023-05-01) Art. 55(1) | Illegal trading-service fine cap halves from RMB 100,000 at RMB 4,999 gain to RMB 50,000 at RMB 5,000 (inverted across `[5k, 10k)`); shifting the threshold to RMB 10,000 is proved monotone. | `wildlife_art55_ceiling_inversion_witness`, `wildlife_art55_inversion_band`, `wildlife_art55_patched_monotone` |
+| *Company Law* (2023 Rev., eff. 2024-07-01) Art. 252 | "Serious circumstances" (5%–15% of unpaid capital) inverts below general circumstances (RMB 50k–200k) on ceiling (`< 4M/3`), floor (`< 1M`), and full interval (`< 1M/3`, severe cap strictly below general floor); adding general-tier floors is proved order-preserving. | `company_art252_complete_interval_inversion_witness`, `company_art252_inversion_bands`, `company_art252_patched_order_preserving` |
+| *Securities Law* (2019 Rev., eff. 2020-03-01) Art. 181(1) | Fraudulent issuance after shares are issued (10%–100% of proceeds) inverts below unissued fraud (RMB 2M–20M) across `< 20M` and completely across `< 2M` (contrasted with Art. 181(2)'s explicit RMB 20M floor); aligning Art. 181(1) to Art. 181(2) is proved monotone. | `securities_art181_complete_interval_inversion_witness`, `securities_art181_inversion_bands`, `securities_art181_patched_monotone` |
+| *Anti-Monopoly Law* (2022) Art. 56(1), Art. 58, Art. 62 (with Art. 63 multipliers) | Art. 58 anticompetitive merger (10% turnover, no zero-turnover floor) caps below harmless mergers (RMB 5M) across `[0, 50M)` regardless of Art. 63 2×–5× multipliers; Art. 56(1) and Art. 62 invert across `(0, 50M)`, `(0, 30M)`, and `(0, 500M)`; a uniform RMB 5M floor is proved monotone. | `antimonopoly_art58_harmful_below_harmless_witness`, `antimonopoly_art58_inversion_band_and_art63`, `antimonopoly_art56_zero_and_unimplemented_witness`, `antimonopoly_art62_obstruction_inversion_witness`, `antimonopoly_art62_inversion_band`, `antimonopoly_patched_monotone` |
+| *Company Law* (2023) Art. 265(2) & *Public Cultural Services Guarantee Law* (2016) Art. 62(1) | Art. 265(2) uses strict `>` and `<` around 50%, creating an exact-50% controlling-shareholder vacuum (`≤` restores exact partition); Art. 62(1) uses inclusive `≥ 5,000` (mandatory 2×–5×) and `≤ 5,000` (permissive `≤ 10,000`), colliding at RMB 5,000 (changing the low tier to `< 5,000` restores disjointness and monotonicity). | `company_art265_exact_fifty_percent_gap`, `company_art265_patched_partition`, `publicCulture_art62_boundary_overlap_at_5000`, `publicCulture_art62_patched_disjoint_and_monotone` |
+| *Notarization Law* (2017) Arts. 18 × 24, *Legislation Law* (2023) Art. 13, and *Administrative Reconsideration Law* (2023) Art. 20 × 4 legacy laws (incl. 5 [Z3-Exclusive] clauses) | Proves age-65 eligibility/dismissal overlap, unsat 6-month pre-expiry reporting for `1–5`-month authorizations, and direct 45-day conflict (`days 16–60`) between Art. 20's 60-day floor and six legacy 15-day clauses (*Tobacco Monopoly Law* Art. 41, *Entry-Exit Animal & Plant Quarantine Law* Art. 44, *Certified Public Accountants Law* (2014 mirror) Arts. 11/13/41, and *Mine Safety Law* Art. 45), with conflict-free patches. | `notary_art18_art24_age_65_overlap`, `notary_art18_art24_patched_disjoint_and_exhaustive`, `legislation_art13_short_auth_report_unsat`, `legislation_art13_patched_always_solvable`, `reconsideration_15day_clashes_with_art20`, `reconsideration_patched_consistent` |
 <!-- mapping-shards:end -->
 
 ---
@@ -6962,3 +6981,275 @@ External official statute: *SPC Interpretation on Medical Damage Liability Dispu
 | Arts. 23–24: 2x punitive cap, cross-region higher standard, and concrete examples | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
 
 **Orthogonality & scope boundaries:** Orthogonal to Batch 4 `MedicalThreeImmunities.lean` (Civil Code Art. 1224). Not modeled: factual fault appraisal, Arts. 13–15 expert witness procedure, or judicial damage valuation.
+
+---
+
+## Food Safety Law Tenfold-Price / Threefold-Loss Punitive Damages (`CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodSafetyTenfold.lean`)
+
+External official statute: *Food Safety Law of the PRC (2025 Amendment)* (promulgated 2025-09-12, effective 2025-12-01; verified against Jufa, not yet in `corpus/`), Art. 148(1)–(2) quoted verbatim. Positive rule verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 148(2): producer strict liability, seller knowledge, and harmless-label proviso | `DefendantRole`, `punitiveTriggered` | `art148_producer_strict_liability`, `art148_seller_without_knowledge_no_punitive`, `art148_harmless_label_defect_excluded`, `art148_compliant_food_no_liability`, `art148_harmless_label_keeps_actual_loss` |
+| Art. 148(2): tenfold price / threefold loss, 1,000-yuan floor conservation, and optimal choice | `minPunitiveFloorFen`, `rawPunitiveFen`, `floorSupplementFen`, `increasedCompensationFen`, `optimalIncreasedFen` | `art148_floor_at_least_1000_yuan`, `art148_floor_supplement_conserved`, `art148_tenfold_at_least_100_yuan_no_floor_topup`, `art148_tenfold_below_100_yuan_hits_floor`, `art148_threefold_above_floor_no_topup`, `art148_threefold_below_floor_hits_floor`, `art148_optimal_dominates_all_three` |
+| Art. 148(1)–(2): parallel conservation with actual loss, `Option Nat` non-zeroing, and concrete examples | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to `ConsumerProtection/Fraud.lean` (Consumer Protection Law Art. 55). Not modeled: factual determination of label-defect safety impact or personal-consumption scope.
+
+---
+
+## Construction Quality Deposit Measures Retention & Return (`CnLaw/Semantics/CivilCommercial/Contracts/ContractorPaymentRetention.lean`)
+
+External official statute: *Administrative Measures for Construction Quality Retention Deposits (2017 Revision)* (Jian Zhi [2017] No. 138, effective 2017-07-01; verified against Jufa, not yet in `corpus/`), Arts. 2(3), 6, 7, 8, 11 quoted verbatim. Positive rule verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 2(3), 6: 1-year default / 2-year cap and non-duplication rules | `effectiveDefectMonths`, `retentionPermitted` | `art2_effective_defect_months_le_24`, `art2_unstipulated_defaults_to_12_months`, `art6_pre_completion_performance_bond_forbids_retention`, `art6_alternative_guarantee_forbids_retention`, `art6_post_completion_without_alt_permits_retention` |
+| Art. 7: exact 3% cap, split conservation, and bank guarantee parity | `withinThreePercentCap`, `legalRetentionCentiFen`, `excessRetentionCentiFen` | `art7_retention_split_conserved`, `art7_within_cap_iff_zero_excess`, `art7_bank_guarantee_same_cap_as_cash` |
+| Arts. 8, 11: 90-day auto-entry, 14+14-day verification/urge deemed approval, and concrete examples | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to `ConstructionPricePriority.lean` and `ConstructionTerminationPrice.lean`. Not modeled: technical defect-cause appraisal, repair cost valuation, or holiday extensions.
+
+---
+
+## Negotiable Instruments Law Bill Limitation Periods and Enrichment Restitution (`CnLaw/Semantics/CivilCommercial/Bills/BillLimitationPeriods.lean`)
+
+External official source: Negotiable Instruments Law of the PRC (2004) (Presidential Order No. 22, effective 2004-08-28, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 17-18 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 17: four-item five-tier bill limitation months, flat-year day approximations, and strict hierarchy | `BillRightCategory`, `limitationMonths`, `limitationDaysApprox`, `allBillRightCategories` | `art17_five_categories_months_and_days`, `art17_limitation_hierarchy` |
+| Art. 17: start-day exclusion, next-day start, expiry-day validity, post-expiry extinction, and `Option Nat` missing-date handling | `BillLimitationInput`, `BillLimitationStatus`, `evalBillLimitation` | `art17_missing_start_returns_none`, `art17_missing_exercise_returns_none`, `art17_start_day_excluded`, `art17_next_day_timely`, `art17_expiry_day_timely`, `art17_after_expiry_extinguished`, `art17_period_partition` |
+| Art. 18: face-amount payment conservation, enrichment restitution on expiry/defective particulars, and active/paid/target exclusions | `RestitutionClaimInput`, `RestitutionOutcome`, `unpaidBillAmountFen`, `evalRestitutionClaim` | `art18_payment_conservation`, `art18_missing_face_returns_none`, `art18_active_bill_right_no_restitution`, `art18_expired_right_triggers_restitution`, `art18_defective_record_triggers_restitution`, `art18_fully_paid_no_restitution`, `art18_non_drawer_acceptor_no_restitution` |
+| Arts. 17-18: concrete `decide` examples covering limitation boundaries and Art. 18 handover | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
+
+**Scope boundaries:** Not modeled: negotiable instrument signature formal requirements, underlying commercial transactions, limitation suspension/interruption, or exact calendar month/leap-year day counts. Non-overlapping and complementary to `LostBillNotice.lean` and `CivilTimeLimits.lean`.
+
+---
+
+## Deposit Insurance Regulation Cap and 7-Workday Repayment (`CnLaw/Semantics/Economic/Finance/DepositInsuranceCap.lean`)
+
+External official source: Deposit Insurance Regulation (2015) (State Council Decree No. 660, effective 2015-05-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 4, 5, 19 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: insured RMB/FX deposits and interbank/executive/agency-excluded categories | `DepositCategory`, `isInsuredDepositCategory`, `accountInsuredAmountFen` | `art4_rmb_and_fx_insured`, `art4_excluded_categories_not_insured`, `art4_art5_excluded_account_zero_contribution` |
+| Art. 5: 50,000,000 fen cap aggregation, payout-plus-excess conservation, equal-priority subrogation, and `Option` missing accounts | `statutoryMaxCapFen`, `aggregateInsuredBalanceFen`, `computeStatutoryRepayment`, `evalDepositInsuranceClaim` | `art5_payout_and_excess_conserved`, `art5_payout_bounded_by_cap`, `art5_within_cap_full_payout`, `art5_above_cap_capped_and_excess_pos`, `art5_subrogation_equals_payout`, `art5_subrogation_and_excess_conserved`, `art5_missing_accounts_returns_none` |
+| Art. 19: four repayment triggers, 7-workday deadline with next-workday start, and `Option Nat` missing dates | `RepaymentTriggerEvent`, `allRepaymentTriggers`, `evalRepaymentTimeliness` | `art19_four_trigger_events`, `art19_missing_date_returns_none`, `art19_start_workday_excluded`, `art19_day7_timely`, `art19_day8_overdue` |
+| Arts. 4, 5, 19: concrete `decide` examples at 500,000.00 vs. 500,000.01 yuan and workday 17 vs. 18 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
+
+**Scope boundaries:** Not modeled: premium rate schedules, risk disposal option selection, foreign-exchange conversion rules, Art. 5(4) separate rules for social insurance and housing provident funds, or actual liquidation recovery ratios. Non-overlapping and complementary to `Bankruptcy/Deposit.lean` and `Insurance/Subrogation.lean`.
+
+---
+
+## Urban Maintenance and Construction Tax Law Rates and Exemptions (`CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean`)
+
+External official source: Urban Maintenance and Construction Tax Law of the PRC (2020) (Presidential Order No. 51, effective 2021-09-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 2-5 quoted verbatim). Education surcharge (3%) and local education surcharge (2%) are not part of this verbatim official text and are exposed only via an optional external parameter. Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: three statutory location tiers (7%, 5%, 1%) and strict ordering | `TaxpayerLocationTier`, `statutoryRatePct`, `allLocationTiers` | `art4_three_rate_tiers`, `art4_rate_tier_monotonicity` |
+| Art. 2: actual VAT+CT minus excess input VAT refund conservation, zeroing, and `Option Nat` missing tax handling | `domesticTaxBaseFen`, `UmctInput`, `evalUmct` | `art2_missing_main_tax_returns_none`, `art2_tax_base_conservation`, `art2_excess_refund_zeroes_base` |
+| Art. 3: non-levy on imported goods and overseas-to-domestic supplies | `TaxSourceKind`, `isSubjectToUmct`, `evalUmct` | `art3_import_and_crossborder_exempt` |
+| Art. 5: exact division-remainder conservation, whole-yuan cross-multiplication, monotonicity, and inter-tier exact ratios | `computeTaxFen`, `computeTaxRemainderFen` | `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base`, `art4_art5_tier_ratio_cross_multiply` |
+| External surcharge parameter interface and Arts. 2-5 concrete `decide` examples | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
+
+**Scope boundaries:** Not modeled: underlying VAT and consumption tax calculation, Art. 4(2) provincial location rules, Art. 6 State Council exemptions, or statutory rules for education surcharge and local education surcharge omitted from this verbatim official text. Non-overlapping and complementary to `VatGeneralMainline.lean`, `VatCreditCarryforward.lean`, and `TaxRecovery.lean`.
+
+---
+
+## Urban Land Use Tax Regulation Rate Brackets and Start Timing (`CnLaw/Semantics/Economic/Taxation/UrbanLandUseTaxBrackets.lean`)
+
+External official source: Interim Regulation on Urban Land Use Tax of the PRC (State Council Decree No. 709, effective 2019-03-02, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 3, 4, 5(3), 9 quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 3-4: four annual rate brackets (fen), 20x max/min invariant, strict monotonicity, and annual tax bounds | `CityBracket`, `minAnnualRateFen`, `maxAnnualRateFen`, `evalAnnualLandUseTaxFen` | `art4_four_brackets_exact_fen`, `art4_max_is_twenty_times_min`, `art4_bracket_strict_monotonicity`, `art3_missing_area_returns_none`, `art3_art4_annual_tax_bounded` |
+| Art. 5(3): exact cross-multiplication equivalence for 30% reduction cap in underdeveloped areas and rejection of excess reductions | `underdevelopedFloorRateFen`, `reductionWithin30Pct`, `isValidApplicableRate` | `art5_underdeveloped_floor_exact_fen`, `art5_reduction_bound_iff_floor`, `art5_unapproved_cannot_go_below_min`, `art5_exceeding_30pct_reduction_rejected` |
+| Art. 9: newly expropriated arable (12 months) vs. non-arable (+1 month) start timing and `Option Nat` missing months | `ExpropriatedLandKind`, `startDelayMonths`, `evalNewLandCommencement` | `art9_missing_month_returns_none`, `art9_arable_land_start_month`, `art9_non_arable_land_start_month`, `art9_arable_vs_non_arable_gap` |
+| Arts. 3, 4, 5, 9: concrete `decide` examples at 105 vs. 104 fen and months 21/22 vs. 10/11 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
+
+**Scope boundaries:** Not modeled: local land grade classifications, Art. 5(3) Ministry of Finance approvals for higher rates in developed regions, Art. 6 statutory exemptions, Art. 7 hardship reductions, or Art. 8 provincial installment schedules. Non-overlapping and complementary to `LandAppreciationTail.lean`.
+
+---
+
+## Property Tax Regulation (2011 Revision) Rates, Tax Bases, and Exemptions (`CnLaw/Semantics/Economic/Taxation/PropertyTaxRates.lean`)
+
+External official text: Interim Regulation of the PRC on Property Tax (2011 Revision; Guo Fa [1986] No. 90, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-5 quoted verbatim). Positive verification (16 public theorems); no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 5: five statutory exempt categories, injectivity, and zero tax | `ExemptCategory`, `exemptCategoryNumber`, `allExemptCategories`, `evalPropertyTaxHundredThousandthFen` | `art5_five_exempt_categories_conserved`, `art5_exempt_category_number_injective`, `art5_exempt_property_zero_tax` |
+| Art. 3: 10%-30% deduction bounds, residual conservation, monotonicity, and `none` preservation | `isValidDeductionPct`, `residualHundredthFen`, `deductedHundredthFen`, `TaxBasis` | `art3_valid_deduction_pct_bounds`, `art3_residual_plus_deducted_conserved`, `art3_residual_monotone_in_deduction`, `art3_missing_original_returns_none`, `art3_invalid_deduction_pct_returns_none`, `art3_missing_rent_returns_none` |
+| Art. 4: exact 1.2% vs 12% rates, 10x ratio, 0.84%-1.08% bounds, and monotonicity | `taxFromResidualTenThousandthFen`, `taxFromRentTenThousandthFen`, `taxFromOriginalHundredThousandthFen` | `art4_rent_rate_is_ten_times_residual_rate`, `art4_from_original_ten_percent_upper_bound`, `art4_from_original_thirty_percent_lower_bound`, `art4_exact_conversion_for_yuan_original`, `art3_art4_taxable_nonneg_monotone` |
+| Arts. 3-5: concrete `decide` examples for ad-valorem, rental, out-of-range, and exemptions | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
+
+**Scope boundaries:** Provincial deduction ratios within 10%-30% are parameterized externally; local deduction schedules, tax-authority assessment when original value is absent, MOF ad-hoc exemptions, and Art. 6 hardship reductions are not modeled.
+
+---
+
+## Land Appreciation Tax Regulation (2011 Revision) Four-Tier Super-Rate and 20% Exemption (`CnLaw/Semantics/Economic/Taxation/LandAppreciationSuperRate.lean`)
+
+External official text: Interim Regulation of the PRC on Land Appreciation Tax (2011 Revision; State Council Decree No. 138, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 4, 7-8 quoted verbatim). Orthogonal to `Taxation/LandAppreciationTail.lean`; 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: appreciation calculation and revenue partition conservation | `appreciationFen` | `art4_appreciation_zero_when_no_gain`, `art4_revenue_partition_conserved` |
+| Art. 7: piecewise vs. quick-deduction equivalence, 60% bound, and taxable net-gain monotonicity | `bracket1DoubleFen`..`bracket4DoubleFen`, `segmentedTaxTwoHundredthFen`, `quickDeductionTaxHundredthFen`, `netAppreciationHundredthFen` | `art7_four_brackets_partition_conserved`, `art7_segmented_eq_quick_deduction`, `art7_segmented_always_even`, `art7_tax_le_sixty_percent_gain`, `art7_tax_monotone_in_gain`, `art7_net_appreciation_monotone_when_taxable` |
+| Art. 8: ordinary-residence 20% exemption, full taxation above 20%, and state expropriation exemption | `TransferCategory`, `LandAppreciationInput`, `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_missing_or_zero_deduction_returns_none`, `art8_ordinary_residential_exempt_le_20pct`, `art8_state_expropriation_exempt`, `art8_ordinary_residential_above_20pct_full_tax`, `art8_ordinary_residential_nonmonotone_exists` |
+| Arts. 4, 7-8: concrete `decide` examples for all four tiers, 20% comparison, and expropriation | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
+
+**Scope boundaries:** Orthogonal to existing `Taxation/LandAppreciationTail.lean`; does not model Art. 6 itemized cost aggregation or Art. 9 real-estate appraisal valuation.
+
+---
+
+## Stamp Tax Law Unilateral Securities Tax, Tax Bases, Multi-Item Rules, and Filing Deadlines (`CnLaw/Semantics/Economic/Taxation/StampTaxSchedules.lean`)
+
+External official text: Stamp Tax Law of the PRC (Presidential Order No. 89, enacted 2021-06-10, effective 2022-07-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3, 5, 8-11, 16 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 3, 5, 8: four tax bases, unilateral securities tax, VAT exclusion, and business-book sum | `TaxBaseCategory`, `SecuritiesPartyRole`, `contractOrDeedTaxBase`, `businessBookTaxBase`, `evalSecuritiesStampTax` | `art5_four_categories_conserved`, `art3_securities_transferee_zero_tax`, `art3_securities_transferor_taxed`, `art5_contract_excludes_stated_vat`, `art5_deed_excludes_stated_vat`, `art5_missing_amount_returns_none`, `art5_business_book_base_sum` |
+| Arts. 9-11: multi-item separate vs. highest rate, multiparty sum conservation, and incremental book tax | `ScheduleItem`, `separateItemsTax`, `combinedHighestRateTax`, `multipartyTaxSum`, `businessBookIncrementalTax` | `art11_business_book_incremental_zero_if_no_increase`, `art11_business_book_incremental_conserved`, `art9_separate_listing_le_highest_rate`, `art10_multiparty_tax_sum_conserved` |
+| Art. 16: 15-day regular filing and 5-day weekly securities withholding windows | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
+| Arts. 3, 5, 8-11, 16: concrete `decide` examples for taxation and filing windows | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
+
+**Scope boundaries:** Specific schedule rates are parameterized externally in `1/100000` units; instrument classification, Arts. 6-7 unpriced valuation, Art. 12 exemptions, and holiday extensions are not modeled.
+
+---
+
+## R&D Super-Deduction Policy (`CnLaw/Semantics/Economic/Taxation/RdSuperDeduction.lean`)
+
+External official texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, effective 2023-01-01), CaiShui [2015] No. 119, and CaiShui [2018] No. 64 (verified via Jufa currently effective editions, not yet in repository `corpus/`; core rules quoted verbatim). 18 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| 2023 Announcement No. 7 Art. 1: 100% expensed super-deduction, 200% capitalized amortization, equality | `RdAccountingTreatment`, `totalPreTaxDeductionFen`, `extraSuperDeductionFen` | `announcement7_expense_super_deduction_100pct`, `announcement7_intangible_amortization_200pct`, `announcement7_equal_base_same_total_deduction` |
+| CaiShui [2015] No. 119 Art. 1(1)(6): 10% other-expense cap in `1/9` fen arithmetic | `otherExpenseEligibleNinthFen`, `totalEligibleRdNinthFen` | `notice119_other_expense_cap_never_exceeds_10pct`, `notice119_other_expense_within_limit_full_inclusion`, `notice119_other_expense_above_limit_exact_10pct` |
+| CaiShui [2015] No. 119 Art. 2(1): 80% domestic entrustment for principal, 0 for trustee | `EntrustmentRole`, `domesticEntrustmentEligibleHundredthFen` | `notice119_domestic_entrustment_80pct_and_trustee_zero`, `notice119_domestic_entrustment_strictly_below_full` |
+| CaiShui [2018] No. 64 Arts. 1 & 6: overseas institution 80% & 2/3 domestic dual caps, monotonicity, individual exclusion | `OverseasCounterparty`, `overseasEntrustmentEligibleThreeHundredthFen` | `notice64_overseas_institution_within_both_caps`, `notice64_overseas_individual_always_zero`, `notice64_overseas_zero_domestic_blocks_overseas`, `notice64_overseas_monotone_in_actual_and_domestic` |
+| CaiShui [2015] No. 119 Arts. 3(2), 4, 5(1): 7 excluded industries, audit-assessed resident, separate accounting, `Option Nat` | `ExcludedIndustry`, `RdEnterpriseQualification`, `evalExtraSuperDeductionFen` | `negative_list_seven_industries_conserved`, `negative_list_industry_injective`, `notice119_ineligible_enterprise_zero`, `notice119_missing_expense_returns_none` |
+| Concrete `decide` examples across all rules | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
+
+**Scope boundaries:** Does not model the 50% primary-revenue industry test, 120%/220% special semiconductor/machine-tool policies, transfer-pricing adjustments, or technology-contract registration procedures.
+
+---
+
+## Deed Tax Law (2020) Rate Band, Tax Bases, Exemptions, and Pre-Registration Refund (`CnLaw/Semantics/Economic/Taxation/DeedTaxRateBand.lean`)
+
+External official text: Deed Tax Law of the PRC (2020; Presidential Order No. 52, enacted 2020-08-11, effective 2021-09-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-6, 12 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 6: six statutory exemptions, injectivity, and zero tax | `DeedExemptionCategory`, `exemptionNumber`, `allExemptions`, `evalDeedTaxTenThousandthFen` | `art6_six_exempt_categories_conserved`, `art6_exempt_category_number_injective`, `art6_statutory_exempt_zero_tax` |
+| Arts. 3 & 5: 3%-5% rate band, out-of-band `none`, bounds, and monotonicity | `isValidRateBps`, `computeDeedTaxTenThousandthFen` | `art3_valid_rate_band_iff`, `art3_invalid_rate_returns_none`, `art5_tax_within_three_to_five_percent_band`, `art5_tax_monotone_in_base_and_rate` |
+| Art. 4: sale sum, symmetric exchange diff, equal exchange zero, and unassessed gift `none` | `DeedBasisInput`, `exchangePriceDiff`, `deedTaxBaseFen` | `art4_sale_base_conserved`, `art4_exchange_diff_symmetric`, `art4_exchange_equal_price_zero_base`, `art4_missing_assessed_price_returns_none` |
+| Art. 12: four invalidation grounds and pre-registration refund rules | `ContractInvalidationGround`, `RefundClaimInput`, `evalPreRegistrationRefundFen` | `art12_four_invalidation_grounds_conserved`, `art12_refund_before_registration_full`, `art12_no_refund_after_registration_or_valid_contract` |
+| Arts. 3-6, 12: concrete `decide` examples for taxation and refund | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
+
+**Scope boundaries:** Provincial rates within 3%-5% are parameterized externally; local differential rates, low-price re-assessments, and exemption/reduction approvals are not modeled.
+
+---
+
+## Vehicle and Vessel Tax Law (2019) Taxation, Exemptions, and Monthly Proration (`CnLaw/Semantics/Economic/Taxation/VehicleVesselTax.lean`)
+
+External official source: Vehicle and Vessel Tax Law of the PRC (2019) (Presidential Order No. 29, effective 2019-04-23), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (19 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1-2: taxpayer scope, rate-setting authority split, and parameterized bracket check | `TaxAssetKind`, `RateSettingAuthority`, `AnnualTaxBracket`, `isWithinAnnualBracket` | `art2_authority_by_asset_kind`, `art2_bracket_valid_iff`, `art1_outside_scope_zero_tax`, `art2_out_of_bracket_returns_none` |
+| Art. 3: five statutory exemption categories and zero-tax rule | `StatutoryExemptionCategory`, `exemptionItemNumber`, `allStatutoryExemptions` | `art3_five_exemptions_conserved`, `art3_exemption_number_injective`, `art3_exempt_asset_zero_tax` |
+| Art. 8: acquisition-month start, exact twelfths conservation, monotonicity, and `Option Nat` preservation | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
+| Art. 6 & concrete examples: compulsory motor insurer withholding and concrete `decide` checks | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
+
+**Scope boundaries:** Schedule brackets and provincial rates are externalized as parameters; does not model Art. 4 energy-saving/new-energy vehicle catalog recognition or Art. 5 local periodic reductions.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Appeal Periods (`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean`)
+
+External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 171: 15-day judgment vs. 10-day ruling appeal periods | `FirstInstanceDocumentKind`, `statutoryAppealDays` | `art171_judgment_days_eq_15`, `art171_ruling_days_eq_10`, `art171_judgment_minus_ruling_eq_5`, `art171_days_11_to_15_judgment_timely_ruling_expired` |
+| Art. 85(2): start-day exclusion, inclusive deadline, and `Option Nat` missing-date preservation | `isWithinAppealPeriod`, `evalAppealTimeliness` | `art85_missing_service_day_returns_none`, `art85_missing_filing_day_returns_none`, `art85_start_day_excluded`, `art85_next_day_included`, `art85_last_day_included`, `art85_day_after_deadline_expired` |
+| Art. 85(3)-(4): statutory holiday extension, window conservation, and postal transit exclusion | `baseDeadline`, `effectiveDeadline`, `evalAppealTimeliness` | `art85_effective_deadline_ge_base`, `art85_window_length_conserved`, `art85_holiday_extension_cures_base_deadline`, `art85_mailing_excludes_transit_time` |
+| Arts. 171, 85: concrete `decide` examples | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
+
+**Scope boundaries:** Orthogonal to `CivilProcedure/AppealPanel.lean` (Arts. 41-43); does not model foreign-related 30-day appeal periods or service validity disputes.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Retrial Application Window (`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean`)
+
+External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Article-number correction: 6-month retrial window is Art. 216 (not Art. 212). Positive verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 216: four special grounds `[1,3,12,13]`, dual start dates, 180-day approximation, and `Option Nat` preservation | `SpecialKnowledgeGround`, `retrialStartDay`, `evalRetrialApplication` | `art216_four_special_grounds_conserved`, `art216_special_ground_number_injective`, `art216_missing_start_day_returns_none`, `art216_missing_application_day_returns_none`, `art216_general_start_day_excluded`, `art216_general_next_day_timely`, `art216_general_deadline_and_after`, `art216_special_ground_uses_knowledge_day` |
+| Arts. 212, 213: mediation retrial prerequisites and absolute divorce bar | `EffectiveInstrumentKind`, `evalRetrialApplication` | `art213_divorce_always_barred`, `art212_mediation_requires_statutory_defect`, `art212_mediation_timely_with_defect` |
+| Art. 215: 3-month court review period and president-approved extension | `RetrialReviewInput`, `evalRetrialReviewPeriod` | `art215_missing_review_dates_returns_none`, `art215_review_start_and_deadline`, `art215_president_extension_extends_review` |
+| Arts. 212, 213, 215, 216: concrete `decide` examples | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
+
+**Scope boundaries:** Does not model substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.
+
+---
+
+## Arbitration Law (2025 Revision) Award Set-Aside (`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`)
+
+External official source: Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, effective 2026-03-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Major statutory revision: Arts. 71-74, 77 with 3-month application window (Art. 72). Positive verification (17 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 71: six statutory set-aside grounds conservation, collegiate panel review, and public interest | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| Art. 72: 3-month application window (90-day approximation), legacy 6-month contrast, and `Option Nat` preservation | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| Arts. 73, 74, 77: 2-month adjudication deadline, re-arbitration transitions, and enforcement linkage | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| Arts. 71-74, 77: concrete `decide` examples | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**Scope boundaries:** Does not model factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Service of Process and Deemed-Service Periods (`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 88-91 and 95 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 88-91, 95: five domestic service methods conservation/injectivity and five direct-service recipient kinds | `ServiceMethod`, `serviceMethodNumber`, `allServiceMethods`, `DirectRecipientKind`, `allDirectRecipientKinds` | `art88_95_five_service_methods_conserved`, `art88_95_service_method_number_injective`, `art88_five_direct_recipients_conserved` |
+| Arts. 88, 91: direct receipt sign-off date, postal receipt date, and `Option Nat` missing-date preservation | `ServiceInput`, `ServiceStatus`, `evalService` | `art88_direct_service_uses_receipt_sign_day`, `art88_direct_missing_date_returns_none`, `art91_postal_service_uses_receipt_day` |
+| Arts. 89-90: left-at-residence refusal precondition/modes, electronic consent/confirmability, and paper-copy duty | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
+| Art. 95 & concrete example: public-notice precondition, 30-day pending vs. deemed-served boundary, and concrete `decide` example | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
+
+**Scope boundaries:** Not modeled: service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Evidence Submission Deadline and Overdue Sanction Branches (`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Art. 68 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 68: three overdue explanation statuses conservation and injectivity | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| Art. 68: initial deadline, extension monotonicity, late extension ineffectiveness, and `Option Nat` missing-date preservation | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| Art. 68: mandatory explanation order, justified overdue admission, and mutual exclusion between exclusion and admission with sanction | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| Art. 68: concrete `decide` examples for deadline extensions and overdue sanction branches | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**Scope boundaries:** Models only the statutory procedural branches of Art. 68; does not model substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Judicial Confirmation of Mediation Agreements (`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 205-206 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 205: three mediation origins conservation and injective court routing | `MediationOrigin`, `CompetentCourt`, `allMediationOrigins`, `routeCompetentCourt` | `art205_three_origins_conserved`, `art205_route_competent_court_injective` |
+| Arts. 205, 85: 30-day window start-day exclusion, boundary endpoints, and `Option Nat` missing-date preservation | `confirmationWindowDays`, `confirmationDeadlineDay`, `withinConfirmationWindow`, `evalApplicationAdmissibility` | `art205_window_length_is_30`, `art205_start_day_excluded`, `art205_next_day_included`, `art205_day_30_included`, `art205_day_31_excluded`, `art205_missing_effective_day_returns_none`, `art205_missing_application_day_returns_none` |
+| Art. 205: joint application, jurisdiction check, and full admissibility | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
+| Art. 206 & concrete examples: enforcement upon valid ruling, remedies upon dismissal, and concrete `decide` examples | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
+
+**Scope boundaries:** Not modeled: substantive legality or voluntariness review of the mediation agreement, qualification of lawfully established mediation organizations, jurisdictional objection procedures, same-day filing exceptions, or statutory holiday end-day adjustments.
