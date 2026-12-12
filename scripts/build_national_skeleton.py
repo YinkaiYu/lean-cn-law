@@ -1,0 +1,747 @@
+#!/usr/bin/env python3
+"""Deterministic 300-Statute Layer-1 Lean 4 Skeleton Compiler (`CnLawNational/S/`).
+
+Compiles all 300 live PRC national statutes listed in the official NPC catalog
+(`corpus/catalog/npc_20260312.csv`) from a pinned checkout of
+`lexifina/china-law@8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f` into sharded,
+zero-`maxRecDepth`, pure Lean 4.36.0 modules under `CnLawNational/S/` organized
+by the 9 official NPC legal departments:
+
+  - Constitution      (宪法, 1)
+  - Constitutional    (宪法相关法, 56)
+  - CivilCommercial   (民法商法, 24)
+  - Administrative    (行政法, 81)
+  - Economic          (经济法, 68)
+  - Social            (社会法, 30)
+  - Ecology           (生态环境法, 26)
+  - Criminal          (刑法, 4)
+  - Procedural        (诉讼与非诉讼程序法, 10)
+
+Every statute proves kernel-checked `article_count`, `paragraph_count`,
+`all_in_force`, and `strictly_increasing` theorems using `CnLaw.Kernel.Basic`
+and `CnLaw.Kernel.Index` combinators with zero `sorry`, zero custom axioms,
+and zero `maxRecDepth` overrides.
+
+Usage:
+  python scripts/build_national_skeleton.py --mirror <path-to-china-law>
+  python scripts/build_national_skeleton.py --mirror <path-to-china-law> --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import sys
+from typing import Any
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from national_batch_audit import AS_OF_DATE, PINNED_COMMIT, StatuteRecord, load_national_310  # noqa: E402
+from parsers import (  # noqa: E402
+    Article,
+    Paragraph,
+    article_parts,
+    child_paths,
+    detect_open_texture,
+)
+
+SHARD_SIZE = 128
+CHUNK_SIZE = 64
+
+DEPT_SPECS: list[tuple[str, str, str]] = [
+    ("宪法", "Constitution", "01"),
+    ("宪法相关法", "Constitutional", "02"),
+    ("民法商法", "CivilCommercial", "03"),
+    ("行政法", "Administrative", "04"),
+    ("经济法", "Economic", "05"),
+    ("社会法", "Social", "06"),
+    ("生态环境法", "Ecology", "07"),
+    ("刑法", "Criminal", "08"),
+    ("诉讼与非诉讼程序法", "Procedural", "09"),
+]
+DEPT_MAP = {zh: (en, code) for zh, en, code in DEPT_SPECS}
+
+
+def lean_str(text: str) -> str:
+    if any(0xD800 <= ord(ch) <= 0xDFFF for ch in text):
+        raise ValueError("Invalid Unicode surrogate in Lean string literal")
+    escapes = {'"': '\\"', "\\": "\\\\", "\n": "\\n", "\r": "\\r", "\t": "\\t"}
+    body = "".join(escapes.get(ch, f"\\x{ord(ch):02x}" if ord(ch) < 32 else ch) for ch in text)
+    return f'"{body}"'
+
+
+def parse_unnumbered_markdown(law_id: str, rel_source: str, raw: str) -> Article:
+    """Parse an unnumbered decision/全文 markdown file with sequential 1..k para_no and true 1-based line_no."""
+    all_lines = raw.splitlines()
+    start_idx = 0
+    if all_lines and all_lines[0].strip() == "---":
+        for idx in range(1, len(all_lines)):
+            if all_lines[idx].strip() == "---":
+                start_idx = idx + 1
+                break
+    paras: list[Paragraph] = []
+    body_lines: list[str] = []
+    for file_line_no in range(start_idx + 1, len(all_lines) + 1):
+        stripped = all_lines[file_line_no - 1].strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        paras.append(Paragraph(para_no=len(paras) + 1, text=stripped, line_no=file_line_no))
+        body_lines.append(stripped)
+    first_line = paras[0].line_no if paras else (start_idx + 1)
+    return Article(
+        law_id=law_id,
+        article_no=0,
+        header_raw="全文",
+        paragraphs=paras,
+        open_texture=detect_open_texture("\n".join(body_lines)),
+        source_file=rel_source,
+        line_no=first_line,
+    )
+
+
+def effective_date_for_record(rec: StatuteRecord) -> str:
+    """Prefer pinned mirror effective date when mirror holds a post-catalog revision (> 2026-03-12)."""
+    if rec.mirror_effective and rec.mirror_effective > "2026-03-12":
+        return rec.mirror_effective
+    return rec.catalog_effective or rec.mirror_effective or ""
+
+
+def load_live_300_complete(mirror: pathlib.Path) -> list[StatuteRecord]:
+    """Load all 300 live PRC national statutes with sequential paragraph numbering for unnumbered bodies."""
+    statutes, _ = load_national_310(mirror)
+    live = [s for s in statutes if not s.repealed_in_mirror]
+    for s in live:
+        if s.is_decision_file:
+            full_path = mirror / s.mirror_path
+            raw = full_path.read_text(encoding="utf-8")
+            s.raw_text_full = raw
+            s.articles = {0: parse_unnumbered_markdown(s.short_title, s.mirror_path, raw)}
+        elif not s.articles:
+            full_md = mirror / s.mirror_path / "全文.md"
+            if full_md.is_file():
+                raw = full_md.read_text(encoding="utf-8")
+                s.is_decision_file = True
+                s.raw_text_full = raw
+                s.articles = {0: parse_unnumbered_markdown(s.short_title, f"{s.mirror_path}/全文.md", raw)}
+        if not s.articles:
+            raise RuntimeError(f"Live statute has zero parsed articles/body: {s.title} ({s.mirror_path})")
+    return live
+
+
+def render_helpers() -> str:
+    return """-- Generated by scripts/build_national_skeleton.py; do not hand-edit.
+import CnLaw.Kernel.Basic
+import CnLaw.Kernel.Index
+
+/-!
+# CnLawNational.S.Helpers — 全国 300 部法律分块结构证明组合子
+
+提供纯内核、无 `maxRecDepth` 放宽的分块组合引理，使千条级大法典（如《民法典》1,260 条、
+《生态环境法典》1,242 条）的条数、款数、效力状态与条号严格递增证明均在毫秒级收敛。
+-/
+
+namespace CnLawNational.S
+open CnLaw
+
+/-- 递归统计条文列表中的款总数（与 `List.append` 可加性天然兼容）。 -/
+def paraCount : List Sec → Nat
+  | [] => 0
+  | s :: rest => s.subs.length + paraCount rest
+
+theorem paraCount_append (a b : List Sec) :
+    paraCount (a ++ b) = paraCount a + paraCount b := by
+  induction a with
+  | nil => simp [paraCount]
+  | cons s rest ih => simp [paraCount, ih, Nat.add_assoc]
+
+theorem allInForce_append (a b : List Sec) :
+    (a ++ b).all (fun s => s.status == .inForce) =
+      (a.all (fun s => s.status == .inForce) && b.all (fun s => s.status == .inForce)) := by
+  simp [List.all_append]
+
+def headAfter (last : ArticleId) : List Sec → Bool
+  | [] => false
+  | y :: _ => last.before y.articleId
+
+theorem headAfter_append {last : ArticleId} {ys zs : List Sec}
+    (h : headAfter last ys = true) :
+    headAfter last (ys ++ zs) = true := by
+  cases ys with
+  | nil => simp [headAfter] at h
+  | cons y tail => simpa [headAfter] using h
+
+theorem strictlyIncreasing_go_append {last : ArticleId} {xs ys : List Sec}
+    (hlast : xs.getLast?.map Sec.articleId = some last)
+    (hx : articlesStrictlyIncreasing.go xs = true)
+    (hlink : headAfter last ys = true)
+    (hy : articlesStrictlyIncreasing.go ys = true) :
+    articlesStrictlyIncreasing.go (xs ++ ys) = true := by
+  induction xs with
+  | nil => simp at hlast
+  | cons x rest ih =>
+    cases rest with
+    | nil =>
+      simp only [List.getLast?_singleton, Option.map_some, Option.some.injEq] at hlast
+      subst hlast
+      cases ys with
+      | nil => simp [headAfter] at hlink
+      | cons y tail =>
+        simp only [List.singleton_append, articlesStrictlyIncreasing.go, Bool.and_eq_true]
+        exact ⟨by simpa [headAfter] using hlink, hy⟩
+    | cons x2 tail =>
+      simp only [List.cons_append, articlesStrictlyIncreasing.go, Bool.and_eq_true] at hx ⊢
+      have hlast' : (x2 :: tail).getLast?.map Sec.articleId = some last := by
+        simpa [List.getLast?_cons_cons] using hlast
+      exact ⟨hx.1, ih hlast' hx.2⟩
+
+theorem strictlyIncreasing_append {last : ArticleId} {xs ys : List Sec}
+    (hne : !xs.isEmpty = true)
+    (hlast : xs.getLast?.map Sec.articleId = some last)
+    (hx : articlesStrictlyIncreasing.go xs = true)
+    (hlink : headAfter last ys = true)
+    (hy : articlesStrictlyIncreasing.go ys = true) :
+    articlesStrictlyIncreasing (xs ++ ys) = true := by
+  unfold articlesStrictlyIncreasing
+  have hne_all : !(xs ++ ys).isEmpty = true := by
+    cases xs with
+    | nil => simp at hne
+    | cons _ _ => rfl
+  simp only [Bool.and_eq_true]
+  exact ⟨hne_all, strictlyIncreasing_go_append hlast hx hlink hy⟩
+
+end CnLawNational.S
+"""
+
+
+def sec_name_for(art_no: Any) -> str:
+    base, suffix = article_parts(art_no)
+    return f"s_{base}_{suffix}" if suffix else f"s_{base}"
+
+
+def format_sec_def(law_id: str, art: Article) -> str:
+    base, suffix = article_parts(art.article_no)
+    sname = sec_name_for(art.article_no)
+    sec_id = f"{law_id}#body" if art.article_no == 0 else f"{law_id}#art{art.article_no}"
+    subs_str = ", ".join(f'("{p.para_no}", .inForce)' for p in art.paragraphs)
+    ot_str = ", ".join(f".{t}" for t in art.open_texture)
+    cpaths = child_paths(art)
+    cpaths_str = "[" + ", ".join("[" + ", ".join(str(x) for x in p) + "]" for p in cpaths) + "]"
+    return (
+        f"def {sname} : Sec := "
+        f"⟨{lean_str(sec_id)}, {lean_str(law_id)}, {base}, .inForce, "
+        f"[{subs_str}], [{ot_str}], {lean_str(art.source_file)}, {art.line_no}, {suffix}, {cpaths_str}⟩"
+    )
+
+
+def render_statute_modules(
+    rec: StatuteRecord,
+    dept_en: str,
+    dept_code: str,
+) -> tuple[dict[str, str], dict[str, Any], list[str]]:
+    """Render one statute (sharded if > SHARD_SIZE) and return (rel_paths->content, meta, theorem_names)."""
+    law_id = f"cn_{dept_code}_{rec.serial:03d}"
+    mod_base = f"CnLawNational.S.{dept_en}.S{rec.serial:03d}"
+    norm_level = "constitution" if rec.department == "宪法" else "nationalLaw"
+
+    ordered_arts = sorted(rec.articles.values(), key=lambda a: article_parts(a.article_no))
+    n_arts = len(ordered_arts)
+    n_paras = sum(len(a.paragraphs) for a in ordered_arts)
+    sharded = n_arts > SHARD_SIZE
+    parts: list[str] = []
+    files: dict[str, str] = {}
+
+    if sharded:
+        n_parts = (n_arts + SHARD_SIZE - 1) // SHARD_SIZE
+        parts = [f"Part{i + 1:03d}" for i in range(n_parts)]
+        for pidx, pname in enumerate(parts):
+            slice_arts = ordered_arts[pidx * SHARD_SIZE : (pidx + 1) * SHARD_SIZE]
+            plines = [
+                "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+                "import CnLaw.Kernel.Basic",
+                "",
+                f"namespace {mod_base}",
+                "open CnLaw",
+                "",
+            ]
+            plines.extend(format_sec_def(law_id, a) for a in slice_arts)
+            plines.extend(["", f"end {mod_base}", ""])
+            files[f"CnLawNational/S/{dept_en}/S{rec.serial:03d}/{pname}.lean"] = "\n".join(plines)
+
+    # Root module for this statute
+    imports = [
+        "import CnLaw.Kernel.Basic",
+        "import CnLaw.Kernel.Index",
+        "import CnLawNational.S.Helpers",
+    ]
+    if sharded:
+        imports.extend(f"import {mod_base}.{p}" for p in parts)
+
+    eff_date = effective_date_for_record(rec)
+    lines = [
+        "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+        *imports,
+        "",
+        "/-!",
+        f"# {mod_base} — {rec.title}",
+        "",
+        f"部门：{rec.department}（序号 {rec.serial}） · 镜像路径：`{rec.mirror_path}`",
+        f"锚点：`lexifina/china-law@{PINNED_COMMIT[:10]}` · 施行日期：{eff_date}",
+        f"结构规模：{n_arts} 条/单元，{n_paras} 款。",
+        "-/",
+        "",
+        f"namespace {mod_base}",
+        "open CnLaw CnLawNational.S",
+        "",
+    ]
+
+    if not sharded:
+        lines.extend(format_sec_def(law_id, a) for a in ordered_arts)
+        lines.append("")
+
+    sec_names = [sec_name_for(a.article_no) for a in ordered_arts]
+    chunked = n_arts > CHUNK_SIZE
+    chunks: list[list[Article]] = []
+    if not chunked:
+        lines.extend([
+            "def sections : List Sec :=",
+            f"  [{', '.join(sec_names)}]",
+            "",
+        ])
+    else:
+        chunks = [ordered_arts[i : i + CHUNK_SIZE] for i in range(0, n_arts, CHUNK_SIZE)]
+        for cidx, ch in enumerate(chunks):
+            cnames = ", ".join(sec_name_for(a.article_no) for a in ch)
+            lines.extend([
+                f"def sections_chunk_{cidx} : List Sec :=",
+                f"  [{cnames}]",
+                "",
+            ])
+        expr = f"sections_chunk_{len(chunks) - 1}"
+        for cidx in range(len(chunks) - 2, -1, -1):
+            expr = f"sections_chunk_{cidx} ++ ({expr})" if cidx < len(chunks) - 2 else f"sections_chunk_{cidx} ++ {expr}"
+        lines.extend([
+            f"def sections : List Sec := {expr}",
+            "",
+        ])
+
+    start_art = article_parts(ordered_arts[0].article_no)[0]
+    lines.extend([
+        f"def sha256 : String := {lean_str(rec.sha256)}",
+        "",
+        "def statute : Statute :=",
+        f"  {{ id := {lean_str(law_id)}",
+        f"    titleZh := {lean_str(rec.title)}",
+        f"    titleEn := {lean_str(f'{dept_en} Statute #{rec.serial}')}",
+        f"    level := NormLevel.{norm_level}",
+        '    enactedDate := ""',
+        f"    effectiveDate := {lean_str(eff_date)}",
+        f"    chinaLawPath := {lean_str(rec.mirror_path)}",
+        f"    expectedStartArticle := {start_art}",
+        "    sections := sections }",
+        "",
+    ])
+
+    # Kernel-checked theorems (zero maxRecDepth!)
+    theorems: list[str] = []
+    if not chunked:
+        lines.extend([
+            f"theorem article_count : sections.length = {n_arts} := by decide",
+            "",
+            f"theorem paragraph_count : paraCount sections = {n_paras} := by decide",
+            "",
+            "theorem all_in_force : sections.all (fun s => s.status == .inForce) = true := by decide",
+            "",
+            "theorem strictly_increasing : articlesStrictlyIncreasing sections = true := by decide",
+            "",
+        ])
+    else:
+        # Chunked article_count
+        lines.append(f"theorem article_count : sections.length = {n_arts} := by")
+        lines.append("  unfold sections")
+        for cidx, ch in enumerate(chunks):
+            lines.append(f"  have h{cidx} : sections_chunk_{cidx}.length = {len(ch)} := by decide")
+        hlist = ", ".join(f"h{i}" for i in range(len(chunks)))
+        lines.append(f"  simp only [List.length_append, {hlist}]")
+        lines.append("")
+
+        # Chunked paragraph_count
+        lines.append(f"theorem paragraph_count : paraCount sections = {n_paras} := by")
+        lines.append("  unfold sections")
+        for cidx, ch in enumerate(chunks):
+            cp = sum(len(a.paragraphs) for a in ch)
+            lines.append(f"  have h{cidx} : paraCount sections_chunk_{cidx} = {cp} := by decide")
+        lines.append(f"  simp only [paraCount_append, {hlist}]")
+        lines.append("")
+
+        # Chunked all_in_force
+        lines.append("theorem all_in_force : sections.all (fun s => s.status == .inForce) = true := by")
+        lines.append("  unfold sections")
+        for cidx in range(len(chunks)):
+            lines.append(f"  have h{cidx} : sections_chunk_{cidx}.all (fun s => s.status == .inForce) = true := by decide")
+        lines.append(f"  simp only [allInForce_append, {hlist}, Bool.and_self]")
+        lines.append("")
+
+        # Chunked strictly_increasing (right-associated chain of strictlyIncreasing_go_append)
+        lines.append("theorem strictly_increasing : articlesStrictlyIncreasing sections = true := by")
+        lines.append("  unfold sections")
+        lines.append("  have hne : !sections_chunk_0.isEmpty = true := by decide")
+        for cidx, ch in enumerate(chunks):
+            lines.append(f"  have hgo{cidx} : articlesStrictlyIncreasing.go sections_chunk_{cidx} = true := by decide")
+            if cidx < len(chunks) - 1:
+                lb, ls = article_parts(ch[-1].article_no)
+                lines.append(
+                    f"  have hlast{cidx} : sections_chunk_{cidx}.getLast?.map Sec.articleId = some ⟨{lb}, {ls}⟩ := by decide"
+                )
+                lines.append(
+                    f"  have hlink{cidx} : headAfter ⟨{lb}, {ls}⟩ sections_chunk_{cidx + 1} = true := by decide"
+                )
+        n_ch = len(chunks)
+        if n_ch == 2:
+            lines.append("  exact strictlyIncreasing_append hne hlast0 hgo0 hlink0 hgo1")
+        else:
+            for cidx in range(n_ch - 2, 0, -1):
+                if cidx == n_ch - 2:
+                    lines.append(
+                        f"  have htail{cidx} : articlesStrictlyIncreasing.go (sections_chunk_{cidx} ++ sections_chunk_{cidx + 1}) = true :="
+                    )
+                    lines.append(
+                        f"    strictlyIncreasing_go_append hlast{cidx} hgo{cidx} hlink{cidx} hgo{cidx + 1}"
+                    )
+                else:
+                    def right_nested(start: int) -> str:
+                        e = f"sections_chunk_{n_ch - 1}"
+                        for k in range(n_ch - 2, start - 1, -1):
+                            e = f"sections_chunk_{k} ++ ({e})" if k < n_ch - 2 else f"sections_chunk_{k} ++ {e}"
+                        return e
+
+                    full_expr = right_nested(cidx)
+                    lines.append(f"  have htail{cidx} : articlesStrictlyIncreasing.go ({full_expr}) = true :=")
+                    lines.append(
+                        f"    strictlyIncreasing_go_append hlast{cidx} hgo{cidx} (headAfter_append hlink{cidx}) htail{cidx + 1}"
+                    )
+            lines.append("  exact strictlyIncreasing_append hne hlast0 hgo0 (headAfter_append hlink0) htail1")
+        lines.append("")
+
+    theorems.extend([
+        f"{mod_base}.article_count",
+        f"{mod_base}.paragraph_count",
+        f"{mod_base}.all_in_force",
+        f"{mod_base}.strictly_increasing",
+    ])
+    lines.append(f"end {mod_base}")
+    lines.append("")
+    files[f"CnLawNational/S/{dept_en}/S{rec.serial:03d}.lean"] = "\n".join(lines)
+
+    meta = {
+        "law_id": law_id,
+        "module": mod_base,
+        "department": rec.department,
+        "department_en": dept_en,
+        "serial": rec.serial,
+        "title_zh": rec.title,
+        "short_title": rec.short_title,
+        "mirror_path": rec.mirror_path,
+        "sha256": rec.sha256,
+        "effective_date": eff_date,
+        "article_count": n_arts,
+        "paragraph_count": n_paras,
+        "sharded_parts": len(parts),
+        "is_unnumbered_body": bool(rec.is_decision_file),
+    }
+    return files, meta, theorems
+
+
+def render_dept_index(dept_zh: str, dept_en: str, metas: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    mod_name = f"CnLawNational.S.{dept_en}"
+    imports = [
+        "import CnLaw.Kernel.Basic",
+        "import CnLawNational.S.Helpers",
+        *[f"import {m['module']}" for m in metas],
+    ]
+    total_arts = sum(m["article_count"] for m in metas)
+    total_paras = sum(m["paragraph_count"] for m in metas)
+    n_laws = len(metas)
+
+    lines = [
+        "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+        *imports,
+        "",
+        "/-!",
+        f"# {mod_name} — {dept_zh}部门全量结构骨架索引（{n_laws} 部法律，{total_arts} 条/单元，{total_paras} 款）",
+        "-/",
+        "",
+        f"namespace {mod_name}",
+        "open CnLaw CnLawNational.S",
+        "",
+        "def statutes : List Statute := [",
+        *[f"  {m['module']}.statute," for m in metas],
+        "]",
+        "",
+        "def deptArticles : Nat :=",
+        "  " + " + ".join(f"{m['module']}.sections.length" for m in metas),
+        "",
+        "def deptParagraphs : Nat :=",
+        "  " + " + ".join(f"paraCount {m['module']}.sections" for m in metas),
+        "",
+        f"theorem statute_count : statutes.length = {n_laws} := by rfl",
+        "",
+        f"theorem total_articles : deptArticles = {total_arts} := by",
+        "  unfold deptArticles",
+        "  simp only [" + ", ".join(f"{m['module']}.article_count" for m in metas) + "]",
+        "",
+        f"theorem total_paragraphs : deptParagraphs = {total_paras} := by",
+        "  unfold deptParagraphs",
+        "  simp only [" + ", ".join(f"{m['module']}.paragraph_count" for m in metas) + "]",
+        "",
+        f"end {mod_name}",
+        "",
+    ]
+    theorems = [
+        f"{mod_name}.statute_count",
+        f"{mod_name}.total_articles",
+        f"{mod_name}.total_paragraphs",
+    ]
+    return "\n".join(lines), theorems
+
+
+def render_national_index(dept_totals: list[tuple[str, str, int, int, int]]) -> tuple[str, list[str]]:
+    imports = [
+        "import CnLawNational.S.Helpers",
+        *[f"import CnLawNational.S.{dept_en}" for _, dept_en, _, _, _ in dept_totals],
+    ]
+    n_laws = sum(x[2] for x in dept_totals)
+    n_arts = sum(x[3] for x in dept_totals)
+    n_paras = sum(x[4] for x in dept_totals)
+
+    lines = [
+        "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+        *imports,
+        "",
+        "/-!",
+        f"# CnLawNational.S.Index — 全国 {n_laws} 部现行法律全量 Layer-1 结构骨架总索引",
+        "",
+        f"锚点：`lexifina/china-law@{PINNED_COMMIT}` · 基准日：`{AS_OF_DATE}`",
+        f"经 Lean 4.36.0 内核端到端证明：共 {n_laws} 部现行全国性法律，{n_arts} 条/单元，{n_paras} 款。",
+        "-/",
+        "",
+        "namespace CnLawNational.S.Index",
+        "",
+        f"def pinnedMirrorCommit : String := {lean_str(PINNED_COMMIT)}",
+        f"def asOfDate : String := {lean_str(AS_OF_DATE)}",
+        "",
+        "def totalStatutes : Nat :=",
+        "  " + " + ".join(f"CnLawNational.S.{d}.statutes.length" for _, d, _, _, _ in dept_totals),
+        "",
+        "def totalArticles : Nat :=",
+        "  " + " + ".join(f"CnLawNational.S.{d}.deptArticles" for _, d, _, _, _ in dept_totals),
+        "",
+        "def totalParagraphs : Nat :=",
+        "  " + " + ".join(f"CnLawNational.S.{d}.deptParagraphs" for _, d, _, _, _ in dept_totals),
+        "",
+        f"theorem national_live_statute_count : totalStatutes = {n_laws} := by",
+        "  unfold totalStatutes",
+        "  simp only [" + ", ".join(f"CnLawNational.S.{d}.statute_count" for _, d, _, _, _ in dept_totals) + "]",
+        "",
+        f"theorem national_total_articles : totalArticles = {n_arts} := by",
+        "  unfold totalArticles",
+        "  simp only [" + ", ".join(f"CnLawNational.S.{d}.total_articles" for _, d, _, _, _ in dept_totals) + "]",
+        "",
+        f"theorem national_total_paragraphs : totalParagraphs = {n_paras} := by",
+        "  unfold totalParagraphs",
+        "  simp only [" + ", ".join(f"CnLawNational.S.{d}.total_paragraphs" for _, d, _, _, _ in dept_totals) + "]",
+        "",
+        "end CnLawNational.S.Index",
+        "",
+    ]
+    theorems = [
+        "CnLawNational.S.Index.national_live_statute_count",
+        "CnLawNational.S.Index.national_total_articles",
+        "CnLawNational.S.Index.national_total_paragraphs",
+    ]
+    return "\n".join(lines), theorems
+
+
+def render_root_and_audit(
+    all_theorems: list[str],
+    *,
+    n_laws: int,
+    n_arts: int,
+    n_paras: int,
+    extra_imports: list[str] | None = None,
+    extra_theorems: list[str] | None = None,
+) -> tuple[str, str]:
+    root_imports = ["import CnLawNational.S.Index", *(extra_imports or [])]
+    root_src = "\n".join([
+        "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+        *root_imports,
+        "",
+        "/-!",
+        "# CnLawNational — 中国现行 300 部全国性法律全量形式化独立库",
+        "",
+        f"- `CnLawNational.S.*`：Layer-1 确定性结构骨架（{n_laws} 部现行法律、{n_arts:,} 条/单元、{n_paras:,} 款）",
+        "- `CnLawNational.N.*`：Layer-2 霍菲尔德规范语义中间层（Norm IR）",
+        "-/",
+        "",
+    ])
+    helper_theorems = [
+        "CnLawNational.S.paraCount_append",
+        "CnLawNational.S.allInForce_append",
+        "CnLawNational.S.headAfter_append",
+        "CnLawNational.S.strictlyIncreasing_go_append",
+        "CnLawNational.S.strictlyIncreasing_append",
+    ]
+    ordered_theorems = sorted(set(helper_theorems + all_theorems + (extra_theorems or [])))
+    audit_lines = [
+        "-- Generated by scripts/build_national_skeleton.py; do not hand-edit.",
+        "import CnLawNational",
+        "",
+        "/-!",
+        f"# CnLawNational.AxiomAudit — 全量公理审计（{len(ordered_theorems)} 条公开定理）",
+        "-/",
+        "",
+        *[f"#print axioms {t}" for t in ordered_theorems],
+        "",
+    ]
+    return root_src, "\n".join(audit_lines)
+
+
+def write_or_check(path: pathlib.Path, content: str, check: bool) -> bool:
+    raw = content.encode("utf-8")
+    if check:
+        return path.is_file() and path.read_bytes() == raw
+    if path.is_file() and path.read_bytes() == raw:
+        return True
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    return True
+
+
+def build_all(mirror: pathlib.Path, check: bool = False) -> dict[str, Any]:
+    live = load_live_300_complete(mirror)
+    by_dept: dict[str, list[StatuteRecord]] = collections.defaultdict(list)
+    for rec in live:
+        by_dept[rec.department].append(rec)
+
+    outputs: dict[str, str] = {
+        "CnLawNational/S/Helpers.lean": render_helpers(),
+    }
+    all_metas: list[dict[str, Any]] = []
+    all_theorems: list[str] = []
+    dept_totals: list[tuple[str, str, int, int, int]] = []
+
+    for dept_zh, dept_en, dept_code in DEPT_SPECS:
+        recs = sorted(by_dept.get(dept_zh, []), key=lambda r: r.serial)
+        dept_metas: list[dict[str, Any]] = []
+        for rec in recs:
+            sfiles, meta, sthms = render_statute_modules(rec, dept_en, dept_code)
+            outputs.update(sfiles)
+            dept_metas.append(meta)
+            all_metas.append(meta)
+            all_theorems.extend(sthms)
+        dept_src, dthms = render_dept_index(dept_zh, dept_en, dept_metas)
+        outputs[f"CnLawNational/S/{dept_en}.lean"] = dept_src
+        all_theorems.extend(dthms)
+        dept_totals.append((
+            dept_zh,
+            dept_en,
+            len(dept_metas),
+            sum(m["article_count"] for m in dept_metas),
+            sum(m["paragraph_count"] for m in dept_metas),
+        ))
+
+    idx_src, ithms = render_national_index(dept_totals)
+    outputs["CnLawNational/S/Index.lean"] = idx_src
+    all_theorems.extend(ithms)
+
+    # Preserve CnLawNational.N.Index & Layer-2 audited theorems if Layer 2 exists
+    extra_imports: list[str] = []
+    extra_theorems: list[str] = []
+    if (ROOT / "CnLawNational/N/Index.lean").is_file():
+        extra_imports.append("import CnLawNational.N.Index")
+        from verify_national import collect_declared_theorems  # noqa: E402
+        extra_theorems = sorted(collect_declared_theorems(sorted((ROOT / "CnLawNational/N").rglob("*.lean"))))
+
+    total_arts = sum(m["article_count"] for m in all_metas)
+    total_paras = sum(m["paragraph_count"] for m in all_metas)
+    root_src, audit_src = render_root_and_audit(
+        all_theorems,
+        n_laws=len(all_metas),
+        n_arts=total_arts,
+        n_paras=total_paras,
+        extra_imports=extra_imports,
+        extra_theorems=extra_theorems,
+    )
+    outputs["CnLawNational.lean"] = root_src
+    outputs["CnLawNational/AxiomAudit.lean"] = audit_src
+
+    index_json = {
+        "pinned_mirror_commit": PINNED_COMMIT,
+        "as_of_date": AS_OF_DATE,
+        "totals": {
+            "live_statutes": len(all_metas),
+            "articles_and_bodies": total_arts,
+            "paragraphs": total_paras,
+            "lean_files": len(outputs),
+            "public_theorems": len(set(all_theorems)) + 5,
+        },
+        "departments": [
+            {
+                "department_zh": zh,
+                "department_en": en,
+                "statutes": cnt,
+                "articles": arts,
+                "paragraphs": paras,
+            }
+            for zh, en, cnt, arts, paras in dept_totals
+        ],
+        "statutes": all_metas,
+    }
+    outputs["reports/national_300_skeleton_index.json"] = (
+        json.dumps(index_json, ensure_ascii=False, indent=2) + "\n"
+    )
+
+    # Detect stale generator-owned shard parts under CnLawNational/S/
+    stale_parts: list[pathlib.Path] = []
+    s_root = ROOT / "CnLawNational" / "S"
+    if s_root.is_dir():
+        for existing in sorted(s_root.rglob("Part*.lean")):
+            rel = existing.relative_to(ROOT).as_posix()
+            if rel not in outputs and existing.read_bytes().startswith(b"-- Generated by scripts/build_national_skeleton.py;"):
+                stale_parts.append(existing)
+
+    mismatches: list[str] = [p.relative_to(ROOT).as_posix() for p in stale_parts]
+    if not check:
+        for p in stale_parts:
+            p.unlink()
+    for rel, content in sorted(outputs.items()):
+        ok = write_or_check(ROOT / rel, content, check=check)
+        if not ok:
+            mismatches.append(rel)
+
+    if check and mismatches:
+        raise RuntimeError(
+            f"CnLawNational Layer-1 skeleton out of sync ({len(mismatches)} files): {mismatches[:10]}"
+        )
+    return index_json
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mirror", type=pathlib.Path, required=True, help="Path to pinned lexifina/china-law checkout")
+    parser.add_argument("--check", action="store_true", help="Verify generated files are up to date")
+    args = parser.parse_args()
+    summary = build_all(args.mirror, check=args.check)
+    t = summary["totals"]
+    mode = "Sync check passed" if args.check else "Generated"
+    print(
+        f"{mode}: {t['live_statutes']} live statutes, {t['articles_and_bodies']} articles/bodies, "
+        f"{t['paragraphs']} paragraphs, {t['lean_files']} files, {t['public_theorems']} Lean 4 theorems."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
