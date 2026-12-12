@@ -4388,6 +4388,14 @@ The [Administrative Reconsideration Law of the PRC](https://www.samr.gov.cn/zw/z
 
 The verified lead time excludes statutory holidays. Supplementary time and service rules under Article 88(1), distinct identities, recusal, changes to notice and actual preparation of minutes require separate review.
 
+## Joint copyright and the use of a separable contribution
+
+[JointWork.lean](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean) follows all three paragraphs of [Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) Article 14 (2020 amendment, effective 1 June 2021, national index `S004.s_14`) and compares [Implementing Regulations](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999) Article 9 (2013 revision, effective 1 March 2013). It assumes established facts of collaboration and no other change in ownership.
+
+- `coauthor_iff` requires creative participation by the claimant and at least one other collaborator. `agreement` covers consensus on the whole work. `cannot_block_iff` distinguishes an unresolved justification from a finding of no justification after deadlock. `share_iff` requires reasonable distribution of positive proceeds in fen among all coauthors on that route, leaving individual shares open.
+- For indivisible works, `text_difference` compares the deadlock clauses. The regulation lists assignment alone. The current statute also lists exclusive licensing and pledging. The comparison does not feed the decision, and none of the exclusions resolves validity.
+- `separate_iff` checks paragraph 3 independently. The work must be divisible, the contribution must be the claimant's own and its use must preserve copyright in the whole work. Infringement is assessed externally.
+
 ## Copyright in works created in the course of employment
 
 [Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html), Articles 11(3) and 18 (2020 amendment effective 1 June 2021), and [Implementing Regulations](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999), Articles 11–12 (2013 revision effective 1 March 2013). Article 11 of the Regulations cites former Article 16, renumbered Article 18 by [item 12 of the amendment](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html).

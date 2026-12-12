@@ -274,6 +274,7 @@ import CnLaw.Semantics.CivilCommercial.Insurance.DoubleInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.LiabilityInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.EmploymentWork
+import CnLaw.Semantics.CivilCommercial.IntellectualProperty.JointWork
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect

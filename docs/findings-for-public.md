@@ -1014,6 +1014,10 @@
 
 按《工资支付暂行规定》第七条，假设约定每月 15 日发薪，本月 15 日是休息的周日。若 14 日周六也休息、13 日周五上班，应在 13 日支付。若 14 日调休上班，应在 14 日支付。若 14 日安排不明，即使确定 13 日上班，也要先核实 14 日。[两种安排的证明](../CnLaw/Semantics/Social/WagePayment/Payday.lean)见 `sunday_payday`，资料缺失见 `missing_day`。
 
+## 合作作者谈不拢，能阻止对方作普通许可吗？
+
+甲乙共同创作，无法协商一致，甲也没有正当理由阻止乙。乙就整部作品作普通许可时，甲不得阻止，有所得须合理分配给所有合作作者。换成专有许可、出质或转让，乙就不能援用这条规则。即便作品可以拆开使用，乙单独使用自己创作的部分也不得侵犯整体著作权。见著作权法第14条及 [JointWork.lean](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean) 的 `licensing_example`、`whole_protected`。
+
 ## 职务文稿交付两年后，著作权会变吗？
 
 一名职员按职责撰写普通文稿，单位用它印发手册。交付后 23 个月，作者要许可第三人以相同方式使用，须经单位同意。经同意取得的许可报酬，由作者与单位按约定比例分配。两年已经届满（模型输入 24）及交付后 25 个月，第十八条第一款的这项限制已解除。著作权始终归作者，其他许可条件仍须另查。若属于第二款的特殊职务作品，作者仅享有署名权，届满也不会取得其余权利。[规则核验](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)

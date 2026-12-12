@@ -1009,6 +1009,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
 
+## Can one coauthor block a nonexclusive licence after a deadlock?
+
+Two coauthors fail to agree. One has no justified reason to block the other from granting a nonexclusive licence for the whole work. The licence falls under the rule against obstruction and any proceeds must be distributed reasonably among all coauthors. Exclusive licensing, pledging and assignment fall outside this rule. Even a coauthor using their own separable contribution must respect copyright in the work as a whole. See Copyright Law Article 14 and `licensing_example` and `whole_protected` in [JointWork.lean](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean).
+
 ## Does copyright change two years after delivery?
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)

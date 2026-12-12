@@ -5504,6 +5504,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.EmploymentWork.rights_invariant
 #print axioms CnLaw.Semantics.EmploymentWork.delivery_to_expiry
 
+-- JointWork
+#print axioms CnLaw.Semantics.JointWork.coauthor_iff
+#print axioms CnLaw.Semantics.JointWork.excluded_iff
+#print axioms CnLaw.Semantics.JointWork.outside_iff
+#print axioms CnLaw.Semantics.JointWork.agreement
+#print axioms CnLaw.Semantics.JointWork.cannot_block_iff
+#print axioms CnLaw.Semantics.JointWork.excluded_deadlock
+#print axioms CnLaw.Semantics.JointWork.grounds_matter
+#print axioms CnLaw.Semantics.JointWork.share_iff
+#print axioms CnLaw.Semantics.JointWork.text_difference
+#print axioms CnLaw.Semantics.JointWork.separate_iff
+#print axioms CnLaw.Semantics.JointWork.whole_protected
+#print axioms CnLaw.Semantics.JointWork.participation_boundary
+#print axioms CnLaw.Semantics.JointWork.licensing_example
+
 -- Personal Information Protection Law, Article 24(2)–(3)
 #print axioms CnLaw.Semantics.AutomatedDecision.source_locations
 #print axioms CnLaw.Semantics.AutomatedDecision.outside_iff
