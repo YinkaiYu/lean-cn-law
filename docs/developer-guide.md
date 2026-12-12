@@ -314,3 +314,105 @@ lake env lean NormSample.lean
 程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
 
 Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。[混合样本](../scripts/tests/fixtures/norm_candidates.jsonl)
+
+## GitHub Projects CLI
+
+在同一 Bash 会话中分段运行。需要 `gh`、`awk` 和指向项目主仓的 `upstream`。先运行 `git fetch upstream main`。任一步报错或结果不完整时先停止并核实，特别是写入超时后应先查原卡。
+
+### 1. 只读检查与查重
+
+```bash
+repo=lean-cn-law/lean-cn-law
+owner=lean-cn-law
+gh auth status
+identity=$(gh api graphql -f query='{viewer{id login} organization(login:"lean-cn-law"){
+  projectV2(number:1){id viewerCanUpdate items{totalCount}}}}' \
+  --jq '.data | .organization.projectV2 as $p |
+        [.viewer.id,.viewer.login,$p.id,$p.viewerCanUpdate,$p.items.totalCount] | @tsv')
+read -r user login project writable count <<< "$identity"
+echo "$login $project writable=$writable items=$count"
+gh project field-list 1 --owner "$owner" --format json
+gh project item-list 1 --owner "$owner" --limit 1000 --format json \
+  --jq '{totalCount, fetched:(.items|length), items:.items}'
+read -rp 'Topic keyword: ' keyword
+gh search issues "$keyword" --repo "$repo" --include-prs
+git grep -n -F -e "$keyword" upstream/main --
+```
+
+核对账号和项目。缺少 OAuth 范围时可执行 `gh auth refresh -h github.com -s project` 后重查。若 `writable` 仍非 `true`，请联系维护者授予看板权限。确认 `fetched` 与 `totalCount` 及项目总数一致，超出时提高 `--limit` 让 CLI 继续分页。对照置顶公告、相关 Discussions、历史 Issue 和 PR，按范围、模块、法条及同义词查重，查看维护者最新回复。结果截断或条目不可见时，不能据此判定无人认领。
+
+### 2. 认领并回读
+
+优先复用可认领的原卡。核对当前负责人、状态和范围后，正式 Issue 可用 `gh issue edit "$number" -R "$repo" --add-assignee @me`，未指派的草稿可用 `updateProjectV2DraftIssue` 设置 `draftIssueId` 与 `assigneeIds: [$user]`。不要覆盖他人指派或接管在审任务。复用时跳过下面的新建操作。
+
+**仅在没有对应卡片时执行一次。** 将认领人、范围、排除项、验收用例、交付物及分支写入本地 `claim.md`，确认内容可公开。此命令在看板创建草稿并指派给自己，不会开仓库 Issue。
+
+```bash
+read -rp 'Title: ' title
+[[ "$writable" == true && -n "$title" && -s claim.md ]] &&
+gh api graphql -f project="$project" -f user="$user" -f title="$title" \
+  -F body=@claim.md -f query='
+  mutation($project:ID!, $user:ID!, $title:String!, $body:String!){
+    addProjectV2DraftIssue(input:{projectId:$project, assigneeIds:[$user],
+      title:$title, body:$body}){
+      projectItem{id fullDatabaseId content{... on DraftIssue{id title}}}
+    }
+  }'
+```
+
+记下条目 `id`（字段编辑）、`content.id`（草稿标题和正文）及 `fullDatabaseId`（看板链接）。下面以工程任务为例。其他任务按实际情况改用 `Legal Review`、`Defect Proof` 或 `Statute Batch`。有对应部门时再运行如 `set_choice Department '民法商法'`。选项按看板原名匹配。部分成功时只补缺失字段，不重建卡片。
+
+```bash
+read -rp 'Project item ID: ' item
+set_choice() {
+  local field option
+  read -r field option < <(gh project field-list 1 --owner "$owner" --format json \
+    --jq '.fields[] | select(.options) | . as $f | .options[] |
+          [$f.name,.name,$f.id,.id] | @tsv' |
+    awk -F '\t' -v f="$1" -v v="$2" '$1==f && $2==v {print $3,$4}') || return 1
+  gh project item-edit --project-id "$project" --id "$item" \
+    --field-id "$field" --single-select-option-id "$option"
+}
+set_choice Track 'Kernel & Infra' && set_choice Status 'In Progress'
+```
+
+```bash
+check_card() {
+  gh api graphql -f item="$item" -f query='
+    query($item:ID!){node(id:$item){... on ProjectV2Item{
+      id fullDatabaseId project{id} isArchived
+      content{
+        __typename
+        ... on DraftIssue{id title body assignees(first:20){nodes{login}}}
+        ... on Issue{id title url assignees(first:20){nodes{login}}}
+      }
+      fieldValues(first:50){nodes{... on ProjectV2ItemFieldSingleSelectValue{
+        field{... on ProjectV2SingleSelectField{name}} name
+      }}}
+    }}}' --jq '.data.node'
+}
+check_card
+```
+
+开工前核对项目、未归档状态、标题、范围、负责人、赛道、部门及状态。将 `https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=<fullDatabaseId>` 中的占位符替换为数字，保存链接并写入 PR 正文。
+
+### 3. 提交 PR 后同步
+
+```bash
+read -rp 'PR number: ' pr
+gh pr view "$pr" -R "$repo" --json number,url,state,isDraft,headRefName,headRefOid,mergeable,statusCheckRollup,body
+check_card
+```
+
+- 正式 Issue 可用 `gh issue view "$number" -R "$repo" --json closedByPullRequestsReferences` 核对关闭关系。仅当 PR 应当关闭该 Issue 时使用 `Closes #编号`。
+- 草稿卡的正文链接不会填入原生 **Linked pull requests** 列。保留草稿，建议在标题前放一个 PR 编号。复制最新完整正文到 `updated.md`，保留原始范围，更新同一进度段的 PR 链接、分支、完整 HEAD、核验、审查和 CI 结果。确认卡片未被他人修改后，仅对草稿执行下段命令。
+
+```bash
+read -rp 'DraftIssue content ID: ' draft
+read -rp 'Original title without PR prefix: ' original
+[[ -n "$original" && "$pr" =~ ^[1-9][0-9]*$ && -s updated.md ]] &&
+gh project item-edit --id "$draft" --title "[PR #$pr] $original" --body "$(cat updated.md)"
+check_card
+```
+
+跟进时重查 PR 和卡片，核对编号、双向链接与最新提交。若没有待审选项，待审期间保留 `In Progress`。合入后再执行 `set_choice Status Done` 并用 `check_card` 回读。关闭未合入时先核实原因。
