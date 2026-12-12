@@ -4146,6 +4146,27 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.EnforcementSuspension.three_year_boundary
 #print axioms CnLaw.Semantics.EnforcementSuspension.restart_clock
 #print axioms CnLaw.Semantics.EnforcementSuspension.termination_final
+
+-- 核验存款汇款冻结延期与金融机构解除义务
+#print axioms CnLaw.Semantics.FreezeRelease.sources_live
+#print axioms CnLaw.Semantics.FreezeRelease.notice_iff
+#print axioms CnLaw.Semantics.FreezeRelease.needs_review
+#print axioms CnLaw.Semantics.FreezeRelease.valid_extension
+#print axioms CnLaw.Semantics.FreezeRelease.capped
+#print axioms CnLaw.Semantics.FreezeRelease.zero_days
+#print axioms CnLaw.Semantics.FreezeRelease.upper_edge
+#print axioms CnLaw.Semantics.FreezeRelease.invalid_iff
+#print axioms CnLaw.Semantics.FreezeRelease.bad_receipt
+#print axioms CnLaw.Semantics.FreezeRelease.agency_release_iff
+#print axioms CnLaw.Semantics.FreezeRelease.processing_alone
+#print axioms CnLaw.Semantics.FreezeRelease.release_requires_notice
+#print axioms CnLaw.Semantics.FreezeRelease.bank_expiry_iff
+#print axioms CnLaw.Semantics.FreezeRelease.late_decisions
+#print axioms CnLaw.Semantics.FreezeRelease.timely_release
+#print axioms CnLaw.Semantics.FreezeRelease.unresolved_period_notice
+#print axioms CnLaw.Semantics.FreezeRelease.last_day_processing
+#print axioms CnLaw.Semantics.FreezeRelease.no_decisions
+#print axioms CnLaw.Semantics.FreezeRelease.example_cases
 #print axioms CnLaw.Semantics.PatentLawfulSource.exempt_iff
 #print axioms CnLaw.Semantics.PatentLawfulSource.outside_iff
 #print axioms CnLaw.Semantics.PatentLawfulSource.unrequested

@@ -1365,6 +1365,7 @@ def main : IO Unit := do
   showSpousalProperty
   showCriminalDiscontinuation
   CnLaw.Semantics.SubstitutePerformance.demoOutput
+  CnLaw.Semantics.FreezeRelease.demoOutput
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput
   CnLaw.Semantics.CoOwnershipPartition.demoOutput

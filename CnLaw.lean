@@ -150,6 +150,7 @@ import CnLaw.Semantics.Administrative.AdministrativePenalty.Capacity
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Defence
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Limitation
 import CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine
+import CnLaw.Semantics.Administrative.Enforcement.FreezeRelease
 import CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance
 import CnLaw.Semantics.Administrative.Enforcement.Suspension
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Absence
