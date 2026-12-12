@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -22,11 +23,11 @@ from build_national_skeleton import (  # noqa: E402
     parse_unnumbered_markdown,
     sec_name_for,
 )
+import national_norm_extract as extract  # noqa: E402
 from national_batch_audit import StatuteRecord  # noqa: E402
 from national_norm_extract import (  # noqa: E402
     art_key,
     extract_json_object,
-    load_done_repair_items,
     load_keys,
     normalize_article_key,
     validate_norm,
@@ -216,23 +217,6 @@ class TestNationalLayer12(unittest.TestCase):
             keys = load_keys(None)
             self.assertEqual(keys["step"]["base_url"], "https://api.stepfun.com/v1")
 
-    def test_pass2_repair_resume_tracks_item_ids(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            rp = pathlib.Path(td) / "repair.jsonl"
-            rp.write_text(
-                json.dumps({
-                    "repair_id": "cn_01_001_r000",
-                    "item_ids": ["cn_01_001__1", "cn_01_001__2"],
-                    "status": "ok",
-                    "accepted": [{"law_id": "cn_01_001", "article": "1", "para": 1}],
-                }) + "\n",
-                encoding="utf-8",
-            )
-            done_ids, covered = load_done_repair_items(rp)
-            self.assertIn("cn_01_001__1", done_ids)
-            self.assertIn("cn_01_001__2", done_ids)
-            self.assertIn(("cn_01_001", "1", 1), covered)
-
     def test_extract_json_object_handles_fences(self) -> None:
         raw = '```json\n{"norms": [{"article": "1"}]}\n```'
         parsed = extract_json_object(raw)
@@ -262,6 +246,91 @@ class TestNationalLayer12(unittest.TestCase):
         )
         self.assertIsNone(res)
         self.assertEqual(err, "invalid_para")
+
+    def test_resume_uses_only_current_batches_and_repairs(self) -> None:
+        articles = {
+            a: Article(
+                law_id="demo", article_no=a, header_raw="", open_texture=[], source_file="demo.md", line_no=1,
+                paragraphs=[Paragraph(para_no=1, text=f"样本第{a}条甲应通知乙。", line_no=1)],
+            )
+            for a in (1, 2)
+        }
+
+        def norm(a):
+            return dict(article=str(a), para=1, kind="duty", who="甲", what="通知乙",
+                        quote=articles[a].paragraphs[0].text)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "reports").mkdir()
+            meta = dict(law_id="demo", title_zh="合成样本", mirror_path="demo.md", department_en="demo")
+            (root / "reports/national_300_skeleton_index.json").write_text(
+                json.dumps({"statutes": [meta]}), encoding="utf-8",
+            )
+            args = SimpleNamespace(
+                out_dir=root, keys_file=None, mirror=root, deepseek_model=None,
+                depts=None, limit_statutes=None, max_articles=1, max_chars=2800,
+                deepseek_workers=1, step_workers=0, skip_repair=False,
+            )
+            live = [SimpleNamespace(mirror_path="demo.md", articles=articles, sha256="v1")]
+
+            def rows(name):
+                return [json.loads(line) for line in (root / name).read_text(encoding="utf-8").splitlines()]
+
+            def run(*answers):
+                responses = [({"norms": norms}, "offline") for norms in answers]
+                with (
+                    mock.patch.object(extract, "ROOT", root),
+                    mock.patch.object(extract, "load_keys", return_value={"deepseek": {}}),
+                    mock.patch.object(extract, "load_live_300_complete", return_value=live),
+                    mock.patch.object(extract, "call_llm", side_effect=responses) as llm,
+                ):
+                    self.assertEqual(extract.run_extraction(args), 0)
+                    self.assertEqual(llm.call_count, len(answers))
+                return [n["quote"] for n in rows("verified_norms.jsonl")]
+
+            both = [norm(1)["quote"], norm(2)["quote"]]
+            self.assertEqual(run([norm(1)], [], [norm(2)]), both)
+            self.assertEqual(run(), both)
+            second = articles.pop(2)
+            self.assertEqual(run(), both[:1])
+            articles[2] = second
+            self.assertEqual(run(), both)
+            # A complete last record need not end in a newline.
+            for name in ("batches.jsonl", "repair.jsonl"):
+                path = root / name
+                path.write_bytes(path.read_bytes().rstrip(b"\n"))
+            args.max_articles = 2
+            self.assertEqual(run([norm(1), norm(2)]), both)
+            args.max_articles = 1
+            articles[2].paragraphs[0].text += "内容变化"
+            updated = [norm(1)["quote"], norm(2)["quote"]]
+            self.assertEqual(run([], [norm(2)]), updated)
+            live[0].sha256 = "v2"
+            self.assertEqual(run([norm(1)], [], [norm(2)]), updated)
+            self.assertEqual(run(), updated)
+            self.assertEqual(len(rows("batches.jsonl")), 6)
+            self.assertEqual(len(rows("repair.jsonl")), 3)
+            self.assertEqual(rows("repair.jsonl")[-1]["item_ids"], ["demo__2"])
+
+            # Legacy rows without provenance cannot establish coverage or suppress repair.
+            for name in ("batches.jsonl", "repair.jsonl"):
+                old = rows(name)[-1]
+                old.pop("request_sha256")
+                (root / name).write_text(json.dumps(old) + "\n", encoding="utf-8")
+            self.assertEqual(run([norm(1)], [], [norm(2)]), updated)
+
+            # A matching fingerprint alone cannot authenticate invalid accepted rows.
+            repair = rows("repair.jsonl")[-1]
+            repair["accepted"][0]["quote"] = "不在该款中的引文"
+            (root / "repair.jsonl").write_text(json.dumps(repair) + "\n", encoding="utf-8")
+            self.assertEqual(run([norm(2)]), updated)
+
+            # The same repair group and article can now need a different paragraph.
+            articles[2].paragraphs.append(Paragraph(para_no=2, text="样本新增第二款。", line_no=2))
+            extra = dict(norm(2), para=2, quote="样本新增第二款。")
+            self.assertEqual(run([norm(2)], [extra]), updated + [extra["quote"]])
+            self.assertEqual(run(), updated + [extra["quote"]])
 
     def test_layer2_norm_coverage_report_and_exports_present(self) -> None:
         cov_path = ROOT / "reports" / "national_300_norm_coverage.json"
