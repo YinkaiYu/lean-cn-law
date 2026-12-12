@@ -33,7 +33,7 @@ from build_national_skeleton import (  # noqa: E402
     render_root_and_audit,
     sec_name_for,
 )
-from national_norm_extract import art_key, norm_ws, validate_norm  # noqa: E402
+from national_norm_extract import art_key, norm_identity, norm_ws, validate_norm  # noqa: E402
 from parsers import Article, article_parts  # noqa: E402
 from verify_national import collect_declared_theorems  # noqa: E402
 
@@ -426,7 +426,7 @@ def main() -> int:
     norms_by_law: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     rejected_counts: collections.Counter[str] = collections.Counter()
     kind_counts: collections.Counter[str] = collections.Counter()
-    seen: set[tuple[str, str, int, str, str]] = set()
+    seen: set[tuple] = set()
     raw_total = 0
 
     for line in args.input.read_text(encoding="utf-8").splitlines():
@@ -449,7 +449,7 @@ def main() -> int:
         if clean is None:
             rejected_counts[(err or "unknown").split(":")[0]] += 1
             continue
-        dk = (clean["law_id"], clean["article"], clean["para"], clean["kind"], norm_ws(clean["quote"])[:40])
+        dk = norm_identity(clean)
         if dk in seen:
             continue
         seen.add(dk)
@@ -482,8 +482,8 @@ def main() -> int:
     for m in index_data["statutes"]:
         lid = m["law_id"]
         for n in norms_by_law.get(lid, []):
-            has_num = bool(n.get("amt")) or n["kind"] == "penalty" or bool(NUMERIC_SIGNAL_RE.search(n["quote"]))
-            if has_num and (n["kind"] == "penalty" or bool(NUMERIC_SIGNAL_RE.search(n.get("amt", "") + n["quote"]))):
+            # Equivalent quotes must qualify regardless of which spelling arrived first.
+            if n["kind"] == "penalty" or NUMERIC_SIGNAL_RE.search(n["amt"] + norm_ws(n["quote"])):
                 numeric_rows.append({
                     "law_id": lid,
                     "title_zh": m["title_zh"],
@@ -497,6 +497,7 @@ def main() -> int:
                     "when": n.get("when", ""),
                     "cond": n.get("cond", []),
                     "exc": n.get("exc", []),
+                    "scope": n["scope"],
                     "quote": n["quote"],
                 })
     num_path = res_dir / "numeric_penalty_catalog.jsonl"
