@@ -123,6 +123,7 @@ import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CoOwnershipPreemption
 import CnLaw.Semantics.CollectiveDistributionRemedies
+import CnLaw.Semantics.CommercialBankFines
 import CnLaw.Semantics.CompanyBoardRecusal
 import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw

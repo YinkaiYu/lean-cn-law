@@ -2732,6 +2732,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables
 
+-- 《商业银行法》第 73、79 条罚款幅度
+#print axioms CnLaw.Semantics.CommercialBankFines.fixed_range
+#print axioms CnLaw.Semantics.CommercialBankFines.multiple_range
+#print axioms CnLaw.Semantics.CommercialBankFines.range_nonempty
+#print axioms CnLaw.Semantics.CommercialBankFines.floor_monotone
+#print axioms CnLaw.Semantics.CommercialBankFines.ceiling_drop_iff
+#print axioms CnLaw.Semantics.CommercialBankFines.ceiling_recovery_iff
+#print axioms CnLaw.Semantics.CommercialBankFines.boundary_witnesses
+
 -- National 300-Statute Semantic Sweep Verified Discoveries (10 dual-model CONFIRMED_HIGH discoveries, 27 theorems)
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_ref15_hits_plea_leniency
