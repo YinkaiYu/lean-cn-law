@@ -5008,3 +5008,296 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1092, line 249, quoted verbat
 | Art. 1092: concrete `decide` examples for 1,000,000 yuan division penalty and day-100/day-101 post-divorce discovery | `computeDivision`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_division_penalty_concrete`, `art1092_post_divorce_redivision_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of the six misconduct acts or proof of intent to encroach; discretionary determination of the exact reduced-share proportion; the three-year limitation period for post-divorce re-division suits (Family Book Interpretation I Art. 84 and Civil Code Art. 188); and general divorce property division discretion under Art. 1087. Non-overlapping and complementary to `SpousalProperty.lean`, `SpousalJointDebt.lean`, `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, and sibling topic `DivorceDamagesList` (Art. 1091).
+
+---
+
+## Civil Code Testamentary Reserved Share Requirements and Conservation (`CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1141, line 117, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1141: cumulative eligibility requirements (`isHeir`, `lacksWorkCapacity`, `lacksLivelihoodSource`) and exhaustive dichotomy | `HeirEligibility`, `isReservedShareBeneficiary` | `art1141_beneficiary_iff`, `art1141_non_heir_excluded`, `art1141_work_capacity_excludes`, `art1141_livelihood_source_excludes`, `art1141_beneficiary_exhaustive` |
+| Art. 1141: exact fen conservation (`reserved + disposable = netEstate`) and upper-bound invariants | `WillReserveCase`, `effectiveReservedShareFen`, `disposableEstateFen` | `art1141_estate_fen_conserved`, `art1141_reserved_le_net_estate`, `art1141_non_beneficiary_zero_reserve`, `art1141_beneficiary_within_estate_exact` |
+| Art. 1141: will compliance check on `Option Nat` actual reservation, `none` vs `some 0` separation, and shortfall supplement conservation | `WillComplianceStatus`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_non_beneficiary_not_required`, `art1141_omitted_reservation_none_branch`, `art1141_none_distinct_from_some_zero`, `art1141_sufficient_reservation_compliant`, `art1141_insufficient_reservation_supplement_conserved` |
+| Art. 1141: concrete `decide` examples covering eligibility combinations and both sides of the 300,000 yuan necessary share | `effectiveReservedShareFen`, `disposableEstateFen`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_dual_condition_concrete`, `art1141_reserve_amount_boundary_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of lacking work capacity or lacking livelihood source (including age, disability grade, or minimum subsistence assessment); discretionary quantification of the necessary estate share; changes in an heir's condition between will execution and death; and allocation among multiple reserved-share beneficiaries. Complementary to `Succession/Basic.lean` (Arts. 1125-1128, 1142, 1155) and `EstateDebts.lean` (Arts. 1153, 1159, 1161-1163), and directly fills the Art. 1141 gap left unmodeled by `WillFormalityRequirements.lean` (Arts. 1134-1140).
+
+---
+
+## Civil Code Pre-Partition Separation Order and Conservation (`CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1153, lines 165-167, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1153(1): marital joint property default 1/2 on `none`, agreement override, over-allocation rejection, and fen conservation | `MaritalJointPartitionCase`, `MaritalSplitResult`, `partitionMaritalJoint` | `art1153_marital_none_default_half`, `art1153_marital_even_exact_half`, `art1153_marital_agreed_valid`, `art1153_marital_agreed_exceeds_none`, `art1153_marital_domain_iff`, `art1153_marital_fen_conserved` |
+| Art. 1153(2): family co-owned property carving out others' shares first, over-allocation rejection, zero-estate boundary, and fen conservation | `FamilyCoOwnedPartitionCase`, `FamilySplitResult`, `partitionFamilyCoOwned` | `art1153_family_valid_split`, `art1153_family_exceeds_none`, `art1153_family_domain_iff`, `art1153_family_fen_conserved`, `art1153_family_all_others_zero_estate` |
+| Art. 1153: pre-partition stage ordering and combined three-pool fen conservation | `PrePartitionStage`, `stageOrder`, `CombinedPrePartitionCase`, `PrePartitionSummary`, `computePrePartitionSummary` | `art1153_pre_partition_precedes_distribution`, `art1153_combined_pool_conserved`, `art1153_combined_no_agreement_estate` |
+| Art. 1153: concrete `decide` examples for marital splits, family splits, and combined pre-partition | `partitionMaritalJoint`, `partitionFamilyCoOwned`, `computePrePartitionSummary` | `art1153_marital_default_vs_agreed_concrete`, `art1153_family_and_combined_concrete` |
+
+**Scope boundaries:** Not modeled: ownership classification disputes between separate, marital joint, and family co-owned property; validity or written-form review of spousal property agreements (Art. 1065); discretionary allocation of a 1-fen remainder when halving an odd fen amount; and post-partition debt settlement or succession distribution. Complementary to `Succession/Basic.lean` (post-partition estate distribution) and `EstateDebts.lean` (half-fen debt-settlement pool calculations across Arts. 1153, 1159, 1161-1163).
+
+---
+
+## Civil Code Guardian Liability, Ward Property Payment Conservation, and Delegated Guardianship (`CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1188-1189, lines 77-81, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1188(1): guardian tort liability, duty-fulfilled mitigation eligibility, and `none` mitigation cap preservation | `WardCapacity`, `GuardianTortCase`, `guardianLiable`, `canMitigateGuardianLiability`, `mitigatedLiabilityCapFen` | `art1188_no_harm_no_liability`, `art1188_guardian_liable_iff_harm`, `art1188_guardian_liable_even_if_duty_fulfilled`, `art1188_mitigation_iff_harm_and_duty`, `art1188_mitigated_cap_none_preserved` |
+| Art. 1188(2): ward property priority payment, guardian shortfall fen conservation, and `none` ward property branch | `wardPaidFen`, `guardianGapFen` | `art1188_payment_conservation`, `art1188_ward_paid_le_damage`, `art1188_ward_none_property_guardian_pays_all`, `art1188_ward_sufficient_property_zero_gap`, `art1188_ward_insufficient_property_guardian_gap` |
+| Art. 1189: delegated guardianship non-exemption of guardian and entrustee fault requirement | `entrusteeLiable` | `art1189_delegation_does_not_exempt_guardian`, `art1189_entrustee_liable_iff`, `art1189_entrustee_no_fault_not_liable` |
+| Arts. 1188-1189: concrete `decide` examples for 100,000 yuan payment split, mitigation, and delegation fault | `wardPaidFen`, `guardianGapFen`, `entrusteeLiable` | `art1188_payment_and_mitigation_concrete`, `art1189_delegation_fault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of guardianship duty fulfillment or entrustee fault; discretionary mitigation percentages; and co-defendant joinder, ward living/education expense reservation, or internal contribution under SPC Tort Interpretation I Arts. 4-10. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code Employer, Labor Dispatch, Personal Service, and Contracting Tort Liability (`CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1191-1193, lines 87-95, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1191(1): employer tort liability, intent/gross-negligence recovery, slight-fault bar, and `none` recovery ceiling | `FaultLevel`, `isIntentOrGrossNegligence`, `EmployerTortCase`, `employerLiable`, `employerCanRecoverFromStaff`, `employerRecoveryCeilingFen` | `art1191_employer_liable_iff`, `art1191_employer_recovery_iff`, `art1191_slight_fault_bars_recovery`, `art1191_recovery_ceiling_none_preserved` |
+| Art. 1191(2): labor dispatch using-entity liability and dispatch agency fault requirement | `usingEntityLiable`, `dispatchAgencyLiable` | `art1191_dispatch_liability_allocation`, `art1191_dispatch_agency_no_fault_exempt` |
+| Art. 1192: personal service liability/recovery, self-harm split conservation, and third-party dual claim & recovery | `PersonalServiceCase`, `serviceRecipientLiableForThirdParty`, `recipientCanRecoverFromProvider`, `providerSelfBurdenFen`, `recipientSelfBurdenFen`, `thirdPartyRecoveryCeilingFen` | `art1192_recipient_liable_and_recovery_iff`, `art1192_self_harm_split_conserved`, `art1192_third_party_dual_claim_and_recovery`, `art1192_third_party_recovery_none_preserved` |
+| Art. 1193: contracting ordering-party default exemption, 3-fault count conservation, and single-fault sufficiency | `ContractingFaultProfile`, `ContractingTortCase`, `establishedOrderingFaultCount`, `unestablishedOrderingFaultCount`, `orderingPartyLiable` | `art1193_ordering_party_default_exempt`, `art1193_ordering_party_liable_iff`, `art1193_fault_partition_conserved`, `art1193_each_fault_sufficient` |
+| Arts. 1191-1193: concrete `decide` examples covering 100,000 yuan recovery, dispatch, self-harm split, and contracting fault | `employerRecoveryCeilingFen`, `providerSelfBurdenFen`, `orderingPartyLiable` | `art1191_1192_employer_and_service_concrete`, `art1193_contracting_fault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of scope of employment or slight vs. gross negligence; discretionary percentages for corresponding liability of dispatch agencies or ordering parties; and discretionary compensation amounts under Art. 1192(2). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code Online Infringement Notice Loop, Counter-Notice Window, and Joint Liability (`CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean`)
+
+Corpus sources: `corpus/civil_code_tort.md` (Arts. 1195-1197, lines 99-109) and `corpus/civil_code_general.md` (Art. 201(1), line 803, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1195(1)-(3) & 1197: valid notice, timely measures exemption, expansion vs. full joint liability, damage conservation, `none` expanded damage preservation, and wrongful notice liability | `InfringeNotice`, `isValidNotice`, `PlatformLiabilityCase`, `totalDamageFen`, `art1195JointLiabilityOnExpansion`, `art1197FullJointLiability`, `platformJointLiabilityAmountFen`, `rightHolderWrongfulNoticeLiable` | `art1195_valid_notice_iff`, `art1195_timely_measures_exempts_expansion_joint`, `art1195_untimely_measures_expansion_joint_iff`, `art1195_damage_conservation`, `art1195_expanded_none_preserved`, `art1195_wrongful_notice_liable_iff`, `art1197_full_joint_liability_iff` |
+| Art. 1196 & Art. 201(1): valid counter-notice, next-day start 15-day window conservation, post-expiry `none` termination duty, and timely complaint/suit bar | `CounterNotice`, `isValidCounterNotice`, `defaultCounterNoticeWindowDays`, `counterNoticeWindowStartDay`, `counterNoticeWindowEndDay`, `isWithinCounterNoticeWindow`, `counterNoticeWindowLength`, `CounterNoticeLoopCase`, `receivedTimelyComplaintOrSuit`, `mustTerminateMeasures` | `art1196_valid_counter_notice_iff`, `art1196_art201_window_excludes_forward_day`, `art1196_art201_window_start_and_end_in`, `art1196_window_length_conserved`, `art1196_none_complaint_after_window_terminates`, `art1196_timely_complaint_blocks_termination`, `art1196_within_window_not_yet_terminate` |
+| Arts. 1195-1197 & Art. 201(1): concrete `decide` examples for 30,000 + 20,000 yuan damage tiers and day 100-116 counter-notice window | `platformJointLiabilityAmountFen`, `isWithinCounterNoticeWindow`, `mustTerminateMeasures` | `art1195_1197_damage_and_notice_concrete`, `art1196_fifteen_day_window_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of preliminary evidence, timeliness, necessary measures, or actual/constructive knowledge; Art. 203 holiday end-day extension (parameterized separately via `Calendar` in `CivilTimeLimits.lean`); and doubled damages for malicious wrongful notices under E-Commerce Law. Art. 1196(2) specifies a reasonable period, parameterized as `windowDays` with a 15-day default matching E-Commerce Law Art. 43. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code School Dual-Track Liability and Third-Party Supplementary Recourse (`CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1199-1201, lines 115-119, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1199-1200: dual-track allocation between presumed fault (no capacity) and fault liability (limited capacity), plus study/living scope | `StudentCapacity`, `DutyProofState`, `SchoolInjuryCase`, `evaluateSchoolLiability` | `art1199_no_capacity_proved_fulfilled_exempt`, `art1199_no_capacity_unproved_liable`, `art1199_no_capacity_breached_liable`, `art1200_limited_capacity_breached_liable`, `art1200_limited_capacity_unproved_exempt`, `art1199_art1200_unproved_dual_track_divergence`, `art1199_art1200_outside_period_not_governed` |
+| Art. 1201: external third-party direct liability, institutional supplementary liability iff management breach, and recourse right | `HarmSource`, `thirdPartyDirectLiable`, `canSchoolRecourseThirdParty`, `schoolRecourseCeilingFen` | `art1201_third_party_always_direct_liable`, `art1201_school_supplementary_iff_breach`, `art1201_recourse_iff_paid_supplementary` |
+| Art. 1201: payment waterfall conservation, gap/cap bounds, recourse equality, and `Option Nat` unspecified-amount preservation | `ThirdPartySettlement`, `effectiveThirdPartyPaidFen`, `computeSchoolSupplementaryFen`, `computeRemainingLossFen` | `art1201_payment_waterfall_conserved`, `art1201_supplementary_bounded_by_gap_and_cap`, `art1201_recourse_equals_supplementary_paid`, `art1201_unspecified_total_or_cap_none` |
+| Arts. 1199-1201: concrete `decide` examples covering dual-track divergence and a 100,000 yuan third-party supplementary settlement | `evaluateSchoolLiability`, `computeSchoolSupplementaryFen`, `canSchoolRecourseThirdParty` | `art1199_art1200_dual_track_concrete`, `art1201_third_party_supplementary_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: spatial-temporal boundaries of study/living periods, factual adjudication of educational/management duty fulfillment, discretionary proportioning of supplementary liability, or itemized personal injury calculations. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217), `MultipleTortfeasors.lean` (Arts. 1168, 1170-1172), and `PersonalInjuryDamages.lean`.
+
+---
+
+## Civil Code Medical Presumed Fault and Three Statutory Immunities (`CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1222 lines 175-181, Art. 1224 lines 185-193, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1222(1)-(3): three presumed-fault grounds, partition count conservation, and single-ground sufficiency | `PresumedFaultGround`, `PresumedFaultProfile`, `hasPresumedFault`, `presumedFaultCount`, `unpresumedFaultCount` | `art1222_three_grounds_conserved`, `art1222_ground_partition_conserved`, `art1222_each_single_ground_presumes_fault` |
+| Art. 1224(1)-(2): three statutory immunities count conservation, items (2)/(3) exemption, item (1) no-fault exemption vs. concurrent-fault corresponding liability, and exhaustive trichotomy | `ImmunityGround`, `ImmunityProfile`, `MedicalDamageCase`, `hasEffectiveMedicalFault`, `evaluateMedicalLiability` | `art1224_three_grounds_conserved`, `art1224_ground_partition_conserved`, `art1224_item2_emergency_exempt`, `art1224_item3_medical_level_exempt`, `art1224_item1_no_fault_exempt`, `art1224_item1_with_fault_corresponding_liability`, `art1224_no_immunity_with_fault_full_liability`, `art1224_no_immunity_no_fault_exempt`, `art1224_outcome_exhaustive` |
+| Art. 1224: loss allocation conservation and `Option Nat` unspecified-loss preservation | `payableCompensationFen`, `patientBorneLossFen` | `art1224_loss_allocation_conserved`, `art1224_unspecified_loss_preserved_none` |
+| Arts. 1222 & 1224: concrete `decide` examples at 200,000 yuan verifying all immunity boundaries, 40% corresponding liability, presumed fault, and `none` preservation | `evaluateMedicalLiability`, `payableCompensationFen`, `patientBorneLossFen` | `art1222_art1224_immunity_boundaries_concrete`, `art1222_presumed_fault_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: clinical standard-of-care adjudication, factual relevance of medical records, expert evaluation of emergency reasonable care or contemporary medical science, or discretionary proportioning under Art. 1224(2). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `PersonalInjuryDamages.lean`, `SchoolLiabilityDualTrack`, and `EnvironmentalThreeImmunities`.
+
+---
+
+## Civil Code Environmental Burden Inversion and Third-Party Recourse (`CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1230 line 211, Art. 1233 line 217, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1230: three inverted-burden defense proofs, partition conservation, unproved full liability, no-causation/exemption, mitigation-only, exhaustive trichotomy, loss conservation, and `Option Nat` preservation | `EnvironmentalDefenseProof`, `DefenseProofProfile`, `EnvironmentalDisputeCase`, `evaluateEnvironmentalLiability`, `actorPayableFen`, `unborneLossFen` | `art1230_three_defenses_conserved`, `art1230_defense_partition_conserved`, `art1230_no_proof_full_liability`, `art1230_proved_no_causation_exempt`, `art1230_proved_statutory_exemption_exempt`, `art1230_proved_mitigation_only_mitigated`, `art1230_outcome_exhaustive`, `art1230_loss_allocation_conserved`, `art1230_unspecified_loss_preserved_none` |
+| Art. 1233: third-party fault dual claim election, post-payment recourse right, no-payment bar, ultimate liability conservation, and `Option Nat` preservation | `ClaimTarget`, `ThirdPartyPollutionCase`, `canVictimClaim`, `tortfeasorRecourseCeilingFen`, `victimRemainingClaimFen`, `hasTortfeasorRecourseRight` | `art1233_third_party_fault_both_targets_claimable`, `art1233_tortfeasor_paid_recourse_exists`, `art1233_no_payment_no_recourse`, `art1233_recourse_and_remaining_conserved`, `art1233_unspecified_damage_or_payment_none` |
+| Arts. 1230 & 1233: concrete `decide` examples at 500,000 yuan verifying inverted burden of proof, dual election, full/partial recourse, and `none` preservation | `evaluateEnvironmentalLiability`, `actorPayableFen`, `canVictimClaim`, `tortfeasorRecourseCeilingFen` | `art1230_burden_inversion_concrete`, `art1233_third_party_election_and_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: itemized statutory exemption/mitigation catalogs in special environmental statutes, case-by-case causation appraisal and evidentiary standards, discretionary mitigation percentages, multi-polluter apportionment (Art. 1231), punitive damages (Art. 1232), or ecological restoration liability (Arts. 1234-1235). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `SchoolLiabilityDualTrack`, and `MedicalThreeImmunities`.
+
+---
+
+## Civil Code Three-Tier Animal Damage Liability and Strict Monotonicity (`CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1245-1247, lines 255-259, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1245-1247: three-tier liability taxonomy and rank conservation | `AnimalTier`, `VictimFault`, `LiabilityEffect`, `tierRank`, `liabilitySeverity`, `allAnimalTiers` | `art1245_to_1247_three_tiers_conserved` |
+| Art. 1245: general domesticated animal harm; proven victim intent or gross negligence allows exemption or mitigation | `evaluateAnimalLiability`, `canExempt`, `canMitigate` | `art1245_general_proven_intent_or_gross_exempt_or_mitigated`, `art1245_general_unproven_or_no_fault_strict` |
+| Art. 1246: safety-measure violation; only proven intent allows mitigation (never exemption); gross negligence gets no relief | `evaluateAnimalLiability`, `effectiveReductionFen`, `keeperPayableFen` | `art1246_safety_violation_proven_intent_mitigated_only`, `art1246_safety_violation_gross_negligence_no_relief`, `art1246_mitigated_only_preserves_positive_liability` |
+| Art. 1247: prohibited dangerous animals; unconditional full tort liability | `evaluateAnimalLiability`, `effectiveReductionFen`, `keeperPayableFen` | `art1247_prohibited_dangerous_unconditional_strict`, `art1247_prohibited_full_loss_payable` |
+| Arts. 1245-1247: cross-tier monotonicity, strict separation on proven intent/gross negligence, and collapse on absent proof | `evaluateAnimalLiability`, `tierRank`, `liabilitySeverity` | `art1245_to_1247_tier_monotonicity`, `art1245_to_1247_strict_three_tier_separation_on_proven_intent`, `art1245_to_1246_strict_separation_on_proven_gross`, `art1245_to_1247_unproven_collapses_to_strict` |
+| Arts. 1245-1247: exact fen loss conservation and `Option Nat` none-branch preservation | `AnimalDamageCase`, `effectiveReductionFen`, `keeperPayableFen` | `art1245_to_1247_loss_conservation`, `art1245_to_1247_unspecified_loss_preserved_none` |
+| Arts. 1245-1247: concrete `decide` examples with 100,000 yuan loss across tiers, gross negligence, and `none` cases | `keeperPayableFen` | `art1245_to_1247_three_tiers_intent_concrete`, `art1245_to_1247_gross_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: local/administrative catalogs defining prohibited dangerous animals or safety-measure regulations; evidentiary standards for victim intent or gross negligence; discretionary mitigation ratios; zoo animal liability (Art. 1248); abandoned/escaped animals (Art. 1249); and third-party fault recourse (Art. 1250). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `HighAltitudeThrowingLayers` (Art. 1254).
+
+---
+
+## Civil Code High-Altitude Throwing Three-Layer Liability, Recourse, and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1254, lines 277-281, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1254: three-layer liability taxonomy, user non-involvement exemption, and user count partition conservation | `LiabilityLayer`, `layerNumber`, `allLiabilityLayers`, `BuildingUserRecord`, `mustCompensateUser`, `liableUserCount` | `art1254_three_layers_conserved`, `art1254_user_proved_non_involvement_exempt`, `art1254_user_count_partition_conserved` |
+| Art. 1254(1): identified tortfeasor bears full direct liability; unidentified case yields zero direct collection | `HighAltitudeCase`, `directTortfeasorShareFen`, `possibleUsersTotalCompFen` | `art1254_identified_tortfeasor_bears_full_loss`, `art1254_unidentified_no_direct_collection` |
+| Art. 1254(2): property manager safety-duty fulfillment exemption and loss-bounded liability on failure | `managerEffectiveShareFen` | `art1254_manager_fulfilled_duty_no_liability`, `art1254_manager_failed_duty_bounded_by_loss` |
+| Art. 1254(1)-(2): exact fen conservation across layers, zero uncovered loss with liable users, and per-user division conservation | `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unidentified_fen_conserved`, `art1254_unidentified_with_liable_users_zero_uncovered`, `art1254_per_user_division_conserved` |
+| Art. 1254(1): equal-amount recourse right after compensation once tortfeasor is later identified | `canUsersRecourse`, `recourseAmountFen` | `art1254_recourse_after_compensation_equals_paid`, `art1254_no_recourse_when_initially_identified` |
+| Art. 1254: `Option Nat` none-branch preservation for unspecified loss and unspecified manager share | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unspecified_loss_preserved_none`, `art1254_unspecified_manager_share_preserved_none` |
+| Art. 1254: concrete `decide` examples with 100,000 yuan loss, 20 possible users (2 exempt), 30% manager share, and `none` cases | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen`, `recourseAmountFen` | `art1254_identified_vs_unidentified_concrete`, `art1254_manager_safety_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: physical delimitation of possible building users and evidentiary standards for proving non-involvement; industry standards and discretionary liability ratios for property managers' necessary safety measures; administrative timelines for public-security investigation; and overlap with Art. 1253 falling fixtures/hangings. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `AnimalLiabilityLadder` (Arts. 1245-1247).
+
+---
+
+## Labor Law Statutory Overtime Duration Caps (`CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean`)
+
+Corpus source: `corpus/labor_law.md` (Art. 41, line 213, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 41: exact minute-level statutory caps (1h = 60 min general daily, 3h = 180 min special daily, 36h = 2160 min monthly) | `minutesPerHour`, `normalDailyCapMinutes`, `specialDailyCapMinutes`, `monthlyCapMinutes`, `OvertimeReason`, `applicableDailyCapMinutes` | `art41_statutory_caps_exact` |
+| Art. 41: daily and monthly allowance conservation and excess conservation | `remainingDailyAllowanceMinutes`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_daily_allowance_conserved`, `art41_daily_excess_conserved`, `art41_monthly_allowance_conserved`, `art41_monthly_excess_conserved` |
+| Art. 41: consultation prerequisite, health safeguard, over-cap unlawfulness, `Option Nat` pending branches, and legality biconditional | `OvertimeSchedule`, `OvertimeLegality`, `proceduralPrerequisitesMet`, `healthConditionMet`, `dailyWithinCap`, `monthlyWithinCap`, `assessOvertimeLegality` | `art41_missing_daily_pending`, `art41_missing_monthly_pending`, `art41_consultation_required`, `art41_special_reason_requires_health`, `art41_general_daily_over_one_hour_unlawful`, `art41_special_daily_over_three_hours_unlawful`, `art41_monthly_over_36_hours_unlawful`, `art41_lawful_iff` |
+| Art. 41: concrete `decide` examples on both sides of 1h, 3h, and 36h caps plus `none` branches | `assessOvertimeLegality`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_general_daily_boundary_concrete`, `art41_special_daily_boundary_concrete`, `art41_monthly_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: emergency exemptions under Labor Law Art. 42, approved comprehensive or irregular working-hour systems (Art. 39), administrative penalties (Art. 90), and case-by-case factual findings of business need, special reasons, or worker health safeguards. Non-overlapping and complementary to `CnLaw/Semantics/Social/LaborContract/Overtime.lean` (Art. 44 overtime pay multipliers).
+
+---
+
+## Civil Code Divorce Economic Aid Prerequisites, Agreement Priority, and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1090, line 235, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1090: dual prerequisites (financial hardship and obligor capacity at divorce), biconditional, and dichotomy | `DivorceEconomicAidCase`, `aidDutyArises` | `art1090_duty_iff`, `art1090_not_divorcing_no_duty`, `art1090_no_hardship_no_duty`, `art1090_no_capacity_no_duty`, `art1090_dual_prerequisites_sufficient`, `art1090_duty_exhaustive` |
+| Art. 1090: agreement priority over court judgment fallback and `Option Nat` preservation of unfixed amounts | `AidDeterminationPath`, `determinationPath`, `effectiveAidFen` | `art1090_no_duty_path`, `art1090_agreement_precedence_path`, `art1090_court_fallback_path`, `art1090_no_duty_yields_none`, `art1090_unfixed_judgment_preserved_none`, `art1090_agreement_fixes_amount`, `art1090_court_fixes_amount` |
+| Art. 1090: aid ceiling and `aidFen + remainingDisposableFen = obligorDisposableFen` fen conservation | `aidFen`, `remainingDisposableFen` | `art1090_aid_le_disposable`, `art1090_fen_conserved` |
+| Art. 1090: concrete `decide` examples for prerequisites, agreement priority, court fallback, and `none` branch | `aidDutyArises`, `determinationPath`, `effectiveAidFen`, `remainingDisposableFen` | `art1090_prerequisites_concrete`, `art1090_agreement_vs_court_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case hardship standards, asset/income capacity valuation, discretionary quantification of appropriate aid, and non-monetary housing aid. Distinct from sibling `DivorceDamagesList` (Art. 1091 fault-based divorce damages), Art. 1090 models no-fault divorce economic aid; non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and `HiddenCommonPropertyPenalty` (Art. 1092).
+
+---
+
+## Civil Code Non-Heir Discretionary Estate Share and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1131, line 83, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1131: non-heir prerequisite, two statutory support branches, biconditional, dichotomy, and classification | `Art1131EligibilityBranch`, `Art1131EstateShareCase`, `isNonHeir`, `hasStatutorySupportGround`, `isEligibleForArt1131Share`, `classifyEligibility` | `art1131_eligibility_iff`, `art1131_heir_excluded`, `art1131_neither_branch_excluded`, `art1131_dependent_branch_sufficient`, `art1131_supporter_branch_sufficient`, `art1131_eligibility_exhaustive`, `art1131_classify_ineligible_iff` |
+| Art. 1131: discretionary allotment (`Option Nat` in fen), `none` preservation, cap, and `allottedShareFen + remainingEstateFen = netEstateFen` conservation | `allottedShareOptFen`, `allottedShareFen`, `remainingEstateFen` | `art1131_ineligible_yields_none`, `art1131_unfixed_allotment_preserved_none`, `art1131_eligible_preserves_within_estate`, `art1131_allotment_capped_by_estate`, `art1131_fen_conserved`, `art1131_ineligible_leaves_estate_intact` |
+| Art. 1131: concrete `decide` examples for both branches, heir exclusion, `none` preservation, and estate cap | `isEligibleForArt1131Share`, `classifyEligibility`, `allottedShareOptFen`, `remainingEstateFen` | `art1131_two_branches_concrete`, `art1131_exclusions_and_none_concrete`, `art1131_cap_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of dependency or substantial support, discretionary share sizing, and multi-claimant allocation priority. Distinct from `Succession/Basic.lean` (Arts. 1125-1128 statutory heirs engine) and sibling `ReservedShareHeirs` (Art. 1141 mandatory necessary share for heirs), Art. 1131 governs discretionary shares solely for non-heirs; non-overlapping and complementary to `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, and `EstatePartitionFirst`.
+
+---
+
+## Social Insurance Law Basic Pension 15-Year Contribution Requirement (`CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean`)
+
+Corpus source: `corpus/social_insurance_law.md` (Art. 16, lines 69-71, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 16: exact 15-year = 180-month conversion, shortfall conservation, makeup to 180 months, and zero-shortfall excess conservation | `monthsPerYear`, `minimumContributionYears`, `minimumContributionMonths`, `shortfallMonthsTo15Years`, `excessMonthsOver15Years`, `meetsFifteenYearRequirement`, `totalMonthsAfterMakeup` | `art16_fifteen_years_eq_180_months`, `art16_shortfall_conserved`, `art16_makeup_reaches_180_months`, `art16_met_shortfall_zero` |
+| Art. 16(1)-(2): enrollment, statutory retirement age, `Option Nat` pending verification, monthly pension biconditional, and two exhaustive shortfall fallback paths | `AlternativePath`, `PensionEntitlementOutcome`, `BasicPensionCase`, `assessArt16Entitlement`, `resolvesToMonthlyBasicPension` | `art16_not_enrolled_bars_entitlement`, `art16_under_retirement_age_defers`, `art16_unspecified_months_pending`, `art16_full_180_months_monthly_pension`, `art16_under_180_months_shortfall_options`, `art16_monthly_pension_iff`, `art16_continue_paying_yields_monthly_pension`, `art16_transfer_to_resident_not_employee_monthly`, `art16_shortfall_paths_exhaustive` |
+| Art. 16: concrete `decide` examples for 179 vs 180 months, under-retirement-age deferral, non-enrollment, and `none` months | `assessArt16Entitlement`, `totalMonthsAfterMakeup`, `resolvesToMonthlyBasicPension`, `shortfallMonthsTo15Years` | `art16_179_vs_180_months_concrete`, `art16_age_enrollment_and_none_concrete` |
+
+**Scope boundaries:** Modeled strictly against the verbatim text of Social Insurance Law Art. 16 (2018 amended version). The 2024 NPC Standing Committee Decision on progressive statutory retirement age and gradually raising the minimum basic pension contribution period from 15 to 20 years starting in 2030 lies outside Art. 16 verbatim text and is left unmodeled. Also not modeled: individual statutory retirement age determination, deemed contribution periods, monthly benefit formulas, and resident-pension transfer implementation rules. Non-overlapping and complementary to `BenefitLocation.lean`, `EmployeePensionPaymentMonths.lean`, `FlexibleRetirement.lean`, `SystemTransition.lean`, and annuity/personal-pension modules in `CnLaw/Semantics/Social/Pension/`.
+
+---
+
+## Civil Code Estate Administrator Priority, Duties, Fault Liability, and Remuneration (`CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Arts. 1145-1149, lines 137-157, quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1145-1146: four-tier statutory priority cascade and court designation on selection dispute | `AdministratorRole`, `rolePriorityRank`, `AdministratorSelectionInput`, `determineStatutoryAdministrator`, `canApplyCourtDesignation` | `art1145_executor_first`, `art1145_heirs_elected_second`, `art1145_joint_heirs_third`, `art1145_public_agency_fourth`, `art1145_roles_exhaustive`, `art1146_dispute_enables_court_application` |
+| Art. 1147: six enumerated statutory duties bijection and mutual exclusivity | `AdministratorDuty`, `dutyItemNumber`, `allAdministratorDuties` | `art1147_six_duties_conserved`, `art1147_duty_item_injective` |
+| Art. 1148: intent or gross negligence liability standard excluding ordinary negligence and harmless conduct | `FaultDegree`, `isQualifyingFault`, `AdministratorLiabilityCase`, `isAdministratorLiable` | `art1148_intent_with_harm_liable`, `art1148_gross_negligence_with_harm_liable`, `art1148_ordinary_negligence_not_liable`, `art1148_no_harm_not_liable`, `art1148_liability_iff` |
+| Art. 1149: statutory/agreed remuneration (`Option Nat` in fen), `none` preservation, and estate fen conservation | `AdministratorRemunerationCase`, `payableRemunerationOptFen`, `payableRemunerationFen`, `estateAfterRemunerationFen` | `art1149_unspecified_fee_preserved_none`, `art1149_fee_within_estate_preserved`, `art1149_remuneration_fen_conserved` |
+| Arts. 1145-1149: concrete `decide` examples for cascade, dispute petition, liability standard, and remuneration | `determineStatutoryAdministrator`, `canApplyCourtDesignation`, `isAdministratorLiable`, `payableRemunerationOptFen`, `estateAfterRemunerationFen` | `art1145_art1146_cascade_concrete`, `art1148_art1149_liability_and_fee_concrete` |
+
+**Scope boundaries:** Not modeled: urban/rural jurisdiction split between civil affairs departments and village committees, judicial discretion in court designation, case-by-case fault fact-finding, and remuneration rate valuation. Non-overlapping and complementary to `Succession/Basic.lean`, `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, sibling `EstatePartitionFirst`, `ReservedShareHeirs`, `TestamentaryBequestDiscretion`, and `PerformanceDeposit.lean` (which only mentions estate administrator as a deposit notice recipient).
+
+---
+
+## Civil Code Moral Damages Dual Tracks and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1183, lines 63-65, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1183 para. 1: natural-person personal-rights track (ordinary negligence and any fault degree suffice) and mutual exclusivity | `VictimType`, `InfringedInterest`, `FaultDegree`, `MoralDamagesTrack`, `eligibleTrack1`, `classifyMoralDamages` | `art1183_tracks_mutually_exclusive`, `art1183_p1_ordinary_negligence_sufficient`, `art1183_p1_any_fault_sufficient` |
+| Art. 1183 para. 2: specific object with personal significance track (intent/gross negligence required; ordinary negligence/no fault barred) | `isIntentOrGrossNegligence`, `eligibleTrack2` | `art1183_p2_intent_or_gross_negligence_eligible`, `art1183_p2_ordinary_negligence_barred` |
+| Art. 1183: legal-person exclusion, ordinary-property exclusion, serious-mental-distress prerequisite, biconditional, and track soundness | `isNaturalPerson`, `MoralDamagesCase`, `canClaimMoralDamages` | `art1183_legal_person_barred`, `art1183_ordinary_property_barred`, `art1183_serious_distress_required`, `art1183_claim_right_iff`, `art1183_classify_sound` |
+| Art. 1183: claimed amount ceiling (`Option Nat` in fen), explicit `none` preservation, and universal fen conservation | `recoverableClaimCeilingFen`, `awardedMoralDamagesFen`, `unrecoveredClaimFen`, `awardedOrZeroFen`, `unrecoveredOrZeroFen` | `art1183_unspecified_amount_preserved_none`, `art1183_barred_claim_yields_none`, `art1183_valid_claim_preserves_ceiling`, `art1183_fen_conservation` |
+| Art. 1183: concrete `decide` examples for Track 1 and Track 2 boundaries | `classifyMoralDamages`, `canClaimMoralDamages`, `awardedMoralDamagesFen`, `unrecoveredClaimFen` | `art1183_track1_and_legal_person_concrete`, `art1183_track2_fault_boundary_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual standards for serious mental distress, judicial identification of specific objects with personal significance, evidentiary grading of fault degrees, discretionary quantification of moral damages, or contractual concurrence under Art. 996. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217) and `PersonalInjuryDamages.lean` (pecuniary bodily-injury compensation).
+
+---
+
+## Civil Code News Reporting Reputation Defense and Six Verification Factors (`CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean`)
+
+Corpus source: `corpus/civil_code_personality.md` (Arts. 1025-1026, lines 137-157, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1025(1)-(3): three disqualifying exceptions, mutual exclusivity, and triggered/untriggered count conservation | `DisqualifyingException`, `exceptionItemNumber`, `allDisqualifyingExceptions`, `ExceptionProfile`, `item2Triggered`, `triggeredExceptionCount`, `untriggeredExceptionCount` | `art1025_three_exceptions_conserved`, `art1025_exception_item_injective`, `art1025_exception_partition_conserved` |
+| Art. 1026(1)-(6): six reasonable-verification factors, mutual exclusivity, count conservation, and full-review biconditional | `VerificationFactor`, `factorItemNumber`, `allVerificationFactors`, `VerificationFactorsConsidered`, `consideredFactorCount`, `unconsideredFactorCount`, `allSixFactorsConsidered` | `art1026_six_factors_conserved`, `art1026_factor_item_injective`, `art1026_factor_partition_conserved`, `art1026_all_factors_iff_count_six` |
+| Art. 1025: public-interest and news/supervision premises, three immunity-stripping exceptions, and universal biconditional | `NewsDefenseCase`, `qualifiesForDefensePremise`, `hasAnyDisqualifyingException`, `isExemptFromCivilLiability` | `art1025_public_interest_required`, `art1025_news_or_supervision_required`, `art1025_item1_fabrication_strips_immunity`, `art1025_item2_unverified_untrue_strips_immunity`, `art1025_item3_insult_strips_immunity`, `art1025_immunity_iff` |
+| Art. 1025: exposed claim ceiling (`Option Nat` in fen), explicit `none` preservation, and immunity clearing exposure | `exposedClaimCeilingFen` | `art1025_unspecified_damages_preserved_none`, `art1025_immune_bars_damages_exposure` |
+| Arts. 1025-1026: concrete `decide` examples for immunity, exceptions, and six verification factors | `isExemptFromCivilLiability`, `exposedClaimCeilingFen`, `allSixFactorsConsidered`, `consideredFactorCount` | `art1025_art1026_immunity_and_exceptions_concrete`, `art1026_six_factors_concrete` |
+
+**Scope boundaries:** Not modeled: substantive boundaries of public interest, factual determination of serious untruth, semantic assessment of insulting language, case-by-case weighing of the six Art. 1026 factors and burden of proof, literary/artistic works (Art. 1027), media correction/deletion duties (Art. 1028), or credit evaluation objections (Art. 1029). Non-overlapping and complementary to `PortraitLicence.lean` (Arts. 1022-1023) and `PersonalNotice.lean`.
+
+---
+
+## Civil Code Late Acceptance and Content Modification Rules (`CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 486-489, lines 119-125, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 488: eight enumerated substantial modification items, injectivity, and changed/unchanged count conservation | `SubstantialChangeItem`, `substantialItemNumber`, `allSubstantialItems`, `SubstantialChangeProfile`, `changedItemCount`, `unchangedItemCount`, `hasSubstantialChange` | `art488_eight_substantial_items_conserved`, `art488_item_number_injective`, `art488_change_partition_conserved`, `art488_has_substantial_iff_count_pos` |
+| Arts. 486-487: late dispatch, normally untimely transmission, external delay, and `Option Nat` missing-date preservation | `LateAcceptanceInput`, `AcceptanceLegalEffect`, `evalLateAcceptance` | `art486_missing_dispatch_returns_none`, `art486_missing_arrival_returns_none`, `art486_late_dispatch_default_new_offer`, `art486_late_dispatch_cured_by_notice`, `art486_normally_untimely_default_new_offer`, `art487_external_delay_default_effective`, `art487_external_delay_rejected_by_notice` |
+| Arts. 488-489: substantial change as new offer, non-substantial change governed by acceptance, and objection/prohibition bars | `ContentModificationInput`, `ContractTermsSource`, `evalContentModification` | `art488_each_substantial_item_yields_new_offer`, `art489_non_substantial_effective_as_accepted`, `art489_objection_or_prohibition_bars_effectiveness` |
+| Arts. 486-489: concrete `decide` examples covering timing and content modification boundaries | `evalLateAcceptance`, `evalContentModification` | `art486_art487_timing_concrete`, `art488_art489_content_change_concrete` |
+
+**Scope boundaries:** Not modeled: factual standards for timely notice, timely objection, normal transmission timeliness, catch-all substantial changes, or intra-day timestamps. Non-overlapping and complementary to `FormationTiming.lean`, `OfferWithdrawalPriority.lean`, `Termination.lean` (Arts. 563-566), and `Payment.lean`.
+
+---
+
+## Civil Code Sale Risk Transfer on Delivery, Buyer Breach, In-Transit Goods, and Carrier Handover (`CnLaw/Semantics/CivilCommercial/Contracts/RiskTransferDelivery.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 604-607, lines 581-589, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 604-607: loss conservation, bearer exclusivity, and `Option Nat` missing-date preservation | `RiskBearer`, `SaleRiskScenario`, `RiskTransferCase`, `riskTransferDay`, `riskBearer`, `sellerLossFen`, `buyerLossFen` | `risk_loss_conservation`, `risk_bearer_exclusive`, `risk_missing_loss_day_returns_none`, `risk_missing_transfer_day_returns_none` |
+| Art. 604: seller bears risk before delivery, buyer after delivery, with statutory/contractual override | `riskBearer` | `art604_before_delivery_seller_bears`, `art604_on_or_after_delivery_buyer_bears`, `art604_special_agreement_overrides` |
+| Art. 605: buyer-caused delivery delay shifts risk to buyer from breach date | `riskBearer` | `art605_from_buyer_breach_buyer_bears`, `art605_before_buyer_breach_seller_bears` |
+| Art. 606: goods in transit shift risk at contract formation unless otherwise agreed | `riskBearer` | `art606_in_transit_from_formation_buyer_bears`, `art606_in_transit_special_agreement_overrides` |
+| Art. 607(1)-(2): handover to agreed carrier or first carrier shifts risk to buyer | `riskBearer` | `art607_agreed_carrier_handover_buyer_bears`, `art607_first_carrier_handover_buyer_bears`, `art607_before_carrier_handover_seller_bears` |
+| Arts. 604-607: concrete `decide` examples with 100,000 yuan goods across all four articles | `riskBearer`, `sellerLossFen`, `buyerLossFen` | `art604_art605_delivery_and_breach_concrete`, `art606_art607_transit_and_carrier_concrete` |
+
+**Scope boundaries:** Not modeled: factual determination of buyer-caused delay or need for carriage, judicial-interpretation bad-faith exceptions for in-transit goods, Arts. 608-610 non-acceptance/rejection risk rules, or intra-day timestamps. Non-overlapping and complementary to `InstallmentSaleTermination.lean` (Art. 634), `RetentionOfTitleSale.lean` (Arts. 641-643), `SaleInspectionPeriod.lean` (Arts. 620-623), and sibling topic `TrialSaleRules` (Arts. 638-640).
