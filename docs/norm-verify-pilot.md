@@ -29,3 +29,14 @@ reviewable residual), Constitution 34 (source candidate without a manually
 paired theorem), and a synthetic day-10 strict/inclusive counterexample.
 No global pairing table, model call, required status check, or legal defect
 finding is introduced.
+
+## Cross-provision regression
+
+`CnLawNormVerify.CrossProvision` links Civil Code 188(1), 188(2), and 195(1)
+to the existing `CivilTimeLimits.timely_demand_restarts` theorem. The
+reviewed scope covers the ordinary three-year period and its knowledge-date
+origin, the twenty-year ceiling, and interruption by a timely holder demand.
+It separately records that special periods, court-granted extensions, and other
+grounds for interruption are not proved by this theorem. The fixture checks
+candidate retrieval and a concrete capped restart with a synthetic calendar;
+it does not rank the extracted rules or claim to cover either article in full.

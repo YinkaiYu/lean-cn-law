@@ -22,6 +22,19 @@ class LegalNumericParseTest(unittest.TestCase):
             self.assertEqual((token.span, token.text, token.unit, token.amount),
                              ((i, i + len(quoted)), quoted, unit, amount))
 
+    def test_clipped_negation_is_not_a_positive_bound(self):
+        for prefix, tail, expected in (("不得", "超过十日", "le"),
+                                        ("不", "少于十日", "ge"),
+                                        ("不", "满十日", "lt")):
+            text = prefix + tail
+            with self.subTest(text=text):
+                self.assertIsNone(parse_at(text, len(prefix), len(text)))
+                full = parse_at(text, 0, len(text))
+                self.assertIsNotNone(full)
+                self.assertEqual(full.op, expected)
+        plain = "上限：超过十日。"
+        self.assertEqual(parse_at(plain, 3, len(plain) - 1).op, "gt")
+
     def test_no_heuristic_outside_selected_span(self):
         for text in ("平等", "十日", "同等效力", "不满十日且已申请"):
             self.assertIsNone(parse_at(text, 0, len(text)))
