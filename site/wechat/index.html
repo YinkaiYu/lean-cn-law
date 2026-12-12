@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>加入 Lean CN Law 社区微信群</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #172f29;
+      background: #f2f6f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: 24px 16px;
+    }
+    main {
+      width: min(100%, 420px);
+      padding: 28px 12px 8px;
+      text-align: center;
+      background: white;
+      border: 1px solid #dce6df;
+      border-radius: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+    p {
+      margin: 10px 0 0;
+      color: #51675f;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #unavailable {
+      padding: 48px 12px;
+      margin: 24px 0 4px;
+      background: #f3f7f4;
+      border-radius: 12px;
+      text-align: center;
+    }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lean CN Law 社区</h1>
+    <p>微信内长按二维码，或扫码入群。</p>
+    <img id="group-code" alt="Lean CN Law 社区微信群二维码" hidden>
+    <p id="unavailable" role="status" hidden>群二维码暂时无法显示，请稍后刷新。</p>
+    <script>
+      const groupCode = document.getElementById("group-code");
+      groupCode.addEventListener("load", () => { groupCode.hidden = false; });
+      groupCode.addEventListener("error", () => {
+        document.getElementById("unavailable").hidden = false;
+      });
+      const imageUrl = new URL("./uplocal/qrcode.png", document.baseURI);
+      if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+        imageUrl.searchParams.set("v", Date.now());
+      }
+      groupCode.src = imageUrl.href;
+    </script>
+    <noscript><img src="./uplocal/qrcode.png" alt="Lean CN Law 社区微信群二维码"></noscript>
+  </main>
+</body>
+</html>
