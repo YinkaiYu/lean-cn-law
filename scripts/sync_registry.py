@@ -393,7 +393,7 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                     f"{m['distinct_national_laws']} / {live_laws} national laws formalized verbatim (incl. selected books/excerpts) alongside {m['ji_count']} judicial interpretations, {m['admin_reg_count']} administrative regulations, and {m['dept_local_count']} departmental/local rules ({m['audited_theorems']:,} audited theorems)",
                 ),
                 (
-                    "Findings & Legal Review",
+                    "Findings &amp; Legal Review",
                     f"{core_pct}%",
                     core_pct,
                     "is-crimson",
@@ -442,7 +442,7 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                     f"{m['distinct_national_laws']} / {live_laws} national laws formalized verbatim (incl. selected books/excerpts) alongside {m['ji_count']} judicial interpretations, {m['admin_reg_count']} administrative regulations, and {m['dept_local_count']} departmental/local rules ({m['audited_theorems']:,} audited theorems)",
                 ),
                 (
-                    "Findings & Legal Review",
+                    "Findings &amp; Legal Review",
                     f"{core_pct}%",
                     core_pct,
                     "is-crimson",

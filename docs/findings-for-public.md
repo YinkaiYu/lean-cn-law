@@ -804,6 +804,18 @@
 - **第 568 条第 2 款通知到达生效与等额消灭守恒**：核验通知到达前双方债务独立存在、到达当日（含当日及其后）双方债务在等额范围内（双方债务中的较小者）同时消灭、超出部分的余额归属，以及附条件或者附期限的通知不发生抵销效力；全称证明任一方剩余债务加消灭额恒等于其原债务额，并以 50 万元/30 万元互负债务及其对调的算例核验（[`art568_equal_extinction_concrete`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_before_arrival_no_effect`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_conditional_notice_invalid`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_effect_at_arrival`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_extinction_conserved`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_surplus_unaffected`](../CnLaw/Semantics/StatutoryOffset.lean)）。
 - **第 569 条约定抵销**：标的物种类品质不相同时，经协商一致可以抵销且不受第 568 条种类品质相同要件的约束；未经协商一致的不得抵销（[`art569_consensual_offset_iff`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_no_consensus_no_offset`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_different_kind_consensus_enables`](../CnLaw/Semantics/StatutoryOffset.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：债权转让通知效力切换、从权利随附、抗辩延续与债务人抵销（第 546–549 条）
+
+本专题在 `CnLaw/Semantics/DebtAssignmentNotice.lean` 中对《民法典》第 546–549 条（合同编第一分编通则第六章"合同的变更和转让"）进行 Lean 4 正面核验（19 条公开定理，不新增立法缺陷记录）。
+
+- **第 546 条通知效力切换与不可撤销**：核验未通知债务人时转让对债务人不发生效力、清偿对象自通知到达之日（含当日）起切换为受让人（到达前/到达当日/次日三时点双向边界）以及通知不得撤销、经受让人同意的除外（[`art546_payment_switch_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art546_before_arrival_payment_to_assignor_effective`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art546_on_or_after_arrival_must_pay_assignee`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art546_notice_irrevocable_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
+- **第 547 条从权利随附**：全称证明受让人取得从权利当且仅当主债权转让且该从权利不专属于债权人自身，并证明取得与否与未办理转移登记手续、未转移占有无关（第 547 条第 2 款登记/占有非阻碍）（[`art547_accessory_acquired_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art547_registration_possession_non_blocking`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art547_accessory_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
+- **第 548 条抗辩延续**：债务人接到转让通知且对让与人有抗辩事由的，该抗辩可以向受让人主张，充要条件全称核验（[`art548_defense_continuation_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art548_defense_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
+- **第 549 条债务人抵销权与金额守恒**：核验债务人的债权先于或同时于转让债权到期可抵销、晚于到期且非同一合同不可抵销、基于同一合同产生的即使晚于到期亦可抵销的三态悬崖，并全称证明抵销额为两笔债权额中较小者、抵销额与余额之和恒等于原债权额的金额守恒（40 万元对 25 万元算例：抵销 250,000 元、债务人对让与人的债权余 150,000 元）（[`art549_earlier_or_same_due_allows_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_later_due_without_same_contract_bars_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_same_contract_allows_later_due_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_gate_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_conserved`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_no_setoff_without_eligibility`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -626,14 +626,14 @@ def render_shell(
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="Contributors">\n'
             '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
             "        </div>\n"
-            "        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>"
+            "        <p>Published for legislative research and public discussion; not formal legal advice.</p>"
         )
         epigraph_default = "As water flows, so justice holds its balance."
         epigraph_title = "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../public/phase-1.html">Phase-1 Public Report</a>'
-            '<a href="../research/phase-1.html">Phase-1 Research Report</a>'
+            '<a href="../public/index.html">Public Reports</a>'
+            '<a href="../research/index.html">Research Reports</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
@@ -649,14 +649,14 @@ def render_shell(
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="共建贡献者">\n'
             '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
             "        </div>\n"
-            "        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>"
+            "        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>"
         )
         epigraph_default = "水之流转，法之衡平。"
         epigraph_title = "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../public/phase-1.html">第一期公众报告</a>'
-            '<a href="../research/phase-1.html">第一期研究报告</a>'
+            '<a href="../public/index.html">公众报告</a>'
+            '<a href="../research/index.html">研究报告</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
@@ -687,8 +687,8 @@ def render_shell(
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../index.html">{nav_labels[0]}</a>
         <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[1]}</a>
-        <a href="../public/phase-1.html"{nav_attr('public')}>{nav_labels[2]}</a>
-        <a href="../research/phase-1.html"{nav_attr('research')}>{nav_labels[3]}</a>
+        <a href="../public/index.html"{nav_attr('public')}>{nav_labels[2]}</a>
+        <a href="../research/index.html"{nav_attr('research')}>{nav_labels[3]}</a>
         <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[4]}</a>
         <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[5]}</a>
         {lang_btn}

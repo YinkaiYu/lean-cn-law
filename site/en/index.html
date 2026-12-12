@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261210a">
+  <link rel="stylesheet" href="../assets/style.css?v=20261212a">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -31,8 +31,8 @@
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Portal</a>
         <a href="docs/about-lean.html">About Lean</a>
-        <a href="public/phase-1.html">Public Reports</a>
-        <a href="research/phase-1.html">Research Reports</a>
+        <a href="public/index.html">Public Reports</a>
+        <a href="research/index.html">Research Reports</a>
         <a href="docs/roadmap.html">Roadmap</a>
         <a href="docs/contributing.html">Contribute</a>
         <a class="lang-switch" href="../index.html" aria-label="切换中文">中文</a>
@@ -53,9 +53,9 @@
           LEAN-CHINA-LAW is <strong>China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification</strong>. Working verbatim from authoritative texts in the National Laws and Regulations Database, we apply interactive theorem proving to audit statutory formulas, priority orders, and logical transitions—surfacing hidden arithmetic cliffs and drafting blind spots before statutes are applied or revised, and rigorously testing proposed amendments in advance.
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="docs/about-lean.html">Start Here: What Is Lean? →</a>
-          <a class="action-secondary" href="public/phase-1.html">Phase 1 Public Report</a>
-          <a class="action-secondary" href="research/phase-1.html">Phase 1 Research Report</a>
+          <a class="action-primary" href="public/phase-2.html">Read Phase 2 Public Report →</a>
+          <a class="action-secondary" href="docs/about-lean.html">What Is Lean?</a>
+          <a class="action-secondary" href="research/index.html">Research Archive</a>
         </div>
       </div>
 
@@ -68,33 +68,74 @@
       </figure>
     </section>
 
+    <!-- Live Progress Ledger -->
+    <section class="portal-section" id="progress">
+      <div class="section-header">
+        <h2 class="section-title">Coverage &amp; Review Progress</h2>
+      </div>
+<!-- portal-progress:start -->
+      <div class="progress-ledger">
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">National Statute System Audit</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100%"></span></div>
+              <span class="progress-ledger-pct">100%</span>
+            </div>
+            <p class="progress-ledger-detail">300 / 300 live PRC national laws (23,257 articles) completed static diagnostics and dual-model semantic sweep</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">Deep Lean 4 Formalization</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+              <span class="progress-ledger-pct">5.3%</span>
+            </div>
+            <p class="progress-ledger-detail">16 / 300 national laws formalized verbatim (incl. selected books/excerpts) alongside 35 judicial interpretations, 10 administrative regulations, and 22 departmental/local rules (2,507 audited theorems)</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">Findings &amp; Legal Review</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:73%"></span></div>
+              <span class="progress-ledger-pct">73%</span>
+            </div>
+            <p class="progress-ledger-detail">16/22 registered deep findings retained (6 under review), plus 24 static + 10 dual-consensus semantic Lean proofs; 393 blind-screened candidates open for expert triage (148 high-priority, 799 filtered)</p>
+          </div>
+        </div>
+      </div>
+<!-- portal-progress:end -->
+    </section>
+
     <!-- Series 1: Public Reports -->
     <section class="portal-section" id="public-reports">
       <div class="section-header">
         <h2 class="section-title">Public Reports</h2>
       </div>
       <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        Written for a broad general readership, presenting statutory boundary cliffs, everyday traps, and legislative repair ideas through intuitive charts and concrete examples—with no legal or computer-science background required.
+        Written for a broad general readership, presenting statutory boundary cliffs, logical blind spots, and legislative repair ideas through intuitive charts and concrete examples—with no legal or computer-science background required.
       </p>
 
       <div class="entry-list">
+        <a class="entry-row" href="public/phase-2.html">
+          <div class="entry-meta">Phase 2 / Dec 2026</div>
+          <div>
+            <h3 class="entry-title">A Mathematical Health Check Across All 300 Active PRC National Statutes</h3>
+            <p class="entry-summary">
+              Highlights purely Lean-4-proved discoveries across PRC statutory law: the bankruptcy voting mismatch ("150% approval") and 2026 draft stress test, the Company Law 50% shareholding vacuum, the Insurance Law RMB 50,000 fine inversion, four shifted Criminal Procedure citations in the State Compensation Law, and the unsolvable single-seat Election Law ratio.
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
         <a class="entry-row" href="public/phase-1.html">
           <div class="entry-meta">Phase 1 / Dec 2026</div>
           <div>
             <h3 class="entry-title">When Mathematical Proof Enters Statutory Law: Boundary Audits of Three Everyday PRC Statutes</h3>
             <p class="entry-summary">
               Beginning with a real statutory threshold where earning 1 RMB more in monthly pay cuts lawful severance by 240,000 RMB, this report pairs everyday calculations, custom editorial plates, and comparative charts across the Labor Contract Law, the Individual Income Tax Law, and the Succession Book of the Civil Code—showing which rules hold rigorously across every case and which boundaries quietly penalize ordinary people.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row is-upcoming" href="docs/roadmap.html">
-          <div class="entry-meta">Phase 2 / Planned</div>
-          <div>
-            <h3 class="entry-title">Public Boundary Audits of the Full Civil Code, Company Law, and Criminal Law General Provisions</h3>
-            <p class="entry-summary">
-              Focusing on high-stakes rules affecting businesses and households alike, including competing security-interest priorities, the five-year paid-in capital deadline for shareholders, bankruptcy distribution order, and criminal statutes of limitations.
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -167,7 +208,7 @@
             <span>Roadmap</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">Stages I and II are complete (52 texts, 3,054 articles); Stage III scales via a four-layer automated batch-compilation, full-network audit, and funnel-review pipeline (M3.1–M3.5).</p>
+          <p class="doc-item-desc">Stages I and II are complete; Stage III advances 300-statute national diagnostics, deep judicial-interpretation modeling, case-law calibration, and cross-province rule comparisons (M3.1–M3.6).</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
@@ -229,7 +270,7 @@
         <div class="footer-contributors" data-contributors-root="../" aria-label="Contributors">
           <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
         </div>
-        <p>All content in this project is intended solely for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax-planning guidance, or judicial authority for any specific case.</p>
+        <p>Published for legislative research and public discussion; not formal legal advice.</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="Cycle epigraph and tribute">
           <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -239,8 +280,8 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="public/phase-1.html">Phase 1 Public Report</a>
-        <a href="research/phase-1.html">Phase 1 Research Report</a>
+        <a href="public/index.html">Public Reports</a>
+        <a href="research/index.html">Research Reports</a>
         <a href="docs/contributing.html">Contribute</a>
         <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
       </div>

@@ -1746,3 +1746,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 《证券法》第 103、124 条 × 2023《公司法》 | 两处仍静态援引《公司法》第 146 条（2023 年修订后已改为类别股表决），改引第 178 条后全部精确命中董监高任职禁令。 | `securities_art103_art124_company_ref_shifted`、`securities_art103_art124_patched_valid` |
 | 《消费者权益保护法》第 56 条 | 在无其他特别法优先适用时，零违法所得上限 50 万元，有 1 元违法所得按 10 倍上限反仅 10 元（`(0, 5 万)` 全区间倒挂）；低额兜底扩至不足 5 万元后全称单调。 | `consumer_art56_one_yuan_inversion_witness`、`consumer_art56_inversion_band`、`consumer_art56_patched_monotone` |
 | 《特种设备安全法》第 72 条 × 第 90、91 条 | 第 72 条明定四级事故，但第 90、91 条本法罚则档位均漏列特别重大事故（实务须援引《安全生产法》补救）；补齐第四档后四级严格递增。 | `specialEquip_art90_art91_omit_extraordinary`、`specialEquip_patched_all_four_levels_strictly_increasing` |
+---
+
+## 《民法典》债权转让通知效力与债务人抵销权（`CnLaw/Semantics/DebtAssignmentNotice.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 546–549 条）。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 546 条第 1 款：未通知对债务人不发生效力、清偿对象于通知到达日（含当日）切换、向原债权人清偿的有效区间 | `NoticePayment`, `paymentToAssignorDischarges`, `paymentToAssigneeDischarges` | `art546_payment_switch_concrete`, `art546_no_notice_payment_to_assignor_effective`, `art546_before_arrival_payment_to_assignor_effective`, `art546_on_or_after_arrival_must_pay_assignee` |
+| 第 546 条第 2 款：通知不得撤销，经受让人同意的除外 | `revocationEffective` | `art546_notice_irrevocable_iff`, `art546_notice_irrevocable_concrete` |
+| 第 547 条：从权利随主债权转移（专属性除外）、登记/占有不阻碍取得 | `AccessoryRight`, `accessoryAcquired` | `art547_accessory_acquired_iff`, `art547_registration_possession_non_blocking`, `art547_accessory_concrete` |
+| 第 548 条：债务人对让与人的抗辩可以向受让人主张 | `DebtorDefense`, `canAssertDefenseAgainstAssignee` | `art548_defense_continuation_iff`, `art548_defense_concrete` |
+| 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
+
+**建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。

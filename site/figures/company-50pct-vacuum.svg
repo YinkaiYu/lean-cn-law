@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-label="公司法第二百六十五条控股股东持股比例临界真空数轴图">
+  <rect width="840" height="240" fill="#FFFFFF"/>
+
+  <!-- Subtle interval axis: 0% at x=96, 50% at x=420, 100% at x=744 (6.48px per 1%) -->
+  <line x1="96" y1="126" x2="744" y2="126" stroke="#CCD9EF" stroke-width="3"/>
+
+  <!-- Covered lower interval (< 50%, with material voting influence) -->
+  <line x1="96" y1="126" x2="412" y2="126" stroke="#1890B4" stroke-width="5"/>
+  <!-- Covered upper interval (> 50%, controlling shareholder) -->
+  <line x1="428" y1="126" x2="744" y2="126" stroke="#1854C0" stroke-width="5"/>
+
+  <!-- Tick marks -->
+  <line x1="96" y1="118" x2="96" y2="134" stroke="#8C9AB5" stroke-width="1.4"/>
+  <line x1="420" y1="68" x2="420" y2="152" stroke="#B92844" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <line x1="744" y1="118" x2="744" y2="134" stroke="#8C9AB5" stroke-width="1.4"/>
+
+  <!-- Open hole at exact 50% -->
+  <circle cx="420" cy="126" r="8.5" fill="#FFFFFF" stroke="#B92844" stroke-width="3"/>
+
+  <!-- Sample points at 49% (x=413.5 -> visually spaced at x=362) and 51% (visually spaced at x=478) -->
+  <circle cx="258" cy="126" r="5" fill="#1890B4"/>
+  <circle cx="582" cy="126" r="5" fill="#1854C0"/>
+
+  <!-- Interval labels -->
+  <text x="258" y="98" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="14.5" font-weight="600" fill="#1890B4">低于 50%</text>
+  <text x="258" y="160" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">可凭重大影响认定</text>
+
+  <text x="582" y="98" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="14.5" font-weight="600" fill="#1854C0">超过 50%</text>
+  <text x="582" y="160" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">直接认定控股股东</text>
+
+  <!-- Direct minimal callout at exact 50% -->
+  <text x="420" y="52" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#B92844">恰好 50%（定义真空）</text>
+  <text x="420" y="182" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#B92844">既非“超过”，亦非“低于”</text>
+
+  <!-- Endpoint labels -->
+  <text x="96" y="160" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">0%</text>
+  <text x="744" y="160" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">100%</text>
+</svg>

@@ -2,7 +2,7 @@
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://lean-cn-law.github.io/) | [**认识 Lean（原理导读）**](https://lean-cn-law.github.io/docs/about-lean.html) | [**第一期公众报告**](https://lean-cn-law.github.io/public/phase-1.html) | [**第一期研究报告**](https://lean-cn-law.github.io/research/phase-1.html) | [**第二期研究报告**](https://lean-cn-law.github.io/research/phase-2.html) | [**演进路线图**](https://lean-cn-law.github.io/docs/roadmap.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://lean-cn-law.github.io/) | [**认识 Lean（原理导读）**](https://lean-cn-law.github.io/docs/about-lean.html) | [**第二期公众报告**](https://lean-cn-law.github.io/public/phase-2.html) | [**第一期公众报告**](https://lean-cn-law.github.io/public/phase-1.html) | [**研究报告系列**](https://lean-cn-law.github.io/research/index.html) | [**演进路线图**](https://lean-cn-law.github.io/docs/roadmap.html) | [**English**](README_EN.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/)
@@ -19,7 +19,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 | 覆盖与复核维度 | 直观进度 | 实时核验明细（自动同步） |
 |---|---|---|
 | **全国法律体系全网体检** | `██████████` **100%** | **300 / 300 部**现行全国性法律（23,257 条）完成静态体检与双模型语义扫雷 |
-| **核心法规深度 Lean 4 建模** | `█░░░░░░░░░` **5.3%**（全国法律） | 已逐字入库并深度建模 **16 / 300 部**全国性法律（含部分分编或节录），另配套收录 **35 件**司法解释、**10 部**行政法规与 **22 件**部门规章/地方细则（共 **90 份语料、4,294 条、2,488 条**零 `sorry` 公开定理） |
+| **核心法规深度 Lean 4 建模** | `█░░░░░░░░░` **5.3%**（全国法律） | 已逐字入库并深度建模 **16 / 300 部**全国性法律（含部分分编或节录），另配套收录 **35 件**司法解释、**10 部**行政法规与 **22 件**部门规章/地方细则（共 **90 份语料、4,294 条、2,507 条**零 `sorry` 公开定理） |
 | **漏洞发现与法学复核** | `███████░░░` **73%**（核心登记复核） | 核心精证登记 22 项（**16 项已复核确认**、6 项复核纠偏中）；全网静态体检 Lean 证成 **24 项**、语义扫雷首批双模型共识 Lean 新证成 **10 项**；盲审留存 **393 项**候选开放法学社区认领（含高优硬瑕疵 **148 项**，已前置筛除 799 项假阳性与有意留白） |
 <!-- status-summary:end -->
 
@@ -73,11 +73,13 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **在线阅读门户**：[**https://lean-cn-law.github.io/**](https://lean-cn-law.github.io/)（支持中英双语切换及电脑、手机端阅读）
 - **零基础入门**：[认识 Lean：什么是 Lean、法律形式化原理与系统架构](https://lean-cn-law.github.io/docs/about-lean.html)
-- **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例）：
+- **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例，[查看全部公众报告](https://lean-cn-law.github.io/public/index.html)）：
+  - [第二期公众报告：《给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂》](https://lean-cn-law.github.io/public/phase-2.html)（[微信公众号/转发原稿](docs/public-report-phase-2.md)）
   - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://lean-cn-law.github.io/public/phase-1.html)
-- **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
-  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.github.io/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+- **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射，[查看全部研究报告](https://lean-cn-law.github.io/research/index.html)）：
+  - [第三期研究报告（持续更新）：《全国 300 部法律全网扫描与部门法深度扩展》](https://lean-cn-law.github.io/research/phase-3.html)
   - [第二期研究报告（v0.2）：《民法典全编、商事与刑法总则专题及司法解释核验》](https://lean-cn-law.github.io/research/phase-2.html)（涵盖《民法典》七编及附则、公司资本、破产重整、刑法总则、劳动与民事司法解释，以及可复现的边界搜索）
+  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.github.io/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
 - **路线图与参与共建**：
   - [演进路线图与优先认领队列](https://lean-cn-law.github.io/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
   - [多轮独立复核与收敛记录](https://lean-cn-law.github.io/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）

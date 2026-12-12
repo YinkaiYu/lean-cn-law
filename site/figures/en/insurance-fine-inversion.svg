@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" role="img" aria-label="Insurance Law Article 159 fine ceiling inversion curve">
+  <rect width="840" height="340" fill="#FFFFFF"/>
+
+  <line x1="420" y1="34" x2="446" y2="34" stroke="#B92844" stroke-width="2.8"/>
+  <text x="454" y="39" font-family="'Cormorant Garamond', Georgia, serif" font-size="15" font-weight="600" fill="#181830">Current Law</text>
+
+  <line x1="556" y1="34" x2="582" y2="34" stroke="#1854C0" stroke-width="2.6"/>
+  <text x="590" y="39" font-family="'Cormorant Garamond', Georgia, serif" font-size="15" font-weight="600" fill="#181830">Option A</text>
+
+  <line x1="670" y1="34" x2="696" y2="34" stroke="#1890B4" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="704" y="39" font-family="'Cormorant Garamond', Georgia, serif" font-size="15" font-weight="600" fill="#181830">Option B</text>
+
+  <line x1="96" y1="282" x2="770" y2="282" stroke="#8C9AB5" stroke-width="1.3"/>
+  <line x1="96" y1="238" x2="770" y2="238" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="194" x2="770" y2="194" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="172" x2="770" y2="172" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="96" y1="150" x2="770" y2="150" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="106" x2="770" y2="106" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="62" x2="770" y2="62" stroke="#E5ECF5" stroke-width="1"/>
+
+  <line x1="96" y1="54" x2="96" y2="282" stroke="#8C9AB5" stroke-width="1.3"/>
+  <text x="84" y="287" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">0</text>
+  <text x="84" y="199" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">200k</text>
+  <text x="84" y="177" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" font-weight="700" fill="#B92844">250k</text>
+  <text x="84" y="155" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" font-weight="700" fill="#1854C0">300k</text>
+  <text x="84" y="111" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">400k</text>
+  <text x="84" y="67" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">500k</text>
+  <text x="36" y="42" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">Fine Cap (RMB)</text>
+
+  <line x1="406" y1="58" x2="406" y2="282" stroke="#B49060" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="96" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">0</text>
+  <text x="251" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">25k</text>
+  <text x="406" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="700" fill="#181830">50k</text>
+  <text x="468" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#1890B4">60k</text>
+  <text x="592" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">80k</text>
+  <text x="716" y="308" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">100k (Illegal Gain)</text>
+
+  <rect x="406" y="150" width="62" height="22" fill="#B92844" opacity="0.09"/>
+
+  <polyline points="96,150 468,150 716,62" fill="none" stroke="#1890B4" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <polyline points="96,172 406,172 716,62" fill="none" stroke="#1854C0" stroke-width="2.6"/>
+
+  <line x1="96" y1="150" x2="401" y2="150" stroke="#B92844" stroke-width="2.8"/>
+  <line x1="406" y1="155" x2="406" y2="167" stroke="#B92844" stroke-width="2.6"/>
+  <polyline points="406,172 716,62" fill="none" stroke="#B92844" stroke-width="2.8" opacity="0.9"/>
+
+  <circle cx="406" cy="150" r="5" fill="#FFFFFF" stroke="#B92844" stroke-width="2.4"/>
+  <circle cx="406" cy="172" r="5" fill="#B92844"/>
+
+  <text x="424" y="206" font-family="'Cormorant Garamond', Georgia, serif" font-size="17" font-weight="700" fill="#B92844">-50,000 RMB</text>
+  <text x="424" y="228" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" fill="#5F6D8B">49,999 → 50,000 RMB</text>
+</svg>
