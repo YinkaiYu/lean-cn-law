@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from corpus_checksums import inspect_corpus_paths
+from dated_references import repeal_path
 from parsers import UNNUMBERED_PARSERS, parse_china_law_dir, parse_single_markdown
 
 
@@ -46,10 +47,9 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
         else:
             raise ValueError(f"Unsupported corpus format for {law_id}: {corpus_format}")
 
-        repeal_by_paragraph = {
-            (rule["article"], rule["paragraph"]): rule
-            for rule in entry.get("repealed_paragraphs", [])
-        }
+        repeals_by_paragraph = defaultdict(list)
+        for rule in entry.get("repealed_paragraphs", []):
+            repeals_by_paragraph[rule["article"], rule["paragraph"]].append(rule)
         for article in articles:
             for paragraph in article.paragraphs:
                 match = DEFINITION_LEAD.match(paragraph.text)
@@ -78,9 +78,15 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
                     "quote": paragraph.text,
                     "items": paragraph.items,
                 }
-                repeal = repeal_by_paragraph.get((article.article_no, paragraph.para_no))
-                if repeal is not None:
-                    definition["repeal"] = repeal
+                rules = repeals_by_paragraph.get((article.article_no, paragraph.para_no))
+                if rules:
+                    # Only a single whole-paragraph repeal fits the legacy field.
+                    if len(rules) == 1 and repeal_path(rules[0]) == (paragraph.para_no,):
+                        definition["repeal"] = rules[0]
+                    else:
+                        definition["repeals"] = sorted(
+                            rules, key=lambda rule: (repeal_path(rule), json.dumps(rule, sort_keys=True))
+                        )
                 definitions.append(definition)
                 by_term[term].append((law_id, provision))
 

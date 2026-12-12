@@ -38,6 +38,49 @@ class DefinitionReportTests(unittest.TestCase):
             source = (ROOT / row["source_file"]).read_text(encoding="utf-8").splitlines()
             self.assertTrue(source[row["line"] - 1].endswith(row["quote"].splitlines()[0]), row["provision"])
 
+    def test_repeals_keep_full_scope_and_evidence_in_path_order(self) -> None:
+        paragraph = {
+            "article": 1, "paragraph": 1, "effective_date": "2026-09-01",
+            "authority_id": "notice", "authority_article": 3,
+        }
+        first = dict(paragraph, path=[1, 1], authority_evidence={
+            "paragraph": 2, "sentence": "测试依据甲。", "source_sha256": "a" * 64,
+        })
+        another_basis = dict(first, authority_article=5)
+        second = dict(paragraph, path=[1, 2], effective_date="2026-07-01", authority_article=4)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "sample.md").write_text(
+                "第一条 本法所称测试对象，包括下列各项：\n\n（一）甲；\n\n（二）乙。\n\n"
+                "本法所称其他对象，是指丙。\n", encoding="utf-8",
+            )
+            entry = {
+                "id": "sample", "local_file": "corpus/sample.md", "title_zh": "测试用条文",
+                "norm_level": "nationalLaw", "amended_date": "2026-01-01",
+                "effective_date": "2026-03-01", "source_url": "https://example.invalid/test",
+            }
+
+            def report(rules):
+                manifest = {"corpora": [dict(entry, repealed_paragraphs=rules)]}
+                (corpus / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                return definition_report(root)
+
+            plain, other = report([])["definitions"]
+            self.assertEqual(len(plain["items"]), 2)
+            for row in (plain, other):
+                self.assertNotIn("repeal", row)
+                self.assertNotIn("repeals", row)
+            for rules in ([first, second], [first], [paragraph, first, second], [first, another_basis]):
+                with self.subTest(rules=rules):
+                    result = report(rules)
+                    self.assertEqual(result["definitions"], [dict(plain, repeals=rules), other])
+                    self.assertEqual(report(rules[::-1]), result)
+            for rule in (paragraph, dict(paragraph, path=[1])):
+                self.assertEqual(report([rule])["definitions"], [dict(plain, repeal=rule), other])
+
     def test_historical_entries_and_mentions_stay_out_of_cross_corpus_groups(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
