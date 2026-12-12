@@ -3267,6 +3267,14 @@ Corpus source: `corpus/civil_code_general.md` (Art. 171, lines 629-635; all four
 **Scope boundaries:** Good faith, notice form and arrival, calendar adjustments for the thirty-day window, factual determination of performance interest and damages, and fault apportionment remain external. Dates are compared as absolute whole days on one timeline; the window is modeled as receipt day plus 30 as the last ratifiable day, while period commencement (Arts. 200-201) and holiday extension (Art. 203) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and determined there. Complementary to same-batch `self-dealing-agency` (Art. 168); non-overlapping with `Contracts/Termination.lean` (Arts. 563-566).
 ---
 
+## Bankruptcy expenses first, with pro rata payments within each class
+
+[Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted in 2006, effective 1 June 2007), Articles 41–43. [EstateProRata](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/EstateProRata.lean) uses the first two classes of the existing `liquidate` function. The available assets and all items due at the same time are verified in fen. Items arose after acceptance of the bankruptcy petition and have been classified under Articles 41 and 42.
+
+- Article 43(1)–(2). Expenses take priority over common benefit debts (`fees_short`, `common_short`, `both_full`). Empty classes and zero assets are valid. Zero-value entries require review (`invalid_iff`, `zero_assets`).
+- Paragraph 3. Multiply each item by its class payment and divide by the class total. Use denominator 1 for an empty class. For lists of any length, the model preserves order, bounds each payment, conserves each class payment exactly and accounts for all assets including the remainder (`share_at`, `no_excess`, `shares_conserved`, `plan_conserved`). Rounding each item down reproduces the existing `proRataAll` result (`floor_agrees`). Settlement of rounding differences is outside scope.
+- Paragraph 4. The administrator must petition for termination under this paragraph exactly when assets fall short of expenses. Covering expenses exactly removes this trigger even if common benefit debts remain entirely unpaid (`petition_iff`, `petition_cutoff`). The court's subsequent 15-day ruling period and announcement, and the timing of previous payments, are outside scope.
+
 ## Redistribution of bankruptcy distributions held on deposit
 
 [Enterprise Bankruptcy Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html), adopted on 27 August 2006 and effective from 1 June 2007, Articles 118 and 119. The [Lean model](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/Deposit.lean) starts with one cash distribution already deposited by the administrator. It excludes claims subject to a suspensive or resolutory condition under Article 117.

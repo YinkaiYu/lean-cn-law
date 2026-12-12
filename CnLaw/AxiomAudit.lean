@@ -149,6 +149,24 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.DebtAssumption.surety_tracks_original
 #print axioms CnLaw.Semantics.DebtAssumption.ten_wan_four_wan
 
+-- Enterprise Bankruptcy Law, Articles 41–43.
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.denominator_positive
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.empty_class
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.share_at
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.no_excess
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.strict_shortfall
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.shares_conserved
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.floor_agrees
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.invalid_iff
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.accepted_iff
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.plan_conserved
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.petition_iff
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.fees_short
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.common_short
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.both_full
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.petition_cutoff
+#print axioms CnLaw.Semantics.Bankruptcy.EstateProRata.zero_assets
+
 -- Enterprise Bankruptcy Law, Articles 118 and 119.
 #print axioms CnLaw.Semantics.Bankruptcy.Deposit.collectible_iff
 #print axioms CnLaw.Semantics.Bankruptcy.Deposit.pending_iff

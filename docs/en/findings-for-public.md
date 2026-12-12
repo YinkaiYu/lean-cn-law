@@ -1921,6 +1921,10 @@ The first-time worker starts in April and contributes CNY 9,000 × 8% = CNY 720.
 
 Suppose the unemployment insurance fund first contributed in December 2025. At childbirth in January 2026 the claimant still receives unemployment benefits and coverage has taken effect. Assume the enrollment area's average monthly wage for employees of urban units across all sectors was CNY 9,000 in 2024 and CNY 9,600 in 2025. For 30 approved days the calculation uses 2024 and gives 9,000 ÷ 30 × 30 = CNY 9,000. Changes to the 2025 figure or former employer records have no effect. The 30 days are a test input only. The model does not set statutory leave.
 
+## Do unpaid common benefit debts trigger a petition to end bankruptcy?
+
+Suppose expenses of 1 and 2 fen and common benefit debts of 1 and 3 fen are due together. With only 2 fen available, the expenses receive shares of 2/3 and 4/3 fen. Expenses remain unpaid in part, so the administrator must petition for termination. With 4 fen available, expenses are paid in full. The remaining fen is split into shares of 1/4 and 3/4 for the common benefit debts. Article 43(4) no longer triggers a petition. Actual rounding is a separate question. [Enterprise Bankruptcy Law](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/EstateProRata.lean)
+
 ## Two uncollected bankruptcy distributions
 
 Three months have passed since the final distribution announcement and one month since proceedings ended. The administrator holds two deposits of RMB 10,000 each. The first was available for collection and remains uncollected. The two months from the announcement have elapsed, so the administrator or the people's court must distribute it to other creditors. Litigation was pending at distribution for the second claim and the creditor still cannot receive payment. The two years from the end of proceedings have yet to elapse, so this RMB 10,000 stays on deposit.
