@@ -2244,6 +2244,10 @@ A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its arti
 
 The parent pays to absorb a partially owned subsidiary. Both have positive net assets, a shareholders' meeting and a board, and no special rules intervene. This verifies procedural rules and makes no claim of a legislative defect.
 
+## Does the original agency remain a defendant if the legal basis changes?
+
+The reviewing body substitutes a different legal basis while leaving the disposition unchanged. A plaintiff sues only that body. The court must advise the plaintiff to add the original agency. If the plaintiff refuses, the court lists the agency as a co-defendant anyway. The original agency determines the level of court. Both bodies share the burden of establishing the original act's legality even if only one presents the evidence. A dismissal solely for unmet admission conditions falls outside this affirmance rule. [Administrative Litigation Law, Art. 26](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) · [SPC Interpretation, Arts. 22 and 133–135](https://www.court.gov.cn/zixun/xiangqing/80342.html)
+
 ## May a defendant independently collect evidence from a witness after obtaining an extension?
 
 No. The court allows later production of evidence already collected when the administrative act was taken. During litigation, the defendant and its litigation agent remain barred from independently collecting evidence from the plaintiff, a third party or a witness. If the plaintiff or a third party raises a reason or evidence that the same party did not raise during the administrative proceedings, the defendant still needs the court’s permission to supplement the corresponding evidence at first instance.

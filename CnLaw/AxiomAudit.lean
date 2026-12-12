@@ -4686,6 +4686,27 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.noStay_iff
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.review_iff
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.no_repeat_review
+
+-- 核验复议后共同被告、追加与级别管辖
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.sources_live
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.order_independent
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.empty
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.unresolved_part
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.dismissal_exception
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.changed_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.mixed_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.joint_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.revisions
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.declarations
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.court_adds_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.advise_first
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.original_level_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.original_shared
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.review_burden
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.both_reviewed
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.evidence_iff
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.refusal_after_revision
+#print axioms CnLaw.Semantics.ReconsiderationDefendants.mixed_examples
 #print axioms CnLaw.Semantics.JointDebtRecourse.rejected_iff
 #print axioms CnLaw.Semantics.JointDebtRecourse.accepted_iff
 #print axioms CnLaw.Semantics.JointDebtRecourse.positive_rates
