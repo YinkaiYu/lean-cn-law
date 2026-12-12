@@ -1,0 +1,207 @@
+{
+  "schema": "cnlaw.norm.annotation.v1",
+  "as_of": "2025-09-01",
+  "records": [
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 1,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "no_rules",
+      "rules": []
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 2,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "no_rules",
+      "rules": []
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 4,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "rules",
+      "rules": [
+        {
+          "schema": "cnlaw.norm.v1",
+          "model": "manual-fixture:right",
+          "prompt": "independence-not-verified",
+          "as_of": "2025-09-01",
+          "source": {
+            "corpus": "labor_contract_law",
+            "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+            "article": 4,
+            "suffix": 0,
+            "path": [
+              1
+            ]
+          },
+          "refs": [],
+          "kind": "duty",
+          "who": "fixture subject",
+          "what": "synthetic action B",
+          "quote": "用人单位应当依法建立和完善劳动规章制度，保障劳动者享有劳动权利、履行劳动义务。"
+        },
+        {
+          "schema": "cnlaw.norm.v1",
+          "model": "manual-fixture:right",
+          "prompt": "independence-not-verified",
+          "as_of": "2025-09-01",
+          "source": {
+            "corpus": "labor_contract_law",
+            "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+            "article": 4,
+            "suffix": 0,
+            "path": [
+              1
+            ]
+          },
+          "refs": [],
+          "kind": "duty",
+          "who": "fixture subject",
+          "what": "synthetic action A",
+          "quote": "用人单位应当依法建立和完善劳动规章制度，保障劳动者享有劳动权利、履行劳动义务。"
+        }
+      ]
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 10,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "rules",
+      "rules": [
+        {
+          "schema": "cnlaw.norm.v1",
+          "model": "manual-fixture:right",
+          "prompt": "independence-not-verified",
+          "as_of": "2025-09-01",
+          "source": {
+            "corpus": "labor_contract_law",
+            "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+            "article": 10,
+            "suffix": 0,
+            "path": [
+              1
+            ]
+          },
+          "refs": [],
+          "kind": "duty",
+          "who": "fixture subject",
+          "what": "synthetic conditional action",
+          "quote": "建立劳动关系，应当订立书面劳动合同。",
+          "cond": [
+            "condition B"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 14,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "rules",
+      "rules": [
+        {
+          "schema": "cnlaw.norm.v1",
+          "model": "manual-fixture:right",
+          "prompt": "independence-not-verified",
+          "as_of": "2025-09-01",
+          "source": {
+            "corpus": "labor_contract_law",
+            "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+            "article": 14,
+            "suffix": 0,
+            "path": [
+              1
+            ]
+          },
+          "refs": [],
+          "kind": "duty",
+          "who": "fixture subject",
+          "what": "synthetic excepted action",
+          "quote": "无固定期限劳动合同，是指用人单位与劳动者约定无确定终止时间的劳动合同。",
+          "exc": [
+            "exception B"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 39,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "rules",
+      "rules": [
+        {
+          "schema": "cnlaw.norm.v1",
+          "model": "manual-fixture:right",
+          "prompt": "independence-not-verified",
+          "as_of": "2025-09-01",
+          "source": {
+            "corpus": "labor_contract_law",
+            "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+            "article": 39,
+            "suffix": 0,
+            "path": [
+              1
+            ]
+          },
+          "refs": [],
+          "kind": "duty",
+          "who": "fixture subject",
+          "what": "synthetic additional rule",
+          "quote": "劳动者有下列情形之一的，用人单位可以解除劳动合同："
+        }
+      ]
+    },
+    {
+      "source": {
+        "corpus": "labor_contract_law",
+        "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "article": 40,
+        "suffix": 0,
+        "path": [
+          1
+        ]
+      },
+      "status": "unannotated",
+      "rules": []
+    }
+  ]
+}
