@@ -454,6 +454,55 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborOvertime.payable_positive
 #print axioms CnLaw.Semantics.LaborOvertime.acceptance
 
+-- Overtime duration caps (Labor Law Art. 41, with the Art. 42 exemption switch)
+#print axioms CnLaw.Semantics.LaborOvertimeCap.monthly_cap_is_twelve_special_days
+#print axioms CnLaw.Semantics.LaborOvertimeCap.special_cap_day_bound
+#print axioms CnLaw.Semantics.LaborOvertimeCap.special_cap_day_bound_converse
+#print axioms CnLaw.Semantics.LaborOvertimeCap.general_cap_never_exceeds
+#print axioms CnLaw.Semantics.LaborOvertimeCap.general_cap_always_lawful
+#print axioms CnLaw.Semantics.LaborOvertimeCap.full_month_special_total
+#print axioms CnLaw.Semantics.LaborOvertimeCap.full_month_special_unlawful
+#print axioms CnLaw.Semantics.LaborOvertimeCap.full_month_special_exceeds
+#print axioms CnLaw.Semantics.LaborOvertimeCap.thirteen_days_exceeds
+#print axioms CnLaw.Semantics.LaborOvertimeCap.twelve_days_at_cap
+#print axioms CnLaw.Semantics.LaborOvertimeCap.art42_exempt
+#print axioms CnLaw.Semantics.LaborOvertimeCap.art42_not_exempt
+#print axioms CnLaw.Semantics.LaborOvertimeCap.exemption_differs_from_art41
+
+-- Labor Law, whole statute (13 chapters, 107 articles): structure and computable clauses
+#print axioms CnLaw.Semantics.LaborLawFull.chapter_count_matches
+#print axioms CnLaw.Semantics.LaborLawFull.articles_covered
+#print axioms CnLaw.Semantics.LaborLawFull.chapters_contiguous
+#print axioms CnLaw.Semantics.LaborLawFull.every_article_has_chapter
+#print axioms CnLaw.Semantics.LaborLawFull.boundary_articles
+#print axioms CnLaw.Semantics.LaborLawFull.skeleton_endpoints
+#print axioms CnLaw.Semantics.LaborLawFull.skeleton_single_source
+#print axioms CnLaw.Semantics.LaborLawFull.minor_age_band_nonempty
+#print axioms CnLaw.Semantics.LaborLawFull.minor_lower_bound_consistent
+#print axioms CnLaw.Semantics.LaborLawFull.probation_is_half_year
+#print axioms CnLaw.Semantics.LaborLawFull.notice_is_thirty_days
+#print axioms CnLaw.Semantics.LaborLawFull.rehire_window_below_open_ended
+#print axioms CnLaw.Semantics.LaborLawFull.max_workdays_per_week
+#print axioms CnLaw.Semantics.LaborLawFull.rest_one_day_insufficient
+#print axioms CnLaw.Semantics.LaborLawFull.rest_days_must_be_two
+#print axioms CnLaw.Semantics.LaborLawFull.art38_alone_does_not_secure_cap
+#print axioms CnLaw.Semantics.LaborLawFull.overtime_cap_equals_twelve_days
+#print axioms CnLaw.Semantics.LaborLawFull.full_month_special_breaks_cap
+#print axioms CnLaw.Semantics.LaborLawFull.general_overtime_never_breaks_cap
+#print axioms CnLaw.Semantics.LaborLawFull.overtime_rates_strictly_increasing
+#print axioms CnLaw.Semantics.LaborLawFull.holiday_rate_is_double_extended
+#print axioms CnLaw.Semantics.LaborLawFull.rest_gap_doubles
+#print axioms CnLaw.Semantics.LaborLawFull.maternity_leave_quarters
+#print axioms CnLaw.Semantics.LaborLawFull.pregnancy_start_after_seven_months
+#print axioms CnLaw.Semantics.LaborLawFull.arbitration_chain_max_days
+#print axioms CnLaw.Semantics.LaborLawFull.litigation_shorter_than_filing
+#print axioms CnLaw.Semantics.LaborLawFull.objection_shorter_than_filing
+#print axioms CnLaw.Semantics.LaborLawFull.illegal_minor_employment_uses_same_age
+#print axioms CnLaw.Semantics.LaborLawFull.fifteen_days_appears_twice
+#print axioms CnLaw.Semantics.LaborLawFull.chapter_indices_increasing
+#print axioms CnLaw.Semantics.LaborLawFull.last_article_is_107
+#print axioms CnLaw.Semantics.LaborLawFull.effective_date_recorded
+
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assessed_window
