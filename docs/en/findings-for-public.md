@@ -2345,6 +2345,10 @@ Employment history matters. Under [Articles 12 and 13 of the Regulations on Pers
 
 Assume a local base rate of 2%. After depositing funds or submitting a bank guarantee, a general contractor with two consecutive years free of wage arrears on projects in the area must receive a rate of **1% or less** on new projects. After three such years, compliance with both real-name and dedicated account requirements makes exemption possible under Article 12(1). It remains discretionary. Local project arrears in the two years before deposit or submission give a 3% floor. Listing for serious dishonesty due to migrant wage arrears gives a 4% floor. These [relative bounds](legal-mapping.md#differential-wage-deposits-for-migrant-workers-in-construction) leave specific rates to local rules.
 
+## Does a right of way bind someone who acquires part of the servient estate?
+
+Assume an effective easement contract with no contrary terms. If the transferred part of the servient estate includes the path, a registered easement binds the transferee. An unregistered easement exists but cannot be asserted against a good-faith transferee. On the dominant side, a transferee enjoys the easement when the acquired portion involves it. See Civil Code Articles 374, 382 and 383 and `split_parcel` in [EasementTransfer.lean](../../CnLaw/Semantics/CivilCommercial/Property/EasementTransfer.lean).
+
 ## Can one legal basis cover a second social insurance document automatically?
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)

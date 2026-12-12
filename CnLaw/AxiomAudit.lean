@@ -1648,6 +1648,24 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- EasementTransfer
+#print axioms CnLaw.Semantics.EasementTransfer.source_paragraphs_live
+#print axioms CnLaw.Semantics.EasementTransfer.established_iff
+#print axioms CnLaw.Semantics.EasementTransfer.record_conflict
+#print axioms CnLaw.Semantics.EasementTransfer.forbidden_iff
+#print axioms CnLaw.Semantics.EasementTransfer.follows_iff
+#print axioms CnLaw.Semantics.EasementTransfer.check_terms_iff
+#print axioms CnLaw.Semantics.EasementTransfer.enjoys_iff
+#print axioms CnLaw.Semantics.EasementTransfer.bound_iff
+#print axioms CnLaw.Semantics.EasementTransfer.cannot_oppose_iff
+#print axioms CnLaw.Semantics.EasementTransfer.review_iff
+#print axioms CnLaw.Semantics.EasementTransfer.no_link
+#print axioms CnLaw.Semantics.EasementTransfer.no_basis
+#print axioms CnLaw.Semantics.EasementTransfer.amend_iff
+#print axioms CnLaw.Semantics.EasementTransfer.cancel_iff
+#print axioms CnLaw.Semantics.EasementTransfer.mortgage_filing
+#print axioms CnLaw.Semantics.EasementTransfer.split_parcel
 -- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 24–29
 #print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed
 #print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed_600
