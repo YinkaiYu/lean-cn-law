@@ -6638,42 +6638,6 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AcceptanceLateChangeRules.art486_art487_timing_concrete
 #print axioms CnLaw.Semantics.AcceptanceLateChangeRules.art488_art489_content_change_concrete
 
--- 《民法典》合同编买卖合同标的物风险负担与交付转移（第 604–607 条）
-#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_loss_conservation
-#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_bearer_exclusive
-#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_missing_loss_day_returns_none
-#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_missing_transfer_day_returns_none
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_before_delivery_seller_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_on_or_after_delivery_buyer_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_special_agreement_overrides
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art605_from_buyer_breach_buyer_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art605_before_buyer_breach_seller_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_in_transit_from_formation_buyer_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_in_transit_special_agreement_overrides
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_agreed_carrier_handover_buyer_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_first_carrier_handover_buyer_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_before_carrier_handover_seller_bears
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_art605_delivery_and_breach_concrete
-#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_art607_transit_and_carrier_concrete
-
--- 《民法典》合同编试用买卖视为购买、使用费与试用期风险（第 638–640 条）
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_four_conducts_conserved
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_conduct_partition_conserved
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_missing_eval_day_returns_none
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_purchase
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_refusal
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_silence_pending
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_after_expiry_silence_deemed_purchase
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_each_deemed_conduct_triggers_purchase
-#print axioms CnLaw.Semantics.TrialSaleRules.art639_no_agreement_bars_usage_fee
-#print axioms CnLaw.Semantics.TrialSaleRules.art639_unclear_agreement_bars_usage_fee
-#print axioms CnLaw.Semantics.TrialSaleRules.art639_clear_agreement_preserves_usage_fee
-#print axioms CnLaw.Semantics.TrialSaleRules.art640_missing_loss_day_returns_none
-#print axioms CnLaw.Semantics.TrialSaleRules.art640_within_trial_risk_on_seller
-#print axioms CnLaw.Semantics.TrialSaleRules.art640_trial_loss_conservation
-#print axioms CnLaw.Semantics.TrialSaleRules.art638_expiry_and_conduct_concrete
-#print axioms CnLaw.Semantics.TrialSaleRules.art639_art640_usage_fee_and_risk_concrete
-
 #print axioms CnLaw.Semantics.PatentTerm.previous_law
 #print axioms CnLaw.Semantics.PatentTerm.term_iff
 #print axioms CnLaw.Semantics.PatentTerm.unchanged
@@ -6753,3 +6717,58 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PatentServiceAward.exact_minimum_one_day_late
 #print axioms CnLaw.Semantics.PatentServiceAward.preferential_review_required_iff
 #print axioms CnLaw.Semantics.PatentServiceAward.remuneration_referral_iff
+
+-- 《民法典》合同编买卖合同标的物风险负担与交付转移（第 604–607 条）
+#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_loss_conservation
+#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_bearer_exclusive
+#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_missing_loss_day_returns_none
+#print axioms CnLaw.Semantics.RiskTransferDelivery.risk_missing_transfer_day_returns_none
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_before_delivery_seller_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_on_or_after_delivery_buyer_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_special_agreement_overrides
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art605_from_buyer_breach_buyer_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art605_before_buyer_breach_seller_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_in_transit_from_formation_buyer_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_in_transit_special_agreement_overrides
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_agreed_carrier_handover_buyer_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_first_carrier_handover_buyer_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art607_before_carrier_handover_seller_bears
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art604_art605_delivery_and_breach_concrete
+#print axioms CnLaw.Semantics.RiskTransferDelivery.art606_art607_transit_and_carrier_concrete
+
+-- 《民法典》合同编试用买卖视为购买、使用费与试用期风险（第 638–640 条）
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_four_conducts_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_conduct_partition_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_missing_eval_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_refusal
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_silence_pending
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_after_expiry_silence_deemed_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_each_deemed_conduct_triggers_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_no_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_unclear_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_clear_agreement_preserves_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_missing_loss_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_within_trial_risk_on_seller
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_trial_loss_conservation
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_expiry_and_conduct_concrete
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_art640_usage_fee_and_risk_concrete
+
+-- 《女职工劳动保护特别规定》第 7 条第 2 款流产产假天数
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_tier_under_four_iff
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_under_four_months_fifteen
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_four_months_or_more_fortytwo
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_three_vs_four_months_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_monotone
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_two_values
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_bounds
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_scope_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_abortion_fact_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_months_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_out_of_scope_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_no_abortion_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_confirmed_entitled_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_taken_remaining_conserved
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_over_taken_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_tiers_and_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_split_conservation

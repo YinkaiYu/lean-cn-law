@@ -2706,6 +2706,18 @@
 
 ---
 
+### 专利申请、授权公告和上市许可各决定什么？
+
+同在 2024 年 6 月 1 日提出的普通国内申请，发明、实用新型和外观设计的基础期满终止日分别为 2044、2034 和 2039 年的 6 月 1 日。把授权公告推迟一天，生效起点也推迟一天，三个终止日均不动。终止日是期限之外的第一天。即使公告证据缺失，只要申请日、种类和日历已核定，仍可核算基础期限。
+
+**两类补偿不能共用一个起点。** 授权过程要等申请满四年和有效实审起点满三年两个条件都满足。到授权公告相隔 100 日，合理延迟 20 日、申请人造成的不合理延迟 15 日，互不重叠时剩 65 日。若有一天同时记入两类，须先核清归属。上市补偿还要看已有期限。以无其他补偿的整周年为例，申请后第 12 年获批，余 8 年，候选 7 年受五年上限约束。若第 8 年获批，余 12 年，候选 3 年受上市后总有效期十四年限制，只能增加 2 年。上限不缩短已有期限。
+
+**公告、许可和奖金各有条件。** 开放许可声明公告后，特定人仍须书面通知并依公告付费。撤回公告保留此前取得的许可。对单位获授权的职务发明创造，只有奖励约定和依法制定的适用奖励制度均确认不存在，才核对缺省奖金。发明专利在三个月核定末日发放 3999.99 元，时间合格而金额差一分；次日发放 4000 元则金额达到最低标准但逾期。从优要求和实施后的合理报酬需分别审查。
+
+以上是既定事实下的规则核验，不推断个案专利权的持续有效性，也未认定立法缺陷。
+
+---
+
 ### 《民法典》合同编增补核验：买卖合同标的物风险负担与交付转移（第 604–607 条）
 
 本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/RiskTransferDelivery.lean` 中对《民法典》第六百零四条至第六百零七条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 581–589 行，逐字引用。与既有 `InstallmentSaleTermination.lean`（第 634 条分期付款买卖）、`RetentionOfTitleSale.lean`（第 641–643 条所有权保留买卖）、`SaleInspectionPeriod.lean`（第 620–623 条检验期间）及同批 `TrialSaleRules`（第 638–640 条试用买卖，其中第 640 条属第 604 条“法律另有规定”的特别规则）条文不重叠、分工互补。
@@ -2724,12 +2736,12 @@
 - **第 639 条标的物使用费明确约定要件**：对使用费没有约定或者约定不明确的，出卖人无权请求支付且可请求数额返回 `none`；有明确约定时有权请求并原样保留约定数额（[`art639_no_agreement_bars_usage_fee`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)、[`art639_unclear_agreement_bars_usage_fee`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)、[`art639_clear_agreement_preserves_usage_fee`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)）。
 - **第 640 条试用期风险归属、损失守恒与具体算例**：标的物在试用期内毁损、灭失的风险由出卖人承担，毁损发生日为 `none` 时返回 `none`，风险归属确定时双方损失之和恒等于标的物价值（[`art640_missing_loss_day_returns_none`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)、[`art640_within_trial_risk_on_seller`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)、[`art640_trial_loss_conservation`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)）；两则具体算例以 30 日试用期、2,000 元使用费及 50,000 元标的物核验全部规则及 `none` 分支（[`art638_expiry_and_conduct_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)、[`art639_art640_usage_fee_and_risk_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean)）。
 
-## 专利申请、授权公告和上市许可各决定什么？
+---
 
-同在 2024 年 6 月 1 日提出的普通国内申请，发明、实用新型和外观设计的基础期满终止日分别为 2044、2034 和 2039 年的 6 月 1 日。把授权公告推迟一天，生效起点也推迟一天，三个终止日均不动。终止日是期限之外的第一天。即使公告证据缺失，只要申请日、种类和日历已核定，仍可核算基础期限。
+### 《女职工劳动保护特别规定》增补核验：流产产假天数（第 7 条第 2 款）
 
-**两类补偿不能共用一个起点。** 授权过程要等申请满四年和有效实审起点满三年两个条件都满足。到授权公告相隔 100 日，合理延迟 20 日、申请人造成的不合理延迟 15 日，互不重叠时剩 65 日。若有一天同时记入两类，须先核清归属。上市补偿还要看已有期限。以无其他补偿的整周年为例，申请后第 12 年获批，余 8 年，候选 7 年受五年上限约束。若第 8 年获批，余 12 年，候选 3 年受上市后总有效期十四年限制，只能增加 2 年。上限不缩短已有期限。
+本专题在 `CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean` 中对《女职工劳动保护特别规定》（国务院令第 619 号）第 2 条适用范围前提与第 7 条第 2 款女职工流产产假天数进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/women_workers_protection.md` 第 13 行、第 31 行，逐字引用。与既有 `CnLaw/Semantics/Social/LaborContract/MaternityLeave.lean`（仅第 7 条第 1 款生育产假）条文不重叠、分工互补。
 
-**公告、许可和奖金各有条件。** 开放许可声明公告后，特定人仍须书面通知并依公告付费。撤回公告保留此前取得的许可。对单位获授权的职务发明创造，只有奖励约定和依法制定的适用奖励制度均确认不存在，才核对缺省奖金。发明专利在三个月核定末日发放 3999.99 元，时间合格而金额差一分；次日发放 4000 元则金额达到最低标准但逾期。从优要求和实施后的合理报酬需分别审查。
-
-以上是既定事实下的规则核验，不推断个案专利权的持续有效性，也未认定立法缺陷。
+- **两档法定天数、精确分档与单调性**：怀孕未满 4 个月流产享受 15 天产假，怀孕满 4 个月流产享受 42 天产假；证明档次划分充要条件、满 3 个月与满 4 个月相差 27 天、随孕月单调不减及取值穷尽于 15 天或 42 天（[`art7_2_tier_under_four_iff`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_under_four_months_fifteen`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_four_months_or_more_fortytwo`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_three_vs_four_months_exact`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_entitled_days_monotone`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_entitled_days_two_values`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_entitled_days_bounds`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)）。
+- **前置事实 `Option` 缺失保留与不适用情形**：适用范围、流产事实、怀孕满月数任一为 `none` 时返回 `none`，不作静默推定；明确超出适用范围或未发生流产返回 `notApplicable`（[`art7_2_missing_scope_returns_none`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_missing_abortion_fact_returns_none`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_missing_months_returns_none`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_out_of_scope_not_applicable`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_no_abortion_not_applicable`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_confirmed_entitled_exact`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)）。
+- **已休与剩余天数守恒及具体算例**：已休天数不超过法定天数时已休加剩余恒等于法定产假天数，超休返回 `none`；两则 `decide` 具体算例覆盖 0/3/4/7 个月、不适用与缺失分支及拆算边界（[`art7_2_taken_remaining_conserved`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_over_taken_returns_none`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_concrete_tiers_and_none`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)、[`art7_2_concrete_split_conservation`](../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)）。
