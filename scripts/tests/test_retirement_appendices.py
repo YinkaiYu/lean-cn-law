@@ -19,7 +19,7 @@ from retirement_appendices import (
 
 
 class RetirementAppendicesTests(unittest.TestCase):
-    def test_table_boundary_matters_even_when_normalized_appendix_matches_pin(self):
+    def _source_html(self):
         def table(rows):
             return "<table>" + "".join(
                 "<tr>" + "".join(f"<td>{value}</td>" for value in row) + "</tr>" for row in rows
@@ -38,14 +38,42 @@ class RetirementAppendicesTests(unittest.TestCase):
                 size = len(paired) if i == 2 else len(paired) // 2
                 for start in range(0, len(paired), size):
                     html += table([AGE_COLUMNS * 2, *paired[start:start + size]])
-        html += "</div>"
-        self.assertEqual(extract_appendices(html), text[text.index(APPENDIX_START):])
+        return html + "</div>", text[text.index(APPENDIX_START):]
+
+    def test_table_boundary_matters_even_when_normalized_appendix_matches_pin(self):
+        html, appendix = self._source_html()
+        self.assertEqual(extract_appendices(html), appendix)
 
         # Move the closing tag before the last row, preserving all cell values.
         last = html.rindex("<tr>")
         orphan = html[:last] + "</table>" + html[last:].replace("</table>", "")
         with self.assertRaisesRegex(ValueError, "outside a retirement table"):
             extract_appendices(orphan)
+
+    def test_inactive_table_cannot_supply_the_missing_official_appendix(self):
+        html, _ = self._source_html()
+        start = html.rindex("<table>")
+        end = html.rindex("</table>") + len("</table>")
+        for tag in ("template", "noscript"):
+            with self.subTest(tag=tag), self.assertRaisesRegex(ValueError, "table inventory"):
+                extract_appendices(f"{html[:start]}<{tag}>{html[start:end]}</{tag}>{html[end:]}")
+        row = html.rindex("<tr>")
+        hidden = html[:row] + "<template>" + html[row:].replace("</tr>", "</tr></template>")
+        with self.assertRaisesRegex(ValueError, "appendices drift"):
+            extract_appendices(hidden)
+
+    def test_inactive_markup_does_not_change_visible_table_or_cells(self):
+        html, appendix = self._source_html()
+        extra = '<template><div class="printArea"><table></table></div></template>'
+        with self.subTest("inactive print area"):
+            self.assertEqual(extract_appendices(extra + html), appendix)
+        # Preserve visible text on both sides of an inactive subtree inside a cell.
+        for markup in ("<script>0</script>", "<style>0</style>",
+                       "<noscript>0</noscript>", "<template><template>0</template>1</template>"):
+            with self.subTest(markup=markup):
+                changed = html.replace("2025年</td>", f"20{markup}25年</td>", 1)
+                self.assertNotEqual(changed, html)
+                self.assertEqual(extract_appendices(changed), appendix)
 
     def test_adjacent_tables_and_optional_row_and_cell_end_tags(self):
         parser = _Tables()

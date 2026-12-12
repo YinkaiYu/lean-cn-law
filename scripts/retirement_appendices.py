@@ -6,7 +6,7 @@ import hashlib
 import re
 from html.parser import HTMLParser
 
-from court_sources import official_paragraphs
+from court_sources import IGNORED, official_paragraphs
 
 CORPUS_ID = "gradual_retirement_decision"
 SOURCE_URL = "https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_400014140"
@@ -27,6 +27,7 @@ class _Tables(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.depth = 0
+        self.ignored: list[str] = []
         self.tables: list[list[list[tuple[int, int, str]]]] = []
         self.active: str | None = None  # innermost open table, tr, td or th
         self.cell: list[str] = []
@@ -46,6 +47,13 @@ class _Tables(HTMLParser):
             self.active = "table"
 
     def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]) -> None:
+        # Match official_paragraphs even before entering printArea. A template
+        # can contain a complete copy of the page or just a row of a table.
+        if tag in IGNORED:
+            self.ignored.append(tag)
+            return
+        if self.ignored:
+            return
         attrs = dict(attributes)
         if tag == "div":
             if self.depth or "printArea" in (attrs.get("class") or "").split():
@@ -74,6 +82,10 @@ class _Tables(HTMLParser):
                 raise ValueError(f"Invalid retirement table span: {self.span}")
 
     def handle_endtag(self, tag: str) -> None:
+        if self.ignored:
+            if tag == self.ignored[-1]:
+                self.ignored.pop()
+            return
         if not self.depth:
             return
         if tag in ("td", "th"):
@@ -92,7 +104,7 @@ class _Tables(HTMLParser):
                 raise ValueError("Unclosed retirement table at end of print area")
 
     def handle_data(self, data: str) -> None:
-        if self.active in ("td", "th"):
+        if self.active in ("td", "th") and not self.ignored:
             self.cell.append(data)
 
     def close(self) -> None:
