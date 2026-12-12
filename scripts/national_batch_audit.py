@@ -206,6 +206,34 @@ def stable_fault_id(seed: str) -> str:
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
 
 
+def _has_unnumbered_body(raw: str, *titles: str) -> bool:
+    """Check body presence without changing the existing decision/full-text representation."""
+    # Match the mirror parser's INFO END convention, including metadata-only files.
+    if "<!-- INFO END -->" in raw:
+        raw = raw.partition("<!-- INFO END -->")[2]
+    elif re.search(r"<!--\s*INFO\b", raw):
+        return False  # Unclosed INFO header is not evidence of a body.
+    lines = raw.strip().splitlines()
+    if lines and lines[0].strip() == "---":
+        end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+        if end is None:
+            return False
+        lines = lines[end + 1:]
+    body = re.sub(r"<!--.*?(?:-->|$)", "", "\n".join(lines), flags=re.DOTALL)
+    # Some historical decisions repeat their title without Markdown heading syntax.
+    title_keys = {re.sub(r"[《》\s]", "", title) for title in titles}
+    for line in body.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or line == "---":
+            continue
+        if re.sub(r"[《》\s]", "", line) in title_keys:
+            continue
+        if re.fullmatch(r"[（(]\s*[0-9]{4}年.*(?:通过|修订|修正|公布|施行|批准)[）)]", line):
+            continue  # Historical adoption/version note, not a provision.
+        return True
+    return False
+
+
 def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str, Any]]]:
     """Load all 310 NPC catalog statutes from the pinned china-law mirror."""
     # Verify exact pinned commit
@@ -301,10 +329,55 @@ def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str,
             sha256=meta.get("sha256") or "",
         )
         if not is_repealed:
-            if full_path.is_dir():
+            expected = meta["articles"]
+            if not mpath.endswith(".md"):
+                if not full_path.is_dir():
+                    raise ValueError(
+                        f"Incomplete mirror source {mpath}: expected directory "
+                        f"with {expected} numbered articles, actual missing or not a directory"
+                    )
                 arts = parse_china_law_dir(short, full_path, rel_root=mirror)
                 rec.articles = {a.article_no: a for a in arts}
-            elif full_path.is_file():
+                actual = len(rec.articles)
+                if actual != expected:
+                    raise ValueError(
+                        f"Incomplete mirror source {mpath}: expected {expected} numbered "
+                        f"articles, actual {actual} unique parsed articles"
+                    )
+                for art in arts:
+                    if re.sub(r"<!--.*?(?:-->|$)", "", art.full_text, flags=re.DOTALL).strip():
+                        continue
+                    # The pinned mirror genuinely contains this one title-only article.
+                    if (head == "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
+                            and art.source_file == "法律/海上交通安全法/第113条.md"
+                            and art.article_no == 113
+                            and art.header_raw == "第一百一十三条"
+                            and not art.paragraphs):
+                        continue
+                    raise ValueError(
+                        f"Incomplete mirror source {art.source_file}: expected numbered "
+                        f"article {art.article_no} with body, actual empty or metadata-only"
+                    )
+                if expected == 0:
+                    # The skeleton layer owns the unnumbered body representation.
+                    full_md = full_path / "全文.md"
+                    if not full_md.is_file():
+                        raise ValueError(
+                            f"Incomplete mirror source {mpath}/全文.md: "
+                            "expected full-text file, actual missing or not a file"
+                        )
+                    if not _has_unnumbered_body(full_md.read_text(encoding="utf-8"),
+                                                title, meta["title"], short):
+                        raise ValueError(
+                            f"Incomplete mirror source {mpath}/全文.md: "
+                            "expected full-text body, actual empty or metadata-only"
+                        )
+            else:
+                if not full_path.is_file():
+                    raise ValueError(
+                        f"Incomplete mirror source {mpath}: expected decision file, "
+                        "actual missing or not a file"
+                    )
                 rec.is_decision_file = True
                 raw = full_path.read_text(encoding="utf-8")
                 rec.raw_text_full = raw
@@ -318,6 +391,11 @@ def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str,
                     for i, line in enumerate(body.splitlines(), 1)
                     if line.strip() and not line.strip().startswith("#")
                 ]
+                if not paras or not _has_unnumbered_body(raw, title, meta["title"], short):
+                    raise ValueError(
+                        f"Incomplete mirror source {mpath}: expected decision body, "
+                        "actual zero substantive paragraphs"
+                    )
                 rec.articles = {
                     0: Article(
                         law_id=short, article_no=0, header_raw="全文",
