@@ -56,7 +56,7 @@ def position(obj, at):
                     tuple(integer(n, 1, at + ".path") for n in array(obj["path"], at + ".path")))
 
 
-def check(row, index):
+def check(row, index, request=None):
     fields(row, ("schema", "model", "prompt", "as_of", "source", "refs", "kind", *TEXT_FIELDS),
            (*QUALIFIERS, *LIST_FIELDS), "rule")
     if row["schema"] != SCHEMA:
@@ -77,6 +77,13 @@ def check(row, index):
     except ValueError as exc:
         raise Rejection("invalid_date", "as_of") from exc
     source = position(row["source"], "source")
+    if request is not None:
+        for key, actual in (("corpus", source.corpus), ("sha256", source.digest),
+                            ("article", source.article), ("suffix", source.suffix)):
+            if actual != request[key]:
+                raise Rejection("request_mismatch", "source." + key)
+        if row["as_of"] != request["as_of"]:
+            raise Rejection("request_mismatch", "as_of")
     index.check_quote(source, row["quote"], day)
     bases = [index.evidence(source, day, "source")]
     for n, target in enumerate(array(row["refs"], "refs")):
@@ -97,7 +104,7 @@ def unique_object(pairs):
     return obj
 
 
-def compile_lines(lines, index):
+def compile_lines(lines, index, *, requests_by_line=None):
     good, bad = [], []
     for number, line in enumerate(lines, 1):
         if not line.strip():
@@ -109,7 +116,8 @@ def compile_lines(lines, index):
                 raise
             except (UnicodeDecodeError, ValueError, RecursionError) as exc:
                 raise Rejection("invalid_json", "record") from exc
-            bases = check(row, index)
+            request = requests_by_line[number] if requests_by_line is not None else None
+            bases = check(row, index, request)
         except Rejection as exc:
             bad.append(dict(line=number, code=exc.code, field=exc.field))
         else:

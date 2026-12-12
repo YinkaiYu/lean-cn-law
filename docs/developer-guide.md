@@ -314,3 +314,16 @@ lake env lean NormSample.lean
 程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
 
 Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。[混合样本](../scripts/tests/fixtures/norm_candidates.jsonl)
+
+### 按条核对并发抽取结果
+
+第一条命令离线回放试点的 39 条规则，涉及 27 个不同法条。仅凭 JSONL 无法判断哪些请求缺少响应。第二条命令会调用模型，可能产生费用。运行前设置环境变量 `NORM_LLM_API_KEY`，可用 `NORM_LLM_BASE_URL` 和 `NORM_LLM_MODEL` 指定服务和模型。
+
+```sh
+python3 scripts/run_norm_llm_batch.py --validate-only results/norm_pilot/gemini_flash_pilot.jsonl
+python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.jsonl --out-report report.json --emit-lean Batch.lean
+```
+
+每条规则须提供 `refs`，无引用时填 `[]`。入口仅为缺失的 `schema`、`model`、`prompt` 和 `as_of` 补入本次请求的元数据。在线报告的 `jobs` 按请求顺序列出条文，`lines` 指向输出 JSONL 中从 1 开始的行号。按行号查 `accepted` 或 `rejected`。编译器逐行核对请求的语料、SHA-256、条号、增设号（省略为 0）和日期。串条记录不进入 Lean。单条响应中合格的规则仍保留。
+
+`job_counts` 将任务分为三类。非空且全部规则通过计为 `covered`，一条多规则只计一次。明确返回 `{"rules":[]}` 计为 `empty`。请求异常、响应格式错误或任一规则被拒计为 `failed`。没有规则行的失败可查任务的 `error`。`counts` 单独统计规则行。任一任务失败或整批无合格规则时退出码为 1。机械核验无法确认规则抽取是否完整或语义是否正确。

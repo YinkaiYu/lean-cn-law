@@ -314,3 +314,16 @@ lake env lean NormSample.lean
 The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields `unknown_validity`. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.
 
 The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and `Coverage.ok`. Existing `Norm.refs` can represent an article or paragraph. The accompanying `targets` retain exact item/subitem paths. The JSON report marks accepted candidates as `semantic_review: pending`. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. [Mixed fixture](../../scripts/tests/fixtures/norm_candidates.jsonl)
+
+### Reconcile concurrent extraction by article
+
+The first command replays 39 pilot rules from 27 distinct articles offline. JSONL alone cannot identify missing responses. The second command calls a model and may incur charges. Set `NORM_LLM_API_KEY` first. Use `NORM_LLM_BASE_URL` and `NORM_LLM_MODEL` to select a provider and model.
+
+```sh
+python3 scripts/run_norm_llm_batch.py --validate-only results/norm_pilot/gemini_flash_pilot.jsonl
+python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.jsonl --out-report report.json --emit-lean Batch.lean
+```
+
+Each rule must include `refs`. Use `[]` for no references. The runner supplies request metadata only for missing `schema`, `model`, `prompt` and `as_of` fields. The live report lists `jobs` in request order. Each job’s `lines` links one-based output JSONL line numbers to `accepted` or `rejected` entries. The compiler checks each rule against the requested corpus, SHA-256, article, suffix (zero if omitted) and date. Mismatched rules stay out of Lean. Valid rules in the same response are retained.
+
+In `job_counts`, a nonempty response with all rules accepted counts once as `covered`, even with multiple rules. An explicit `{"rules":[]}` counts as `empty`. A request error, malformed response or any rejected rule makes the job `failed`. Check the job’s `error` for failures without rows. The separate `counts` field counts rule lines. Any failed job or zero accepted rules across the entire batch gives exit status 1. Mechanical checks cannot establish completeness or semantic accuracy.
