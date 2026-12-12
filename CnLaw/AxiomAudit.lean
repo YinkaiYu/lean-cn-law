@@ -6019,3 +6019,13 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_trichotomy
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_mutex
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_consistency
+#print axioms CnLaw.Semantics.VatSalesConsideration.assess_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.refused_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.manifest_exact
+#print axioms CnLaw.Semantics.VatSalesConsideration.line_verified
+#print axioms CnLaw.Semantics.VatSalesConsideration.collection_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.principal_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.nonmoney_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.vat_method_iff
+#print axioms CnLaw.Semantics.VatSalesConsideration.known_positive
+#print axioms CnLaw.Semantics.VatSalesConsideration.reconciled
