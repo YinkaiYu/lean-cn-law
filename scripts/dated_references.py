@@ -146,12 +146,6 @@ def collect_dated_reference_data(
         base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
         return (law, base, suffix, para)
 
-    def put(t, start, end=None):
-        row = (start, end)
-        if t in endpoints and endpoints[t] != row:
-            raise ValueError(f"Inconsistent recorded windows at {t}")
-        endpoints[t] = row
-
     def put_provision(scope_key, start, ending=None):
         row = (start, ending)
         if scope_key in provision_windows and provision_windows[scope_key] != row:
@@ -185,11 +179,8 @@ def collect_dated_reference_data(
         start = day_key(edition["effective_date"])
         put_provision((cid, 0, 0, 0, ()), start, corpus_endings.get(cid))
 
-    # Validate repeal rows keyed by full structural path so sibling deep-path repeals
-    # in the same paragraph do not collide, while legacy paragraph windows only record
-    # exact paragraph-level (`path == (p,)`) cutoffs.
+    # Index by full structural path so sibling deep-path repeals do not collide.
     provision_cutoffs = {}
-    legacy_cutoffs = {}
     prepared_rows = []
     for row in repeal_rows:
         law, a, p = row["law_id"], row["article"], row["paragraph"]
@@ -204,8 +195,6 @@ def collect_dated_reference_data(
             raise ValueError(f"Duplicate repeal endpoint {prov_key}")
         change = day_key(row["effective_date"])
         provision_cutoffs[prov_key] = change
-        if path == (p,):
-            legacy_cutoffs[target_key] = change
         prepared_rows.append((row, target_key, path, change))
 
     # Reject nested provision repeals where a narrower child ends strictly later than an enclosing provision.
@@ -223,6 +212,20 @@ def collect_dated_reference_data(
                     f"Nested provision repeal date {child_end} at {child_path!r} "
                     f"exceeds enclosing repeal {anc_end} at {anc_path!r}"
                 )
+
+    def put_endpoint(target, start):
+        # Flat Window.covers has no ancestor lookup. Project the enclosing
+        # exclusive cutoffs here, without turning child repeals into parent ones.
+        law, base, suffix, paragraph = target
+        ends = [provision_cutoffs.get((law, base, suffix, ()))]
+        if paragraph:  # 0 denotes the article root.
+            ends.append(provision_cutoffs.get((law, base, suffix, (paragraph,))))
+        if law in corpus_endings:
+            ends.append(corpus_endings[law][0])
+        row = (start, min((day for day in ends if day is not None), default=None))
+        if target in endpoints and endpoints[target] != row:
+            raise ValueError(f"Inconsistent recorded windows at {target}")
+        endpoints[target] = row
 
     for row, target_key, path, change in prepared_rows:
         law, a, p = row["law_id"], row["article"], row["paragraph"]
@@ -249,7 +252,7 @@ def collect_dated_reference_data(
             continue
         for para in statutes[law][a].paragraphs:
             ep = norm(law, a, para.para_no)
-            put(ep, first, legacy_cutoffs.get(ep))
+            put_endpoint(ep, first)
         # Unlike a current citation, authority may point to an endpoint ending on its start.
         authority_art_key = norm(authority, aa, 0)[:3]
         edges = [r for r in historical_refs
@@ -263,7 +266,7 @@ def collect_dated_reference_data(
         # cannot uniquely refine its paragraph. 0 denotes the article root.
         source_para = next(iter(candidates)) if len(candidates) == 1 else 0
         ep = norm(authority, aa, source_para)
-        put(ep, authority_first, legacy_cutoffs.get(ep))
+        put_endpoint(ep, authority_first)
         events.append((ep, target_key, change))
 
     return endpoints, events, provision_windows

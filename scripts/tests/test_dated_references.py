@@ -4,7 +4,7 @@ from types import SimpleNamespace as S
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dated_references import collect_repeal_rows, day_key, render_dated_references
+from dated_references import collect_dated_reference_data, collect_repeal_rows, day_key, render_dated_references
 from parsers import ArticleId
 
 
@@ -156,6 +156,48 @@ class DatedReferencesTest(unittest.TestCase):
         ]
         with self.assertRaisesRegex(ValueError, 'Nested provision repeal date'):
             render_dated_references(self.c, self.s, nested_rows, self.edges)
+
+    def test_existing_paragraph_windows_end_with_their_edition(self):
+        expiry = dict(kind='expiry', effective='2026-03-01', old_editions=['older', 'newer'])
+        for edges, source in ((self.edges, 1), ([], 0)):
+            with self.subTest(source=source):
+                endpoints, events, windows = collect_dated_reference_data(
+                    self.c, self.s, self.r, edges, edition_events=[expiry],
+                )
+                self.assertEqual(endpoints[('older', 32, 0, 1)], (20200229, 20250901))
+                self.assertEqual(endpoints[('older', 32, 0, 2)], (20200229, 20260301))
+                self.assertEqual(endpoints[('newer', 21, 0, source)], (20250901, 20260301))
+                self.assertEqual(windows[('older', 0, 0, 0, ())][1], (20260301, 'expired'))
+                self.assertEqual(len(events), 1)
+        rendered = render_dated_references(self.c, self.s, self.r, [], edition_events=[expiry])
+        self.assertIn('⟨⟨"older", 32, 0, 2⟩, 20200229, some 20260301⟩', rendered)
+
+    def test_article_cutoff_clips_only_existing_endpoints_in_that_article(self):
+        inserted = ArticleId(32, 1)
+        self.s['older'][inserted] = self.s['older'][32]
+        expiry = dict(kind='expiry', effective='2026-03-01', old_editions=['older'])
+        rows = [
+            dict(self.r[0], path=[], effective_date='2026-01-01'),
+            dict(self.r[0], article=inserted),
+            self.r[0],
+        ]
+        endpoints, events, _ = collect_dated_reference_data(
+            self.c, self.s, rows, self.edges, edition_events=[expiry],
+        )
+        self.assertEqual(endpoints[('older', 32, 0, 1)][1], 20250901)
+        self.assertEqual(endpoints[('older', 32, 0, 2)][1], 20260101)
+        self.assertEqual(endpoints[('older', 32, 1, 2)][1], 20260301)
+        self.assertIsNone(endpoints[('newer', 21, 0, 1)][1])
+        self.assertEqual(len(events), 2)
+
+    def test_item_cutoff_does_not_clip_an_enclosing_paragraph(self):
+        self.s['older'][32].child_paths = [[2, 1]]
+        item = dict(self.r[0], paragraph=2, path=[2, 1])
+        endpoints, events, _ = collect_dated_reference_data(
+            self.c, self.s, [*self.r, item], self.edges,
+        )
+        self.assertIsNone(endpoints[('older', 32, 0, 2)][1])
+        self.assertEqual(len(events), 1)
 
     def test_unlinked_historical_editions_have_no_corpus_window(self):
         unlinked = {"id": "unlinked", "effective_date": "2015-03-15"}
