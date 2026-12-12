@@ -1982,6 +1982,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "online_judicial_auction",
+      "title_zh": "最高人民法院关于人民法院网络司法拍卖若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "",
+      "articles": 38,
+      "paragraphs": 64,
+      "items": 56,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "discretionaryMay": 13,
+        "reasonableScope": 3,
+        "indeterminateStandard": 1,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "litigation_fee_measures",
       "title_zh": "诉讼费用交纳办法",
       "norm_level": "adminRegulation",
@@ -2000,15 +2017,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4898,
+    "corpora_count": 131,
+    "articles": 4936,
     "unnumbered_sections": 10,
-    "paragraphs": 7397,
-    "items": 2591,
-    "open_texture_articles": 1669,
+    "paragraphs": 7461,
+    "items": 2647,
+    "open_texture_articles": 1684,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1210,
-    "in_scope_resolved_refs": 1210,
+    "resolved_refs": 1215,
+    "in_scope_resolved_refs": 1215,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
