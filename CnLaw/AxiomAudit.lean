@@ -6002,3 +6002,16 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete
+
+-- 《核安全法》第26、32条许可证时间轴（认领 #1249 后续草稿）
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art26_validity_cap_iff
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art26_validity_cliff_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art26_extension_required_iff
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art26_extension_exception_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art26_extension_not_expired_never_required
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_decision_timely_iff
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_decision_cliff_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_reply_timely_iff
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_reply_cliff_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_clock_gap_quantified
+#print axioms CnLaw.Semantics.NuclearSafetyTimeline.art32_timely_mono
