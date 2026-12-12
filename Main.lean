@@ -1363,6 +1363,7 @@ def main : IO Unit := do
   CnLaw.Semantics.AdminLitigationEvidence.demoOutput
   showPaymentOrderClaims
   showSpousalProperty
+  CnLaw.Semantics.HeirRenunciation.demoOutput
   showCriminalDiscontinuation
   CnLaw.Semantics.SubstitutePerformance.demoOutput
   CnLaw.Semantics.NssfAdmission.demoOutput

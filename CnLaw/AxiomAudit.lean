@@ -947,6 +947,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LegacyAcceptance.last_day_inquiry_and_declaration
 #print axioms CnLaw.Semantics.LegacyAcceptance.holiday_boundary
 
+-- Heir renunciation and retraction, Succession Interpretation I, Arts. 32–37.
+#print axioms CnLaw.Semantics.HeirRenunciation.sources
+#print axioms CnLaw.Semantics.HeirRenunciation.written_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.oral_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.effective_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.incomplete_form_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.duty_invalid_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.ownership_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.opening_boundary
+#print axioms CnLaw.Semantics.HeirRenunciation.uncertain_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.reconsideration_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.refusal_iff
+#print axioms CnLaw.Semantics.HeirRenunciation.no_established_waiver
+#print axioms CnLaw.Semantics.HeirRenunciation.overlap_pending
+#print axioms CnLaw.Semantics.HeirRenunciation.hearing_examples
+
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_refl
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_symm
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_trans

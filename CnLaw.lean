@@ -272,6 +272,7 @@ import CnLaw.Semantics.CivilCommercial.Property.SecurityPriority
 import CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossession
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
+import CnLaw.Semantics.CivilCommercial.Succession.HeirRenunciation
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
