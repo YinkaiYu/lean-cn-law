@@ -1321,6 +1321,7 @@ private def showCoreReport : IO Unit := do
 
 def main : IO Unit := do
   showCoreReport
+  showProcurementPanel
   showMaternityLeave
   showPersonalPensionRecontribution
   showSocialRegistration
@@ -1424,5 +1425,26 @@ def main : IO Unit := do
   CnLaw.Semantics.VictimChoiceElection.demoOutput
   CnLaw.Semantics.ForceMajeureExemption.demoOutput
   CnLaw.Semantics.GoodSamaritanImmunity.demoOutput
-  showProcurementPanel
+  CnLaw.Semantics.PrescriptionSuspensionWindow.demoOutput
+  CnLaw.Semantics.PrescriptionEnumLists.demoOutput
+  CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
+  CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
+  CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
+  CnLaw.Semantics.RentArrearsTermination.demoOutput
+  CnLaw.Semantics.LoanInterestStructure.demoOutput
+  CnLaw.Semantics.MandateTermination.demoOutput
+  CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
+  CnLaw.Semantics.BrokerJumpClause.demoOutput
+  CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
+  CnLaw.Semantics.CustodyAgePrinciples.demoOutput
+  CnLaw.Semantics.ParentalHomePurchase.demoOutput
+  CnLaw.Semantics.MortgageRepayCompensation.demoOutput
+  CnLaw.Semantics.ChildSupportRatio.demoOutput
+  CnLaw.Semantics.DivorceDamagesList.demoOutput
+  CnLaw.Semantics.HiddenCommonPropertyPenalty.demoOutput
+  CnLaw.Semantics.ReservedShareHeirs.demoOutput
+  CnLaw.Semantics.EstatePartitionFirst.demoOutput
+  CnLaw.Semantics.GuardianLiabilityStructure.demoOutput
+  CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
+  CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
   IO.println "======================================================================"
