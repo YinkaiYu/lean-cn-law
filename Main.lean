@@ -1420,6 +1420,16 @@ def main : IO Unit := do
   CnLaw.Semantics.LoanInterestStructure.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
+  CnLaw.Semantics.SaleExcess.demoOutput
+  CnLaw.Semantics.PowerInterruption.demoOutput
+  CnLaw.Semantics.WorkAssistance.demoOutput
+  CnLaw.Semantics.WorkDeliveryFee.demoOutput
+  CnLaw.Semantics.PassengerDisruption.demoOutput
+  CnLaw.Semantics.MandateAdvance.demoOutput
+  CnLaw.Semantics.PropertyFeeCollection.demoOutput
+  CnLaw.Semantics.CommissionPrice.demoOutput
+  CnLaw.Semantics.BrokerRemuneration.demoOutput
+  CnLaw.Semantics.PartnershipRecourse.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput

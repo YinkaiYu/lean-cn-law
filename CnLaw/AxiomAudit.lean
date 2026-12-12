@@ -6173,6 +6173,128 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_contractual_override_concrete
 #print axioms CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_949_compensation_and_handover_concrete
 
+-- SaleExcess
+#print axioms CnLaw.Semantics.SaleExcess.no_excess_iff
+#print axioms CnLaw.Semantics.SaleExcess.accepted_price
+#print axioms CnLaw.Semantics.SaleExcess.price_conservation
+#print axioms CnLaw.Semantics.SaleExcess.only_acceptance_charges
+#print axioms CnLaw.Semantics.SaleExcess.refusal_notice_iff
+#print axioms CnLaw.Semantics.SaleExcess.unresolved_inputs
+#print axioms CnLaw.Semantics.SaleExcess.excess_examples
+
+-- PowerInterruption
+#print axioms CnLaw.Semantics.PowerInterruption.maintenance_route
+#print axioms CnLaw.Semantics.PowerInterruption.disaster_route
+#print axioms CnLaw.Semantics.PowerInterruption.liability_iff
+#print axioms CnLaw.Semantics.PowerInterruption.same_loss_switch
+#print axioms CnLaw.Semantics.PowerInterruption.unknown_performance
+#print axioms CnLaw.Semantics.PowerInterruption.loss_boundaries
+#print axioms CnLaw.Semantics.PowerInterruption.interruption_examples
+
+-- WorkAssistance
+#print axioms CnLaw.Semantics.WorkAssistance.both_true
+#print axioms CnLaw.Semantics.WorkAssistance.duty_tracks_need
+#print axioms CnLaw.Semantics.WorkAssistance.demand_iff
+#print axioms CnLaw.Semantics.WorkAssistance.extension_matches_demand
+#print axioms CnLaw.Semantics.WorkAssistance.termination_iff
+#print axioms CnLaw.Semantics.WorkAssistance.mere_delay
+#print axioms CnLaw.Semantics.WorkAssistance.early_or_cured
+#print axioms CnLaw.Semantics.WorkAssistance.incomplete_record
+#print axioms CnLaw.Semantics.WorkAssistance.assistance_examples
+
+-- WorkDeliveryFee
+#print axioms CnLaw.Semantics.WorkDeliveryFee.agreed_priority
+#print axioms CnLaw.Semantics.WorkDeliveryFee.resolved_priority
+#print axioms CnLaw.Semantics.WorkDeliveryFee.unknown_schedule
+#print axioms CnLaw.Semantics.WorkDeliveryFee.missing_paid
+#print axioms CnLaw.Semantics.WorkDeliveryFee.missing_ledger
+#print axioms CnLaw.Semantics.WorkDeliveryFee.repeated_id
+#print axioms CnLaw.Semantics.WorkDeliveryFee.fallback_due
+#print axioms CnLaw.Semantics.WorkDeliveryFee.add_delivered
+#print axioms CnLaw.Semantics.WorkDeliveryFee.skip_undelivered
+#print axioms CnLaw.Semantics.WorkDeliveryFee.delivered_append
+#print axioms CnLaw.Semantics.WorkDeliveryFee.settlement_conservation
+#print axioms CnLaw.Semantics.WorkDeliveryFee.positive_balance_iff
+#print axioms CnLaw.Semantics.WorkDeliveryFee.exact_payment
+#print axioms CnLaw.Semantics.WorkDeliveryFee.partial_example
+
+-- PassengerDisruption
+#print axioms CnLaw.Semantics.PassengerDisruption.service_independent
+#print axioms CnLaw.Semantics.PassengerDisruption.nonattributable_still_assist
+#print axioms CnLaw.Semantics.PassengerDisruption.damages_iff
+#print axioms CnLaw.Semantics.PassengerDisruption.uncertain_causation
+#print axioms CnLaw.Semantics.PassengerDisruption.unknown_event
+#print axioms CnLaw.Semantics.PassengerDisruption.upgrade_no_surcharge
+#print axioms CnLaw.Semantics.PassengerDisruption.downgrade_refund
+#print axioms CnLaw.Semantics.PassengerDisruption.missing_reduction
+#print axioms CnLaw.Semantics.PassengerDisruption.reduction_iff
+#print axioms CnLaw.Semantics.PassengerDisruption.delayed_example
+#print axioms CnLaw.Semantics.PassengerDisruption.fare_example
+
+-- MandateAdvance
+#print axioms CnLaw.Semantics.MandateAdvance.prepayment_duty
+#print axioms CnLaw.Semantics.MandateAdvance.missing_ledger
+#print axioms CnLaw.Semantics.MandateAdvance.inconsistent
+#print axioms CnLaw.Semantics.MandateAdvance.no_gap_inference
+#print axioms CnLaw.Semantics.MandateAdvance.necessity_pending
+#print axioms CnLaw.Semantics.MandateAdvance.unnecessary
+#print axioms CnLaw.Semantics.MandateAdvance.actual_outlay
+#print axioms CnLaw.Semantics.MandateAdvance.no_double_count
+#print axioms CnLaw.Semantics.MandateAdvance.missing_interest_basis
+#print axioms CnLaw.Semantics.MandateAdvance.mandate_example
+
+-- PropertyFeeCollection
+#print axioms CnLaw.Semantics.PropertyFeeCollection.sole_ground_iff
+#print axioms CnLaw.Semantics.PropertyFeeCollection.missing_service
+#print axioms CnLaw.Semantics.PropertyFeeCollection.escalation_iff
+#print axioms CnLaw.Semantics.PropertyFeeCollection.unpaid_timeline
+#print axioms CnLaw.Semantics.PropertyFeeCollection.paid_in_full
+#print axioms CnLaw.Semantics.PropertyFeeCollection.unknown_arrears
+#print axioms CnLaw.Semantics.PropertyFeeCollection.cutoff_never_authorized
+#print axioms CnLaw.Semantics.PropertyFeeCollection.one_fen_examples
+
+-- CommissionPrice
+#print axioms CnLaw.Semantics.CommissionPrice.trade_symmetry
+#print axioms CnLaw.Semantics.CommissionPrice.special_instruction
+#print axioms CnLaw.Semantics.CommissionPrice.missing_instruction
+#print axioms CnLaw.Semantics.CommissionPrice.missing_price
+#print axioms CnLaw.Semantics.CommissionPrice.payment_threshold
+#print axioms CnLaw.Semantics.CommissionPrice.buy_payment_threshold
+#print axioms CnLaw.Semantics.CommissionPrice.one_fen_short
+#print axioms CnLaw.Semantics.CommissionPrice.consent_suffices
+#print axioms CnLaw.Semantics.CommissionPrice.adverse_missing_evidence
+#print axioms CnLaw.Semantics.CommissionPrice.favorable_branches
+#print axioms CnLaw.Semantics.CommissionPrice.price_examples
+
+-- BrokerRemuneration
+#print axioms CnLaw.Semantics.BrokerRemuneration.equal_iff
+#print axioms CnLaw.Semantics.BrokerRemuneration.odd_fee_preserved
+#print axioms CnLaw.Semantics.BrokerRemuneration.successful_split
+#print axioms CnLaw.Semantics.BrokerRemuneration.client_only
+#print axioms CnLaw.Semantics.BrokerRemuneration.success_costs
+#print axioms CnLaw.Semantics.BrokerRemuneration.unresolved_fee
+#print axioms CnLaw.Semantics.BrokerRemuneration.failure_bars_fee
+#print axioms CnLaw.Semantics.BrokerRemuneration.necessary_expense_iff
+#print axioms CnLaw.Semantics.BrokerRemuneration.missing_expense_evidence
+#print axioms CnLaw.Semantics.BrokerRemuneration.unknown_success
+#print axioms CnLaw.Semantics.BrokerRemuneration.fee_examples
+
+-- PartnershipRecourse
+#print axioms CnLaw.Semantics.PartnershipRecourse.contract_first
+#print axioms CnLaw.Semantics.PartnershipRecourse.consultation_next
+#print axioms CnLaw.Semantics.PartnershipRecourse.paid_in_next
+#print axioms CnLaw.Semantics.PartnershipRecourse.equal_last
+#print axioms CnLaw.Semantics.PartnershipRecourse.missing_stops
+#print axioms CnLaw.Semantics.PartnershipRecourse.invalid_weights
+#print axioms CnLaw.Semantics.PartnershipRecourse.share_conservation
+#print axioms CnLaw.Semantics.PartnershipRecourse.external_independent
+#print axioms CnLaw.Semantics.PartnershipRecourse.unknown_internal
+#print axioms CnLaw.Semantics.PartnershipRecourse.inconsistent_payment
+#print axioms CnLaw.Semantics.PartnershipRecourse.within_iff
+#print axioms CnLaw.Semantics.PartnershipRecourse.exact_threshold
+#print axioms CnLaw.Semantics.PartnershipRecourse.excess_exact
+#print axioms CnLaw.Semantics.PartnershipRecourse.example_boundary
+
 -- 《民法典》合同编中介合同绕开中介人直接订立合同支付报酬（第 965 条）
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_trigger_iff
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_trading_opportunity_suffices
