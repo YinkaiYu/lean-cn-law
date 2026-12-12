@@ -24,22 +24,35 @@ def _checked_history_rows(editions, archived, articles, events):
         for corpus, rows in articles.items() for a in rows
     }
 
-    def render_position(position, allowed):
+    def render_position(position, allowed, location):
+        if not isinstance(position, list) or len(position) != 4:
+            raise ValueError(f"Invalid provision position in {location}: {position}")
         ident, base, suffix, path = position
+        if not isinstance(ident, str) or not ident:
+            raise ValueError(f"Invalid edition ID in {location}: {ident}")
+        # Unnumbered bodies use (0, 0). Check types before Python equates False and 0.
+        if (type(base) is not int or base < 0 or type(suffix) is not int or suffix < 0
+                or (base == 0 and suffix != 0)):
+            raise ValueError(f"Invalid article number in {location}: {position}")
+        if not isinstance(path, list) or any(type(n) is not int or n <= 0 for n in path):
+            raise ValueError(f"Invalid path in {location}: {path}")
         article = inventory.get((ident, base, suffix))
         if ident not in allowed or not article:
-            raise ValueError(f"Unknown edition or article: {position}")
+            raise ValueError(f"Unknown edition or article in {location}: {position}")
         paths = [[], *([p.para_no] for p in article.paragraphs), *child_paths(article)]
         if path not in paths:
-            raise ValueError(f"Unknown path in {ident}: {position}")
+            raise ValueError(f"Unknown path in {location}: {position}")
         return (f"⟨{lean_string(ident)}, {lean_string(meta[ident]['sha256'])}, "
                 f"⟨{base}, {suffix}⟩, {path}⟩")
 
     def render_change_side(positions, allowed, event_id, change_index, side):
+        location = f"{event_id} at changes[{change_index}].{side}"
+        if not isinstance(positions, list):
+            raise ValueError(f"Invalid provision positions in {location}: {positions}")
         seen = {}
         rendered = []
         for position_index, position in enumerate(positions):
-            rendered.append(render_position(position, allowed))
+            rendered.append(render_position(position, allowed, f"{location}[{position_index}]"))
             ident, base, suffix, path = position
             key = (ident, base, suffix, tuple(path))
             if key in seen:
@@ -88,13 +101,17 @@ def _checked_history_rows(editions, archived, articles, events):
             if kind not in end_reason:
                 raise ValueError("Enactment cannot terminate a previous edition")
             old_ends[key] = f"some ({effective}, .{end_reason[kind]})"
+        if not isinstance(event.get("changes"), list):
+            raise ValueError(f"Expected an array in {ident} at changes")
         changes = []
         seen_links = {}
         for change_index, change in enumerate(event["changes"]):
-            if not (change["from"] or change["to"]):
-                raise ValueError(f"Empty provision change in {ident}")
-            before_keys, before = render_change_side(change["from"], old, ident, change_index, "from")
-            after_keys, after = render_change_side(change["to"], new, ident, change_index, "to")
+            if not isinstance(change, dict):
+                raise ValueError(f"Invalid change in {ident} at changes[{change_index}]")
+            before_keys, before = render_change_side(change.get("from"), old, ident, change_index, "from")
+            after_keys, after = render_change_side(change.get("to"), new, ident, change_index, "to")
+            if not (before_keys or after_keys):
+                raise ValueError(f"Empty provision change in {ident} at changes[{change_index}]")
             # Event.successors expands each change to all before/after pairs.
             # Reusing one endpoint is valid for splits/mergers; repeating a pair
             # is not. None also gives insertions and removals a unique link key.
@@ -114,8 +131,10 @@ def _checked_history_rows(editions, archived, articles, events):
             if source is not None and target is not None and (source in removals or target in insertions):
                 raise ValueError(f"Conflicting insertion or removal in {ident}: {source} -> {target}")
         authority = "none"
-        if event.get("authority_position"):
-            authority = "some " + render_position(event["authority_position"], meta)
+        if "authority_position" in event:
+            authority = "some " + render_position(
+                event["authority_position"], meta, f"{ident} at authority_position"
+            )
         event_rows.append(
             f"  {{ id := {lean_string(ident)}, kind := .{kind}, decided := {decided}, "
             f"effective := {effective},\n    source := {lean_string(event['source_url'])}, "

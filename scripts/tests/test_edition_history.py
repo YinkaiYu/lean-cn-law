@@ -66,6 +66,60 @@ class EditionHistoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "effective date"):
             self.build(dict(self.event, effective="2013-06-30"))
 
+    def test_strict_positions_on_both_sides_and_authority(self):
+        for side in ("from", "to", "authority_position"):
+            edition = self.old if side == "from" else self.current
+            key = edition["id"]
+            field = f"changes[0].{side}[0]" if side != "authority_position" else side
+            for position in (
+                None, False, [], {}, [key, 57, 0], [key, 57, 0, [], 1], [[], 57, 0, []],
+                [key, True, 0, []], [key, 57.0, 0, []], [key, -1, 0, []],
+                [key, 57, False, []], [key, 57, 0.0, []], [key, 57, -1, []],
+                [key, 57, 0, None], [key, 57, 0, "1"], [key, 57, 0, [[1]]],
+                [key, 57, 0, [True]], [key, 57, 0, [1.0]],
+                [key, 57, 0, [1, True]], [key, 57, 0, [1, 1.0]],
+                [key, 57, 0, [0]], [key, 57, 0, [-1]], [key, 57, 0, [99]],
+            ):
+                event = deepcopy(self.event)
+                if side == "authority_position":
+                    event[side] = position
+                else:
+                    event["changes"][0][side][0] = position
+                with self.subTest(field=field, position=position):
+                    with self.assertRaises(ValueError) as error:
+                        self.build(event)
+                    self.assertIn(event["event_id"], str(error.exception))
+                    self.assertIn(field, str(error.exception))
+
+    def test_change_mapping_structure(self):
+        for changes in (None, False, "", {}, [None], [{}]):
+            with self.subTest(changes=changes), self.assertRaisesRegex(
+                ValueError, rf"{self.event['event_id']}.*changes"
+            ):
+                self.build(dict(self.event, changes=changes))
+
+    def test_change_sides_must_be_arrays(self):
+        for side in ("from", "to"):
+            for value in (None, False, "", {}):
+                event = deepcopy(self.event)
+                event["changes"][0][side] = value
+                with self.subTest(side=side, value=value), self.assertRaisesRegex(
+                    ValueError, rf"{event['event_id']}.*changes\[0\]\.{side}"
+                ):
+                    self.build(event)
+
+    def test_unnumbered_body_and_added_article(self):
+        key = self.current["id"]
+        texts = deepcopy(self.texts)
+        texts[key][0].article_no = 0
+        texts[key][1].article_no = ArticleId(1, 1)
+        event = dict(self.event, authority_position=[key, 0, 0, [1]])
+        event["changes"] = [{"from": [], "to": [[key, 1, 1, []]]}]
+        output = render_history([self.old, self.current], [self.old], texts, [event],
+                                {self.old["id"]: "LaborContractLaw2007"})
+        self.assertIn("⟨0, 0⟩, [1]", output)
+        self.assertIn("⟨1, 1⟩, []", output)
+
     def test_duplicate_position_in_either_side_is_rejected(self):
         for side in ("from", "to"):
             event = deepcopy(self.event)
