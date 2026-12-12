@@ -71,10 +71,10 @@
    python scripts/check_department_builds.py
    python scripts/verify.py
    ```
-6. **合入后线上巡检**：合入或推送至 `main` 后，必须跟踪确认三条线上工作流全部 `success`：
+6. **合入后线上巡检**：合入或推送至 `main` 后，确认以下适用的工作流均成功完成：
    - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）
-   - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
+   - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）。仅在推送命中 `pages.yml` 的路径过滤条件或手动触发时检查。贡献者墙同步完成后不再触发部署，含 `site/assets/contributors.json` 的补丁合入 `main` 时会触发部署。
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：

@@ -71,10 +71,10 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    python scripts/check_department_builds.py
    python scripts/verify.py
    ```
-6. **Post-merge production checks**: After pushing or merging to `main`, confirm all three workflows complete with `success`:
+6. **Post-merge production checks**: After pushing or merging to `main`, confirm that the applicable workflows succeed:
    - `Verify Lean 4 Formalization & Corpus Sync` (`.github/workflows/ci.yml`)
    - `Sync Contributors Wall` (`.github/workflows/contributors.yml`)
-   - `Deploy Online Technical Report to GitHub Pages` (`.github/workflows/pages.yml`)
+   - `Deploy Online Technical Report to GitHub Pages` (`.github/workflows/pages.yml`). Check this run only when the push matches the path filters in `pages.yml` or someone manually triggers deployment. Completing a contributor sync no longer triggers deployment. Merging a patch that changes `site/assets/contributors.json` into `main` does.
    - The organization website publishes the project repository’s `site/` directory. Check the [website deployment history](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml) to verify publication.
 
 7. **Status Page & Semantic Releases**:
