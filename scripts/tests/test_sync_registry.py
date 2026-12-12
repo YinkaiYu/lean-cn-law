@@ -14,6 +14,74 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import sync_registry  # noqa: E402
 
 
+class TopicTargetTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.mappings = ("docs/legal-mapping.md", "docs/en/legal-mapping.md")
+        self.base = {"CnLaw.lean": "", "CnLaw/AxiomAudit.lean": ""}
+        for rel in self.mappings:
+            self.base[rel] = "# Mapping\n<!-- mapping-shards:start -->\n<!-- mapping-shards:end -->\n"
+        for rel, content in self.base.items():
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+        for stub in (
+            patch.object(sync_registry, "_git_show_optional", side_effect=lambda root, rev, rel: self.base[rel]),
+            patch.object(sync_registry, "collect_live_metrics", return_value={}),
+            patch.object(sync_registry, "render_snapshots", return_value={}),
+        ):
+            stub.start()
+            self.addCleanup(stub.stop)
+
+    def test_deleted_files_cannot_skip_validation(self) -> None:
+        for rel, content in self.base.items():
+            with self.subTest(deleted=rel):
+                target = self.root / rel
+                target.unlink()
+                try:
+                    for base in (None, "base"):
+                        with self.assertRaisesRegex(FileNotFoundError, target.name):
+                            sync_registry.check_topic(self.root, base=base)
+                    if rel in self.mappings:
+                        with self.assertRaisesRegex(FileNotFoundError, target.name):
+                            sync_registry.run_sync(sync_mapping=True, check=True, root=self.root)
+                    self.assertFalse(target.exists())
+                finally:
+                    target.write_text(content, encoding="utf-8", newline="\n")
+
+    def test_existing_marker_pair_cannot_disappear(self) -> None:
+        for rel in self.mappings:
+            with self.subTest(mapping=rel):
+                target = self.root / rel
+                target.write_text("# Mapping\n", encoding="utf-8")
+                try:
+                    with self.assertRaisesRegex(ValueError, "mapping-shards"):
+                        sync_registry.check_topic(self.root, base="base")
+                finally:
+                    target.write_text(self.base[rel], encoding="utf-8", newline="\n")
+
+    def test_first_assembly_can_be_deferred_but_not_partially_installed(self) -> None:
+        rel = self.mappings[0]
+        target = self.root / rel
+        self.base[rel] = "# Mapping\n"
+        shard = target.parent / "mapping/social.md"
+        shard.parent.mkdir()
+        shard.write_text("## Topic\n", encoding="utf-8")
+        # The current empty block omits a live topic.
+        with self.assertRaisesRegex(ValueError, "mapping-shards"):
+            sync_registry.check_topic(self.root, base="base")
+        target.write_text(self.base[rel], encoding="utf-8")
+        self.assertEqual(sync_registry.check_topic(self.root, base="base"), 0)
+        target.write_text(sync_registry.render_legal_mapping(self.root, lang="zh"), encoding="utf-8")
+        self.assertEqual(sync_registry.check_topic(self.root, base="base"), 0)
+
+    def test_complete_assembly_can_repair_broken_base_markers(self) -> None:
+        self.base[self.mappings[0]] = "# Mapping\n<!-- mapping-shards:start -->\n"
+        self.assertEqual(sync_registry.check_topic(self.root, base="base"), 0)
+
+
 class SyncRegistryTests(unittest.TestCase):
     def test_bad_snapshot_markers_fail_closed(self) -> None:
         start, end = sync_registry.PORTAL_PROGRESS_START, sync_registry.PORTAL_PROGRESS_END
