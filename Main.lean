@@ -8,6 +8,8 @@ import CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleExcess
 import CnLaw.Semantics.CivilCommercial.Contracts.WorkAssistance
 import CnLaw.Semantics.CivilCommercial.Contracts.WorkDeliveryFee
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw
 
 open CnLaw
@@ -1387,6 +1389,7 @@ private def showCoreReport : IO Unit := do
   showCivilDemos
 
 def main : IO Unit := do
+  CnLaw.Semantics.CustodyTransfer.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
@@ -1509,6 +1512,7 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
+  CnLaw.Semantics.LeaseCasualty.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
@@ -1575,4 +1579,24 @@ def main : IO Unit := do
   CnLaw.Semantics.WorkInjuryDisabilityAllowanceRates.demoOutput
   showAdditionalCases
   CnLaw.Semantics.MedicalDamageCompensation.demoOutput
+  CnLaw.Semantics.FoodSafetyTenfold.demoOutput
+  CnLaw.Semantics.ContractorPaymentRetention.demoOutput
+  CnLaw.Semantics.BillLimitationPeriods.demoOutput
+  CnLaw.Semantics.DepositInsuranceCap.demoOutput
+  CnLaw.Semantics.UrbanMaintenanceTaxRates.demoOutput
+  CnLaw.Semantics.UrbanLandUseTaxBrackets.demoOutput
+  IO.println CnLaw.Semantics.PropertyTaxRates.demoOutput
+  IO.println CnLaw.Semantics.LandAppreciationSuperRate.demoOutput
+  IO.println CnLaw.Semantics.StampTaxSchedules.demoOutput
+  CnLaw.Semantics.RdSuperDeduction.demoOutput
+  IO.println CnLaw.Semantics.DeedTaxRateBand.demoOutput
+  CnLaw.Semantics.VehicleVesselTax.demoOutput
+  CnLaw.Semantics.CivilAppealPeriods.demoOutput
+  CnLaw.Semantics.CivilRetrialWindow.demoOutput
+  CnLaw.Semantics.ArbitrationAwardSetAside.demoOutput
+  CnLaw.Semantics.ServiceOfProcessPeriods.demoOutput
+  CnLaw.Semantics.EvidenceExchangeDeadline.demoOutput
+  CnLaw.Semantics.MediationConfirmationProcedure.demoOutput
+  CnLaw.Semantics.ExportControlFineJump.demoOutput
+  CnLaw.Semantics.AdministrativePenaltyLateSurcharge.demoOutput
   IO.println "======================================================================"
