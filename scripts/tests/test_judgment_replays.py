@@ -44,6 +44,34 @@ class JudgmentReplayTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "case.lean"):
                     verify.check_no_sorry_or_custom_axiom([case])
 
+    def test_block_comments_separate_replay_tokens(self):
+        (self.root / "CnLaw.lean").touch()
+        (self.root / "Main.lean").touch()
+        self.directory.mkdir(parents=True)
+        case = self.directory / "comment.lean"
+        for declaration in (
+            "example : False := by/- pending -/sorry",
+            "example : False := by/- a /- nested -/ comment -/admit",
+            "example : 1 = 1 := by/- a -//- b -/native_decide",
+            "axiom/- premise -/unverified : True",
+        ):
+            with self.subTest(declaration=declaration):
+                case.write_text(declaration + "\ndef main : IO UInt32 := pure 0\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "comment.lean"):
+                    verify.check_no_sorry_or_custom_axiom([case])
+
+    def test_block_comments_do_not_fabricate_forbidden_tokens(self):
+        source = (
+            "def so (n : Nat) := n\n"
+            "def replay (rry : Nat) := so/- nested /- admit -/ comment -/rry\n"
+            'def note := "/- sorry -/"\n'
+            "example : True := by/- native_decide\naxiom a : True -/exact True.intro\n"
+        )
+        cleaned = verify.strip_lean_comments_and_strings(source)
+        self.assertIn(":= so rry", cleaned)
+        self.assertEqual(cleaned.count("\n"), source.count("\n"))
+        self.assertNotRegex(cleaned, r"\b(sorry|admit|native_decide|axiom)\b")
+
     def prepare_lean_fixture(self):
         self.directory.mkdir(parents=True)
         (self.root / "lean-toolchain").write_bytes(

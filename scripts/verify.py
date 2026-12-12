@@ -126,6 +126,9 @@ def strip_lean_comments_and_strings(text: str) -> str:
             i += 2
             continue
         if ch == "/" and nxt == "-":
+            # Lean treats a block comment as whitespace, even without spaces
+            # around it. Preserve the boundary between the surrounding tokens.
+            out.append(" ")
             block_depth = 1
             i += 2
             continue
