@@ -645,6 +645,15 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         sweep_lean_discoveries = len(
             re.findall(r"^/-!\s*##\s+", sweep_lean_path.read_text(encoding="utf-8"), re.MULTILINE)
         )
+    z3_path = root / "results" / "national_300_z3" / "z3_findings.json"
+    nat_z3 = json.loads(z3_path.read_text(encoding="utf-8")) if z3_path.exists() else None
+    z3_lean_path = root / "CnLaw" / "Findings" / "NationalZ3Discoveries.lean"
+    z3_lean_topics = 0
+    z3_lean_theorems = 0
+    if z3_lean_path.exists():
+        z3_src = z3_lean_path.read_text(encoding="utf-8")
+        z3_lean_topics = len(re.findall(r"^/-!\s*##\s+", z3_src, re.MULTILINE))
+        z3_lean_theorems = len(scan_public_theorems_in_source(z3_src))
 
     return {
         "corpora_count": corpora_count,
@@ -680,6 +689,9 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "national_audited_theorems": nat_audited_theorems,
         "national_norm_audited_theorems": nat_norm_audited_theorems,
         "sweep_lean_discoveries": sweep_lean_discoveries,
+        "national_z3": nat_z3,
+        "z3_lean_topics": z3_lean_topics,
+        "z3_lean_theorems": z3_lean_theorems,
     }
 
 
@@ -743,6 +755,16 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         lines.append(
             f"| 300 部全国性法律 Layer-2 `Norm` IR 全量 Lean 4 编译（`CnLawNational.N`） | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} 部 · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} 条（{float(nt.get('article_coverage_pct', 0.0)):.2f}%）· {int(nt.get('norms_compiled', 0)):,} 条原文校验规范 · {int(m.get('national_norm_lean_files', 0)):,} 个文件 · {norm_thms:,} 条定理（另导出 {int(nt.get('numeric_penalty_rules', 0)):,} 条数值/罚则、{int(nt.get('norm_tension_candidates', 0)):,} 组张力候选）** | [Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) |"
         )
+    nz3 = m.get("national_z3")
+    if nz3:
+        zs = nz3.get("summary", {})
+        z3_nov = zs.get("by_novelty_status", {})
+        z3_br = zs.get("benchmark_recall", {})
+        z3_topics = int(m.get("z3_lean_topics", 0))
+        z3_thms = int(m.get("z3_lean_theorems", 0))
+        lines.append(
+            f"| 300 部全国性法律 M3.4 Z3 数值与边界自动求解（`NationalZ3Discoveries`） | **{int(zs.get('live_statutes_scanned', 300))} 部 / {int(zs.get('numeric_catalog_rows_ingested', 0)):,} 条数值规则 · {int(zs.get('total_findings', 0))} 项高置信数值/边界问题（基准召回 {int(z3_br.get('reproduced', 0))}/{int(z3_br.get('expected', 0))}，Z3 独家 {int(zs.get('z3_only_missed_by_dual_llm', 0))} 项）· {int(z3_nov.get('new_z3_lean_proved', 0))} 条款（{z3_topics} 大专题 / {z3_thms} 条定理）Lean 4 纯内核新证成** | [全网 Z3 求解报告](../reports/national_300_z3_audit.md) |"
+        )
     return "\n".join(lines)
 
 
@@ -785,6 +807,16 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         norm_thms = int(m.get("national_norm_audited_theorems", 0))
         lines.append(
             f"| 300-statute Layer-2 `Norm` IR Lean 4 library (`CnLawNational.N`) | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} laws · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} articles ({float(nt.get('article_coverage_pct', 0.0)):.2f}%) · {int(nt.get('norms_compiled', 0)):,} verbatim-verified norms · {int(m.get('national_norm_lean_files', 0)):,} files · {norm_thms:,} theorems ({int(nt.get('numeric_penalty_rules', 0)):,} numeric/penalty rules & {int(nt.get('norm_tension_candidates', 0)):,} tension pairs exported)** | [Layer-2 coverage report](../../reports/national_300_norm_coverage.md) |"
+        )
+    nz3 = m.get("national_z3")
+    if nz3:
+        zs = nz3.get("summary", {})
+        z3_nov = zs.get("by_novelty_status", {})
+        z3_br = zs.get("benchmark_recall", {})
+        z3_topics = int(m.get("z3_lean_topics", 0))
+        z3_thms = int(m.get("z3_lean_theorems", 0))
+        lines.append(
+            f"| 300-statute M3.4 Z3 numeric & boundary solver (`NationalZ3Discoveries`) | **{int(zs.get('live_statutes_scanned', 300))} laws / {int(zs.get('numeric_catalog_rows_ingested', 0)):,} numeric rules · {int(zs.get('total_findings', 0))} high-confidence findings ({int(z3_br.get('reproduced', 0))}/{int(z3_br.get('expected', 0))} benchmark recall, {int(zs.get('z3_only_missed_by_dual_llm', 0))} Z3-exclusive) · {int(z3_nov.get('new_z3_lean_proved', 0))} provisions ({z3_topics} topics / {z3_thms} theorems) newly Lean-4-proved** | [National Z3 audit report](../../reports/national_300_z3_audit.md) |"
         )
     return "\n".join(lines)
 
@@ -833,10 +865,17 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
     vc = sem.get("stage3_verdict_counts", {}) if sem else {}
     dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
 
+    nz3 = m.get("national_z3")
+    zs = nz3.get("summary", {}) if nz3 else {}
+    z3_total = int(zs.get("total_findings", 0))
+    z3_proved_clauses = int(zs.get("by_novelty_status", {}).get("new_z3_lean_proved", 0))
+    z3_exclusive = int(zs.get("z3_only_missed_by_dual_llm", 0))
+
     return {
         "live_laws": live_laws,
         "has_norms": bool(nnorm),
         "has_sem": bool(sem),
+        "has_z3": bool(nz3),
         "baseline_laws_done": baseline_laws_done,
         "baseline_laws_total": baseline_laws_total,
         "baseline_pct": baseline_pct,
@@ -858,6 +897,9 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         "total_findings": int(m["total_findings"]),
         "under_review_findings": int(m["under_review_findings"]),
         "national_proved": national_proved,
+        "z3_total": z3_total,
+        "z3_proved_clauses": z3_proved_clauses,
+        "z3_exclusive": z3_exclusive,
         "core_reviewed_ratio": core_reviewed_ratio,
         "core_reviewed_pct": core_reviewed_pct,
         "survived": survived,
@@ -893,18 +935,19 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
     )
 
     triage_bar = f"`{render_progress_bar(p['core_reviewed_ratio'])}` **{p['core_reviewed_pct']}%**（核心复核）"
-    triage_core = (
-        f"已由数学证明器与复核确认 **{p['total_confirmed_verified']} 项**问题"
-        f"（重点法规精读已复核确认 **{p['confirmed_findings']} / {p['total_findings']} 项**、{p['under_review_findings']} 项复核纠偏中；"
-        f"全国 {p['live_laws']} 部法律体检数学证成 **{p['national_proved']} 项**）"
-    )
-    if p["has_sem"]:
-        triage_detail = (
-            f"{triage_core}；盲审后仍有 **{p['survived']} 项**候选等待法学专家复核"
-            f"（含高优 **{p['high_pri']} 项**），并已提前过滤 **{p['dismissed']} 项**误报与立法有意留白"
+    triage_parts = [
+        f"重点法规精读已复核确认 **{p['confirmed_findings']} / {p['total_findings']} 项**（{p['under_review_findings']} 项复核纠偏中）",
+        f"全国 {p['live_laws']} 部法律静态与语义体检数学证成 **{p['national_proved']} 项**",
+    ]
+    if p["has_z3"]:
+        triage_parts.append(
+            f"Z3 数值边界求解检出 **{p['z3_total']} 项**（**{p['z3_proved_clauses']} 处**条款完成数学证成，含 **{p['z3_exclusive']} 项**独家新发现）"
         )
-    else:
-        triage_detail = triage_core
+    if p["has_sem"]:
+        triage_parts.append(
+            f"盲审后仍有 **{p['survived']} 项**候选等待法学专家复核（含高优 **{p['high_pri']} 项**），并已提前过滤 **{p['dismissed']} 项**误报与立法有意留白"
+        )
+    triage_detail = "；".join(triage_parts)
 
     rows = [
         "| 公众关切 | 当前进度 | 实时核验明细（每次合并自动同步） |",
@@ -945,19 +988,19 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
     )
 
     triage_bar = f"`{render_progress_bar(p['core_reviewed_ratio'])}` **{p['core_reviewed_pct']}%** (core reviewed)"
-    triage_core = (
-        f"**{p['total_confirmed_verified']}** issues mathematically verified and confirmed "
-        f"(**{p['confirmed_findings']} / {p['total_findings']}** deep-audit items reviewed with {p['under_review_findings']} under review, "
-        f"plus **{p['national_proved']}** proved across the {p['live_laws']}-law audit)"
-    )
-    if p["has_sem"]:
-        triage_detail = (
-            f"{triage_core}; **{p['survived']}** blind-screened candidates await legal-expert review "
-            f"(**{p['high_pri']}** high-priority), with **{p['dismissed']}** false alarms and intentional legislative "
-            f"discretion already filtered out"
+    triage_parts = [
+        f"**{p['confirmed_findings']} / {p['total_findings']}** deep-audit items reviewed ({p['under_review_findings']} under review)",
+        f"**{p['national_proved']}** issues mathematically proved across the {p['live_laws']}-law static & semantic audits",
+    ]
+    if p["has_z3"]:
+        triage_parts.append(
+            f"**{p['z3_total']}** numeric/boundary issues found by the Z3 solver (**{p['z3_proved_clauses']}** provisions mathematically proved, including **{p['z3_exclusive']}** exclusive discoveries)"
         )
-    else:
-        triage_detail = triage_core
+    if p["has_sem"]:
+        triage_parts.append(
+            f"**{p['survived']}** blind-screened candidates await legal-expert review (**{p['high_pri']}** high-priority), with **{p['dismissed']}** false alarms and intentional legislative discretion already filtered out"
+        )
+    triage_detail = "; ".join(triage_parts)
 
     rows = [
         "| Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |",
@@ -1012,17 +1055,19 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
             )
         )
 
-        triage_core = (
-            f"已由数学证明器与复核确认 {p['total_confirmed_verified']} 项问题"
-            f"（重点法规精读已复核确认 {p['confirmed_findings']} / {p['total_findings']} 项、{p['under_review_findings']} 项纠偏中；"
-            f"全国 {p['live_laws']} 部法律体检数学证成 {p['national_proved']} 项）"
-        )
-        triage_detail = (
-            f"{triage_core}；盲审后仍有 {p['survived']} 项候选等待法学专家复核（含高优 {p['high_pri']} 项），"
-            f"并已提前过滤 {p['dismissed']} 项误报与立法有意留白"
-            if p["has_sem"]
-            else triage_core
-        )
+        triage_parts = [
+            f"重点法规精读已复核确认 {p['confirmed_findings']} / {p['total_findings']} 项（{p['under_review_findings']} 项纠偏中）",
+            f"全国 {p['live_laws']} 部法律静态与语义体检数学证成 {p['national_proved']} 项",
+        ]
+        if p["has_z3"]:
+            triage_parts.append(
+                f"Z3 数值边界求解检出 {p['z3_total']} 项（{p['z3_proved_clauses']} 处条款完成数学证成，含 {p['z3_exclusive']} 项独家新发现）"
+            )
+        if p["has_sem"]:
+            triage_parts.append(
+                f"盲审后仍有 {p['survived']} 项候选等待法学专家复核（含高优 {p['high_pri']} 项），并已提前过滤 {p['dismissed']} 项误报与立法有意留白"
+            )
+        triage_detail = "；".join(triage_parts)
         rows.append(
             (
                 "法律漏洞发现与专业核验",
@@ -1072,18 +1117,19 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
             )
         )
 
-        triage_core = (
-            f"{p['total_confirmed_verified']} issues mathematically verified and confirmed "
-            f"({p['confirmed_findings']} / {p['total_findings']} deep-audit items reviewed with {p['under_review_findings']} under review, "
-            f"plus {p['national_proved']} proved across the {p['live_laws']}-law audit)"
-        )
-        triage_detail = (
-            f"{triage_core}; {p['survived']} blind-screened candidates await legal-expert review "
-            f"({p['high_pri']} high-priority), with {p['dismissed']} false alarms and intentional legislative "
-            f"discretion already filtered out"
-            if p["has_sem"]
-            else triage_core
-        )
+        triage_parts = [
+            f"{p['confirmed_findings']} / {p['total_findings']} deep-audit items reviewed ({p['under_review_findings']} under review)",
+            f"{p['national_proved']} issues mathematically proved across the {p['live_laws']}-law static &amp; semantic audits",
+        ]
+        if p["has_z3"]:
+            triage_parts.append(
+                f"{p['z3_total']} numeric/boundary issues found by the Z3 solver ({p['z3_proved_clauses']} provisions mathematically proved, including {p['z3_exclusive']} exclusive discoveries)"
+            )
+        if p["has_sem"]:
+            triage_parts.append(
+                f"{p['survived']} blind-screened candidates await legal-expert review ({p['high_pri']} high-priority), with {p['dismissed']} false alarms and intentional legislative discretion already filtered out"
+            )
+        triage_detail = "; ".join(triage_parts)
         rows.append(
             (
                 "Issues Found &amp; Expert Review",

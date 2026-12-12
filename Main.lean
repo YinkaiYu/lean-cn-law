@@ -1,3 +1,16 @@
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillActs
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillRecourse
+import CnLaw.Semantics.CivilCommercial.Contracts.BrokerRemuneration
+import CnLaw.Semantics.CivilCommercial.Contracts.CommissionPrice
+import CnLaw.Semantics.CivilCommercial.Contracts.MandateAdvance
+import CnLaw.Semantics.CivilCommercial.Contracts.PartnershipRecourse
+import CnLaw.Semantics.CivilCommercial.Contracts.PassengerDisruption
+import CnLaw.Semantics.CivilCommercial.Contracts.PowerInterruption
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleExcess
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkAssistance
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkDeliveryFee
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDeposit
@@ -8,7 +21,19 @@ import CnLaw.Semantics.CivilCommercial.Contracts.TenantDeath
 import CnLaw.Semantics.CivilCommercial.Contracts.WorkChangeLoss
 import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentTime
 import CnLaw.Semantics.CivilCommercial.Contracts.LoanUseSupervision
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
+import CnLaw.Semantics.CivilCommercial.Contracts.ConsignorInstructions
+import CnLaw.Semantics.CivilCommercial.Contracts.ConsultingOutcome
+import CnLaw.Semantics.CivilCommercial.Contracts.CustodyCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentSecret
+import CnLaw.Semantics.CivilCommercial.Contracts.GiftDefect
+import CnLaw.Semantics.CivilCommercial.Contracts.JointPatent
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseRepair
+import CnLaw.Semantics.CivilCommercial.Contracts.RouteFreight
+import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw
+import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
 open CnLaw
 open CnLaw.Generated
@@ -65,6 +90,17 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
     let some r := monthlyStandard (some (.wholeYears years)) (some 13_900_000)
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
+
+open CnLaw.Semantics.LaborDispatchFine in
+private def showDispatchFine : IO Unit := do
+  IO.println "《劳动合同法》第92条第1款，未经许可擅自经营劳务派遣，适用通常罚则且无应退赔款项"
+  for g in [0, 1, 100, 999_999, 1_000_000, 1_000_001] do
+    let description ← match assess .confirmed (some g) with
+      | .assessed (.discretionary cap) => pure s!"可不罚，罚款上限 {formatFen cap}"
+      | .assessed (.fineAndConfiscation lo hi confiscation) =>
+        pure s!"罚款 {formatFen lo} 至 {formatFen hi}，另没收 {formatFen confiscation}"
+      | _ => throw (IO.userError "已核定的派遣算例缺少罚款幅度")
+    IO.println s!"    - 违法所得 {formatFen g}，{description}"
 
 open CnLaw.Semantics.DispatchMonthlyPay in
 private def showDispatchPay : IO Unit := do
@@ -129,6 +165,15 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 90名直签加10名派遣：{ordinary atCap}；另增1名派遣：{ordinary { atCap with declaredDispatch := 11 }}"
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
+
+private def showLaborDispatch : IO Unit := do
+  showDispatchFine
+  showDispatchContract
+  showDispatchRatio
+  showDispatchPay
+  showDispatchDiagnosis
+  showDispatchInsurance
+  showRedispatch
 
 open CnLaw.Semantics.LaborOvertime in
 private def showLaborOvertime : IO Unit := do
@@ -1268,12 +1313,7 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
   showEmployeePensionPaymentMonths
-  showDispatchContract
-  showDispatchRatio
-  showDispatchPay
-  showDispatchDiagnosis
-  showDispatchInsurance
-  showRedispatch
+  showLaborDispatch
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
@@ -1508,6 +1548,9 @@ def main : IO Unit := do
   CnLaw.Semantics.PensionFundReserves.demoOutput
   showPensionFutures
   showEnterpriseAnnuityCouncil
+  CnLaw.Semantics.BillActs.demoOutput
+  CnLaw.Semantics.BillDates.demoOutput
+  CnLaw.Semantics.BillRecourse.demoOutput
   showSocialInsuranceArrears
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   CnLaw.Semantics.MultipleSales.demoOutput
@@ -1518,11 +1561,32 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
+  CnLaw.Semantics.WarehousePickup.demoOutput
+  CnLaw.Semantics.GiftDefect.demoOutput
+  CnLaw.Semantics.LeaseRepair.demoOutput
+  CnLaw.Semantics.RouteFreight.demoOutput
+  CnLaw.Semantics.ConsignorInstructions.demoOutput
+  CnLaw.Semantics.JointPatent.demoOutput
+  CnLaw.Semantics.DevelopmentSecret.demoOutput
+  CnLaw.Semantics.ConsultingOutcome.demoOutput
+  CnLaw.Semantics.CustodyCollection.demoOutput
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
+  CnLaw.Semantics.LeaseCasualty.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
+  CnLaw.Semantics.SaleFruits.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
+  CnLaw.Semantics.SaleExcess.demoOutput
+  CnLaw.Semantics.PowerInterruption.demoOutput
+  CnLaw.Semantics.WorkAssistance.demoOutput
+  CnLaw.Semantics.WorkDeliveryFee.demoOutput
+  CnLaw.Semantics.PassengerDisruption.demoOutput
+  CnLaw.Semantics.MandateAdvance.demoOutput
+  CnLaw.Semantics.PropertyFeeCollection.demoOutput
+  CnLaw.Semantics.CommissionPrice.demoOutput
+  CnLaw.Semantics.BrokerRemuneration.demoOutput
+  CnLaw.Semantics.PartnershipRecourse.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput
@@ -1575,4 +1639,24 @@ def main : IO Unit := do
   CnLaw.Semantics.WorkInjuryDisabilityAllowanceRates.demoOutput
   showAdditionalCases
   CnLaw.Semantics.MedicalDamageCompensation.demoOutput
+  CnLaw.Semantics.FoodSafetyTenfold.demoOutput
+  CnLaw.Semantics.ContractorPaymentRetention.demoOutput
+  CnLaw.Semantics.BillLimitationPeriods.demoOutput
+  CnLaw.Semantics.DepositInsuranceCap.demoOutput
+  CnLaw.Semantics.UrbanMaintenanceTaxRates.demoOutput
+  CnLaw.Semantics.UrbanLandUseTaxBrackets.demoOutput
+  IO.println CnLaw.Semantics.PropertyTaxRates.demoOutput
+  IO.println CnLaw.Semantics.LandAppreciationSuperRate.demoOutput
+  IO.println CnLaw.Semantics.StampTaxSchedules.demoOutput
+  CnLaw.Semantics.RdSuperDeduction.demoOutput
+  IO.println CnLaw.Semantics.DeedTaxRateBand.demoOutput
+  CnLaw.Semantics.VehicleVesselTax.demoOutput
+  CnLaw.Semantics.CivilAppealPeriods.demoOutput
+  CnLaw.Semantics.CivilRetrialWindow.demoOutput
+  CnLaw.Semantics.ArbitrationAwardSetAside.demoOutput
+  CnLaw.Semantics.ServiceOfProcessPeriods.demoOutput
+  CnLaw.Semantics.EvidenceExchangeDeadline.demoOutput
+  CnLaw.Semantics.MediationConfirmationProcedure.demoOutput
+  CnLaw.Semantics.ExportControlFineJump.demoOutput
+  CnLaw.Semantics.AdministrativePenaltyLateSurcharge.demoOutput
   IO.println "======================================================================"
