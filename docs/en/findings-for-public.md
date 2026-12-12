@@ -2344,3 +2344,8 @@ Each request needs its own check. An applicable administrative regulation suppor
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
+
+
+### Article 3: taxpayer and transaction entry
+
+Given verified actor and event facts, ordinary sales for consideration require a confirmed domestic connection and Article 6 clearance; goods imports have a separate entry. No deemed transaction, method or amount determination. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatTaxpayerEntry.lean)
