@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Mathematical Health Check Across All 300 Active PRC National Statutes — LEAN-CHINA-LAW</title>
+  <meta name="description" content="LEAN-CHINA-LAW Phase-2 Public Report: scaling formal verification from three pilot laws to all 300 active PRC national statutes (23,257 articles), presenting shifted citations, unsolvable integer ratios, definitional vacuums, fine inversions, and pre-enactment testing of the 2026 Bankruptcy Law draft.">
+  <link rel="canonical" href="https://lean-cn-law.github.io/en/public/phase-2.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="index.html" aria-current="page">Public Reports</a>
+        <a href="../research/index.html">Research Reports</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../public/phase-2.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="index.html">← All Public Reports</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#overview">I. From Three Pilot Laws to All 300 Statutes</a></li>
+        <li><a href="#cross-law">II. Shifted Cross-Statute Citations &amp; Repealed Laws</a></li>
+        <li><a href="#logic-gaps">III. Pure Logical Blind Spots</a></li>
+        <li><a href="#inversions">IV. Penalty &amp; Sentencing Inversions</a></li>
+        <li><a href="#preflight">V. Pre-Enactment Verification: Bankruptcy Law Draft</a></li>
+        <li><a href="#calibration">VI. Legal Review &amp; What Comes Next</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>A Mathematical Health Check Across All 300 Active PRC National Statutes</h1>
+        <p class="article-lead">
+          In conventional legal practice, subtle drafting blind spots often surface only years after a statute takes effect, once courts split on edge cases. Yet statutory provisions governing priority orders, voting thresholds, deadlines, and penalties form an explicit logical system that a mathematical theorem prover can audit before disputes ever reach court.
+        </p>
+        <p class="article-lead">
+          Following our Phase-1 pilot across three everyday statutes (284 articles), the open-source LEAN-CHINA-LAW community expanded deep formalization across 90 official statutory, regulatory, and judicial texts (including all 1,260 articles of the Civil Code), and scaled automated auditing to <strong>all 300 active PRC national statutes (23,257 articles)</strong>.
+        </p>
+        <p class="article-lead">
+          This report highlights a curated set of verbatim-verified, Lean 4–proved findings—ranging from four shifted cross-statute citations in the State Compensation Law and an unsolvable integer election ratio to the Company Law's exact-50% vacuum, an administrative fine-cap inversion in the Insurance Law, and pre-enactment stress testing of the August 2026 Enterprise Bankruptcy Law draft.
+        </p>
+        <div class="article-meta-line">
+          <span>LEAN-CHINA-LAW Open-Source Community</span>
+          <span>Public Reports Series — Phase 2</span>
+          <span>December 2026</span>
+          <span><a href="../research/index.html">Explore full Research Reports →</a></span>
+        </div>
+      </header>
+
+      <section id="overview">
+        <h2>I. From Three Pilot Laws to All 300 National Statutes</h2>
+        <p>
+          Statutory law blends rigid mechanics—thresholds, deadlines, voting denominators, fine formulas—with open-textured standards such as "serious circumstances" or "reasonable period" intentionally entrusted to judicial judgment. Our boundary remains constant: <strong>the theorem prover never replaces judicial discretion; it strictly checks the logical consistency, boundaries, and arithmetic written explicitly into law.</strong>
+        </p>
+        <p>
+          We began with an encouraging baseline across all <strong>300 active national laws</strong> (out of the 310-law NPC catalogue, after 10 environmental statutes were repealed on 15 August 2026 by the Ecological Environment Code), encompassing <strong>23,257 articles, 37,866 paragraphs, and 3,503 explicit citations</strong>: <strong>numbering gaps, duplicate article numbers, and dangling internal references are all zero.</strong> Building on that foundation, we ran a full dual-reasoning semantic sweep across all 300 statutes behind verbatim quote verification and zero-error cross-model adversarial screening—filtering 1,398 raw leads down to 1,192 verbatim-verified candidates, eliminating 799 false positives and intentional policy choices upfront, and leaving <strong>393 high-signal leads</strong> (including <strong>148 high-priority</strong> candidates) organized by legal branch for expert review. Every flagship example below has already been proved inside Lean 4.
+        </p>
+      </section>
+
+      <section id="cross-law">
+        <h2>II. Shifted Cross-Statute Citations &amp; Lingering Repealed Laws</h2>
+
+        <h3>2.1 State Compensation Law Article 19(3): Zero of Four Cited Articles Still Match</h3>
+        <p>
+          <span class="kind-label is-defect">[Shifted Cross-Statute Citations]</span> Article 19(3) of the active <em>State Compensation Law</em> (last amended in 2012) exempts the state from criminal compensation where a detainee is exempt from prosecution under <strong>Articles 15, 173(2), 273(2), and 279</strong> of the <em>Criminal Procedure Law</em>.
+        </p>
+        <p>
+          When the <em>Criminal Procedure Law</em> was amended in October 2018, a new Article 15 on plea leniency shifted nearly every subsequent article number downward. Because the <em>State Compensation Law</em> was never updated in tandem, <strong>not one of its four cited articles still points to non-prosecution in the active Criminal Procedure Law</strong>:
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Cited in State Compensation Law Art. 19(3)</th>
+                <th>Actual Content in Active 2018 Criminal Procedure Law</th>
+                <th>Correct Current Non-Prosecution Article</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Article 15</td>
+                <td class="loss">Plea-leniency principle</td>
+                <td class="gain">Article 16 (Statutory non-prosecution)</td>
+              </tr>
+              <tr>
+                <td>Article 173(2)</td>
+                <td class="loss">Procuratorate hearing opinions on guilty pleas</td>
+                <td class="gain">Article 177(2) (Discretionary non-prosecution for minor offenses)</td>
+              </tr>
+              <tr>
+                <td>Article 273(2)</td>
+                <td class="loss">Commutation and parole proposals for prisoners</td>
+                <td class="gain">Article 284(2) (Completion of juvenile conditional non-prosecution)</td>
+              </tr>
+              <tr>
+                <td>Article 279</td>
+                <td class="loss">Juvenile social background investigation</td>
+                <td class="gain">Article 290 (Non-prosecution after victim–offender reconciliation)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 Securities Law Arts. 103 &amp; 124 and Twenty-Three Live Citations to Repealed Laws</h3>
+        <p>
+          The exact same cross-statute drift hits core financial legislation: Articles 103 and 124 of the active <em>Securities Law</em> still incorporate officer disqualifications from "Article 146 of the <em>Company Law</em>"—yet under the 2023 revised <em>Company Law</em> (effective July 2024), Article 146 now governs class-share voting, while officer disqualification moved to <strong>Article 178</strong>.
+        </p>
+        <p>
+          Our deterministic full-network scan also proved <strong>23 live citations (across 20 active statutory provisions)</strong> that still refer to repealed national laws (after excluding repeal clauses and transitional rules)—including 14 citations to laws repealed by the 2021 Civil Code (such as the <em>Insurance Law</em> citing the repealed <em>Succession Law</em>, the <em>Tax Collection Law</em> citing the repealed <em>Contract Law</em>, and the <em>E-Commerce Law</em> citing both the repealed <em>General Provisions of Civil Law</em> and <em>Contract Law</em>) and 9 citations to laws repealed on 15 August 2026 by the <em>Ecological Environment Code</em>.
+        </p>
+        <p>
+          Backtesting the exact same static detector (flagging both outdated law citations and stale state-organ names) on historical 2019 and 2021 snapshots showed that in the 2019 snapshot, flagged statutes were <strong>3.95× more likely</strong> to be amended by the legislature within one year, and across both snapshots <strong>61.1%–80.0%</strong> of the exact outdated phrases flagged by the machine were deleted or replaced in subsequent amendments.
+        </p>
+      </section>
+
+      <section id="logic-gaps">
+        <h2>III. Pure Logical Blind Spots: Vacuums, Unsolvable Ratios &amp; Omissions</h2>
+
+        <h3>3.1 Company Law Article 265(2): The Exact-50% Definitional Vacuum</h3>
+        <p>
+          <span class="kind-label is-defect">[Legislative Drafting Defect]</span> The 2023 revised <em>Company Law</em> defines a controlling shareholder as one holding <strong>more than 50%</strong> of capital or shares, or holding <strong>less than 50%</strong> while wielding voting power sufficient to exert material influence over shareholder resolutions. That leaves the most common deadlocked joint-venture structure—holding <strong>exactly 50%</strong>—falling outside both branches. Replacing "less than 50%" with "not exceeding 50%" closes the gap completely.
+        </p>
+        <figure class="figure-block">
+          <img src="../../figures/en/company-50pct-vacuum.svg" alt="Company Law Article 265 controlling shareholder 50 percent vacuum number line">
+          <figcaption class="figure-caption">Figure 1: Company Law Article 265(2) splits controlling shareholders into strictly above 50% and strictly below 50%, leaving exactly 50% in a definitional vacuum.</figcaption>
+        </figure>
+
+        <h3>3.2 Securities Investment Fund Law Article 58: Hitting the Exact Minimum Fails Literally</h3>
+        <p>
+          <span class="kind-label is-defect">[Strict-Inequality Threshold Clash]</span> Within the same sentence, Article 58 sets an inclusive threshold for closed-end funds ("reaching <strong>80% or more</strong>" of approved size, ≥), yet switches to a strict inequality for open-end funds ("<strong>exceeding</strong> the approved minimum total fund units," &gt;). Raising exactly the registered minimum unit count satisfies the closed-end phrasing yet literally fails the open-end clause. Aligning both to inclusive "reaching or exceeding" eliminates the boundary contradiction.
+        </p>
+
+        <h3>3.3 Election Law Article 31(2): An Integer Ratio with Zero Solutions</h3>
+        <p>
+          <span class="kind-label is-defect">[Unsolvable in Whole Numbers]</span> For regular indirect elections to the next-higher People's Congress, Article 31(2) requires the number of candidates to exceed the number of seats by <strong>one-fifth to one-half</strong>. When an electoral unit elects <strong>1 representative</strong> (distinct from by-elections under Article 57), the statute demands between <strong>1.2 and 1.5 candidates</strong>—a band containing no integer at all. Adding a single clause ("two candidates when one seat is contested") makes every positive seat count provably solvable.
+        </p>
+
+        <h3>3.4 Two Intra-Statute Omissions in Tax Recapture &amp; Safety Tiers</h3>
+        <ul>
+          <li><strong>Farmland Occupation Tax Law Art. 7 × Art. 8</strong>: Article 7 defines four statutory tax-exemption/reduction paragraphs—including rural residential housing (para. 3) and rural martyrs' families, disabled veterans, and low-income households (para. 4)—yet Article 8 explicitly limits tax recapture upon change of land use to "paragraphs 1 and 2 of Article 7," leaving paragraphs 3 and 4 unaddressed under strict statutory taxation rules.</li>
+          <li><strong>Special Equipment Safety Law Art. 72 × Arts. 90 &amp; 91</strong>: Article 72 explicitly defines four accident tiers—general, larger, major, and <em>extraordinary</em>—yet Articles 90 (entity fines) and 91 (chief-executive income fines) both stop at tier three (major), omitting extraordinary accidents from both schedules (requiring cross-statute recourse to the Work Safety Law in practice).</li>
+        </ul>
+      </section>
+
+      <section id="inversions">
+        <h2>IV. Penalty &amp; Sentencing Inversions</h2>
+
+        <h3>4.1 Insurance Law Article 159: Earn 1 RMB More Illegally, Face 50,000 RMB Less in Maximum Fine</h3>
+        <p>
+          <span class="kind-label is-defect">[Fine Ceiling Inversion]</span> Under Article 159 of the <em>Insurance Law</em>, unlicensed insurance brokerage with illegal gains <strong>under 50,000 RMB</strong> carries a fine of <strong>50,000 to 300,000 RMB</strong>; once illegal gains reach <strong>50,000 RMB or more</strong>, the fine switches to <strong>1× to 5× the illegal gain</strong>. Crossing from 49,999 RMB to 50,000 RMB instantly drops the statutory maximum fine from <strong>300,000 RMB down to 250,000 RMB</strong>—a 50,000 RMB inversion spanning every gain from 50,000 up to 60,000 RMB.
+        </p>
+        <figure class="figure-block">
+          <img src="../../figures/en/insurance-fine-inversion.svg" alt="Insurance Law Article 159 fine ceiling inversion curve">
+          <figcaption class="figure-caption">Figure 2: The statutory fine ceiling under Insurance Law Article 159 drops by 50,000 RMB at 50,000 RMB of illegal gain; both Option A (250k cap) and Option B (60k threshold) are proved monotone non-decreasing.</figcaption>
+        </figure>
+        <p>
+          The same unaligned multiplier-vs-fixed-cap pattern recurs across multiple active statutes: under the 2024 revised <strong>Mineral Resources Law Article 64</strong>, unlicensed mining valued under 100,000 RMB faces a fine cap of <strong>1,000,000 RMB</strong>, whereas hitting <strong>100,000 RMB</strong> halves the 5× cap to <strong>500,000 RMB</strong> across 100k–200k RMB; under <strong>Consumer Rights Protection Law Article 56</strong> (where no special law prevails), zero illegal gains carry a fine cap up to <strong>500,000 RMB</strong>, whereas <strong>1 RMB</strong> in illegal gains drops the 10× cap to just <strong>10 RMB</strong> (inverting 0–50k RMB); and under <strong>Company Law Article 252</strong>, for false capital contributions below 333,333 RMB, the "serious circumstances" ceiling falls strictly below the 50,000 RMB minimum fine for ordinary violations.
+        </p>
+
+        <h3>4.2 Criminal Law Article 333(2) vs. Article 234(1): Causing Minor Injury Lowers the Literal Sentence</h3>
+        <p>
+          <span class="kind-label is-defect">[Sentencing Inversion]</span> Forcing someone to sell blood through violence or threats carries <strong>5 to 10 years</strong> imprisonment plus a fine under Article 333(1). Yet Article 333(2) redirects any case "causing injury" to Article 234 (intentional injury), where minor injury carries a ceiling of <strong>up to 3 years</strong>—two full years below the minimum sentence for violence causing no injury at all. Criminal jurisprudence rescues this inversion via systematic interpretation or a heavier-penalty rule; our formal proof further shows that because ordinary serious injury under Article 234(2) still carries a 3-year floor, explicitly enacting a heavier-penalty ("from the heavier statutory provision") rule is required to keep the floor at or above 5 years across both minor and ordinary serious injury.
+        </p>
+      </section>
+
+      <section id="preflight">
+        <h2>V. Pre-Enactment Verification: Bankruptcy Voting &amp; the 2026 Revision Draft</h2>
+        <p>
+          Uncovering defects in enacted law is only half the story; verifying revision drafts <strong>before enactment</strong> moves error correction upstream. Under the active 2006 <em>Enterprise Bankruptcy Law</em>, Article 59(3) preserves secured creditors' voting rights on general motions, while Article 64(1) measures claim-value approval strictly against <strong>total unsecured claims</strong>. When 3 secured creditors (15M RMB) vote yes and 2 unsecured creditors (10M RMB) unanimously vote no, counting all affirmative voters yields an absurd <strong>150%</strong> passage ratio, whereas restricting the numerator to unsecured claims drops it to <strong>0%</strong> and strips secured votes of claim weight.
+        </p>
+        <figure class="figure-block">
+          <img src="../../figures/en/bankruptcy-voting-mismatch.svg" alt="Enterprise Bankruptcy Law Article 64 vs 2026 Draft voting ratio comparison">
+          <figcaption class="figure-caption">Figure 3: Two literal readings of the active 2006 Act reach opposite verdicts (150% pass vs. 0% fail) on the exact same ballot; Article 81 of the August 2026 Second-Reading Draft aligns numerator and denominator so the ratio never exceeds 100%.</figcaption>
+        </figure>
+        <div class="editorial-note">
+          <p><strong>Pre-flight testing the August 2026 Draft:</strong> Lean 4 proves that Article 81 of the NPC Standing Committee's second-reading revision draft eliminates ratios above 100%, preserves identical results whenever no secured creditors vote, and surfaces one subtle new edge case ahead of enactment—whether an absent creditor holding a large claim is eligible to vote on the motion directly alters the denominator and can flip the outcome.</p>
+        </div>
+      </section>
+
+      <section id="calibration">
+        <h2>VI. Legal Community Review &amp; Next Steps</h2>
+        <p>
+          Formal verification thrives in partnership with legal scholars and practitioners. When SAMR Notice [2026] No. 5 clarified the voting denominator for forfeited shares under the Company Law, legal reviewers promptly alerted the repository and we updated our entry to a multi-interpretation review model. Machines exhaustively surface hidden edge cases; the legal community adjudicates final doctrine against judicial interpretations and practice.
+        </p>
+        <p>
+          From here, LEAN-CHINA-LAW is advancing along four parallel tracks: open departmental review of our full 300-statute multi-model scan, deep formalization of SPC/SPP judicial interpretations, cross-province comparative verification of departmental and local regulations, and systematic regression calibration against Supreme People's Court Guiding Cases and public court judgments. Join us via our <a href="../docs/contributing.html">Contributing Guide</a> or <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>Published for legislative research and public discussion; not formal legal advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a>
+        <a href="index.html">Public Reports</a>
+        <a href="../research/index.html">Research Reports</a>
+        <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

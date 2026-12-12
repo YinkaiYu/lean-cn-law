@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究报告系列 — LEAN-CHINA-LAW</title>
+  <meta name="description" content="LEAN-CHINA-LAW 分期研究报告总览：面向法学研究者、立法与司法实务界，收录逐条结构核验、Lean 4 定理证明、修法草案对照表与全量法条声明映射。">
+  <link rel="canonical" href="https://lean-cn-law.github.io/research/index.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/index.html">公众报告</a>
+        <a href="index.html" aria-current="page">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/research/index.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <section class="portal-section" style="padding-top: 24px; border-top: none;">
+      <div class="section-header">
+        <h1 class="section-title" style="font-size: 2rem;">研究报告系列</h1>
+      </div>
+      <p style="margin: -14px 0 32px; color: var(--ink-muted); max-width: 720px;">
+        面向法学研究者、立法与司法实务界及财税人力专业人士，完整记录各阶段形式化核验统计、Lean 4 定理证明、修法建议对照表、司法解释联核与法条声明映射。已发布归档严格保持只读可复现。
+      </p>
+
+      <div class="entry-list">
+        <a class="entry-row" href="phase-3.html">
+          <div class="entry-meta">第三期 / 进行中</div>
+          <div>
+            <h2 class="entry-title">第三期研究报告：全国 300 部法律批量体检、专题部门法与司法解释深度核验</h2>
+            <p class="entry-summary">
+              持续汇总第三阶段（v0.3+）新增的劳动社保、财税、民商事、行政与司法解释精证模型、真实裁判回放以及全国 300 部现行法律静态与多模型语义扫雷核验增量。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="entry-row" href="phase-2.html">
+          <div class="entry-meta">第二期 / v0.2 归档</div>
+          <div>
+            <h2 class="entry-title">民法典全编、商事与刑法总则专题及司法解释核验</h2>
+            <p class="entry-summary">
+              全文核验《民法典》七编及附则全部 1,260 条编号与跨编引用，按案型检验公司资本、破产重整、刑责年龄与追诉、民事与劳动司法解释，并附可复现的 Z3 边界反例算例。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="entry-row" href="phase-1.html">
+          <div class="entry-meta">第一期 / v0.1 归档</div>
+          <div>
+            <h2 class="entry-title">劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议</h2>
+            <p class="entry-summary">
+              覆盖 6 部官方文本（284 条、90 处体内互引），收录 11 项经 Lean 4.36.0 严格证明的重点发现、全部修法建议草案、单调性补丁证明及 91 条公开定理映射索引。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="entry-row" href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_310_static_audit.md" target="_blank" rel="noopener">
+          <div class="entry-meta">专题报告 / 2026年12月</div>
+          <div>
+            <h2 class="entry-title">全国 310 部法律目录全网静态体检与立法史预测力回测（技术报告）</h2>
+            <p class="entry-summary">
+              零大模型确定性扫描全部 300 部现行全国性法律（23,257 条、3,503 处显式引用），检出 23 处现行法援引已废止旧法、15 组跨法定义差异与 98 处过时机构名称，并在 2019/2021 立法史锚点上验证了机器标红的修法预测力。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">↗</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../public/index.html">公众报告系列</a>
+        <a href="phase-3.html">第三期研究报告</a>
+        <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>

@@ -91,13 +91,14 @@ def call_openai_compat(base_url: str, api_key: str, model: str, user_prompt: str
     return parsed["rules"]
 
 
-def write_results(result: dict, emit_lean_path: Path | None, report_path: Path | None) -> int:
+def write_results(result: dict, index: CorpusIndex,
+                  emit_lean_path: Path | None, report_path: Path | None) -> int:
     if report_path:
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     if emit_lean_path:
         emit_lean_path.parent.mkdir(parents=True, exist_ok=True)
-        emit_lean_path.write_text(render_lean(result), encoding="utf-8", newline="\n")
+        emit_lean_path.write_text(render_lean(result, index), encoding="utf-8", newline="\n")
     counts = result["counts"]
     total = counts["accepted"] + counts["rejected"]
     rate = (counts["accepted"] / total * 100.0) if total else 0.0
@@ -106,8 +107,9 @@ def write_results(result: dict, emit_lean_path: Path | None, report_path: Path |
 
 
 def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path: Path | None) -> int:
+    index = CorpusIndex()
     with jsonl_path.open(encoding="utf-8") as lines:
-        return write_results(compile_lines(lines, CorpusIndex()), emit_lean_path, report_path)
+        return write_results(compile_lines(lines, index), index, emit_lean_path, report_path)
 
 
 def main() -> int:
@@ -197,7 +199,7 @@ def main() -> int:
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     out_jsonl.write_text("".join(line + "\n" for line in extracted_lines),
                          encoding="utf-8", errors="backslashreplace", newline="\n")
-    status = write_results(result, args.emit_lean, args.out_report)
+    status = write_results(result, index, args.emit_lean, args.out_report)
     return 1 if counts["failed"] else status
 
 

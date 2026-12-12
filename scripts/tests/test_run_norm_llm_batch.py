@@ -138,10 +138,13 @@ class TestNormLlmBatchGates(unittest.TestCase):
         self.assertEqual(report["accepted"][0]["line"], 2)
 
     def test_validate_only(self):
-        with patch.object(sys, "argv", ["batch", "--validate-only", str(PILOT_JSONL)]), \
-                patch.object(batch.urllib.request, "urlopen") as network:
-            self.assertEqual(batch.main(), 0)
-            network.assert_not_called()
+        with tempfile.TemporaryDirectory() as tmp:
+            lean = Path(tmp) / "pilot.lean"
+            argv = ["batch", "--validate-only", str(PILOT_JSONL), "--emit-lean", str(lean)]
+            with patch.object(sys, "argv", argv), patch.object(batch.urllib.request, "urlopen") as network:
+                self.assertEqual(batch.main(), 0)
+                network.assert_not_called()
+            self.assertIn("def record_39 ", lean.read_text("utf-8"))
 
     def test_pilot_39_rules_all_accepted(self) -> None:
         res = compile_lines(self.pilot_lines, self.index)

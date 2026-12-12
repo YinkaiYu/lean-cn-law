@@ -28,10 +28,12 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
 GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
@@ -369,7 +371,7 @@ def markdown_to_html(
         line = lines[i]
         stripped = line.strip()
 
-        if not stripped:
+        if not stripped or re.fullmatch(r"<!--.*?-->", stripped):
             i += 1
             continue
 
@@ -498,6 +500,7 @@ def markdown_to_html(
             s = cur.strip()
             if (
                 not s
+                or re.fullmatch(r"<!--.*?-->", s)
                 or re.fullmatch(r"-{3,}", s)
                 or re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
                 or s.startswith(("```", "#", ">"))
@@ -626,14 +629,14 @@ def render_shell(
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="Contributors">\n'
             '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
             "        </div>\n"
-            "        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>"
+            "        <p>Published for legislative research and public discussion; not formal legal advice.</p>"
         )
         epigraph_default = "As water flows, so justice holds its balance."
         epigraph_title = "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../public/phase-1.html">Phase-1 Public Report</a>'
-            '<a href="../research/phase-1.html">Phase-1 Research Report</a>'
+            '<a href="../public/index.html">Public Reports</a>'
+            '<a href="../research/index.html">Research Reports</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
@@ -649,14 +652,14 @@ def render_shell(
             f'        <div class="footer-contributors" data-contributors-root="{asset_root}" aria-label="共建贡献者">\n'
             '          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
             "        </div>\n"
-            "        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>"
+            "        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>"
         )
         epigraph_default = "水之流转，法之衡平。"
         epigraph_title = "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../public/phase-1.html">第一期公众报告</a>'
-            '<a href="../research/phase-1.html">第一期研究报告</a>'
+            '<a href="../public/index.html">公众报告</a>'
+            '<a href="../research/index.html">研究报告</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
@@ -687,8 +690,8 @@ def render_shell(
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../index.html">{nav_labels[0]}</a>
         <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[1]}</a>
-        <a href="../public/phase-1.html"{nav_attr('public')}>{nav_labels[2]}</a>
-        <a href="../research/phase-1.html"{nav_attr('research')}>{nav_labels[3]}</a>
+        <a href="../public/index.html"{nav_attr('public')}>{nav_labels[2]}</a>
+        <a href="../research/index.html"{nav_attr('research')}>{nav_labels[3]}</a>
         <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[4]}</a>
         <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[5]}</a>
         {lang_btn}
@@ -996,7 +999,7 @@ def compute_repo_metrics() -> dict[str, int]:
     external_refs = int(totals.get("external_refs", 0))
 
     audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited_decls = re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE)
+    audited_decls = re.findall(r"^\s*#print\s+axioms\s+(\S+)", audit_text, flags=re.MULTILINE)
     total_theorems = len(audited_decls)
     bankruptcy_semantic = sum(1 for d in audited_decls if d.startswith("CnLaw.Semantics.Bankruptcy."))
     bankruptcy_stems = ("enterprise_bankruptcy_law", "bankruptcy_interp2", "bankruptcy_pending_cases")
@@ -1062,6 +1065,8 @@ def compute_repo_metrics() -> dict[str, int]:
 
 
 def render_phase3_research(lang: str) -> str:
+    import sync_registry
+
     zh = lang == "zh"
     doc_dir = ROOT / "docs" if zh else ROOT / "docs" / "en"
     sections = [
@@ -1073,7 +1078,11 @@ def render_phase3_research(lang: str) -> str:
     toc = []
     for anchor, filename, label in sections:
         src = doc_dir / filename
-        _, md = split_by_phase(src.read_text(encoding="utf-8"), "<!-- phase:v0.3 -->")
+        if filename == "legal-mapping.md":
+            raw_md = sync_registry.render_legal_mapping(ROOT, lang=lang)
+        else:
+            raw_md = src.read_text(encoding="utf-8")
+        _, md = split_by_phase(raw_md, "<!-- phase:v0.3 -->")
         if md:
             _, content, _ = markdown_to_html(
                 md, src, lang=lang, in_research_page=True,
@@ -1162,10 +1171,55 @@ ARCHIVE_DIGESTS = {
 }
 
 
-def main() -> int:
+def check_phase3_isolated(root: Path = ROOT, *, base: str | None = None) -> list[str]:
+    """Render Phase-3 research pages in isolation and reject stale partial edits against base."""
+    phase3_targets = [
+        (root / "site" / "research" / "phase-3.html", "site/research/phase-3.html", render_phase3_research("zh")),
+        (root / "site" / "en" / "research" / "phase-3.html", "site/en/research/phase-3.html", render_phase3_research("en")),
+    ]
+    errors: list[str] = []
+    for path, rel, rendered in phase3_targets:
+        if not path.is_file():
+            errors.append(f"Missing {rel}")
+            continue
+        if base:
+            try:
+                prev = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
+            except subprocess.CalledProcessError:
+                prev = None
+            if prev is not None:
+                cur = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                prev_norm = prev.replace("\r\n", "\n")
+                if cur != prev_norm and cur != rendered:
+                    errors.append(
+                        f"Restore base {rel} or regenerate the complete Phase-3 page with scripts/build_site.py"
+                    )
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build synchronized bilingual site pages (ZH & EN)")
     parser.add_argument("--check", action="store_true", help="Verify generated HTML files are up to date")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--exclude-phase3",
+        action="store_true",
+        help="Skip writing/checking site/{,en/}research/phase-3.html (for isolated topic PR checks)",
+    )
+    parser.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Check frozen archives, non-Phase-3 doc pages on disk, and Phase-3 research pages in isolation",
+    )
+    parser.add_argument(
+        "--base",
+        help="Base commit SHA for detecting partial edits to site/{,en/}research/phase-3.html in PRs",
+    )
+    args = parser.parse_args(argv)
+
+    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+        parser.error("--base requires --check-topic and a full commit SHA")
+    if args.check_topic and (args.check or args.exclude_phase3):
+        parser.error("--check-topic cannot be combined with --check or --exclude-phase3")
 
     archives_changed = []
     for rel, expected in ARCHIVE_DIGESTS.items():
@@ -1185,14 +1239,38 @@ def main() -> int:
     ]:
         d.mkdir(parents=True, exist_ok=True)
 
-    outputs: list[tuple[Path, str]] = [
-        (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
-        (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
-    ]
+    outputs: list[tuple[Path, str]] = []
+    if not args.exclude_phase3 and not args.check_topic:
+        outputs.extend(
+            [
+                (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
+                (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
+            ]
+        )
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
     for out_path, target, label in REDIRECT_SPECS:
         outputs.append((out_path, render_redirect(target, label)))
+
+    if args.check_topic:
+        phase3_errors = check_phase3_isolated(ROOT, base=args.base)
+        if phase3_errors:
+            for err in phase3_errors:
+                print(err, file=sys.stderr)
+            return 1
+        mismatches = [
+            str(out_path.relative_to(ROOT))
+            for out_path, rendered in outputs
+            if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered
+        ]
+        if mismatches:
+            print("Out-of-date generated doc pages:", ", ".join(mismatches), file=sys.stderr)
+            return 1
+        print(
+            f"Topic bilingual site check passed ({len(outputs)} doc/redirect pages synced; "
+            "Phase-3 research pages verified in isolation)."
+        )
+        return 0
 
     mismatches: list[str] = []
     for out_path, rendered in outputs:
