@@ -2781,3 +2781,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《海事诉讼特别程序法》第 86 条，承担主体条件与结论排除
+#print axioms CnLaw.Semantics.MaritimeEligibility.requirement_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.literal_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.joint_absence_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.overlap_iff
+#print axioms CnLaw.Semantics.MaritimeEligibility.both_outside_current_rules
+#print axioms CnLaw.Semantics.MaritimeEligibility.disagreement_iff
+#print axioms CnLaw.Semantics.MaritimeEligibility.four_cases

@@ -275,3 +275,7 @@ An independent read-only review compared Arbitration Law Art. 47(1), Order No. 3
 Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
+
+## Who may inspect or value a vessel
+
+[The initial Article 86 screening (issue #449, item 1)](https://github.com/lean-cn-law/lean-cn-law/issues/449) inferred admissibility from provider eligibility. Phase 3 tests eligibility and exclusion separately, retaining the two single-qualification rows as conditional counterexamples. Article 60 of Fa Shi [2003] No. 3 extends the scope. Feasibility and the reading of the exclusion remain open. No confirmed defect was registered.

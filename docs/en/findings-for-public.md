@@ -1103,3 +1103,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who may inspect or value a vessel
+
+[Review of Article 86 (issue #449, item 1)](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7641111684) asks two questions. Who may do the work? When must the maritime court reject the resulting conclusion? Assume an institution has professional qualifications and is confirmed to lack state authorization. It meets the first sentence under the two-route reading. Its conclusion still faces exclusion if either missing condition suffices under the second sentence. Reversing the facts gives the same result. If exclusion requires both to be absent, neither example triggers it.
+
+These are hypothetical cases. Missing paperwork alone does not establish lack of authorization. Even both qualifications together do not compel acceptance under this article. Whether either single-qualification case can occur in practice and how to read the second sentence remain open for legal and practical review. [Four cases and supporting sources](legal-mapping.md#who-may-inspect-or-value-a-vessel)
