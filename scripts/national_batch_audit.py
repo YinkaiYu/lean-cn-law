@@ -997,7 +997,7 @@ def audit_statutes(
 
 
 def run_seeded_mutation_benchmark(statutes: list[StatuteRecord]) -> dict[str, Any]:
-    """Inject 250 known synthetic faults (50 per class) into cloned statutes to measure recall."""
+    """Inject up to 250 known synthetic faults (50 per class) into cloned statutes to measure recall."""
     import copy
 
     live = [s for s in statutes if not s.repealed_in_mirror and not s.is_decision_file and len(s.articles) >= 20][:50]
@@ -1005,40 +1005,73 @@ def run_seeded_mutation_benchmark(statutes: list[StatuteRecord]) -> dict[str, An
         raise RuntimeError(f"Need 50 multi-article statutes for mutation benchmark, got {len(live)}")
 
     baseline_faults, _ = audit_statutes(live)
-    base_ids = {f["id"] for f in baseline_faults}
+    seen_ids = {f["id"] for f in baseline_faults}
 
     mutated = copy.deepcopy(live)
-    seeded = {"refToInactive": 0, "danglingRef": 0, "designationGap": 0, "punctuation": 0, "staleName": 0}
+    kinds = ("refToInactive", "danglingRef", "designationGap", "punctuation", "staleName")
+    seeded = collections.Counter()
+    expected = {}
 
-    for idx, s in enumerate(mutated):
-        keys = sorted(s.articles.keys(), key=article_parts)
-        target_art = s.articles[keys[5]]
-        p0 = target_art.paragraphs[0]
-        # 1. Seed refToInactive
-        p0.text += " 依照《合同法》第十条办理。"
-        seeded["refToInactive"] += 1
-        # 2. Seed danglingRef (article 9999 does not exist)
-        p0.text += " 违反本法第九千九百九十九条规定的，依法追责。"
-        seeded["danglingRef"] += 1
-        # 3. Seed numberingGap (delete article 10 so 9 jumps to 11)
-        if 10 in s.articles and 9 in s.articles and 11 in s.articles:
+    for s in mutated:
+        keys = sorted(s.articles, key=article_parts)
+        name = s.short_title
+
+        def register(kind: str, art: Article, line: int, citation: str, *seeds: str) -> None:
+            # The scanner's stable ID distinguishes targets even within one paragraph
+            # (e.g. deleting article 10 can also create unrelated dangling references).
+            seeded[kind] += 1
+            key = (kind, s.title, name, art.source_file, line, citation)
+            expected[key] = {stable_fault_id(seed) for seed in seeds}
+
+        # A gap is reported on the following article, not the deleted one.
+        if {9, 10, 11} <= s.articles.keys():
             del s.articles[10]
-            seeded["designationGap"] += 1
-        # 4. Seed punctuation imbalance
-        s.articles[keys[6]].paragraphs[0].text += "（未闭合测试括号"
-        seeded["punctuation"] += 1
-        # 5. Seed staleName
-        s.articles[keys[7]].paragraphs[0].text += " 由工商行政管理部门依法查处。"
-        seeded["staleName"] += 1
+            following = s.articles[11]
+            register("designationGap", following, following.line_no,
+                     f"《{name}》第10条至第10条", f"num-gap:{name}:10:11")
+
+        # Keep the original sorted positions even when a target was just deleted.
+        for index in (5, 6, 7):
+            number = keys[index]
+            art = s.articles.get(number)
+            if not art or not art.paragraphs:
+                continue
+            para = art.paragraphs[0]
+            location = f"{name}:{number}:{para.para_no}"
+            citation = f"《{name}》{article_label(number)}"
+            para_citation = f"{citation}第{para.para_no}款"
+            if index == 5:
+                para.text += " 依照《合同法》第十条办理。"
+                register("refToInactive", art, para.line_no, para_citation, f"repealed-ref:{location}:合同法")
+                if 9999 not in s.articles:
+                    para.text += " 违反本法第九千九百九十九条规定的，依法追责。"
+                    register("danglingRef", art, para.line_no, para_citation, f"self-art:{location}:9999")
+            elif index == 6:
+                para.text += "（未闭合测试括号"
+                # Mixed-width and ordinary imbalance are alternative reports of one seed.
+                register("punctuation", art, art.line_no, citation,
+                         f"punct:{name}:{number}:（）", f"punct-mixed:{name}:{number}")
+            else:
+                para.text += " 由工商行政管理部门依法查处。"
+                register("staleName", art, para.line_no, para_citation, f"stale-org:{location}:工商行政管理部门")
 
     new_faults, _ = audit_statutes(mutated)
-    caught_new = [f for f in new_faults if f["id"] not in base_ids]
-    caught_by_kind = collections.Counter(f["kind"] for f in caught_new)
+    caught_by_kind = collections.Counter()
+    fields = ("kind", "statute", "short_title", "source_file", "line", "citation")
+    for fault in new_faults:
+        fid = fault["id"]
+        if fid in seen_ids:
+            continue
+        key = tuple(fault.get(field) for field in fields)
+        if key in expected and fid in expected[key]:
+            caught_by_kind[fault["kind"]] += 1
+            seen_ids.add(fid)
+            del expected[key]
 
     results = {}
-    for kind, total in seeded.items():
-        # Count distinct statutes where the seeded kind was caught (cap at total)
-        caught = min(total, caught_by_kind[kind])
+    for kind in kinds:
+        total = seeded[kind]
+        caught = caught_by_kind[kind]
         results[kind] = {
             "seeded": total,
             "caught": caught,
