@@ -20,7 +20,7 @@ PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 ARTICLE_FILE_RE = re.compile(r"^第[0-9]+条(?:之[一二三四五六七八九十百零〇0-9]+)?\.md$")
 ATTACHMENT_FILE_RE = re.compile(r"^附件[0-9]*\.md$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-ISO_DATE_SEARCH_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+ISO_DATE_SEARCH_RE = re.compile(r"\d{4}-\d{2}-\d{2}(?!\d)")
 CN_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
 
 _COMMIT_START_MARKER = "@@@CNLAW_COMMIT_START@@@"
@@ -92,7 +92,7 @@ def _try_iso_date(raw: str) -> str:
             return date.fromisoformat(s).isoformat()
         except ValueError:
             return ""
-    m = ISO_DATE_SEARCH_RE.search(s)
+    m = ISO_DATE_SEARCH_RE.match(s)
     if m:
         try:
             return date.fromisoformat(m.group(0)).isoformat()
