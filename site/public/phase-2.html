@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂 — LEAN-CHINA-LAW</title>
+  <meta name="description" content="LEAN-CHINA-LAW 第二期公众报告：覆盖全国 300 部现行法律、23,257 条正文的首次数学体检，以及跨法条号错位、单名额选举无整数解、公司法 50% 定义真空、同法档位漏项、多部法律罚则倒挂和破产法 2026 修订草案事前压力测试。">
+  <link rel="canonical" href="https://lean-cn-law.github.io/public/phase-2.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="index.html" aria-current="page">公众报告</a>
+        <a href="../research/index.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/public/phase-2.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="报告目录">
+      <a class="toc-back" href="index.html">← 返回公众报告系列</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+        <li><a href="#overview">一、从三部法律，到全国三百部法律</a></li>
+        <li><a href="#cross-law">二、跨法条号错位与失效旧法引用</a></li>
+        <li><a href="#logic-gaps">三、纯逻辑的盲区：定义真空、无整数解与同法漏项</a></li>
+        <li><a href="#inversions">四、轻重倒挂：多赚一元少罚五万与致伤反轻判</a></li>
+        <li><a href="#preflight">五、修法事前检验：破产表决的 150% 错位与新草案</a></li>
+        <li><a href="#calibration">六、法学社区复核与下一步</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂</h1>
+        <p class="article-lead">
+          在现实生活里，一部法律写得好不好，通常要等到它施行数年、法院遇到大量棘手案件、各地判决开始打架之后，人们才会慢慢意识到某一条的措辞留了盲区。但法律条文里大量关于顺位、比例、期限、适用范围与罚则的规定，本质上是一套严密的逻辑与数学规则——完全可以在纠纷发生之前，就由计算机里的数学证明器逐条检验。
+        </p>
+        <p class="article-lead">
+          LEAN-CHINA-LAW 是中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目。继第一期对《劳动合同法》《个人所得税法》《民法典》继承编共 284 条完成试点检视后，开源社区在第二阶段迅速贯通了《民法典》全部 1,260 条及商事、刑事、财税、劳动社保与司法解释等 90 份权威规范，并首次将自动化体检引擎铺向<strong>全部 300 部现行全国性法律、23,257 条正文</strong>。
+        </p>
+        <p class="article-lead">
+          本报告精选了一批已经过官方原文逐字核对、并由纯数学证明器（Lean 4）严格证成的代表性发现——它们既包括令人意外的<strong>跨法条号整体错位</strong>、<strong>自然数无解的比例要求</strong>与<strong>恰好达到门槛反而落空的定义真空</strong>，也包括<strong>多赚一元反少罚五万元</strong>等行政罚则倒挂，以及对 2026 年《企业破产法》修订草案的事前压力测试。
+        </p>
+        <div class="article-meta-line">
+          <span>LEAN-CHINA-LAW 开源社区</span>
+          <span>公众报告系列 第二期</span>
+          <span>2026年12月</span>
+          <span><a href="../research/index.html">查阅完整研究报告与证明 →</a></span>
+        </div>
+      </header>
+
+      <!-- Section 1 -->
+      <section id="overview">
+        <h2>一、从三部法律，到全国三百部法律</h2>
+        <p>
+          法律并不是纯粹的数学题。成文法里既有“满五万元按一倍至五倍罚款”“须经出席会议过半数通过”这类白纸黑字写死的刚性规则，也有“情节严重”“合理期限”“公序良俗”这类留给法官结合生活情理衡量的弹性空间。我们的原则始终清晰：<strong>机器绝不越界替法官做价值判断，只用数学证明检验条文里白纸黑字写明的逻辑衔接、边界条件与计算公式。</strong>
+        </p>
+        <p>
+          为了告别过去“一部法律一部法律手工核对”的低效模式，社区把全国人大常委会现行有效法律目录中的全部 310 部法律（扣除 2026 年 8 月随《生态环境法典》施行同时废止的 10 部单行法后，现行有效 <strong>300 部、23,257 条、37,866 款</strong>）统一接入了自动核验流水线。
+        </p>
+        <p>
+          先分享一个令人安心的整体发现：在全部 <strong>23,257 条</strong>现行全国性法律条文与 <strong>3,503 处</strong>显式条号互引中，<strong>条号跳号、条号重复与本法内断链引用均为 0</strong>——这说明我国全国性法律在文本编排与本法内部编号上保持了极高的规范水准。在此基础上，我们进一步动用两套独立推理模型对全部 300 部法律完成了全量语义通读，并串联“官方原文逐字核验”与“跨模型反方盲审”两道防幻觉门禁：最初检出的 1,398 条线索经逐字校验合并为 1,192 项，反方盲审先期筛除 799 项假阳性与有意留白，最终留存 <strong>393 项高信号线索</strong>（含 <strong>148 项高优先级疑似硬瑕疵</strong>），按中国法律部门整理为公开复核清单；以下呈现的每一项案例，均已由纯数学证明器（Lean 4）给出严格证明。
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="cross-law">
+        <h2>二、跨法条号错位与失效旧法引用</h2>
+
+        <h3>2.1 《国家赔偿法》第十九条：引用的四个刑诉法条号，无一命中现行法</h3>
+        <blockquote>
+          <p>“属于下列情形之一的，国家不承担赔偿责任：……（三）依照刑事诉讼法第十五条、第一百七十三条第二款、第二百七十三条第二款、第二百七十九条规定不追究刑事责任的人被羁押的；”</p>
+          <cite>《中华人民共和国国家赔偿法》第十九条第（三）项（现行 2012 年修正文本）</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［跨法条号错位］</span>单看《国家赔偿法》这一条，似乎清清楚楚。但当系统将它与现行《中华人民共和国刑事诉讼法》（2018 年修正）逐条联立时，立刻报出了全面错位。
+        </p>
+        <p>
+          原因非常直接：2018 年《刑事诉讼法》修正时，在总则新增了“认罪认罚从宽制度”作为第十五条，导致后面绝大多数条文的编号整体往后顺移。而《国家赔偿法》自 2012 年修正以来尚未同步修改，结果第十九条第（三）项写明的<strong>全部四个条号，在现行《刑事诉讼法》里没有一个还指向“不追究刑事责任”</strong>：
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>《国家赔偿法》第 19 条所引条号</th>
+                <th>2018 年现行《刑事诉讼法》该条号的实际内容</th>
+                <th>真正的“不追究刑责”条款现行位置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>刑事诉讼法第十五条</td>
+                <td class="loss">认罪认罚从宽制度</td>
+                <td class="gain">第十六条（法定不追究刑事责任）</td>
+              </tr>
+              <tr>
+                <td>第一百七十三条第二款</td>
+                <td class="loss">检察院听取认罪认罚意见</td>
+                <td class="gain">第一百七十七条第二款（微罪不起诉）</td>
+              </tr>
+              <tr>
+                <td>第二百七十三条第二款</td>
+                <td class="loss">服刑期间减刑、假释建议书</td>
+                <td class="gain">第二百八十四条第二款（未成年人附条件不起诉期满）</td>
+              </tr>
+              <tr>
+                <td>第二百七十九条</td>
+                <td class="loss">未成年人刑事案件社会调查</td>
+                <td class="gain">第二百九十条（当事人和解公诉案件不起诉）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          如果任何法律检索系统或普通读者按现行法字面对号入座，甚至会把“认罪认罚从宽”与“减刑假释建议书”误读成国家赔偿免责事由。在数学证明器中，我们核验了全部 4 处现行引用无一命中免责实体，并验证了将四处条号分别更新为第十六条、第一百七十七条第二款、第二百八十四条第二款和第二百九十条后的精确对齐。
+        </p>
+        <p>
+          同样的跨法顺移错位也出现在金融核心法律中：现行<strong>《证券法》第一百零三条、第一百二十四条</strong>至今写明“有《中华人民共和国公司法》第一百四十六条规定的情形”不得担任证券交易所负责人或证券公司董监高——但在 2024 年 7 月施行的新《公司法》中，<strong>第一百四十六条早已变为“类别股股东会议表决”</strong>，原本的董监高任职禁令已顺移至<strong>第一百七十八条</strong>。
+        </p>
+
+        <h3>2.2 全网 23 处现行法律仍在援引已废止旧法</h3>
+        <p>
+          除了条号顺移，静态全网扫描还在 300 部现行法律中直接证成了 <strong>23 处仍在援引已废止旧法的现行引用（涉及 20 条条文</strong>，已自动排除废止声明与历史过渡条款）。其中 14 处指向 2021 年随《民法典》施行而废止的旧法，9 处指向 2026 年 8 月随《生态环境法典》施行而废止的旧法：
+        </p>
+        <ul>
+          <li><strong>《保险法》第四十二条</strong>与<strong>《农村土地承包法》第三十二条、第五十四条</strong>：前者至今写明“依照《中华人民共和国继承法》的规定”，后者写明“依照继承法的规定继承”——而《继承法》已于 2021 年 1 月 1 日废止。</li>
+          <li><strong>《税收征收管理法》第五十条</strong>与<strong>《政府采购法》第四十三条</strong>：至今写明“依照合同法第七十三条、第七十四条”“适用合同法”——而《合同法》同样已于 2021 年废止，代位权与撤销权早已并入《民法典》合同编。</li>
+          <li><strong>《电子商务法》第四十七条</strong>：一句话里同时援引了《民法总则》与《合同法》两部已废止的旧法。</li>
+          <li><strong>《环境保护税法》第二十三条</strong>与<strong>《航道法》第四十四条</strong>：正文仍援引已于 2026 年 8 月废止的《环境保护法》。</li>
+        </ul>
+        <p>
+          这类机器扫描是否真的切中立法需求？我们把同一套检测器（同时检测过时旧法引用与旧机构名称）回放到 <strong>2019 年与 2021 年的历史法律快照</strong>上做了盲测：在 2019 年快照中被机器标出过时引文或旧机构名称的法律，随后 1 年内被全国人大修订或重编的比例高出未标红法律 <strong>3.95 倍</strong>；而在后续获修订的标红法律中，<strong>61.1% 至 80.0%</strong> 被机器提前标出的过时词句，确实被全国人大在修法时直接删除或替换。这说明自动化全网体检不仅能“找茬”，更能提前指明下一批最需要同步清理的联动条款。
+        </p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="logic-gaps">
+        <h2>三、纯逻辑的盲区：定义真空、无整数解与同法漏项</h2>
+        <p>
+          相比发现算术计算错位，最能体现数学定理证明器独特价值的，是找出那些<strong>不涉及具体金额、纯靠严密逻辑推演就能证伪的条文漏洞</strong>。在第二阶段精证与 300 部法律全量扫雷中，几处纯逻辑硬伤尤为典型。
+        </p>
+
+        <h3>3.1 《公司法》第二百六十五条：持股恰好 50%，落进“定义真空”</h3>
+        <blockquote>
+          <p>“控股股东，是指其出资额占有限责任公司资本总额超过百分之五十或者其持有的股份占股份有限公司股本总额超过百分之五十的股东；出资额或者持有股份的比例虽然低于百分之五十，但依其出资额或者持有的股份所享有的表决权已足以对股东会的决议产生重大影响的股东。”</p>
+          <cite>《中华人民共和国公司法》（2023 年修订）第二百六十五条第（二）项</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>请留意条文里的两个词：前半句是“<strong>超过百分之五十</strong>”（严格大于 50%），后半句是“<strong>低于百分之五十</strong>”（严格小于 50%）。那么，在现实创业公司与合资企业里极为常见的<strong>两位股东各持恰好 50% 股权</strong>的情形，落在了哪里？
+        </p>
+        <p>
+          答案令人惊讶：它既不满足“超过 50%”，也不满足“低于 50%”。如果一位持股 49% 的股东凭借章程安排对股东会决议有重大影响，他依法属于控股股东、必须承担控股股东的忠实义务与关联交易约束；如果他持股 51%，他更直接是控股股东；偏偏当他持股<strong>恰好 50%</strong> 且同样掌握重大影响时，字面上竟然掉进了定义缝隙。只需把后半句的“低于百分之五十”改为“不超过百分之五十”，整个区间便严丝合缝。
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/company-50pct-vacuum.svg" alt="公司法第二百六十五条控股股东持股比例临界真空数轴图">
+          <figcaption class="figure-caption">图 1：《公司法》第二百六十五条将控股股东划分为“超过 50%”与“低于 50%”两段，恰好持股 50% 的点落入定义真空。</figcaption>
+        </figure>
+
+        <h3>3.2 《证券投资基金法》第五十八条：恰达“最低募集额”，按字面反而募集失败</h3>
+        <p>
+          <span class="kind-label is-defect">［临界含本数冲突］</span>《证券投资基金法》第五十八条在同一句话里并列规定了两类基金的募集成立门槛：封闭式基金写的是“<strong>达到</strong>准予注册规模的百分之八十<strong>以上</strong>”（含本数，即 ≥ 80%）；紧接着开放式基金却写成了“<strong>超过</strong>准予注册的最低募集份额总额”（严格大于，即 &gt; 最低额）。
+        </p>
+        <p>
+          按字面严格推演，如果一只开放式基金的最低募集份额总额为 2 亿份，募集期满时<strong>恰好募集到 2 亿份</strong>——明明已经满足了“最低募集份额总额”，却因为不满足严格大于“超过”而落入失败区间。将开放式基金措辞与同条封闭式基金统一为“达到准予注册的最低募集份额总额以上”，即可彻底消除边界歧义。
+        </p>
+
+        <h3>3.3 《选举法》第三十一条：间接选举应选一人时，法定比例在整数里无解</h3>
+        <blockquote>
+          <p>“由县级以上的地方各级人民代表大会选举上一级人民代表大会代表的，代表候选人的人数应多于应选代表名额五分之一至二分之一。”</p>
+          <cite>《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》第三十一条第二款</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［整数域无解］</span>这条差额比例在应选多名代表时运转良好（例如应选 2 人时，多五分之一至二分之一即 2.4 至 3 人，恰好有唯一整数解 3 名候选人）。但假如某选举单位在正常换届间接选举中<strong>应选代表名额为 1 人</strong>（区别于第 57 条允许等额的出缺补选），按字面计算，候选人数必须落在 <strong>1.2 人与 1.5 人之间</strong>。
+        </p>
+        <p>
+          候选人只能是整数，世界上不存在 1.3 位候选人：提名 1 人低于下限 1.2，提名 2 人又超过上限 1.5。我们在证明器里严格验证，在自然数集合里没有任何候选人数能同时满足这两个不等式；与之对照，同款前段的直接选举（多三分之一至一倍）在任意名额下都恒有整数解。只需在条款中增补一句“应选代表为一人时，代表候选人应为二人”，即可证明对任意正整数名额恒有解。
+        </p>
+
+        <h3>3.4 两处同样直白的同法档位与追缴漏项</h3>
+        <ul>
+          <li><strong>《耕地占用税法》第七条 × 第八条</strong>：第七条分四款明确了四类法定减免情形——除第一款（军事、学校、医院等免征）与第二款（铁路、公路等减按每平方米二元）外，还包括<strong>第三款</strong>（农村居民新建自用住宅减半征收或搬迁免征）与<strong>第四款</strong>（农村烈属、残疾军人、低保户新建自用住宅免征）。然而紧接着第八条规定改变原占地用途须补缴税款时，明文限定为“依照本法第七条<strong>第一款、第二款</strong>规定免征或者减征”，漏列第三款与第四款；在税收法定原则禁止不利类推的约束下，这两类减免改作商业用途时本条缺乏直接追缴依据。</li>
+          <li><strong>《特种设备安全法》第七十二条 × 第九十条、第九十一条</strong>：第七十二条明文把特种设备事故分为一般、较大、重大、<strong>特别重大</strong>四个等级；但紧接着第九十条（单位罚款）与第九十一条（主要负责人年收入比例罚款）穷尽列举本法罚则档位时，双双只列到第（三）项“重大事故”，最严重的“特别重大事故”在本法罚则中同时漏列，实务须跨法援引《安全生产法》补救。</li>
+        </ul>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="inversions">
+        <h2>四、轻重倒挂：多赚一元少罚五万与致伤反轻判</h2>
+
+        <h3>4.1 《保险法》第一百五十九条：非法多赚一元，罚款上限反降五万元</h3>
+        <blockquote>
+          <p>“……没收违法所得，并处违法所得一倍以上五倍以下的罚款；没有违法所得或者违法所得不足五万元的，处五万元以上三十万元以下的罚款。”</p>
+          <cite>《中华人民共和国保险法》（2015 年修正）第一百五十九条</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［行政罚则倒挂］</span>法律对无证经营保险代理或经纪业务设定了两档罚款：违法所得不到 5 万元时，最高可罚 <strong>30 万元</strong>；一旦违法所得达到 5 万元，改为按“违法所得的一倍至五倍”罚款。
+        </p>
+        <p>
+          问题就出在 5 万元这条分界线上：当违法所得为 <strong>49,999 元</strong> 时，因为“不足五万元”，最高可罚 <strong>300,000 元</strong>；当违法所得多赚 1 元达到 <strong>50,000 元</strong> 时，按 5 倍计算的最高罚款却瞬间跌到 <strong>250,000 元</strong>——违法获利越过 5 万元门槛，法定最高惩罚反而凭空少了 5 万元！整个 <strong>5 万元至 6 万元</strong>区间内的罚款上限，全部严格低于没有一分钱违法所得时的 30 万元上限。
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/insurance-fine-inversion.svg" alt="保险法第一百五十九条违法所得与罚款上限倒挂曲线图">
+          <figcaption class="figure-caption">图 2：《保险法》第一百五十九条罚款上限在违法所得 5 万元处骤降 5 万元；方案 A（低档上限对齐 25 万）与方案 B（分界线调至 6 万）均已证明单调不降。</figcaption>
+        </figure>
+
+        <p>
+          类似的“低额兜底未衔接倍数档”倒挂在全国多部现行法律中成批出现：例如 2024 年新修订的<strong>《矿产资源法》第六十四条</strong>规定，无证采矿市场价值不足 10 万元时最高可罚 <strong>100 万元</strong>，一旦达到 10 万元反改按 3 至 5 倍罚款——市场价值 <strong>99,999 元</strong>最高可罚 100 万，多采 1 元到 <strong>100,000 元</strong>最高反腰斩至 <strong>50 万元</strong>；又如贴近日常消费的<strong>《消费者权益保护法》第五十六条</strong>，在无其他特别法优先适用时，没有违法所得最高可罚 <strong>50 万元</strong>，有违法所得 <strong>1 元</strong>时按 10 倍上限反仅能罚 <strong>10 元</strong>（整个 0 元至 5 万元区间全部倒挂）；以及 2023 年修订的<strong>《公司法》第二百五十二条</strong>，出资差额低于 33.33 万元时“情节严重”的上限反低于“一般情形”的 5 万元下限。只需把低额兜底统一扩展至与倍数档交汇的临界点，数学证明器即证成全区间单调不降。
+        </p>
+
+        <h3>4.2 《刑法》第三百三十三条：暴力强迫卖血致人轻伤，字面刑期反比未致伤低两年</h3>
+        <blockquote>
+          <p>“非法组织他人出卖血液的，处五年以下有期徒刑，并处罚金；以暴力、威胁方法强迫他人出卖血液的，处五年以上十年以下有期徒刑，并处罚金。有前款行为，对他人造成伤害的，依照本法第二百三十四条的规定定罪处罚。”</p>
+          <cite>《中华人民共和国刑法》第三百三十三条</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［罪刑区间倒挂］</span>这项经典条文冲突也被我们的全量扫雷独立检出。按第一款后段，以暴力、威胁强迫他人卖血但<strong>没有造成伤害</strong>，起步刑期就是 <strong>5 年以上 10 年以下有期徒刑</strong>（并处罚金）；而第二款规定“对他人造成伤害的”，转按第二百三十四条故意伤害罪定罪处罚——偏偏故意伤害致人<strong>轻伤</strong>的法定刑仅为 <strong>3 年以下有期徒刑、拘役或者管制</strong>（无罚金）。
+        </p>
+        <p>
+          按字面直接适用，打成轻伤的最高刑期（3 年）竟然比没有造成伤害的最低刑期（5 年）还轻了整整两年。刑法学界与司法实务历来通过目的性限缩或“从一重处断”来补救这一倒挂；而数学证明进一步揭示，由于故意伤害普通重伤的法定刑下限同样是 3 年（低于强迫卖血罪的 5 年），若在条文中直接明确“依照处罚较重的规定定罪处罚（从一重处断）”，才能在轻伤与普通重伤情形下均保证刑罚下限不倒挂。
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="preflight">
+        <h2>五、修法事前检验：破产表决的 150% 错位与新草案</h2>
+        <p>
+          发现现行法律的漏洞只是第一步；这项工作更深远的价值，是在一部新法或修订草案<strong>正式通过之前</strong>，提前给它做一次严密的“数学压力测试”。我们在《企业破产法》上完成了首个完整示范。
+        </p>
+        <p>
+          现行 2006 年《企业破产法》中，<strong>第五十九条第三款</strong>规定有财产担保的债权人对财产变价方案等一般事项照常享有表决权，而<strong>第六十四条第一款</strong>却规定决议须由出席会议的有表决权债权人过半数通过，并且“其所代表的债权额占<strong>无财产担保债权总额</strong>的二分之一以上”。
+        </p>
+        <p>
+          两条联立，立刻出现分子分母口径错位：假设 3 户担保债权人（各 500 万元，共 1,500 万元）全部赞成，2 户无担保债权人（共 1,000 万元）全部反对。按读法 A（分子计入全部赞成者），赞成金额占比高达 1,500 万 ÷ 1,000 万 = <strong>150%</strong>，不仅在无担保债权人全票反对下通过，比例还荒谬地突破了 100%；按读法 B（分子限缩为仅无担保债权），占比归零、决议不通过，担保债权人的表决权在金额门槛上却凭空作废。
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/bankruptcy-voting-mismatch.svg" alt="企业破产法第六十四条与二〇二六年修订草案表决债权占比对比图">
+          <figcaption class="figure-caption">图 3：同一场 5 户债权人表决下，现行法两种读法推出 150% 通过与 0% 否决的相反结论；2026 年修订草案二次审议稿统一分母口径后，占比恒不超过 100%。</figcaption>
+        </figure>
+
+        <div class="editorial-note">
+          <p><strong>提前测验 2026 年修订草案：</strong>2026 年 8 月，全国人大常委会公布了《企业破产法（修订草案二次审议稿）》，第八十一条将分母修改为“对该事项有表决权的债权总额”。我们在数学证明器中对这条草案做了三项事前检验：① <strong>严格消除超 100% 荒谬比例</strong>（任意投票情形下比例恒不超过 100%）；② <strong>对旧情形零回归</strong>（没有担保债权人参与表决时与现行法完全一致）；③ <strong>提前标出草案新边界</strong>——若存在持有大额债权的缺席债权人，其是否对该议案享有表决权会直接改变分母并左右表决结果，提醒实务与立法在审议时同步明确缺席债权额的核定规则。</p>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="calibration">
+        <h2>六、法学社区复核与下一步</h2>
+        <p>
+          法律形式化不是机器自说自话的独角戏。在推进第二、三阶段的过程中，来自高校法学院、实务律师和开源社区的持续法学复核，让整个项目越来越严谨诚实。
+        </p>
+        <p>
+          一个很具体的例子是 2023 年《公司法》失权股东减资表决分母问题：我们最初仅依法律原文发现了失权股权是否计入表决基数的歧义；随后国家市场监管总局于 2026 年发布配套规范文件（国市监注发〔2026〕5 号）对此作出明确操作说明，社区法学贡献者第一时间提请复核，我们随即在系统内将该项由“确定瑕疵”调整为“多解释对照与待复核”状态。<strong>机器负责不遗漏地把隐藏线索逼出来，法学共同体负责结合司法解释、部门规范与司法判例作出最终裁断</strong>——这正是我们坚持的“漏斗式把关”。
+        </p>
+        <p>
+          接下来，LEAN-CHINA-LAW 正在沿着四条主线全速向前推进：
+        </p>
+        <ol>
+          <li><strong>全国 300 部现行法律全量多模型深度扫雷与分部门复核</strong>：把自动化扫描筛出的高信号候选清单按中国七大法律部门拆解开放，邀请各部门法专家与社区成员逐项认领、甄别真伪并将确凿漏洞写入 Lean 4 证明。</li>
+          <li><strong>两高司法解释深度形式化</strong>：系统挂载最高法、最高检 850 余件司法解释，既自动过滤“主法字面留白、但司法解释已补齐”的假阳性，也排查解释之间的口径冲突与过时引用。</li>
+          <li><strong>部门规章与地方性法规同题跨省对比</strong>：聚焦劳动社保、财税、市监等民生高频领域，将各地配套规则放入同一套数学契约横向对照，排查地方加码门槛或与上位法抵触的条款。</li>
+          <li><strong>指导性案例与裁判文书反演校准</strong>：用最高法指导性案例与公开生效裁判反向检验每一套形式化模型，既持续纠偏建模前提，也为每一项修法建议提供扎实的司法实证。</li>
+        </ol>
+        <p>
+          如果您是法学研究者、实务律师、立法或司法工作者，或者只是对法治细节怀有好奇的普通读者，欢迎访问 <a href="../docs/contributing.html">参与共建指南</a> 或前往 <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 开源仓库</a>，与我们一起为中国成文法体系打磨这套公开、透明、经得起数学检验的公共基础设施。
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="index.html">公众报告系列</a>
+        <a href="../research/index.html">研究报告系列</a>
+        <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>
