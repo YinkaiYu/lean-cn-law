@@ -536,13 +536,21 @@ def z3_solve_boundary_overlap(
     # Verify patched strict partition (x < t) vs (x >= t) has zero overlap (UNSAT)
     s_patch = z.Solver()
     s_patch.add(x < t, x >= t)
-    return {
+    result = {
         "overlap_sat": True,
         "witness": witness_str,
         "continuous_harmless": continuous,
         "substantive_conflict": not continuous,
         "patch_verified": s_patch.check() == z.unsat,
     }
+    # Missing outputs, or equal outputs with unknown modality, prove neither
+    # substantive conflict nor harmless continuity.
+    if (
+        lo_val_at_thr is None or hi_val_at_thr is None
+        or (lo_val_at_thr == hi_val_at_thr and not (lo_modality and hi_modality))
+    ):
+        result.update(continuous_harmless=False, substantive_conflict=False)
+    return result
 
 
 def z3_solve_age_overlap(min_age: int, max_age_inclusive: int, dismissal_age_inclusive: int) -> dict[str, Any]:
@@ -1006,6 +1014,43 @@ def _attach_provenance(
     }
 
 
+def _inclusive_overlap_evidence(
+    short_title: str,
+    law_id: str,
+    art_str: str,
+    unit: str,
+    val: Fraction,
+    full: str,
+    lst: list[tuple[str, str, Fraction, int, int, str]],
+) -> list[tuple[str, str, Fraction, int, int, str]] | None:
+    """Recognize only the two existing, source-anchored local branch models."""
+    key = (short_title, law_id, art_str, unit, val)
+    if key == ("公共文化服务保障法", "cn_04_064", "62", "yuan", 5000):
+        pattern = (
+            r"(?:^|[，。；\n])\s*违法所得(?P<hi>五千元以上)的，并处违法所得两倍以上五倍以下罚款；"
+            r"没有违法所得或者违法所得(?P<lo>五千元以下)的，可以处一万元以下的罚款；"
+        )
+    elif key == ("个人所得税法", "cn_05_002", "6", "yuan", 4000):
+        pattern = (
+            r"(?:^|[。；\n])\s*(?:（四）|\(四\))?\s*财产租赁所得，每次收入(?P<lo>不超过四千元)的，"
+            r"减除费用八百元；(?P<hi>四千元以上)的，减除百分之二十的费用，其余额为应纳税所得额。"
+        )
+    else:
+        return None
+
+    for m in re.finditer(pattern, full):
+        # Bind the actual comparison tokens to this pair, not other equal values.
+        paired = [
+            c for c in lst
+            if (c[0], c[3], c[4]) in {
+                (">=", *m.span("hi")), ("<=", *m.span("lo")),
+            }
+        ]
+        if {c[0] for c in paired} == {">=", "<="}:
+            return paired
+    return None
+
+
 def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
     """Execute the full deterministic 300-statute Z3 sweep across all 4 defect classes."""
     require_z3()
@@ -1423,6 +1468,12 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
 
                 # Inclusive overlap: '>=' and '<=' on same condition threshold
                 if ">=" in ops and "<=" in ops:
+                    paired = _inclusive_overlap_evidence(
+                        s.short_title, law_id, art_str, unit, val, full, lst,
+                    )
+                    if paired is None:
+                        continue
+                    lst = paired
                     ge_t = [c for c in lst if c[0] == ">="]
                     le_t = [c for c in lst if c[0] == "<="]
                     if any(g[4] <= l[3] or l[4] <= g[3] for g in ge_t for l in le_t):
@@ -1447,15 +1498,15 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                             "reason": "Z3 证明两分支在 4,000 元处输出恒等（4000-800 = 4000×80% = 3,200 元），属无害连续重叠，自动滤除。",
                                         }
                                     )
-                                    continue
+                                continue
 
-                            # Substantive conflicting overlap!
-                            lo_mod = "discretionary" if "可以处" in full else "mandatory"
-                            hi_mod = "mandatory" if "并处" in full else "discretionary"
+                            # Only the source-anchored public culture model can reach here.
+                            lo_mod = "discretionary"
+                            hi_mod = "mandatory"
                             zr = z3_solve_boundary_overlap(
                                 val,
-                                lo_val_at_thr=Fraction(10000) if val == 5000 else None,
-                                hi_val_at_thr=Fraction(25000) if val == 5000 else None,
+                                lo_val_at_thr=Fraction(10000),
+                                hi_val_at_thr=Fraction(25000),
                                 lo_modality=lo_mod,
                                 hi_modality=hi_mod,
                             )
@@ -1471,10 +1522,9 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                 if (law_id, art_str) in cat_art_keys:
                                     catalog_grounded_findings += 1
                                 val_disp = format_yuan_zh(int(val * 100)) if unit == "yuan" else f"{val}{unit}"
-                                line_quote = next(
-                                    (ln.strip() for ln in full.splitlines() if ge_t[0][5] in ln),
-                                    full[:220].strip(),
-                                )
+                                pos = ge_t[0][3]
+                                line_start = full.rfind("\n", 0, pos) + 1
+                                line_quote = full[line_start:].split("\n", 1)[0].strip()
                                 seed = f"z3|class_c_ovl|{law_id}|art{art_str}|{unit}|{val}"
                                 findings.append(
                                     {
