@@ -341,6 +341,7 @@ import CnLaw.Semantics.Economic.Taxation.VatGoodsTaxPoint
 import CnLaw.Semantics.Economic.Taxation.VatGrossNet
 import CnLaw.Semantics.Economic.Taxation.VatInputCredit
 import CnLaw.Semantics.Economic.Taxation.VatInputTransfer
+import CnLaw.Semantics.Economic.Taxation.VatMarketSalesValue
 import CnLaw.Semantics.Economic.Taxation.VatMixedUseEquipment
 import CnLaw.Semantics.Economic.Taxation.VatMonthlySmallPolicy
 import CnLaw.Semantics.Economic.Taxation.VatRateEdges
