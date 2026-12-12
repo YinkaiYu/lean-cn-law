@@ -4,6 +4,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
 import CnLaw.Semantics.CivilCommercial.Contracts.SafePowerSupply
 import CnLaw.Semantics.CivilCommercial.Contracts.LoanRepaymentTerm
+import CnLaw.Semantics.CivilCommercial.Contracts.TenantDeath
 import CnLaw
 
 open CnLaw
@@ -1389,6 +1390,7 @@ def main : IO Unit := do
   CnLaw.Semantics.SalePaymentPlace.demo
   CnLaw.Semantics.SafePowerSupply.demoOutput
   CnLaw.Semantics.LoanRepaymentTerm.demoOutput
+  CnLaw.Semantics.TenantDeath.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
