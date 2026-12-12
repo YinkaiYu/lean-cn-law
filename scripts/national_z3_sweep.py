@@ -340,8 +340,13 @@ def article_full_text(art: Any) -> str:
     return "\n".join(para_full_text(p) for p in art.paragraphs)
 
 
+def loaded_article_url(art: Any) -> str:
+    """Link to the exact mirror-relative file recorded by the loader."""
+    return f"{GITHUB_MIRROR_BLOB_BASE}/{art.source_file}"
+
+
 def mirror_article_url(mirror_path: str, art_no: Any) -> str:
-    """Build exact pinned GitHub blob URL for an article file in lexifina/china-law."""
+    """Legacy filename guess for known benchmark paths only; never use in scans."""
     if str(art_no) == "0":
         return f"{GITHUB_MIRROR_BLOB_BASE}/{mirror_path}"
     if hasattr(art_no, "base"):
@@ -1170,7 +1175,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                     "law_id": law_id,
                                     "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条第{loc}款{tag_suffix}",
                                     "provision_id": f"/cn/law/{law_id}/art{art_str}/p{p.para_no}",
-                                    "official_url": mirror_article_url(meta["mirror_path"], ano),
+                                    "official_url": loaded_article_url(art),
                                     "words": inv["sentence"],
                                     "target_citation": (
                                         f"《反垄断法》第63条（2–5倍加重系数保持倒挂方向）"
@@ -1273,7 +1278,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                             "law_id": law_id,
                             "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条第{p.para_no}款",
                             "provision_id": f"/cn/law/{law_id}/art{art_str}/p{p.para_no}",
-                            "official_url": mirror_article_url(meta["mirror_path"], ano),
+                            "official_url": loaded_article_url(art),
                             "words": t.strip(),
                             "target_citation": runoff_target,
                             "z3_status": "unsat_domain_gap",
@@ -1389,7 +1394,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                 "law_id": law_id,
                                 "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条",
                                 "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                                "official_url": mirror_article_url(meta["mirror_path"], ano),
+                                "official_url": loaded_article_url(art),
                                 "words": line_quote,
                                 "target_citation": "",
                                 "z3_status": "sat_counterexample",
@@ -1486,7 +1491,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                         "law_id": law_id,
                                         "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条",
                                         "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                                        "official_url": mirror_article_url(meta["mirror_path"], ano),
+                                        "official_url": loaded_article_url(art),
                                         "words": line_quote,
                                         "target_citation": "",
                                         "z3_status": "sat_counterexample",
@@ -1548,7 +1553,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                             "law_id": law_id,
                             "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条",
                             "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                            "official_url": mirror_article_url(meta["mirror_path"], ano),
+                            "official_url": loaded_article_url(art),
                             "words": full.strip(),
                             "target_citation": "",
                             "z3_status": "sat_counterexample",
@@ -1642,7 +1647,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                                 "law_id": law_id,
                                 "citation_zh": f"《{s.short_title}》（{eff}）第{a_le[0]}条 × 第{a_ge[0]}条",
                                 "provision_id": f"/cn/law/{law_id}/art{a_le[0]}",
-                                "official_url": mirror_article_url(meta["mirror_path"], a_le[1]),
+                                "official_url": loaded_article_url(s.articles[a_le[1]]),
                                 "words": f"第{a_le[0]}条：{a_le[5]} / 第{a_ge[0]}条：{a_ge[5]}",
                                 "target_citation": f"《{s.short_title}》第{a_ge[0]}条",
                                 "z3_status": "sat_counterexample",
@@ -1718,7 +1723,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                     "law_id": law_id,
                     "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条",
                     "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                    "official_url": mirror_article_url(meta["mirror_path"], ano),
+                    "official_url": loaded_article_url(art),
                     "words": full.strip(),
                     "target_citation": "",
                     "z3_status": "unsat_domain_gap",
@@ -1805,7 +1810,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                             "law_id": law_id,
                             "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条 × 《行政复议法》（2024-01-01）第20条",
                             "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                            "official_url": mirror_article_url(meta["mirror_path"], ano),
+                            "official_url": loaded_article_url(art),
                             "words": sent.strip(),
                             "target_citation": "《行政复议法》第20条第1款",
                             "z3_status": "sat_counterexample",
@@ -1884,7 +1889,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                     "law_id": law_id,
                     "citation_zh": f"《{s.short_title}》（{eff}）第{art_str}条",
                     "provision_id": f"/cn/law/{law_id}/art{art_str}",
-                    "official_url": mirror_article_url(meta["mirror_path"], ano),
+                    "official_url": loaded_article_url(art),
                     "words": full.strip(),
                     "target_citation": f"《{s.short_title}》第26条",
                     "z3_status": "sat_counterexample",
