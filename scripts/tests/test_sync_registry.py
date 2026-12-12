@@ -250,8 +250,10 @@ end Outer
         metrics = sync_registry.collect_live_metrics(ROOT)
         self.assertGreaterEqual(metrics["corpora_count"], 70)
         self.assertGreaterEqual(metrics["distinct_national_laws"], 15)
+        self.assertGreaterEqual(metrics["distinct_total_statutes"], 90)
+        self.assertEqual(metrics["deep_departments_count"], 8)
         self.assertGreaterEqual(metrics["numbered_articles"], 3500)
-        self.assertGreaterEqual(metrics["audited_theorems"], 1700)
+        self.assertGreaterEqual(metrics["audited_theorems"], 5000)
         self.assertEqual(sync_registry.render_progress_bar(1.0), "██████████")
         self.assertEqual(sync_registry.render_progress_bar(0.0), "░░░░░░░░░░")
         self.assertEqual(sync_registry.render_progress_bar(0.03), "█░░░░░░░░░")
@@ -264,39 +266,51 @@ end Outer
         self.assertGreaterEqual(metrics["national_audited_theorems"], 2000)
         self.assertGreater(metrics["national_norm_audited_theorems"], 0)
         self.assertLess(metrics["national_norm_audited_theorems"], metrics["national_audited_theorems"])
-        self.assertIn("全国法律体系全网体检", zh_block)
-        self.assertIn("全量法条规范结构化编译", zh_block)
-        self.assertIn("漏洞发现与法学复核", zh_block)
-        self.assertIn("National Statute System Audit", en_block)
-        self.assertIn("National Structured Norm Compilation", en_block)
-        self.assertIn("Findings & Legal Review", en_block)
+
+        # Public README and portal ledgers use plain language for general readers (zero internal jargon).
+        self.assertIn("全国 300 部法律基础形式化", zh_block)
+        self.assertIn("重点法规逐条精读验证", zh_block)
+        self.assertIn("法律漏洞发现与专业核验", zh_block)
+        self.assertIn("8 大法律部门", zh_block)
+        self.assertIn("300 National Laws: Baseline Formalization", en_block)
+        self.assertIn("In-Depth Statute-by-Statute Verification", en_block)
+        self.assertIn("Legal Issues Found & Expert Verification", en_block)
+        self.assertIn("8 major legal branches", en_block)
+
+        for zh_pub in (zh_block, zh_portal):
+            for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "sorry", "Layer-1", "Layer-2"):
+                self.assertNotIn(jargon, zh_pub)
+        for en_pub in (en_block, en_portal):
+            for jargon in ("corpus entries", "Hohfeldian", "zero-`sorry`", "path/count theorems", "structural theorems", "Layer-1", "Layer-2"):
+                self.assertNotIn(jargon, en_pub)
+
         norms_str = f"{metrics['national_norms']['totals']['norms_compiled']:,}"
+        checks_str = f"{metrics['audited_theorems']:,}"
         self.assertIn(norms_str, zh_portal)
         self.assertIn(norms_str, en_portal)
+        self.assertIn(checks_str, zh_portal)
+        self.assertIn(checks_str, en_portal)
 
     def test_optional_national_json_fallbacks(self) -> None:
         base = sync_registry.collect_live_metrics(ROOT)
         norm_thms_str = f"{base['national_norm_audited_theorems']:,}"
-        total_thms_str = f"{base['national_audited_theorems']:,}"
 
         no_skel = dict(base, national_skeleton=None)
-        en_no_skel = sync_registry.render_readme_summary_en(no_skel)
-        portal_no_skel = sync_registry.render_portal_progress_html(no_skel, lang="en")
         status_no_skel = sync_registry.render_status_table_zh(no_skel)
-        self.assertIn("deterministic static audit and dual-model semantic sweep", en_no_skel)
-        self.assertIn("static diagnostics and dual-model semantic sweep", portal_no_skel)
-        self.assertIn(f"{norm_thms_str} path/count theorems", en_no_skel)
         self.assertIn(f"{norm_thms_str} 条定理", status_no_skel)
-        self.assertNotIn(f"{total_thms_str} path/count theorems", en_no_skel)
 
         no_sem = dict(base, semantic_300=None)
+        zh_no_sem = sync_registry.render_readme_summary_zh(no_sem)
         en_no_sem = sync_registry.render_readme_summary_en(no_sem)
-        self.assertIn("zero-LLM static audit and Lean 4 structural skeleton compilation", en_no_sem)
-        self.assertNotIn(", and Lean 4 structural skeleton", en_no_sem)
+        self.assertNotIn("盲审后仍有", zh_no_sem)
+        self.assertNotIn("blind-screened candidates", en_no_sem)
 
         no_norms = dict(base, national_norms=None)
-        self.assertNotIn("National Structured Norm Compilation", sync_registry.render_readme_summary_en(no_norms))
-        self.assertNotIn("全量法条规范结构化编译", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
+        zh_no_norms = sync_registry.render_readme_summary_zh(no_norms)
+        en_no_norms = sync_registry.render_readme_summary_en(no_norms)
+        self.assertIn("**100%**", zh_no_norms)
+        self.assertIn("structural baseline and health checks", en_no_norms)
+        self.assertNotIn("规范编译", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
 
 
 if __name__ == "__main__":
