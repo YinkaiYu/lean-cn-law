@@ -1034,6 +1034,10 @@ Both written objections require review within 15 days of receipt. Service of the
 
 The [proof](../../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementObjection.lean) covers days 11 through 15. The remedies cannot be exchanged. This verifies procedural rules and makes no finding of legislative defect.
 
+## Does an offering to 201 specified recipients always count as public?
+
+Assume a deduplicated cumulative count and no other legal ground for a public offering. If one employee qualifies for the statutory employee shareholding plan exclusion, the count is 200, exactly at the threshold. If nobody qualifies, the count is 201 and the offering is public. Uncertainty about that one employee leaves the answer open. Advertising is prohibited for a non-public offering. [Securities Law Article 9](../../CnLaw/Semantics/Economic/FinancialRegulation/PublicOffer.lean)
+
 ## Does expiry of public notice invalidate a lost bill?
 
 Count publication as day 0 and suppose payment is due on day 55. Day 60 is only five days after payment falls due. Without extensions, day 70 is the earliest expiry satisfying both limits. If the court sets day 75, a claim on day 71 is still within time. If it sets day 70, the claim is late. While proceedings remain open and before judgment, a valid claim by an interested party presenting the same bill still requires a ruling terminating proceedings and notice to the applicant and payer, even if the applicant has already timely requested judgment.

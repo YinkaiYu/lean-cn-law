@@ -346,6 +346,7 @@ import CnLaw.Semantics.Criminal.Sentencing.Recidivism
 import CnLaw.Semantics.Criminal.Sentencing.SentenceMerge
 import CnLaw.Semantics.Criminal.WageOffences.UnpaidWagesSentencing
 import CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnership
+import CnLaw.Semantics.Economic.FinancialRegulation.PublicOffer
 import CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform
 import CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision

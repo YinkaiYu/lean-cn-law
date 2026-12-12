@@ -5378,6 +5378,24 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CoOwnershipPartition.fixedTerm_inKind_iff
 #print axioms CnLaw.Semantics.CoOwnershipPartition.duringTerm_diminution
 
+-- Securities Law, Article 9.
+#print axioms CnLaw.Semantics.PublicOffer.inconsistent_iff
+#print axioms CnLaw.Semantics.PublicOffer.all_above_iff
+#print axioms CnLaw.Semantics.PublicOffer.all_at_most_iff
+#print axioms CnLaw.Semantics.PublicOffer.review_iff
+#print axioms CnLaw.Semantics.PublicOffer.review_witnesses
+#print axioms CnLaw.Semantics.PublicOffer.employee_boundary
+#print axioms CnLaw.Semantics.PublicOffer.unspecified_public
+#print axioms CnLaw.Semantics.PublicOffer.specific_without_other
+#print axioms CnLaw.Semantics.PublicOffer.invalid_count
+#print axioms CnLaw.Semantics.PublicOffer.audience_unknown
+#print axioms CnLaw.Semantics.PublicOffer.other_public
+#print axioms CnLaw.Semantics.PublicOffer.nonpublic_iff
+#print axioms CnLaw.Semantics.PublicOffer.no_result_iff
+#print axioms CnLaw.Semantics.PublicOffer.registration_required
+#print axioms CnLaw.Semantics.PublicOffer.public_conditions
+#print axioms CnLaw.Semantics.PublicOffer.nonpublic_ban
+
 -- Lost bills: Civil Procedure Law arts. 229–233 and SPC interpretation arts. 447–450.
 #print axioms CnLaw.Semantics.LostBillNotice.meets_both_iff
 #print axioms CnLaw.Semantics.LostBillNotice.least_expiry
