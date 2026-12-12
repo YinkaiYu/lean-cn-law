@@ -1997,18 +1997,35 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "litigation_fee_measures",
+      "title_zh": "诉讼费用交纳办法",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 56,
+      "paragraphs": 82,
+      "items": 53,
+      "open_texture_articles": 13,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "reasonableScope": 1,
+        "indeterminateStandard": 3,
+        "publicOrderGoodMorals": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4880,
+    "corpora_count": 131,
+    "articles": 4936,
     "unnumbered_sections": 10,
-    "paragraphs": 7379,
-    "items": 2594,
-    "open_texture_articles": 1671,
+    "paragraphs": 7461,
+    "items": 2647,
+    "open_texture_articles": 1684,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1204,
-    "in_scope_resolved_refs": 1204,
+    "resolved_refs": 1215,
+    "in_scope_resolved_refs": 1215,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

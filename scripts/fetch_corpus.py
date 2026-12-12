@@ -2148,6 +2148,30 @@ SPECS.extend([
 ])
 
 
+SPECS.append(CorpusSpec(
+    id="litigation_fee_measures",
+    department="Procedural",
+    local_file="litigation_fee_measures.md",
+    lawrefbook_path="",
+    china_law_path="",
+    title_zh="诉讼费用交纳办法",
+    title_en="Measures for the Payment of Litigation Fees",
+    norm_level="adminRegulation",
+    enacted_date="2006-12-08",
+    amended_date="2006-12-19",
+    effective_date="2007-04-01",
+    expected_start_article=1,
+    document_number="中华人民共和国国务院令第481号",
+    official_source=OfficialSource(
+        url="https://ipc.court.gov.cn/zh-cn/news/view-399.html",
+        body_selector="class:txt",
+        start_marker="国务院令 (第481号)",
+        end_marker="第五十六条 本办法自2007年4月1日起施行。",
+        expected_text_sha256="246037d1dcd837caac46d29f1ff668cae74ae1e4fd720ee4897930f9786b312d",
+    ),
+))
+
+
 SPECS.extend(pinned_specs(CorpusSpec))
 
 
