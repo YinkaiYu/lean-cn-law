@@ -14,6 +14,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WorkDeliveryFee
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDeposit
+import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw.Semantics.CivilCommercial.Contracts.ConsignorInstructions
@@ -1423,6 +1424,7 @@ def main : IO Unit := do
   CnLaw.Semantics.CustodyTransfer.demoOutput
   CnLaw.Semantics.MandateDirectBinding.demoOutput
   CnLaw.Semantics.CommissionDeposit.demoOutput
+  CnLaw.Semantics.SalePaymentPlace.demo
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
