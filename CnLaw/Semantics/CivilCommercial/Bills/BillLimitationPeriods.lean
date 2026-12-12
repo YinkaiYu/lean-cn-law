@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# CnLaw.Semantics.BillLimitationPeriods — 《票据法》票据权利时效与利益返还请求权语义建模与守恒证明
+# CnLaw.Semantics.BillLimitationPeriods — 《票据法》票据权利时效与利益返还请求权语义建模与证明
 
 版本与外部官本声明：本模块依据《中华人民共和国票据法（2004）》（中华人民共和国主席令第 22 号，
 2004 年 8 月 28 日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，原文取自第五批交接包
@@ -10,7 +10,7 @@ import Init
 仅逐字引用正式条文原文。
 
 计量口径：货币金额统一以分（fen）为计量单位（1 元 = 100 分）；日期以日序号自然数表示，起算日、行使日
-与票据金额均以 `Option Nat` 承载缺失情形（`none` 表示未核定或尚未发生，不静默归零）。期间起算口径与
+与票据金额均以 `Option Nat` 承载缺失情形（`none` 表示未核定或尚未发生，不作推定，留待有权机关核定或者当事人另行主张后认定）。期间起算口径与
 `CivilTimeLimits.lean` 一致（依《民法典》第 201 条第 1 款，开始的当日不计入，自次日起算至届满日闭区间，
 即 `startDay < d ∧ d ≤ startDay + periodDays`）；二年按 730 日、六个月按 180 日、三个月按 90 日作平年整日
 算术近似，个案跨月跨年及法定节假日末日顺延须依实际日历另行核定。
@@ -24,9 +24,9 @@ import Init
    且呈现严格的递减序关系（`art17_five_categories_months_and_days`、`art17_limitation_hierarchy`）；
    起算日当日不计入期间、起算次日落入期间、届满当日仍在期间内、届满次日即因超过时效而消灭
    （`art17_start_day_excluded`、`art17_next_day_timely`、`art17_expiry_day_timely`、`art17_after_expiry_extinguished`）；
-   起算日或行使日缺失（`none`）时返回 `none` 不静默归零（`art17_missing_start_returns_none`、`art17_missing_exercise_returns_none`）。
+   起算日或行使日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`art17_missing_start_returns_none`、`art17_missing_exercise_returns_none`）。
 
-2. **票据利益返还请求权衔接与金额守恒**（第 18 条）：“持票人因超过票据权利时效或者因票据记载事项欠缺而丧失票据权利的，
+2. **票据利益返还请求权衔接与金额恒等式**（第 18 条）：“持票人因超过票据权利时效或者因票据记载事项欠缺而丧失票据权利的，
    仍享有民事权利，可以请求出票人或者承兑人返还其与未支付的票据金额相当的利益。”
    经证明：未支付票据金额与已支付票据金额之和在已支付不超过票面金额时恒等于票面金额（`art18_payment_conservation`）；
    因时效届满或记载事项欠缺丧失票据权利且存在未支付金额时，持票人对出票人或承兑人成立民事利益返还请求权，
@@ -35,11 +35,10 @@ import Init
    （`art18_active_bill_right_no_restitution`、`art18_fully_paid_no_restitution`、`art18_non_drawer_acceptor_no_restitution`）。
 
 3. **具体算例**（第 17 条、第 18 条）：以到期日第 100 日、票面 100,000 元（10,000,000 分）商业汇票为例，
-   第 100 日当日不计入、第 101 日起算有效、第 830 日（+730 日）仍有效、第 831 日（+731 日）票据权利消灭；
-   同日起算的支票（第 280 日有效、第 281 日消灭）与再追索权（第 190 日有效、第 191 日消灭）同步验证
-   （`art17_five_categories_concrete`）；票面 100,000 元已付 40,000 元的汇票在第 831 日超过时效后，
-   对承兑人成立 60,000 元（6,000,000 分）利益返还请求权，而第 830 日仍在时效内或已全额付清时不触发第 18 条
-   （`art18_restitution_concrete`）。
+   第 830 日票据权利仍属有效，第 831 日消灭；同日起算的支票第 280 日有效、第 281 日消灭，
+   再追索权第 190 日有效、第 191 日消灭（`art17_five_categories_concrete`）。票面 100,000 元已付 40,000 元的汇票，
+   第 831 日超过时效后对承兑人成立 60,000 元（6,000,000 分）利益返还请求权；第 830 日仍在时效内或已全额付清时，
+   不成立第 18 条票据利益返还请求权（`art18_restitution_concrete`）。
 
 建模边界：本模块不建模票据签章形式要件与基础交易关系，亦不建模时效中止、中断与跨月跨年具体公历日数换算。
 与仓库既有 `LostBillNotice.lean`（《民事诉讼法》公示催告程序）及 `CivilTimeLimits.lean`（《民法典》期间通则）
@@ -227,7 +226,7 @@ def evalBillLifecycle (lim : BillLimitationInput)
     | none => none
     | some outcome => some (status, outcome)
 
-/-! ## 四、全称定理、守恒定理与具体算例（第 17–18 条） -/
+/-! ## 四、全称定理、恒等式定理与具体算例（第 17–18 条） -/
 
 /-- 第 17 条：四项五档法定情形总数守恒为 5，且月数与平年整日近似严格对应。 -/
 theorem art17_five_categories_months_and_days :

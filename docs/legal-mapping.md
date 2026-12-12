@@ -5556,7 +5556,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 生态环境数人侵权责任分担、总额守恒与内部追偿（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`）
+## 生态环境数人侵权责任分担、总额确定与内部追偿（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`）
 
 语料依据：`corpus/ecological_tort_interp.md`（第五条至第十一条、第二十三条、第二十四条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -5618,7 +5618,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 《个人所得税法》年度汇算清缴窗口与补退税守恒（`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`）
+## 《个人所得税法》年度汇算清缴窗口与多退少补差额确定（`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`）
 
 语料依据：`corpus/income_tax_law.md`（第十一条、第十二条，第 143–150 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -5646,7 +5646,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 《民法典》离婚家务劳动经济补偿要件与资产守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`）
+## 《民法典》离婚家务劳动经济补偿要件与给付前后双方资产总额不变（`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`）
 
 语料依据：`corpus/civil_code_family.md`（第一千零八十八条，第 231 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -5661,7 +5661,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 《民法典》离婚时夫妻共同财产分割原则与总额守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`）
+## 《民法典》离婚时夫妻共同财产分割原则与总额不变（`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`）
 
 语料依据：`corpus/civil_code_family.md`（第 1087 条，第 227、229 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -5676,7 +5676,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 《婚姻家庭编解释（一）》子女请求增加抚养费法定情形与增额守恒（`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`）
+## 《婚姻家庭编解释（一）》子女请求增加抚养费法定情形与增额差额确定（`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`）
 
 语料依据：`corpus/civil_code_family_interp1.md`（第 58 条，第 211、213、215、217 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -7142,7 +7142,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 16 条：按季/按年/按次 15 日与证券按周 5 日申报解缴期限（次日起算闭区间） | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
 | 第 3、5、8–11、16 条：计税与申报期限具体算例 | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
 
-**建模边界：**具体税目税率数值由附表确定并外置为十万分率参数，不建模凭证性质归类、第 6–7 条无价格核定、第 12 条免税凭证及节假日顺延。
+**建模边界：**具体税目税率数值由附表确定，并作为十万分率参数外置输入，不建模凭证性质归类、第 6–7 条无价格核定、第 12 条免税凭证及节假日顺延。
 
 ---
 
@@ -7190,7 +7190,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 8 条：取得当月起算、按月折算精确十二分之几守恒、单调性与缺失月份 `none` 保留 | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
 | 第 6 条及全案具体算例：交强险保险机构代收代缴义务与 48,000 分年额具体算例 | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
 
-**建模边界：**具体税目税额幅度由附表及省级政府确定并外置为参数，不建模第四条节能与新能源车船减免目录认定及第五条地方定期减免。
+**建模边界：**具体税目税额幅度由附表及省级政府确定，并作为参数外置输入，不建模第四条节能与新能源车船减免目录认定及第五条地方定期减免。
 
 ---
 

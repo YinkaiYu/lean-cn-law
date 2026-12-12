@@ -1,17 +1,17 @@
 import Init
 
 /-!
-# CnLaw.Semantics.WorkInjuryDisabilityAllowanceRates — 《工伤保险条例》伤残津贴比例、支付主体与最低工资补差语义建模与守恒证明
+# CnLaw.Semantics.WorkInjuryDisabilityAllowanceRates — 《工伤保险条例》伤残津贴比例、支付主体与最低工资补差语义建模与核验
 
 ## 外部官本声明与计量口径
 - **外部官本来源**：《工伤保险条例（2010修订）》（中华人民共和国国务院令第586号，2010年12月20日公布，2011年1月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`）。
 - **核心条文**：第三十五条第一款第（二）项（一级至四级伤残津贴比例与基金补差）、第三十六条第一款第（二）项（五级、六级难以安排工作时的伤残津贴比例与用人单位补差）。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；为彻底避免比例乘除中的整数截断误差，津贴与差额计算采用百分之一分（`1/100` 分，即 `本人工资（分） × 百分比例分子`）及整数交叉相乘（`本人工资（分） × 比例分子 < 当地最低工资标准（分） × 100`）进行精确运算。未核定或未提供的本人工资、当地最低工资标准以 `Option Nat` 承载，不静默归零。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；为彻底避免比例乘除中的整数截断误差，津贴与差额计算采用百分之一分（`1/100` 分，即 `本人工资（分） × 百分比例分子`）及整数交叉相乘（`本人工资（分） × 比例分子 < 当地最低工资标准（分） × 100`）进行精确运算。未核定或未提供的本人工资、当地最低工资标准以 `Option Nat` 承载，`none` 不作推定。
 
 ## 核心发现与机器核验内容
 1. **六档伤残津贴比例与支付主体分流**（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：一级至四级伤残由工伤保险基金按本人工资的 90%、85%、80%、75% 按月支付伤残津贴；五级、六级伤残保留劳动关系并由用人单位安排适当工作，难以安排工作的由用人单位按本人工资的 70%、60% 按月发给伤残津贴；七级至十级伤残不设按月伤残津贴。经证明六档比例严格递减，一至四级与五至六级支付主体互不相交，且五、六级已安排适当工作或工伤职工已办理退休手续时不触发伤残津贴支付。
-2. **低于当地最低工资标准补足差额与精确守恒**（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：伤残津贴实际金额低于当地最低工资标准的，一至四级由工伤保险基金补足差额，五、六级由用人单位补足差额。经全称证明，以百分之一分为单位时，按比例核定的原始津贴与最低工资补差额之和恒等于实发伤残津贴，且实发津贴既不低于当地最低工资标准，也不低于按比例核定的原始津贴；交叉相乘判定与补差正数条件充要等价。
-3. **具体算例（当地最低工资 2,400 元、六级 60% 两侧精确 1 分之差）**：当地最低工资标准为 2,400.00 元（240,000 分）时，六级伤残难以安排工作的职工，若本人工资为 3,999.99 元（399,999 分），按 60% 核定原始津贴为 2,399.994 元（23,999,940 百分之一分），低于最低工资 0.006 元（60 百分之一分），用人单位须精确补足 60 百分之一分至 2,400.00 元；若本人工资为 4,000.00 元（400,000 分），原始津贴恰为 2,400.00 元，补差额为 0。
+2. **低于当地最低工资标准补足差额与精确对应**（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：伤残津贴实际金额低于当地最低工资标准的，一至四级由工伤保险基金补足差额，五、六级由用人单位补足差额。经全称证明，以百分之一分为单位时，按比例核定的原始津贴与最低工资补差额之和恒等于实发伤残津贴，且实发津贴既不低于当地最低工资标准，也不低于按比例核定的原始津贴；交叉相乘判定与补差正数条件充要等价。
+3. **具体算例（当地最低工资 2,400 元、六级 60% 两侧精确 1 分之差）**：以当地最低工资标准 2,400.00 元（240,000 分）、六级伤残难以安排工作为例，本人工资 3,999.99 元（399,999 分）时，原始津贴 2,399.994 元（23,999,940 百分之一分），低于最低工资 60 百分之一分，用人单位补足至 2,400.00 元；本人工资 4,000.00 元（400,000 分）时，原始津贴恰为 2,400.00 元，补差额为 0。
 
 ## 正交关系与建模边界
 - **正交关系**：本模块聚焦《工伤保险条例》第三十五条第一款第（二）项与第三十六条第一款第（二）项的按月伤残津贴比例、支付主体与最低工资补差；与仓库既有 `CnLaw/Semantics/Social/WorkInjury/RetirementSupplement.lean`（第三十五条第一款第（三）项达到退休年龄停发伤残津贴及基本养老保险待遇补差）、`CnLaw/Semantics/Social/WorkInjury/DisabilityGrant.lean`（第三十七条等一次性伤残补助金）正交。
@@ -82,7 +82,7 @@ def allowancePayer (c : AllowanceCase) : Option AllowancePayer :=
 
 /-! ## 二、精确津贴核算与最低工资补差（百分之一分精确算术） -/
 
-/-- 按比例核定的原始伤残津贴（单位：百分之一分，即 `wageFen * ratePct`），避免整数除法截断误差；不符合资格或未核定本人工资时返回 `none`。 -/
+/-- 按比例核定的原始伤残津贴（单位：百分之一分，即 `wageFen * ratePct`），避免整数除法截断误差；不符合资格或未核定本人工资时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def rawAllowanceCentiFen (c : AllowanceCase) : Option Nat :=
   if allowanceEligible c then
     match c.personalWageFen, allowanceRatePct c.grade with
@@ -99,7 +99,7 @@ def isBelowLocalMinWage (c : AllowanceCase) : Option Bool :=
   | _, _                   => none
 
 /-- 低于当地最低工资标准的法定补差额（单位：百分之一分）：
-一级至四级“由工伤保险基金补足差额”，五级、六级“由用人单位补足差额”；不低于最低工资标准时补差额为 0；任一金额未核定或不符合给付资格时返回 `none`。 -/
+一级至四级“由工伤保险基金补足差额”，五级、六级“由用人单位补足差额”；不低于最低工资标准时补差额为 0；任一金额未核定或不符合给付资格时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def minWageSupplementCentiFen (c : AllowanceCase) : Option Nat :=
   match rawAllowanceCentiFen c, c.localMinWageFen with
   | some raw, some minWage =>
@@ -112,7 +112,7 @@ def payableAllowanceCentiFen (c : AllowanceCase) : Option Nat :=
   | some raw, some minWage => some (max raw (minWage * 100))
   | _, _                   => none
 
-/-! ## 三、规则定理与守恒不变量 -/
+/-! ## 三、规则定理与核验性质 -/
 
 /-- 六档比例严格递减定理（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：一级至六级伤残津贴比例严格递减（90% > 85% > 80% > 75% > 70% > 60%）。 -/
 theorem art35_36_rates_strictly_decreasing :
@@ -168,21 +168,21 @@ theorem art36_grades5to6_arranged_no_allowance (c : AllowanceCase)
   rcases hG with h | h <;>
     simp [allowanceEligible, allowancePayer, rawAllowanceCentiFen, payableAllowanceCentiFen, hArranged, h]
 
-/-- 未核定本人工资不静默归零定理：`personalWageFen = none` 时原始津贴、补差额与实发额均返回 `none`。 -/
+/-- 未核定本人工资不作推定定理：`personalWageFen = none` 时原始津贴、补差额与实发额均不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art35_36_missing_wage_returns_none (c : AllowanceCase) (h : c.personalWageFen = none) :
     rawAllowanceCentiFen c = none ∧
     minWageSupplementCentiFen c = none ∧
     payableAllowanceCentiFen c = none := by
   simp [rawAllowanceCentiFen, minWageSupplementCentiFen, payableAllowanceCentiFen, h]
 
-/-- 未提供当地最低工资标准不静默归零定理：`localMinWageFen = none` 时补差判断、补差额与实发额均返回 `none`。 -/
+/-- 未提供当地最低工资标准不作推定定理：`localMinWageFen = none` 时补差判断、补差额与实发额均不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art35_36_missing_min_wage_returns_none (c : AllowanceCase) (h : c.localMinWageFen = none) :
     isBelowLocalMinWage c = none ∧
     minWageSupplementCentiFen c = none ∧
     payableAllowanceCentiFen c = none := by
   simp [isBelowLocalMinWage, minWageSupplementCentiFen, payableAllowanceCentiFen, h]
 
-/-- 伤残津贴与最低工资补差守恒定理（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：
+/-- 伤残津贴与最低工资补差核验定理（第三十五条第一款第（二）项、第三十六条第一款第（二）项）：
 在百分之一分精确口径下，原始按比例津贴与最低工资补差额之和恒等于实发伤残津贴。 -/
 theorem art35_36_allowance_supplement_conserved (c : AllowanceCase) (raw sup pay : Nat)
     (hRaw : rawAllowanceCentiFen c = some raw)
@@ -324,7 +324,7 @@ theorem art35_36_rates_and_payer_concrete :
 本人工资 3,999.99 元（399,999 分）时，原始津贴 23,999,940 百分之一分，低于最低工资 60 百分之一分，精确补差 60 百分之一分；
 本人工资 4,000.00 元（400,000 分）时，原始津贴恰为 24,000,000 百分之一分，补差为 0；
 本人工资 3,000.00 元（300,000 分）时，原始津贴 1,800.00 元，补差 600.00 元（6,000,000 百分之一分）；
-本人工资或最低工资为 `none` 时均返回 `none`。 -/
+本人工资或最低工资为 `none` 时均不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art35_36_min_wage_supplement_concrete :
     let mk (w m : Option Nat) : AllowanceCase :=
       { grade := .grade6, personalWageFen := w, localMinWageFen := m,

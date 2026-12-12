@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# CnLaw.Semantics.LiquidationCommitteeDuties — 《公司法》清算义务人、清算组职权与债权申报期间语义建模与守恒证明
+# CnLaw.Semantics.LiquidationCommitteeDuties — 《公司法》清算义务人、清算组职权与债权申报期间语义建模与核验
 
 版本与口径：本模块依据《中华人民共和国公司法》（2023 年 12 月 29 日第十四届全国人民代表大会常务委员会
 第七次会议第二次修订，2024 年 7 月 1 日起施行）第二百三十二条第一款、第二款、第二百三十四条、
@@ -11,20 +11,21 @@ import Init
 本模块注释中以阿拉伯数字第 229 条、第 232 条、第 234 条、第 235 条简称指代。
 
 计量口径：本模块不涉货币金额；日期以日序号自然数表示，各法定期间起算日与行为日均以 `Option Nat` 承载
-（`none` 表示尚未发生或未核定，不静默归零）。期间计算严格遵循《民法典》第二百零一条第一款次日起算、
+（`none` 表示尚未发生或未核定，不作推定）。期间计算严格遵循《民法典》第二百零一条第一款次日起算、
 闭区间口径（`startDay < d ∧ d ≤ startDay + N`），与既有 `CivilTimeLimits.lean` 口径一致；个案适用的
 末日休假日顺延须结合 `Calendar` 参数另行核定。
 
 1. **清算义务人、清算组组成与十五日期间**（第 232 条第 1、2 款）：“公司因本法第二百二十九条第一款第一项、第二项、第四项、第五项规定而解散的，应当清算。董事为公司清算义务人，应当在解散事由出现之日起十五日内组成清算组进行清算。”“清算组由董事组成，但是公司章程另有规定或者股东会决议另选他人的除外。”经证明：
    除因公司合并或者分立解散外，其余四项法定解散事由均应当清算（`art232_requires_liquidation_iff_not_merger`）；
    无章程另行规定且无股东会另选决议时，清算组默认由董事组成（`art232_default_committee_is_directors`）；
-   解散日或成立日缺失（`none`）时返回 `none`（`art232_formation_missing_date_none`）；十五日内组成清算组
+   解散日或成立日缺失（`none`）时，不作推定，留待有权机关核定或者当事人另行主张后认定
+   （`art232_formation_missing_date_none`）；十五日内组成清算组
    当且仅当成立日处于次日起至第 15 日闭区间（`art232_formation_within_15_days_iff`），解散事由出现当日不计入
    次日起算窗口（`art232_formation_start_day_excluded`）。
 
-2. **清算组七项法定职权守恒**（第 234 条）：“清算组在清算期间行使下列职权：”涵盖清理公司财产并编制资产负债表
+2. **清算组七项法定职权**（第 234 条）：“清算组在清算期间行使下列职权：”涵盖清理公司财产并编制资产负债表
    和财产清单、通知公告债权人、处理未了结业务、清缴税款、清理债权债务、分配剩余财产、代表公司参与民事诉讼活动
-   共七项明文职权。以 `LiquidationPower` 枚举全部七项，证明总数为 7 且编号覆盖 1 至 7、彼此互斥
+   共七项明文职权。以 `LiquidationPower` 列举全部七项，证明总数为 7 且编号覆盖 1 至 7、彼此互斥
    （`art234_seven_powers_conserved`、`art234_power_number_injective`），任意组合中已行使职权项数与
    未行使职权项数之和恒等于 7（`art234_power_partition_conserved`）。
 
@@ -32,15 +33,16 @@ import Init
    六十日公告期、接到通知债权人三十日申报期及未接到通知债权人四十五日申报期均按次日起算闭区间成立充要关系
    （`art235_notice_within_10_days_iff`、`art235_announcement_within_60_days_iff`、
    `art235_notified_creditor_30_days_iff`、`art235_unnotified_creditor_45_days_iff`）；满足十日通知期必然
-   未逾六十日公告届满日（`art235_notice_deadline_before_announcement`）；关键日期为 `none` 时返回 `none`
-   （`art235_declaration_missing_date_none`）；在申报债权期间内清算组不得对债权人清偿
+   未逾六十日公告届满日（`art235_notice_deadline_before_announcement`）；关键日期为 `none` 时，不作推定，
+   留待有权机关核定或者当事人另行主张后认定（`art235_declaration_missing_date_none`）；在申报债权期间内清算组
+   不得对债权人清偿
    （`art235_no_payment_during_declaration_period`）。
 
-4. **具体算例**（第 232 条、第 235 条）：设解散事由出现于第 100 日，15 日成立期自第 101 日起至第 115 日届满
-   （第 100 日与第 116 日不命中，第 101 日与第 115 日命中）；设清算组于第 110 日成立，10 日通知期为第 111–120 日
-   （第 110/121 日不命中），60 日公告期为第 111–170 日（第 110/171 日不命中）
-   （`art232_art235_committee_periods_concrete`）。设债权人于第 115 日接到通知，30 日申报期为第 116–145 日；
-   设公告日为第 120 日，未接到通知债权人 45 日申报期为第 121–165 日；第 130 日处于申报期间内禁止清偿，
+4. **具体算例**（第 232 条、第 235 条）：以解散事由出现于第 100 日为例，15 日成立期自第 101 日起至第 115 日届满
+   （第 100 日与第 116 日不命中，第 101 日与第 115 日命中）；以清算组于第 110 日成立为例，10 日通知期为第
+   111–120 日（第 110/121 日不命中），60 日公告期为第 111–170 日（第 110/171 日不命中）
+   （`art232_art235_committee_periods_concrete`）。以债权人于第 115 日接到通知为例，30 日申报期为第 116–145 日；
+   以公告日为第 120 日为例，未接到通知债权人 45 日申报期为第 121–165 日；第 130 日处于申报期间内禁止清偿，
    第 166 日申报期届满后解除该禁止（`art235_creditor_declaration_and_payment_bar_concrete`）。
 
 建模边界：本模块不建模清算方案的股东会或法院确认表决程序、清算义务人未及时清算之赔偿责任数额裁量、
@@ -56,7 +58,7 @@ namespace CnLaw.Semantics.LiquidationCommitteeDuties
 def withinPeriodAfter (startDay n targetDay : Nat) : Bool :=
   decide (startDay < targetDay ∧ targetDay ≤ startDay + n)
 
-/-- 可选日期版本的法定整日期间判定：起算日或行为日为 `none` 时返回 `none`，不静默归零。 -/
+/-- 可选日期版本的法定整日期间判定：起算日或行为日为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def withinPeriodAfterOpt (startDay targetDay : Option Nat) (n : Nat) : Option Bool :=
   match startDay, targetDay with
   | some s, some d => some (withinPeriodAfter s n d)
@@ -207,7 +209,7 @@ def isUnnotifiedDeclarationTimely (announcementDay declarationDay : Option Nat) 
 def isPaymentPermitted (inDeclarationPeriod : Bool) : Bool :=
   !inDeclarationPeriod
 
-/-! ## 四、规则定理、职权守恒与具体算例 -/
+/-! ## 四、规则定理、职权划分与具体算例 -/
 
 /-- 应当清算充要定理（第 232 条第 1 款）：除合并或分立外，其余四项解散事由均应当清算。 -/
 theorem art232_requires_liquidation_iff_not_merger (c : DissolutionCause) :
@@ -219,7 +221,7 @@ theorem art232_default_committee_is_directors :
     determineCommitteeSource false false = .directors := by
   decide
 
-/-- 成立期间日期缺失保留定理（第 232 条第 1 款）：解散日或成立日为 `none` 时返回 `none`。 -/
+/-- 成立期间日期缺失保留定理（第 232 条第 1 款）：解散日或成立日为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art232_formation_missing_date_none (d f : Option Nat)
     (h : d = none ∨ f = none) :
     isCommitteeTimelyFormed d f = none := by
@@ -237,7 +239,7 @@ theorem art232_formation_start_day_excluded (d : Nat) :
     isCommitteeTimelyFormed (some d) (some d) = some false := by
   simp [isCommitteeTimelyFormed, withinPeriodAfterOpt, withinPeriodAfter]
 
-/-- 七项法定职权总数与序号守恒定理（第 234 条）。 -/
+/-- 七项法定职权总数与序号定理（第 234 条）。 -/
 theorem art234_seven_powers_conserved :
     allLiquidationPowers.length = 7 ∧
     allLiquidationPowers.map powerNumber = [1, 2, 3, 4, 5, 6, 7] := by
@@ -248,7 +250,7 @@ theorem art234_power_number_injective (p q : LiquidationPower) :
     powerNumber p = powerNumber q → p = q := by
   cases p <;> cases q <;> decide
 
-/-- 七项职权已行使与未行使计数守恒定理（第 234 条）：任意组合中两者之和恒等于 7。 -/
+/-- 七项职权已行使与未行使计数定理（第 234 条）：任意组合中两者之和恒等于 7。 -/
 theorem art234_power_partition_conserved (prof : PowerExerciseProfile) :
     exercisedPowerCount prof + unexercisedPowerCount prof = 7 := by
   cases prof with
@@ -288,7 +290,7 @@ theorem art235_unnotified_creditor_45_days_iff (ann decl : Nat) :
       ann < decl ∧ decl ≤ ann + 45 := by
   simp [isUnnotifiedDeclarationTimely, withinPeriodAfterOpt, withinPeriodAfter]
 
-/-- 债权申报期间日期缺失保留定理（第 235 条第 1 款）：起算日或申报日为 `none` 时返回 `none`。 -/
+/-- 债权申报期间日期缺失保留定理（第 235 条第 1 款）：起算日或申报日为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art235_declaration_missing_date_none (s d : Option Nat)
     (h : s = none ∨ d = none) :
     isNotifiedDeclarationTimely s d = none ∧ isUnnotifiedDeclarationTimely s d = none := by

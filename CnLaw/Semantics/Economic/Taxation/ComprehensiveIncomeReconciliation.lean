@@ -1,17 +1,17 @@
 import Init
 
 /-!
-# CnLaw.Semantics.ComprehensiveIncomeReconciliation — 《个人所得税法》第 11、12 条年度汇算清缴窗口与补退税守恒语义建模
+# CnLaw.Semantics.ComprehensiveIncomeReconciliation — 《个人所得税法》第 11、12 条年度汇算清缴窗口与多退少补差额确定语义建模
 
 版本与口径：本模块依据《中华人民共和国个人所得税法》（1980 年 9 月 10 日通过，2018 年 8 月 31 日第七次修正，
 2019 年 1 月 1 日起全面施行）第十一条、第十二条（语料 `corpus/income_tax_law.md` 第 143–150 行），
 对居民个人综合所得与经营所得年度汇算清缴的法定办理窗口、非居民个人四项所得不办理汇算清缴规则，
-以及年度应纳税额与已预缴税额之间的多退少补精确守恒进行 Lean 4 正面核验。
+以及年度应纳税额与已预缴税额之间的多退少补与差额确定进行 Lean 4 正面核验。
 语料汉字条号在本模块注释中以阿拉伯数字第 11 条、第 12 条简称指代。
 
 计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；申报办理日期以次年公历月日 `Option MonthDay`
-承载（`none` 表示尚未办理申报，不静默归零），年度应纳税额与已预缴税额亦以 `Option Nat` 承载
-（`none` 表示尚未核定，不静默归零）。
+承载（`none` 表示尚未办理申报，不作推定），年度应纳税额与已预缴税额亦以 `Option Nat` 承载
+（`none` 表示尚未核定，不作推定）。
 
 1. **汇算清缴适用主体与法定办理窗口**（第 11 条、第 12 条）：“居民个人取得综合所得，按年计算个人所得税；有扣缴义务人的，由扣缴义务人按月或者按次预扣预缴税款；需要办理汇算清缴的，应当在取得所得的次年三月一日至六月三十日内办理汇算清缴。”
    “非居民个人取得工资、薪金所得，劳务报酬所得，稿酬所得和特许权使用费所得，有扣缴义务人的，由扣缴义务人按月或者按次代扣代缴税款，不办理汇算清缴。”
@@ -20,20 +20,20 @@ import Init
    经营所得均须办理汇算清缴（`art12_business_always_requires_reconciliation`）；有效公历日期落入综合所得窗口
    当且仅当月份在 3 至 6 月之间（`art11_comprehensive_window_iff`），落入经营所得窗口当且仅当月份在 1 至 3 月之间
    （`art12_business_window_iff`），次年 3 月份同时满足两项窗口（`art12_business_window_subsumes_march`）；
-   日期缺失或非法公历日期均返回 `none`（`art11_comprehensive_missing_date_none`、`art11_comprehensive_invalid_date_none`、
+   日期缺失或非法公历日期均不作推定，留待有权机关核定或者当事人另行主张后认定（`art11_comprehensive_missing_date_none`、`art11_comprehensive_invalid_date_none`、
    `art12_business_missing_date_none`）。
 
-2. **多退少补精确守恒**（第 11 条、第 12 条）：对任意核定的年度应纳税额与已预缴税额（单位：分），
+2. **多退少补与差额确定**（第 11 条、第 12 条）：对任意核定的年度应纳税额与已预缴税额（单位：分），
    `已预缴税额 + 应补缴税额 = 年度应纳税额 + 应退还税额` 恒成立（`reconciliation_tax_balance_conserved`），
    且应补缴税额与应退还税额互斥、不同时大于 0（`reconciliation_supplement_refund_exclusive`）；
    少缴时精确补缴差额、多缴时精确退还差额、等额时补退均为 0（`reconciliation_underpaid_yields_supplement`、
    `reconciliation_overpaid_yields_refund`、`reconciliation_exact_prepaid_balanced`）；
    年度应纳税额或已预缴税额任一未核定（`none`）时，汇算清缴补退结论保持 `none`（`reconciliation_missing_due_or_prepaid_none`）。
 
-3. **具体算例**（第 11 条、第 12 条）：其一，次年平年 2 月 28 日尚未进入综合所得汇算清缴期（`false`），
+3. **具体算例**（第 11 条、第 12 条）：以次年平年为例，2 月 28 日尚未进入综合所得汇算清缴期（`false`），
    3 月 1 日首日与 6 月 30 日末日合规（`true`），7 月 1 日已届满逾期（`false`）；经营所得次年 3 月 31 日末日合规（`true`），
-   4 月 1 日逾期（`false`）；平年 2 月 29 日为非法日期返回 `none`，闰年 2 月 29 日落入经营所得窗口（`true`）
-   （`art11_art12_window_concrete`）；其二，年度应纳税额 12,000 元（1,200,000 分），已预缴 9,500 元（950,000 分）时
+   4 月 1 日逾期（`false`）；平年 2 月 29 日非法日期不作推定，闰年 2 月 29 日落入经营所得窗口（`true`）
+   （`art11_art12_window_concrete`）。以年度应纳税额 12,000 元（1,200,000 分）为例，已预缴 9,500 元（950,000 分）时
    应补税 250,000 分，已预缴 15,000 元（1,500,000 分）时应退税 300,000 分，等额预缴时补退均为 0 分
    （`art11_art12_settlement_concrete`）。
 
@@ -152,7 +152,7 @@ theorem art12_business_window_subsumes_march (day : Nat) (leap : Bool)
     omega
   simp [inComprehensiveWindow, inBusinessWindow, hv]
 
-/-! ## 二、年度汇算清缴多退少补精确守恒（第 11 条、第 12 条） -/
+/-! ## 二、年度汇算清缴多退少补与差额确定（第 11 条、第 12 条） -/
 
 /-- 汇算清缴补退税方向。 -/
 inductive SettlementDirection where

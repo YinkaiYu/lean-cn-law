@@ -1,20 +1,20 @@
 import Init
 
 /-!
-# CnLaw.Semantics.VehicleVesselTax — 《中华人民共和国车船税法》纳税义务、法定免税、代收代缴与按月折算语义建模及守恒证明
+# CnLaw.Semantics.VehicleVesselTax — 《中华人民共和国车船税法》纳税义务、法定免税、代收代缴与按月折算语义建模及核验
 
 ## 版本、外部官本声明与计量口径
 
 - **外部官本声明**：本模块依据《中华人民共和国车船税法（2019）》（中华人民共和国主席令第 29 号，2019 年 4 月 23 日公布并施行），经聚法现行有效版本核对（官本全文来源 `batch5_fulltexts/vehicle_vessel_tax_law.txt`）；该法暂未收录于仓库 `corpus/`，待后续统一并入语料库后再回链至 `corpus/` 路径。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；月份以自然数 `1..12` 表示；按月折算采用精确十二分之几整数分子（`annualTaxFen * monthsRemaining`，分母恒为 12）与整分商余分解双轨核验，避免中间浮点舍入。缺失月份以 `Option Nat` 承载，`none` 不作静默归零。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；月份以自然数 `1..12` 表示；按月折算采用精确十二分之几整数分子（`annualTaxFen * monthsRemaining`，分母恒为 12）与整分商余分解双轨核验，避免中间浮点舍入。缺失月份以 `Option Nat` 承载，`none` 不作推定。
 
 ## 核验要点
 
 1. **纳税人范围与分档幅度税额参数化验证**（第一条、第二条）：在中华人民共和国境内属于《车船税税目税额表》规定的车辆、船舶的所有人或者管理人为车船税纳税人。车辆具体适用税额由省、自治区、直辖市人民政府在附表税额幅度和国务院规定内确定，船舶具体适用税额由国务院在附表税额幅度内确定。经证明税额设定主体按车船类别精确分流，且具体适用年税额须落入法定幅度区间 `[minAnnualTaxFen, maxAnnualTaxFen]`。
-2. **五类法定免税车船**（第三条）：逐项枚举捕捞养殖渔船、军队武警专用车船、警用车船、悬挂应急救援专用号牌的国家综合性消防救援车辆和专用船舶、依法免税的外国驻华使领馆及国际组织驻华代表机构车船五类情形。经证明五类情形编号 1 至 5 一一对应、总数恒为 5，且符合任一法定免税情形时应纳税额恒为 0 分。
+2. **五类法定免税车船**（第三条）：逐项列举捕捞养殖渔船、军队武警专用车船、警用车船、悬挂应急救援专用号牌的国家综合性消防救援车辆和专用船舶、依法免税的外国驻华使领馆及国际组织驻华代表机构车船五类情形。经证明五类情形编号 1 至 5 一一对应、总数恒为 5，且符合任一法定免税情形时应纳税额恒为 0 分。
 3. **交强险保险机构代收代缴**（第六条）：从事机动车第三者责任强制保险业务的保险机构为机动车车船税的扣缴义务人，收取保险费时依法代收车船税并出具代收税款凭证。经证明应税机动车投保交强险时保险机构须履行代收并出具凭证义务，船舶或法定免税机动车不触发代收税款义务。
-4. **取得当月起算与按月折算精确算术守恒**（第八条）：车船税纳税义务发生时间为取得车船所有权或者管理权的当月，当年应纳税月份为取得当月至十二月（共 `13 - m` 个月）。经证明已过月份 `m - 1` 与剩余应税月份 `13 - m` 之和恒等于 12，对应精确十二分之几税额分子之和恒等于 `annualTaxFen * 12`（年额守恒）；1 月取得全额计征、12 月取得计征十二分之一，取得月份越早应纳税额越高；月份缺失（`none`）或超出 `1..12` 返回 `none`。
-5. **具体算例**：以年税额 480.00 元（48,000 分，落入省级幅度 36,000 至 66,000 分）的乘用车为例，1 月取得应缴 48,000 分（12 个月），7 月取得应缴 24,000 分（6 个月），12 月取得应缴 4,000 分（1 个月），而警用车船与捕捞渔船应缴 0 分，取得月份为 `none` 或 `0`、`13` 时返回 `none`。
+4. **取得当月起算与按月折算精确算术对应**（第八条）：车船税纳税义务发生时间为取得车船所有权或者管理权的当月，当年应纳税月份为取得当月至十二月（共 `13 - m` 个月）。经证明已过月份 `m - 1` 与剩余应税月份 `13 - m` 之和恒等于 12，对应精确十二分之几税额分子之和恒等于 `annualTaxFen * 12`（年额总数对应）；1 月取得全额计征、12 月取得计征十二分之一，取得月份越早应纳税额越高；月份缺失（`none`）或超出 `1..12` 时不作推定，留待有权机关核定或者当事人另行主张后认定。
+5. **具体算例**：以年税额 480.00 元（48,000 分，落入省级幅度 36,000 至 66,000 分）的乘用车为例，1 月取得应缴 48,000 分（12 个月），7 月取得应缴 24,000 分（6 个月），12 月取得应缴 4,000 分（1 个月），而警用车船与捕捞渔船应缴 0 分，取得月份为 `none` 或 `0`、`13` 时不作推定，留待有权机关核定或者当事人另行主张后认定。
 
 ## 建模边界
 
@@ -112,7 +112,7 @@ structure ProratedTaxResult where
   remainderMod12 : Nat
   deriving DecidableEq, Repr
 
-/-- 取得当月至年底的应税月数计算（第八条）：“车船税纳税义务发生时间为取得车船所有权或者管理权的当月。”合法月份 `1..12` 返回 `some (13 - m)`，缺失或非法月份返回 `none`。 -/
+/-- 取得当月至年底的应税月数计算（第八条）：“车船税纳税义务发生时间为取得车船所有权或者管理权的当月。”合法月份 `1..12` 核定为 `some (13 - m)`，缺失或非法月份不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def computeTaxableMonths (acquisitionMonth : Option Nat) : Option Nat :=
   match acquisitionMonth with
   | none => none
@@ -140,8 +140,8 @@ def zeroTaxResult : ProratedTaxResult :=
   }
 
 /-- 车船税当年度应纳税额核心核定函数（第一条、第二条、第三条、第八条）。
-    - 不在境内、不在税目表内或符合第三条五类法定免税情形的，直接返回 `some zeroTaxResult`；
-    - 应税情形下，年税额须落入法定幅度区间且取得月份为合法的 `some m`（`1 ≤ m ≤ 12`），否则返回 `none`。 -/
+    - 不在境内、不在税目表内或符合第三条五类法定免税情形的，直接核定为 `some zeroTaxResult`；
+    - 应税情形下，年税额须落入法定幅度区间且取得月份为合法的 `some m`（`1 ≤ m ≤ 12`），否则不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalVehicleVesselTax (inp : VehicleVesselTaxInput) : Option ProratedTaxResult :=
   if !inp.withinPrc || !inp.inTaxSchedule then
     some zeroTaxResult
@@ -181,9 +181,9 @@ def evalInsurerWithholding (inp : WithholdingInput) : WithholdingDecision :=
     | none => .taxParametersIncomplete
     | some res => .collectAndIssueReceipt res
 
-/-! ## 五、核心规范定理、守恒定理与具体算例 -/
+/-! ## 五、核心规范定理、核验定理与具体算例 -/
 
-/-- 第三条法定免税车船总数守恒（具体核验）：五类法定免税车船总数恒为 5，项号依次覆盖 1 至 5。 -/
+/-- 第三条法定免税车船总数核验（具体核验）：五类法定免税车船总数恒为 5，项号依次覆盖 1 至 5。 -/
 theorem art3_five_exemptions_conserved :
     allStatutoryExemptions.length = 5 ∧
     allStatutoryExemptions.map exemptionItemNumber = [1, 2, 3, 4, 5] := by
@@ -221,7 +221,7 @@ theorem art3_exempt_asset_zero_tax (inp : VehicleVesselTaxInput)
   unfold evalVehicleVesselTax
   cases h1 : inp.withinPrc <;> cases h2 : inp.inTaxSchedule <;> simp [hEx]
 
-/-- 第二条超幅度年税额拒绝定理：应税且非免税车船的年税额超出法定幅度区间时返回 `none`。 -/
+/-- 第二条超幅度年税额拒绝定理：应税且非免税车船的年税额超出法定幅度区间时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art2_out_of_bracket_returns_none (inp : VehicleVesselTaxInput)
     (hPrc : inp.withinPrc = true)
     (hSch : inp.inTaxSchedule = true)
@@ -230,7 +230,7 @@ theorem art2_out_of_bracket_returns_none (inp : VehicleVesselTaxInput)
     evalVehicleVesselTax inp = none := by
   simp [evalVehicleVesselTax, hPrc, hSch, hEx, hOut]
 
-/-- 第八条缺失月份不作静默归零定理：应税且非免税车船取得月份为 `none` 时返回 `none`。 -/
+/-- 第八条缺失月份不作推定定理：应税且非免税车船取得月份为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art8_missing_month_returns_none (inp : VehicleVesselTaxInput)
     (hPrc : inp.withinPrc = true)
     (hSch : inp.inTaxSchedule = true)
@@ -240,7 +240,7 @@ theorem art8_missing_month_returns_none (inp : VehicleVesselTaxInput)
     evalVehicleVesselTax inp = none := by
   simp [evalVehicleVesselTax, computeTaxableMonths, hPrc, hSch, hEx, hIn, hNone]
 
-/-- 第八条非法月份返回 `none` 定理：月份为 0 或大于 12 时 `computeTaxableMonths` 返回 `none`。 -/
+/-- 第八条非法月份不作推定定理：月份为 0 或大于 12 时 `computeTaxableMonths` 不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art8_invalid_month_returns_none (m : Nat) (h : m = 0 ∨ m > 12) :
     computeTaxableMonths (some m) = none := by
   unfold computeTaxableMonths
@@ -251,12 +251,12 @@ theorem art8_invalid_month_returns_none (m : Nat) (h : m = 0 ∨ m > 12) :
       simp [Nat.not_le.mpr h12]
     simp [hfalse]
 
-/-- 第八条全年月份守恒定理：对于任意合法取得月份 `m ∈ [1, 12]`，取得前已过月数 `m - 1` 与当月至年底应税月数 `13 - m` 之和恒等于 12。 -/
+/-- 第八条全年月份核验定理：对于任意合法取得月份 `m ∈ [1, 12]`，取得前已过月数 `m - 1` 与当月至年底应税月数 `13 - m` 之和恒等于 12。 -/
 theorem art8_taxable_months_conserved (m : Nat) (h1 : 1 ≤ m) (h12 : m ≤ 12) :
     (m - 1) + (13 - m) = 12 := by
   omega
 
-/-- 第八条按月折算精确年额守恒定理：取得前月数对应分子与取得后应税月数对应分子之和恒等于 `annualTaxFen * 12`。 -/
+/-- 第八条按月折算精确年额核验定理：取得前月数对应分子与取得后应税月数对应分子之和恒等于 `annualTaxFen * 12`。 -/
 theorem art8_annual_twelfths_conserved (annualTaxFen m : Nat) (h1 : 1 ≤ m) (h12 : m ≤ 12) :
     annualTaxFen * (m - 1) + (prorateAnnualTax annualTaxFen (13 - m)).exactNumeratorFen =
     annualTaxFen * 12 := by
@@ -288,7 +288,7 @@ theorem art8_january_full_annual_tax (annualTaxFen : Nat) :
   have hmod : (annualTaxFen * 12) % 12 = 0 := Nat.mul_mod_left annualTaxFen 12
   simp [hdiv, hmod]
 
-/-- 第八条整月年额精确守恒定理：当年税额为 12 的整数倍（`annualTaxFen = 12 * monthlyFen`）时，取得前折算整分额与取得后折算整分额之和恒等于年税额。 -/
+/-- 第八条整月年额精确核验定理：当年税额为 12 的整数倍（`annualTaxFen = 12 * monthlyFen`）时，取得前折算整分额与取得后折算整分额之和恒等于年税额。 -/
 theorem art8_monthly_divisible_exact_conservation (monthlyFen m : Nat) (h1 : 1 ≤ m) (h12 : m ≤ 12) :
     (prorateAnnualTax (12 * monthlyFen) (m - 1)).floorFen +
     (prorateAnnualTax (12 * monthlyFen) (13 - m)).floorFen =

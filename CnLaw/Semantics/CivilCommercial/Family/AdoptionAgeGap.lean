@@ -6,16 +6,16 @@ import Init
 本模块基于仓库已收录的官方固定语料：
 - `corpus/civil_code_family.md`（《中华人民共和国民法典》，2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）第 1098 条（第 277、287 行）、第 1102 条（第 299 行）、第 1104 条（第 303 行）。
 
-计量口径：收养人与被收养人年龄均以周岁自然数承载，并以 `Option Nat` 表示（`none` 表示尚未查明，不静默归零）；被收养人同意以 `Option Bool` 承载（`none` 表示尚未征求或未查明）。依照《民法典》第 1259 条“以上”包括本数，年满三十周岁为 `adopterAge ≥ 30`，年龄相差四十周岁以上为 `adopteeAge + 40 ≤ adopterAge`，八周岁以上未成年人为 `adopteeAge ≥ 8`。条款编号以阿拉伯数字简称指代语料汉字条号。
+计量口径：收养人与被收养人年龄均以周岁自然数承载，并以 `Option Nat` 表示（`none` 表示尚未查明，不作推定，留待有权机关核定或者当事人另行主张后认定）；被收养人同意以 `Option Bool` 承载（`none` 表示尚未征求或未查明）。依照《民法典》第 1259 条“以上”包括本数，年满三十周岁为 `adopterAge ≥ 30`，年龄相差四十周岁以上为 `adopteeAge + 40 ≤ adopterAge`，八周岁以上未成年人为 `adopteeAge ≥ 8`。条款编号以阿拉伯数字简称指代语料汉字条号。
 
 ## 核验要点与规范发现
 
-1. **收养人年满三十周岁一般要件**（第 1098 条第 5 项）：“收养人应当同时具备下列条件：”与“（五）年满三十周岁。”经证明，未满 30 周岁者不满足一般收养年龄要件（`art1098_under_30_rejected`），任一方年龄为 `none` 时返回待核定而不静默归零（`art1098_adopter_age_none_undetermined`、`art1098_adoptee_age_none_undetermined`）。
-2. **无配偶者收养异性子女年龄相差四十周岁以上**（第 1102 条）：“无配偶者收养异性子女的，收养人与被收养人的年龄应当相差四十周岁以上。”经证明，满足 40 周岁年龄差者必然年满 40 周岁从而自动覆盖第 1098 条第 5 项的 30 周岁一般要件，且满足被收养人年龄与年龄差之和恒等于收养人年龄的守恒关系（`art1102_gap_iff`、`art1102_gap_implies_adopter_ge_40_and_30`、`art1102_gap_conservation`）；有配偶者或收养同性子女者不受第 1102 条 40 周岁年龄差限制（`art1102_married_not_subject_to_40_gap`、`art1102_same_sex_not_subject_to_40_gap`）。
-3. **双方自愿与八周岁以上被收养人同意要件**（第 1104 条）：“收养人收养与送养人送养，应当双方自愿。收养八周岁以上未成年人的，应当征得被收养人的同意。”经证明，收养人或送养人任一方不自愿即不成立（`art1104_requires_mutual_voluntariness`）；被收养人年满 8 周岁时，未征求同意（`none`）返回待核定、不同意（`some false`）不通过、同意（`some true`）方可通过，而未满 8 周岁时不以被收养人同意为要件（`art1104_age8_consent_none_undetermined`、`art1104_age8_consent_false_rejected`、`art1104_age8_consent_true_compliant`、`art1104_under_8_no_consent_needed`）。
-4. **具体算例（30 周岁、40 周岁年龄差与 8 周岁同意各差 1 岁）**：
+1. **收养人年满三十周岁一般要件**（第 1098 条第 5 项）：“收养人应当同时具备下列条件：”与“（五）年满三十周岁。”经证明，未满 30 周岁者不满足一般收养年龄要件（`art1098_under_30_rejected`），任一方年龄为 `none` 时留待核定，不作推定（`art1098_adopter_age_none_undetermined`、`art1098_adoptee_age_none_undetermined`）。
+2. **无配偶者收养异性子女年龄相差四十周岁以上**（第 1102 条）：“无配偶者收养异性子女的，收养人与被收养人的年龄应当相差四十周岁以上。”经证明，满足 40 周岁年龄差者必然年满 40 周岁从而自动覆盖第 1098 条第 5 项的 30 周岁一般要件，且被收养人年龄与年龄差之和恒等于收养人年龄（`art1102_gap_iff`、`art1102_gap_implies_adopter_ge_40_and_30`、`art1102_gap_conservation`）；有配偶者或收养同性子女者不受第 1102 条 40 周岁年龄差限制（`art1102_married_not_subject_to_40_gap`、`art1102_same_sex_not_subject_to_40_gap`）。
+3. **双方自愿与八周岁以上被收养人同意要件**（第 1104 条）：“收养人收养与送养人送养，应当双方自愿。收养八周岁以上未成年人的，应当征得被收养人的同意。”经证明，收养人或送养人任一方不自愿即不成立（`art1104_requires_mutual_voluntariness`）；被收养人年满 8 周岁时，未征求同意（`none`）时留待核定、不同意（`some false`）时不通过、同意（`some true`）时方可通过，而未满 8 周岁时不以被收养人同意为要件（`art1104_age8_consent_none_undetermined`、`art1104_age8_consent_false_rejected`、`art1104_age8_consent_true_compliant`、`art1104_under_8_no_consent_needed`）。
+4. **具体算例（以 30 周岁、40 周岁年龄差与 8 周岁同意边界为例）**：
    - 有配偶收养 5 周岁异性儿童：收养人 29 周岁不通过，30 周岁即通过；无配偶收养 5 周岁异性儿童：收养人 44 周岁（相差 39 周岁）不通过，45 周岁（相差 40 周岁）即通过，而 44 周岁无配偶收养同性儿童或有配偶收养异性儿童均通过（`art1098_art1102_age_boundaries_concrete`）。
-   - 被收养人 7 周岁时未征求同意仍通过，8 周岁时未征求同意返回待核定、不同意不通过、同意即通过；送养人不自愿时拦截，收养人年龄为 `none` 时返回待核定（`art1104_consent_and_none_concrete`）。
+   - 被收养人 7 周岁时未征求同意仍通过，8 周岁时未征求同意留待核定、不同意不通过、同意即通过；送养人不自愿时拦截，收养人年龄为 `none` 时留待核定（`art1104_consent_and_none_concrete`）。
 
 ## 建模边界
 
@@ -83,7 +83,7 @@ def evalAdoptionAgeAndConsent (c : AdoptionCase) : AdoptionVerdict :=
     else
       .compliant
 
-/-! ## 三、规则定理、年龄差守恒与蕴含证明（16 条公开定理） -/
+/-! ## 三、规则定理、年龄差恒等式与蕴含证明（16 条公开定理） -/
 
 /-- 收养人年龄尚未查明（`none`）时返回待核定，不静默归零。 -/
 theorem art1098_adopter_age_none_undetermined (c : AdoptionCase)

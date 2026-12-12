@@ -7,15 +7,15 @@ import Init
 - `corpus/civil_code_family.md`（《中华人民共和国民法典》，2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）第 1086 条（第 221、223、225 行）。
 - `corpus/civil_code_family_interp1.md`（《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》，法释〔2020〕22号，2020 年 12 月 25 日发布，2021 年 1 月 1 日起施行）第 65、66、67、68 条（第 233、235、237、239 行）。
 
-计量口径：探望权所处状态以两态枚举（正常行使 `active` 与中止状态 `suspended`）承载；关键待查事实（离婚判决是否已涉及探望权、探望是否不利于子女身心健康、中止事由是否已消失）均以 `Option Bool` 承载（`none` 表示尚未查明，不静默推定）。条款编号以阿拉伯数字简称指代语料汉字条号。
+计量口径：探望权所处状态以两种状态（正常行使 `active` 与中止状态 `suspended`）承载；关键待查事实（离婚判决是否已涉及探望权、探望是否不利于子女身心健康、中止事由是否已消失）均以 `Option Bool` 承载（`none` 表示尚未查明，不作推定）。条款编号以阿拉伯数字简称指代语料汉字条号。
 
 ## 核验要点与规范发现
 
-1. **探望权单独起诉受理规则**（解释（一）第 65 条）：“人民法院作出的生效的离婚判决中未涉及探望权，当事人就探望权问题单独提起诉讼的，人民法院应予受理。”经证明，离婚判决已生效且未涉及探望权时应予受理，已涉及者不得重复起诉，判决是否涉及尚未查明（`none`）时返回待核定（`art65_unaddressed_effective_admissible`、`art65_addressed_not_reopened`、`art65_unknown_addressed_undetermined`）。
+1. **探望权单独起诉受理规则**（解释（一）第 65 条）：“人民法院作出的生效的离婚判决中未涉及探望权，当事人就探望权问题单独提起诉讼的，人民法院应予受理。”经证明，离婚判决已生效且未涉及探望权时应予受理，已涉及者不得重复起诉，判决是否涉及尚未查明（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`art65_unaddressed_effective_admissible`、`art65_addressed_not_reopened`、`art65_unknown_addressed_undetermined`）。
 2. **中止探望请求权主体限定与前置程序**（解释（一）第 66、67 条、民法典第 1086 条第 3 款）：“未成年子女、直接抚养子女的父或者母以及其他对未成年子女负担抚养、教育、保护义务的法定监护人，有权向人民法院提出中止探望的请求。”“人民法院在征询双方当事人意见后，认为需要中止探望的，依法作出裁定”。经证明，请求权人严格限于上述三类法定主体，须经征询双方当事人意见且查明不利于子女身心健康方可裁定中止（`art67_standing_iff`、`art67_non_statutory_applicant_rejected`、`art66_requires_consultation`、`art1086_suspend_when_harmful`、`art1086_keep_active_when_not_harmful`）。
 3. **中止事由消失后的恢复探望与状态往返闭环**（民法典第 1086 条第 3 款后段、解释（一）第 66 条后段）：“中止的事由消失后，应当恢复探望。”“中止探望的情形消失后，人民法院应当根据当事人的请求书面通知其恢复探望。”经证明，恢复探望须具备当事人请求且中止事由确已消失；探望权自正常行使经合法裁定进入中止状态后，待中止事由消失并经当事人请求书面通知恢复，恒完整回到正常行使状态（`art66_restore_requires_party_request`、`art1086_art66_restore_when_cause_ended`、`art1086_art66_suspend_restore_roundtrip`）。
 4. **强制执行对象法定禁区**（解释（一）第 68 条）：“对于拒不协助另一方行使探望权的有关个人或者组织，可以由人民法院依法采取拘留、罚款等强制措施，但是不能对子女的人身、探望行为进行强制执行。”经证明，无论探望权处于正常行使抑或中止状态，均绝对禁止对子女的人身或探望行为实施强制执行（`art68_never_enforce_child_or_act`）。
-5. **具体算例（起诉受理、主体资格、中止恢复与执行对象）**：通过零公理 `decide` 具体算例，逐一核验离婚判决未涉及/已涉及/未查明、`custodialParent` 与无权第三人申请中止、是否征询双方意见、不利于身心健康两态与 `none`、中止事由消失与未消失及无当事人请求、以及对拒不协助者与对子女人身/探望行为执行结果的对照（`art65_art67_art1086_suspension_concrete`、`art66_art68_restoration_and_enforcement_concrete`）。
+5. **具体算例（起诉受理、主体资格、中止恢复与执行对象）**：以零公理 `decide` 逐一核验离婚判决未涉及/已涉及/未查明、`custodialParent` 与无权第三人申请中止、是否征询双方意见、不利于身心健康两态与 `none`、中止事由消失与未消失及无当事人请求、以及对拒不协助者与对子女人身/探望行为执行结果的对照（`art65_art67_art1086_suspension_concrete`、`art66_art68_restoration_and_enforcement_concrete`）。
 
 ## 建模边界
 
@@ -171,7 +171,7 @@ def enforcementPermitted (state : VisitationState) (target : EnforcementTarget) 
   | .childPerson => false
   | .visitationAct => false
 
-/-! ## 三、规则定理、状态闭环与执行禁区不变量（16 条公开定理） -/
+/-! ## 三、规则定理、状态闭环与执行禁区核验（16 条公开定理） -/
 
 /-- 第 65 条单独起诉受理条件：生效离婚判决未涉及探望权时，人民法院应予受理。 -/
 theorem art65_unaddressed_effective_admissible :
@@ -183,7 +183,7 @@ theorem art65_addressed_not_reopened :
     evalStandaloneSuit true (some true) = .alreadyAddressed := by
   rfl
 
-/-- 第 65 条未查明隔离：离婚判决是否涉及探望权为 `none` 时返回待核定。 -/
+/-- 第 65 条未查明隔离：离婚判决是否涉及探望权为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art65_unknown_addressed_undetermined :
     evalStandaloneSuit true none = .insufficientData := by
   rfl
@@ -194,7 +194,7 @@ theorem art67_standing_iff (a : SuspensionApplicant) :
     a = .minorChild ∨ a = .custodialParent ∨ a = .otherStatutoryGuardian := by
   cases a <;> simp [hasSuspensionStanding]
 
-/-- 非法定请求权人申请中止探望时，在正常行使状态下恒返回无请求权主体资格。 -/
+/-- 非法定请求权人申请中止探望时，在正常行使状态下恒判定为无请求权主体资格。 -/
 theorem art67_non_statutory_applicant_rejected (r : SuspensionRequest)
     (hact : r.currentState = .active)
     (hno : hasSuspensionStanding r.applicant = false) :
@@ -209,7 +209,7 @@ theorem art66_requires_consultation (r : SuspensionRequest)
     evalSuspension r = .partiesNotConsulted := by
   simp [evalSuspension, hact, hstand, hnc]
 
-/-- 探望是否不利于子女身心健康尚未查明（`none`）时返回待核定，不静默推定。 -/
+/-- 探望是否不利于子女身心健康尚未查明（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art1086_harmful_none_undetermined (r : SuspensionRequest)
     (hact : r.currentState = .active)
     (hstand : hasSuspensionStanding r.applicant = true)
@@ -243,7 +243,7 @@ theorem art66_restore_requires_party_request (r : RestorationRequest)
     evalRestoration r = .noPartyRequest := by
   simp [evalRestoration, hsusp, hno]
 
-/-- 中止事由是否消失尚未查明（`none`）时返回待核定，不静默恢复。 -/
+/-- 中止事由是否消失尚未查明（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art66_restore_cause_none_undetermined (r : RestorationRequest)
     (hsusp : r.currentState = .suspended)
     (hreq : r.partyRequested = true)
@@ -259,7 +259,7 @@ theorem art1086_art66_restore_when_cause_ended (r : RestorationRequest)
     evalRestoration r = .restoreByWrittenNotice ∧ nextStateAfterRestoration r = .active := by
   simp [evalRestoration, nextStateAfterRestoration, hsusp, hreq, hend]
 
-/-- 探望权中止与恢复状态往返闭环不变量：自正常行使经合法裁定中止后，待事由消失并依当事人请求恢复，恒回到正常行使状态。 -/
+/-- 探望权中止与恢复状态往返闭环核验：自正常行使经合法裁定中止后，待事由消失并依当事人请求恢复，恒回到正常行使状态。 -/
 theorem art1086_art66_suspend_restore_roundtrip (a : SuspensionApplicant)
     (hstand : hasSuspensionStanding a = true) :
     let sReq : SuspensionRequest := ⟨.active, a, true, some true⟩
@@ -268,7 +268,7 @@ theorem art1086_art66_suspend_restore_roundtrip (a : SuspensionApplicant)
     midState = .suspended ∧ nextStateAfterRestoration rReq = .active := by
   simp [nextStateAfterSuspension, evalSuspension, nextStateAfterRestoration, evalRestoration, hstand]
 
-/-- 解释（一）第 68 条强制执行对象禁区全称不变量：任何状态下均绝对禁止对子女的人身或探望行为进行强制执行。 -/
+/-- 解释（一）第 68 条强制执行对象禁区全称核验：任何状态下均绝对禁止对子女的人身或探望行为进行强制执行。 -/
 theorem art68_never_enforce_child_or_act (state : VisitationState) :
     enforcementPermitted state .childPerson = false ∧
     enforcementPermitted state .visitationAct = false := by

@@ -3,14 +3,14 @@ import Init
 /-!
 # CnLaw.Semantics.TrafficPropertyCompulsory — 《道路交通事故损害赔偿解释》第 12、14、15 条财产损失清单与交强险赔付追偿核验
 
-本模块基于仓库已收录的 `corpus/traffic_accident_interp1.md`（《最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释》，法释〔2020〕17 号修改决定，2020 年 12 月 23 日公布，2021 年 1 月 1 日起施行，第 49–57 行、第 65 行、第 67–75 行），对第 12 条财产损失四项清单与合计守恒、第 14 条投保人允许驾驶人致投保人损害交强险赔付及本车上人员除外、第 15 条三类特定违法情形下交强险对第三人人身损害限额内赔付及追偿权起算规则进行 Lean 4 正面核验。
+本模块基于仓库已收录的 `corpus/traffic_accident_interp1.md`（《最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释》，法释〔2020〕17 号修改决定，2020 年 12 月 23 日公布，2021 年 1 月 1 日起施行，第 49–57 行、第 65 行、第 67–75 行），对第 12 条财产损失四项清单与合计总额对应关系、第 14 条投保人允许驾驶人致投保人损害交强险赔付及本车上人员除外、第 15 条三类特定违法情形下交强险对第三人人身损害限额内赔付及追偿权起算规则进行 Lean 4 正面核验。
 
-计量口径：货币金额统一以整数“分”（`Nat`，1 元 = 100 分）计量；交强险责任限额作为外置参数（`Option Nat`）输入，不将监管调整限额硬编码为法律常量；车辆经营属性、允许驾驶事实、本车上人员身份、第三人人身损害事实及实际赔偿日均以 `Option` 承载，缺失时返回 `none`，不作静默推定。
+计量口径：货币金额统一以整数“分”（`Nat`，1 元 = 100 分）计量；交强险责任限额作为外置参数（`Option Nat`）输入，不将监管调整限额硬编码为法律常量；车辆经营属性、允许驾驶事实、本车上人员身份、第三人人身损害事实及实际赔偿日均以 `Option` 承载，缺失时 `none` 不作推定。
 
 ## 核验内容
 
-1. **财产损失四项清单互斥与合计守恒**（第 12 条）：依据“第十二条 因道路交通事故造成下列财产损失，当事人请求侵权人赔偿的，人民法院应予支持：”及其第（一）至（四）项，对维修费用、车载物品损失、车辆施救费用（第（一）项）、车辆重置费用（第（二）项）、经营性车辆合理停运损失（第（三）项）与非经营性车辆通常替代性交通工具合理费用（第（四）项）建立四项编号映射与拆算模型。经证明：四项分类编号一一对应 1 至 4 且彼此互斥；经营性车辆支持第（三）项停运损失而排除第（四）项替代交通费，非经营性车辆支持第（四）项替代交通费而排除第（三）项停运损失，四项之和恒等于核定财产损失总额，经营属性未查明（`none`）返回 `none`。
-2. **允许驾驶人致投保人损害交强险赔付及本车上人员除外**（第 14 条）：依据“第十四条 投保人允许的驾驶人驾驶机动车致使投保人遭受损害，当事人请求承保交强险的保险公司在责任限额范围内予以赔偿的，人民法院应予支持，但投保人为本车上人员的除外。”，经证明：投保人为本车上人员时排除交强险赔付，非投保人允许驾驶人不适用本条；仅当投保人允许驾驶且投保人非本车上人员时，保险公司在交强险责任限额范围内按实际损害与限额较小值赔付，且赔付额恒不超过责任限额与实际损害。具体算例：交强险限额 200,000.00 元（20,000,000 分）、投保人损害 150,000.00 元（15,000,000 分）时，非本车上人员获赔 150,000.00 元，本车上人员则被排除赔付。
+1. **财产损失四项清单互斥与合计总额对应**（第 12 条）：依据“第十二条 因道路交通事故造成下列财产损失，当事人请求侵权人赔偿的，人民法院应予支持：”及其第（一）至（四）项，对维修费用、车载物品损失、车辆施救费用（第（一）项）、车辆重置费用（第（二）项）、经营性车辆合理停运损失（第（三）项）与非经营性车辆通常替代性交通工具合理费用（第（四）项）建立四项编号映射与拆算模型。经证明：四项分类编号一一对应 1 至 4 且彼此互斥；经营性车辆支持第（三）项停运损失而排除第（四）项替代交通费，非经营性车辆支持第（四）项替代交通费而排除第（三）项停运损失，四项之和恒等于核定财产损失总额，经营属性未查明（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。
+2. **允许驾驶人致投保人损害交强险赔付及本车上人员除外**（第 14 条）：依据“第十四条 投保人允许的驾驶人驾驶机动车致使投保人遭受损害，当事人请求承保交强险的保险公司在责任限额范围内予以赔偿的，人民法院应予支持，但投保人为本车上人员的除外。”，经证明：投保人为本车上人员时排除交强险赔付，非投保人允许驾驶人不适用本条；仅当投保人允许驾驶且投保人非本车上人员时，保险公司在交强险责任限额范围内按实际损害与限额较小值赔付，且赔付额恒不超过责任限额与实际损害。以交强险限额 200,000.00 元（20,000,000 分）、投保人损害 150,000.00 元（15,000,000 分）为例，非本车上人员获赔 150,000.00 元，本车上人员则被排除赔付。
 3. **三类特定违法情形第三人人身损害交强险赔付及追偿权**（第 15 条）：依据“第十五条 有下列情形之一导致第三人人身损害，当事人请求保险公司在交强险责任限额范围内予以赔偿，人民法院应予支持：”及其三项情形与“保险公司在赔偿范围内向侵权人主张追偿权的，人民法院应予支持。追偿权的诉讼时效期间自保险公司实际赔偿之日起计算。”，经证明：未造成第三人人身损害时不适用本条；存在无证或准驾不符、醉酒或毒驾、故意制造交通事故任一情形致第三人人身损害时，保险公司在责任限额内赔付，追偿权上限恒等于实际赔付额，且追偿权诉讼时效起算日恒等于保险公司实际赔偿之日。
 
 建模边界：本模块与既有 `CnLaw/Semantics/CivilCommercial/Tort/TrafficCompensationOrder.lean`（《民法典》第 1213/1217 条三层赔偿顺位与好意同乘）、`TrafficRecovery.lean`（解释二第 1 条已赔金额封顶记账）及 `TrafficVictimReservation.lean`（第 19 条多被侵权人份额分流）条文不重叠、分工互补；本模块不建模伤残等级评定、交警事故责任比例认定、合理停运损失与通常替代交通费的数额裁量，亦不建模追偿权诉讼时效期间的中止中断及末日顺延——上述事实与裁量由审理者认定。
@@ -18,7 +18,7 @@ import Init
 
 namespace CnLaw.Semantics.TrafficPropertyCompulsory
 
-/-! ## 一、第 12 条财产损失四项清单与合计守恒（第 12 条） -/
+/-! ## 一、第 12 条财产损失四项清单与合计总额对应（第 12 条） -/
 
 /-- 第 12 条财产损失四项法定类别。 -/
 inductive PropertyLossCategory where
@@ -43,7 +43,7 @@ def categoryNumber : PropertyLossCategory → Nat
 def allPropertyLossCategories : List PropertyLossCategory :=
   [.repairCargoRescue, .vehicleReplacement, .commercialDowntime, .nonCommercialSubstitute]
 
-/-- 第 12 条财产损失核定输入（金额单位：分）：车辆经营属性以 `Option Bool` 承载，未查明时不静默推定。 -/
+/-- 第 12 条财产损失核定输入（金额单位：分）：车辆经营属性以 `Option Bool` 承载，未查明时不作推定。 -/
 structure Art12PropertyInput where
   /-- 受损车辆是否依法从事经营性活动（`some true` 经营性，`some false` 非经营性，`none` 未查明）。 -/
   isCommercialVehicle : Option Bool
@@ -75,7 +75,7 @@ structure PropertyLossBreakdown where
   totalFen : Nat
   deriving DecidableEq, Repr
 
-/-- 核定第 12 条四项财产损失明细与总额：依据“（一）维修被损坏车辆所支出的费用、车辆所载物品的损失、车辆施救费用；”“（二）因车辆灭失或者无法修复，为购买交通事故发生时与被损坏车辆价值相当的车辆重置费用；”“（三）依法从事货物运输、旅客运输等经营性活动的车辆，因无法从事相应经营活动所产生的合理停运损失；”“（四）非经营性车辆因无法继续使用，所产生的通常替代性交通工具的合理费用。”。经营属性缺失时返回 `none`。 -/
+/-- 核定第 12 条四项财产损失明细与总额：依据“（一）维修被损坏车辆所支出的费用、车辆所载物品的损失、车辆施救费用；”“（二）因车辆灭失或者无法修复，为购买交通事故发生时与被损坏车辆价值相当的车辆重置费用；”“（三）依法从事货物运输、旅客运输等经营性活动的车辆，因无法从事相应经营活动所产生的合理停运损失；”“（四）非经营性车辆因无法继续使用，所产生的通常替代性交通工具的合理费用。”。经营属性缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalArt12PropertyLoss (inp : Art12PropertyInput) : Option PropertyLossBreakdown :=
   match inp.isCommercialVehicle with
   | none => none
@@ -173,9 +173,9 @@ def evalArt15 (inp : Art15SpecialAdvanceInput) : Option Art15Outcome :=
       some (.advanceAndSubrogate ⟨pay, pay, inp.actualPayoutDay⟩)
     | _, _, _ => none
 
-/-! ## 四、第 12 条财产损失定理（清单互斥、总额守恒与单调性） -/
+/-! ## 四、第 12 条财产损失定理（清单互斥、总额对应与单调性） -/
 
-/-- 第 12 条四项清单编号覆盖与计数守恒定理：四项法定财产损失编号一一对应 1 至 4。 -/
+/-- 第 12 条四项清单编号覆盖与计数核验定理：四项法定财产损失编号一一对应 1 至 4。 -/
 theorem art12_four_categories_conserved :
     allPropertyLossCategories.length = 4 ∧
     allPropertyLossCategories.map categoryNumber = [1, 2, 3, 4] := by
@@ -186,7 +186,7 @@ theorem art12_category_number_injective (c1 c2 : PropertyLossCategory)
     (h : categoryNumber c1 = categoryNumber c2) : c1 = c2 := by
   cases c1 <;> cases c2 <;> simp [categoryNumber] at h ⊢
 
-/-- 第 12 条四项财产损失总额守恒定理：核定明细的四项之和恒等于核定总额。 -/
+/-- 第 12 条四项财产损失总额核验定理：核定明细的四项之和恒等于核定总额。 -/
 theorem art12_total_conserved (inp : Art12PropertyInput) (b : PropertyLossBreakdown)
     (h : evalArt12PropertyLoss inp = some b) :
     b.item1Fen + b.item2Fen + b.item3Fen + b.item4Fen = b.totalFen := by
@@ -218,7 +218,7 @@ theorem art12_noncommercial_excludes_downtime (inp : Art12PropertyInput) (b : Pr
   subst hEval
   exact ⟨rfl, rfl⟩
 
-/-- 第 12 条经营属性缺失保留定理：车辆经营属性未查明时返回 `none`，不静默推定。 -/
+/-- 第 12 条经营属性缺失保留定理：车辆经营属性未查明时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art12_missing_commercial_status_returns_none (inp : Art12PropertyInput)
     (h : inp.isCommercialVehicle = none) :
     evalArt12PropertyLoss inp = none := by
@@ -267,7 +267,7 @@ theorem art14_permitted_offboard_capped (inp : Art14PolicyholderDamageInput) (d 
   simp [hPerm, hOn, hDam, hLim]
   omega
 
-/-- 第 14 条前置事实缺失保留定理：允许驾驶事实或本车上人员身份任一缺失时返回 `none`。 -/
+/-- 第 14 条前置事实缺失保留定理：允许驾驶事实或本车上人员身份任一缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art14_missing_facts_returns_none (inp : Art14PolicyholderDamageInput)
     (h : inp.driverPermittedByPolicyholder = none ∨ inp.policyholderOnBoard = none) :
     evalArt14 inp = none := by
@@ -285,7 +285,7 @@ theorem art15_no_personal_injury_not_covered (inp : Art15SpecialAdvanceInput)
   unfold evalArt15
   simp [h]
 
-/-- 第 15 条人身损害或违法情形缺失保留定理：第三人人身损害事实缺失或违法情形缺失时返回 `none`。 -/
+/-- 第 15 条人身损害或违法情形缺失保留定理：第三人人身损害事实缺失或违法情形缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art15_missing_injury_or_misconduct_returns_none (inp : Art15SpecialAdvanceInput)
     (h : inp.hasThirdPartyPersonalInjury = none ∨
          (inp.hasThirdPartyPersonalInjury = some true ∧ inp.misconduct = none)) :
@@ -312,7 +312,7 @@ theorem art15_subrogation_equals_payable_and_capped (inp : Art15SpecialAdvanceIn
   dsimp
   omega
 
-/-- 第 15 条追偿权诉讼时效起算日守恒定理：追偿权诉讼时效起算日恒等于保险公司实际赔偿之日（未实际赔偿时保留 `none`）。 -/
+/-- 第 15 条追偿权诉讼时效起算日核验定理：追偿权诉讼时效起算日恒等于保险公司实际赔偿之日（未实际赔偿时保留 `none`）。 -/
 theorem art15_subrogation_start_day_matches_actual_payout (inp : Art15SpecialAdvanceInput)
     (res : Art15Result) (hEval : evalArt15 inp = some (.advanceAndSubrogate res)) :
     res.subrogationLimitationStartDay = inp.actualPayoutDay := by
@@ -338,7 +338,7 @@ theorem art15_subrogation_start_day_matches_actual_payout (inp : Art15SpecialAdv
 
 /-! ## 七、具体算例（第 12 条、第 14 条、第 15 条） -/
 
-/-- 具体算例一（第 12 条、第 14 条）：核验经营性车辆停运损失与非经营性车辆替代交通费互斥守恒、经营属性缺失返回 `none`，以及第 14 条交强险限额 200,000.00 元下投保人非本车上人员赔付与本车上人员除外。 -/
+/-- 具体算例一（第 12 条、第 14 条）：核验经营性车辆停运损失与非经营性车辆替代交通费互斥对应、经营属性缺失不作推定，以及第 14 条交强险限额 200,000.00 元下投保人非本车上人员赔付与本车上人员除外。 -/
 theorem art12_art14_concrete_examples :
     evalArt12PropertyLoss ⟨some true, 1200000, 300000, 150000, 0, 500000, 80000⟩ =
       some ⟨1650000, 0, 500000, 0, 2150000⟩ ∧
@@ -352,7 +352,7 @@ theorem art12_art14_concrete_examples :
     evalArt14 ⟨some true, none, some 15000000, some 20000000⟩ = none := by
   decide
 
-/-- 具体算例二（第 15 条）：核验无证驾驶、醉酒毒驾、故意制造事故三类违法情形下交强险限额内赔付、追偿权等额封顶、实际赔偿日起算时效，以及无人身损害不适用与缺失返回 `none`。 -/
+/-- 具体算例二（第 15 条）：核验无证驾驶、醉酒毒驾、故意制造事故三类违法情形下交强险限额内赔付、追偿权等额封顶、实际赔偿日起算时效，以及无人身损害不适用与缺失不作推定。 -/
 theorem art15_concrete_three_misconducts_and_subrogation :
     evalArt15 ⟨some true, some .unlicensedOrMismatched, some 12000000, some 18000000, some 100⟩ =
       some (.advanceAndSubrogate ⟨12000000, 12000000, some 100⟩) ∧

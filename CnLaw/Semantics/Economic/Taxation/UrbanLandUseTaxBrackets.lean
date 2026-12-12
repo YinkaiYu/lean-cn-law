@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# CnLaw.Semantics.UrbanLandUseTaxBrackets — 《城镇土地使用税暂行条例》四档税额幅度、落后地区降幅上限与新征地起缴时点语义建模与守恒证明
+# CnLaw.Semantics.UrbanLandUseTaxBrackets — 《城镇土地使用税暂行条例》四档税额幅度、落后地区降幅上限与新征地起缴时点语义建模与核验
 
 版本与外部官本声明：本模块依据《中华人民共和国城镇土地使用税暂行条例》（国务院令第 709 号，
 2019 年 3 月 2 日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，原文取自第五批交接包
@@ -13,7 +13,7 @@ import Init
 大城市 150–3,000 分、中等城市 120–2,400 分、小城市 90–1,800 分、县城／建制镇／工矿区 60–1,200 分；
 土地面积以整数平方米表示；30% 降低上限全部以精确整数交叉相乘验证（`reductionFen * 100 ≤ minRateFen * 30`，
 等价于降低后适用税额 `rateFen * 100 ≥ minRateFen * 70`）；新征地起缴时点以自然数月序号表示，
-实际占用面积、批准征收月份与核验月份均以 `Option Nat` 承载（`none` 返回 `none`，不静默归零）。
+实际占用面积、批准征收月份与核验月份均以 `Option Nat` 承载（`none` 不作推定）。
 
 1. **实际占用土地面积计税依据与四档年税额幅度**（第 3 条、第 4 条）：“土地使用税以纳税人实际占用的土地面积为计税依据，
    依照规定税额计算征收。”“土地使用税每平方米年税额如下：
@@ -21,9 +21,9 @@ import Init
    （二）中等城市1.2元至24元；
    （三）小城市0.9元至18元；
    （四）县城、建制镇、工矿区0.6元至12元。”
-   经证明：四档城建类别列举守恒为 4 项（`art4_four_brackets_exact_fen`）；每一档最高年税额恒等于该档最低年税额的 20 倍
+   经证明：四档城建类别列举为 4 项（`art4_four_brackets_exact_fen`）；每一档最高年税额恒等于该档最低年税额的 20 倍
    （`art4_max_is_twenty_times_min`）；四档上下限按地区层级严格递增（`art4_bracket_strict_monotonicity`）；
-   面积缺失（`none`）返回 `none`（`art3_missing_area_returns_none`）；任意法定幅度内适用税额所算年税额均落于
+   面积缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`art3_missing_area_returns_none`）；任意法定幅度内适用税额所算年税额均落于
    `area * minRate` 与 `area * maxRate` 闭区间内（`art3_art4_annual_tax_bounded`）。
 
 2. **经济落后地区降幅不得超过最低税额 30%**（第 5 条第 3 款）：“经省、自治区、直辖市人民政府批准，
@@ -36,13 +36,13 @@ import Init
 3. **新征收土地起缴时点**（第 9 条）：“新征收的土地，依照下列规定缴纳土地使用税：
    （一）征收的耕地，自批准征收之日起满1年时开始缴纳土地使用税；
    （二）征收的非耕地，自批准征收次月起缴纳土地使用税。”
-   经证明：批准征收月份或核验月份缺失（`none`）时返回 `none`（`art9_missing_month_returns_none`）；
+   经证明：批准征收月份或核验月份缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`art9_missing_month_returns_none`）；
    征收耕地满 12 个月前（含第 11 个月）尚未起缴、满 12 个月当月起开始缴纳（`art9_arable_land_start_month`）；
    征收非耕地批准当月尚未起缴、批准次月起开始缴纳（`art9_non_arable_land_start_month`）；
    同一批准月份下耕地起缴月份恒晚于非耕地 11 个月（`art9_arable_vs_non_arable_gap`）。
 
 4. **具体算例**（第 3、4、5、9 条）：以 1,000 平方米大城市用地为例，法定普通幅度为 150–3,000 分/平方米
-   （年税额 1,500 元至 30,000 元）；经省政府批准的经济落后地区可降至 105 分/平方米（降幅恰好 45 分 = 30%，合规），
+   （年税额 1,500 元至 30,000 元）；经省政府批准的经济落后地区可降至 105 分/平方米（降幅恰好 45 分＝30%，合规），
    降至 104 分/平方米即超限违法；第 10 月批准征收时，非耕地第 11 月起缴，耕地第 21 月仍免缴、第 22 月（满 1 年）起缴
    （`art4_art5_underdeveloped_concrete`、`art9_new_expropriation_concrete`）。
 
@@ -113,7 +113,7 @@ def isValidApplicableRate (b : CityBracket) (rateFen : Nat)
     isWithinStandardBracket b rateFen
 
 /-- 第 3 条：按实际占用土地面积（平方米）与合法适用每平方米年税额（分）计算年应纳税额（分）；
-面积缺失或适用税额不合法时返回 `none`。 -/
+面积缺失或适用税额不合法时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalAnnualLandUseTaxFen (b : CityBracket) (areaSqm : Option Nat)
     (rateFen : Nat) (isUnderdevelopedApproved : Bool) : Option Nat :=
   match areaSqm with
@@ -154,7 +154,7 @@ structure NewLandTaxStartInput where
   queryMonth : Option Nat
   deriving Repr, DecidableEq
 
-/-- 第 9 条：判定在 `queryMonth` 当月是否已开始缴纳土地使用税；月份缺失返回 `none`。 -/
+/-- 第 9 条：判定在 `queryMonth` 当月是否已开始缴纳土地使用税；月份缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalNewLandCommencement (inp : NewLandTaxStartInput) : Option TaxCommencementStatus :=
   match inp.approvalMonth, inp.queryMonth with
   | some appM, some qM =>
@@ -164,9 +164,9 @@ def evalNewLandCommencement (inp : NewLandTaxStartInput) : Option TaxCommencemen
       some .notYetTaxable
   | _, _ => none
 
-/-! ## 四、全称定理、守恒定理与具体算例（第 3、4、5、9 条） -/
+/-! ## 四、全称定理、核验定理与具体算例（第 3、4、5、9 条） -/
 
-/-- 第 4 条：四档地区类别总数守恒为 4，换算为分后的上下限逐项精确匹配官本。 -/
+/-- 第 4 条：四档地区类别总数为 4，换算为分后的上下限逐项精确匹配官本。 -/
 theorem art4_four_brackets_exact_fen :
     allCityBrackets.length = 4 ∧
     minAnnualRateFen .largeCity = 150 ∧ maxAnnualRateFen .largeCity = 3000 ∧
@@ -175,7 +175,7 @@ theorem art4_four_brackets_exact_fen :
     minAnnualRateFen .countyTownMining = 60 ∧ maxAnnualRateFen .countyTownMining = 1200 := by
   decide
 
-/-- 第 4 条比例不变量：全部四档最高年税额恒等于各自最低年税额的 20 倍。 -/
+/-- 第 4 条比例核验：全部四档最高年税额恒等于各自最低年税额的 20 倍。 -/
 theorem art4_max_is_twenty_times_min (b : CityBracket) :
     maxAnnualRateFen b = 20 * minAnnualRateFen b := by
   cases b <;> decide
@@ -190,7 +190,7 @@ theorem art4_bracket_strict_monotonicity :
     maxAnnualRateFen .mediumCity < maxAnnualRateFen .largeCity := by
   decide
 
-/-- 第 3 条：实际占用土地面积缺失（`none`）时返回 `none`，不静默归零。 -/
+/-- 第 3 条：实际占用土地面积缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art3_missing_area_returns_none (b : CityBracket) (rateFen : Nat) (approved : Bool) :
     evalAnnualLandUseTaxFen b none rateFen approved = none := by
   rfl
@@ -228,14 +228,14 @@ theorem art5_reduction_bound_iff_floor (b : CityBracket) (rateFen : Nat) :
   · simp [reductionWithin30Pct, h]
     cases b <;> simp [underdevelopedFloorRateFen, minAnnualRateFen] at h ⊢ <;> omega
 
-/-- 第 5 条第 3 款：未获省级政府批准降低时，低于第四条最低税额的税率不合法，返回 `none`。 -/
+/-- 第 5 条第 3 款：未获省级政府批准降低时，低于第四条最低税额的税率不合法，不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art5_unapproved_cannot_go_below_min (b : CityBracket) (area rateFen : Nat)
     (h : rateFen < minAnnualRateFen b) :
     evalAnnualLandUseTaxFen b (some area) rateFen false = none := by
   have hnot : ¬ minAnnualRateFen b ≤ rateFen := by omega
   simp [evalAnnualLandUseTaxFen, isValidApplicableRate, isWithinStandardBracket, hnot]
 
-/-- 第 5 条第 3 款：经省级政府批准的经济落后地区，若降至低于最低税额 70% 下限仍不合法，返回 `none`。 -/
+/-- 第 5 条第 3 款：经省级政府批准的经济落后地区，若降至低于最低税额 70% 下限仍不合法，不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art5_exceeding_30pct_reduction_rejected (b : CityBracket) (area rateFen : Nat)
     (h : rateFen < underdevelopedFloorRateFen b) :
     evalAnnualLandUseTaxFen b (some area) rateFen true = none := by
@@ -247,7 +247,7 @@ theorem art5_exceeding_30pct_reduction_rejected (b : CityBracket) (area rateFen 
       omega
   simp [evalAnnualLandUseTaxFen, isValidApplicableRate, hfalse]
 
-/-- 第 9 条：批准征收月份或核验月份缺失（`none`）时返回 `none`。 -/
+/-- 第 9 条：批准征收月份或核验月份缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art9_missing_month_returns_none (k : ExpropriatedLandKind) (x : Option Nat) :
     evalNewLandCommencement { landKind := k, approvalMonth := none, queryMonth := x } = none ∧
     evalNewLandCommencement { landKind := k, approvalMonth := x, queryMonth := none } = none := by
@@ -293,8 +293,8 @@ theorem art9_arable_vs_non_arable_gap :
   decide
 
 /-- 第 3、4、5 条具体算例：1,000 平方米大城市用地按 150 分（1.5 元）计年税 1,500 元、按 3,000 分（30 元）计 30,000 元；
-经省政府批准的经济落后地区降至 105 分（降幅恰 30%）合规且年税 1,050 元，降至 104 分超限返回 `none`；
-未经批准按 105 分亦返回 `none`；县城工矿区经批准降至 42 分合规、41 分超限。 -/
+经省政府批准的经济落后地区降至 105 分（降幅恰 30%）合规且年税 1,050 元，降至 104 分超限不作推定，留待有权机关核定或者当事人另行主张后认定；
+未经批准按 105 分亦不作推定，留待有权机关核定或者当事人另行主张后认定；县城工矿区经批准降至 42 分合规、41 分超限。 -/
 theorem art4_art5_underdeveloped_concrete :
     evalAnnualLandUseTaxFen .largeCity (some 1000) 150 false = some 150000 ∧
     evalAnnualLandUseTaxFen .largeCity (some 1000) 3000 false = some 3000000 ∧
@@ -307,7 +307,7 @@ theorem art4_art5_underdeveloped_concrete :
   decide
 
 /-- 第 9 条具体算例：第 10 月批准征收时，非耕地第 10 月暂不缴纳、第 11 月（次月）起缴；
-耕地第 21 月（未满 1 年）暂不缴纳、第 22 月（满 1 年）起缴；缺失月份返回 `none`。 -/
+耕地第 21 月（未满 1 年）暂不缴纳、第 22 月（满 1 年）起缴；缺失月份不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art9_new_expropriation_concrete :
     evalNewLandCommencement { landKind := .nonArableLand, approvalMonth := some 10, queryMonth := some 10 } =
       some .notYetTaxable ∧

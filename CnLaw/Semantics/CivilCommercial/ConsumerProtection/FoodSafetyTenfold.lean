@@ -1,18 +1,18 @@
 import Init
 
 /-!
-# CnLaw.Semantics.FoodSafetyTenfold — 《食品安全法》第一百四十八条价款十倍或损失三倍惩罚性赔偿与千元保底语义建模与守恒证明
+# CnLaw.Semantics.FoodSafetyTenfold — 《食品安全法》第一百四十八条价款十倍或损失三倍惩罚性赔偿与千元保底语义建模与核验
 
 ## 外部官本声明与计量口径
 - **外部官本来源**：《中华人民共和国食品安全法（2025修正）》（全国人大常委会2025年9月12日公布，2025年12月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`）。
 - **核心条文**：第一百四十八条第一款（首负责任制与内部追偿）、第一百四十八条第二款（价款十倍或者损失三倍惩罚性赔偿、不足一千元按一千元计、标签说明书无害瑕疵除外以及与赔偿损失并行）。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分，1,000 元 = 100,000 分）；价款十倍与损失三倍的数额比较采用精确整数乘法（`10 * priceFen` 与 `3 * actualLossFen`），无浮点或除法截断误差；未核定或未提供的价款、实际损失以 `Option Nat` 承载，不静默归零。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分，1,000 元 = 100,000 分）；价款十倍与损失三倍的数额比较采用精确整数乘法（`10 * priceFen` 与 `3 * actualLossFen`），无浮点或除法截断误差；未核定或未提供的价款、实际损失以 `Option Nat` 承载，不作推定。
 
 ## 核心发现与机器核验内容
 1. **生产者无过错责任与经营者明知要件分流**（第一百四十八条第二款）：生产不符合食品安全标准的食品的，生产者不以明知为要件即触发惩罚性赔偿；经营不符合食品安全标准的食品的，须具备经营者明知要件方触发惩罚性赔偿；若食品仅存在不影响食品安全且不会对消费者造成误导的标签、说明书瑕疵，则适用但书除外，不触发惩罚性赔偿（应付惩罚性赔偿为 `none`）。
-2. **价款十倍、损失三倍与千元保底补足守恒**（第一百四十八条第二款）：增加赔偿的金额按价款十倍或损失三倍计算，不足 1,000 元（100,000 分）的为 1,000 元。经全称证明，原始倍数赔偿额与千元保底补足额之和恒等于最终增加赔偿额，且最终增加赔偿额恒不低于 100,000 分；同时证明价款十倍与损失三倍的优劣精确等价于 `10 * priceFen ≥ 3 * actualLossFen`。
-3. **与实际损失赔偿并行守恒**（第一百四十八条第一款、第二款）：消费者“除要求赔偿损失外”，还可以主张惩罚性赔偿；经证明要件齐备时消费者可获总赔偿额恒等于实际损失与增加赔偿额之和，二者并行累加、互不吸收。
-4. **具体算例（价款 99.99 元 vs 100.00 元与损失 333.33 元 vs 333.34 元两侧精确 1 分之差）**：选择价款十倍时，价款 99.99 元（9,999 分）十倍为 999.90 元，触发保底补足 0.10 元（10 分）至 1,000.00 元；价款 100.00 元（10,000 分）十倍恰为 1,000.00 元，保底补足为 0。选择损失三倍时，损失 333.33 元（33,333 分）三倍为 999.99 元，触发保底补足 0.01 元（1 分）至 1,000.00 元，叠加实际损失合计 1,333.33 元；损失 333.34 元（33,334 分）三倍为 1,000.02 元，保底补足为 0，叠加实际损失合计 1,333.36 元。
+2. **价款十倍、损失三倍与千元保底补足**（第一百四十八条第二款）：增加赔偿的金额按价款十倍或损失三倍计算，不足 1,000 元（100,000 分）的为 1,000 元。经全称证明，原始倍数赔偿额与千元保底补足额之和恒等于最终增加赔偿额，且最终增加赔偿额恒不低于 100,000 分；同时证明价款十倍与损失三倍的优劣精确等价于 `10 * priceFen ≥ 3 * actualLossFen`。
+3. **与实际损失赔偿并行**（第一百四十八条第一款、第二款）：消费者“除要求赔偿损失外”，还可以主张惩罚性赔偿；经证明要件齐备时消费者可获总赔偿额恒等于实际损失与增加赔偿额之和，二者并行累加、互不吸收。
+4. **具体算例**：以价款 99.99 元（9,999 分）选择价款十倍为例，增加赔偿额为 1,000.00 元，其中保底补足 0.10 元（10 分）；以价款 100.00 元（10,000 分）为例，增加赔偿额为 1,000.00 元，无须保底补足。以损失 333.33 元（33,333 分）选择损失三倍为例，增加赔偿额为 1,000.00 元，其中保底补足 0.01 元（1 分），叠加实际损失合计 1,333.33 元；以损失 333.34 元（33,334 分）为例，增加赔偿额为 1,000.02 元，无须保底补足，叠加实际损失合计 1,333.36 元。
 
 ## 正交关系与建模边界
 - **正交关系**：本模块聚焦《食品安全法》第一百四十八条第二款食品领域价款十倍/损失三倍及 1,000 元保底规则；与仓库既有 `CnLaw/Semantics/CivilCommercial/ConsumerProtection/Fraud.lean`（《消费者权益保护法》第五十五条消费欺诈退一赔三及 500 元保底）正交。
@@ -60,7 +60,7 @@ def punitiveTriggered (c : FoodSafetyCase) : Bool :=
   | .producer => true
   | .seller   => c.sellerKnowinglyOperated
 
-/-- 按价款十倍或损失三倍计算的原始增加赔偿额（分）：未触发或对应基数未核定时返回 `none`。 -/
+/-- 按价款十倍或损失三倍计算的原始增加赔偿额（分）：未触发或对应基数未核定时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def rawPunitiveFen (c : FoodSafetyCase) : Option Nat :=
   if punitiveTriggered c then
     match c.basis with
@@ -79,7 +79,7 @@ def increasedCompensationFen (c : FoodSafetyCase) : Option Nat :=
 
 /-- 消费者可获总赔偿额（分，第一百四十八条第一款、第二款）：
 “消费者因不符合食品安全标准的食品受到损害的，可以向经营者要求赔偿损失，也可以向生产者要求赔偿损失。”
-实际损失已核定时，若同时触发惩罚性赔偿且增加赔偿额已核定，则总赔偿额为实际损失与增加赔偿额之和；若未触发惩罚性赔偿但食品不符合标准，仅支持实际损失赔偿；实际损失未核定时返回 `none`。 -/
+实际损失已核定时，若同时触发惩罚性赔偿且增加赔偿额已核定，则总赔偿额为实际损失与增加赔偿额之和；若未触发惩罚性赔偿但食品不符合标准，仅支持实际损失赔偿；实际损失未核定时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def totalCompensationFen (c : FoodSafetyCase) : Option Nat :=
   match c.actualLossFen with
   | none      => none
@@ -97,7 +97,7 @@ def totalCompensationFen (c : FoodSafetyCase) : Option Nat :=
 def optimalIncreasedFen (priceFen lossFen : Nat) : Nat :=
   max (max (10 * priceFen) (3 * lossFen)) minPunitiveFloorFen
 
-/-! ## 三、规则定理与守恒不变量 -/
+/-! ## 三、规则定理与赔偿恒等关系 -/
 
 /-- 生产者严格责任定理（第一百四十八条第二款）：生产者生产不符合食品安全标准且非无害标签瑕疵食品时，不以明知为要件即触发惩罚性赔偿。 -/
 theorem art148_producer_strict_liability (c : FoodSafetyCase)
@@ -145,7 +145,7 @@ theorem art148_floor_at_least_1000_yuan (c : FoodSafetyCase) (inc : Nat)
       simp only [Option.map_some, Option.some.injEq] at hInc
       omega
 
-/-- 原始倍数赔偿与千元保底补足守恒定理（第一百四十八条第二款）：原始倍数赔偿额与保底补足额之和恒等于最终增加赔偿额。 -/
+/-- 原始倍数赔偿与千元保底补足恒等定理（第一百四十八条第二款）：原始倍数赔偿额与保底补足额之和恒等于最终增加赔偿额。 -/
 theorem art148_floor_supplement_conserved (c : FoodSafetyCase) (raw sup inc : Nat)
     (hRaw : rawPunitiveFen c = some raw)
     (hSup : floorSupplementFen c = some sup)
@@ -235,7 +235,7 @@ theorem art148_optimal_dominates_all_three (priceFen lossFen : Nat) :
   unfold optimalIncreasedFen
   omega
 
-/-- 惩罚性赔偿与实际损失并行守恒定理（第一百四十八条第二款）：
+/-- 惩罚性赔偿与实际损失并行恒等定理（第一百四十八条第二款）：
 触发惩罚性赔偿且实际损失与增加赔偿额均核定时，总赔偿额恒等于实际损失与增加赔偿额之和，二者并行累加。 -/
 theorem art148_parallel_compensation_conserved (c : FoodSafetyCase) (loss inc tot : Nat)
     (hTrig : punitiveTriggered c = true)
@@ -248,7 +248,7 @@ theorem art148_parallel_compensation_conserved (c : FoodSafetyCase) (loss inc to
   simp only [↓reduceIte, Option.some.injEq] at hTot
   omega
 
-/-- 未核定价款或未核定损失不静默归零定理。 -/
+/-- 未核定价款或未核定损失不作推定定理。 -/
 theorem art148_missing_base_returns_none (c : FoodSafetyCase) :
     (c.basis = .tenfoldPrice → c.priceFen = none → increasedCompensationFen c = none) ∧
     (c.basis = .threefoldLoss → c.actualLossFen = none → increasedCompensationFen c = none) := by

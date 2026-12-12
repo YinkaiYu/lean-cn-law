@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# CnLaw.Semantics.BequestSupportAgreement — 《民法典》遗赠扶养协议语义建模与守恒证明
+# CnLaw.Semantics.BequestSupportAgreement — 《民法典》遗赠扶养协议语义建模与证明
 
 版本与口径：本模块依据《中华人民共和国民法典》（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）
 继承编第一千一百五十八条（语料 `corpus/civil_code_succession.md` 第 189 行）及
@@ -12,35 +12,35 @@ import Init
 阿拉伯数字第 1158 条、继承编解释（一）第 3 条、第 40 条简称指代。
 
 计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；协议约定遗赠财产价值与已支付供养费用均以
-`Option Nat` 承载（`none` 表示尚未核定，不静默归零）。
+`Option Nat` 承载（`none` 表示尚未核定，不作推定，留待有权机关核定或者当事人另行主张后认定）。
 
 1. **主体适格与对价权利义务**（第 1158 条）：“自然人可以与继承人以外的组织或者个人签订遗赠扶养协议。按照协议，该组织或者个人承担该自然人生养死葬的义务，享有受遗赠的权利。”经证明：协议相对方适格当且仅当
    其为继承人以外的组织或者个人（`art1158_eligible_iff_not_heir`、`art1158_org_and_individual_eligible`），
    法定继承人本人不能作为遗赠扶养协议的扶养人（`art1158_statutory_heir_invalid`）；适格主体依约履行
    生养死葬义务且遗赠财产价值已核定时，享有受遗赠权利（`art1158_performed_entitled_to_legacy`），
-   遗赠价值缺失（`none`）时返回 `none` 不作静默归零（`art1158_performed_missing_legacy_none`）。
+   遗赠价值缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`art1158_performed_missing_legacy_none`）。
 
 2. **无正当理由不履行导致协议解除的双向法律效果**（继承编解释（一）第 40 条）：“继承人以外的组织或者个人与自然人签订遗赠扶养协议后，无正当理由不履行，导致协议解除的，不能享有受遗赠的权利，其支付的供养费用一般不予补偿；遗赠人无正当理由不履行，导致协议解除的，则应当偿还继承人以外的组织或者个人已支付的供养费用。”经证明：
    扶养人无正当理由不履行致协议解除的，丧失受遗赠权利且已付供养费用一般不予补偿
    （`interp40_supporter_breach_forfeits_legacy_no_comp`）；遗赠人无正当理由不履行致协议解除的，
    应当全额偿还已支付的供养费用（`interp40_testator_breach_reimburses_paid_cost`），已付供养费用缺失
-   （`none`）时返回 `none`（`interp40_testator_breach_missing_cost_none`）；两种解除情形下，
+   （`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定（`interp40_testator_breach_missing_cost_none`）；两种解除情形下，
    供养费偿还额与未获补偿额之和恒等于已支付供养费用且两种效果互斥
    （`interp40_support_cost_partition_conserved`、`interp40_reimburse_and_forfeit_mutually_exclusive`）。
 
 3. **遗赠扶养协议与遗嘱竞合的处理规则**（继承编解释（一）第 3 条）：“被继承人生前与他人订有遗赠扶养协议，同时又立有遗嘱的，继承开始后，如果遗赠扶养协议与遗嘱没有抵触，遗产分别按协议和遗嘱处理；如果有抵触，按协议处理，与协议抵触的遗嘱全部或者部分无效。”经证明：无抵触时分别按协议和遗嘱处理
    （`interp3_no_conflict_separate_execution`），有抵触时按协议处理且抵触遗嘱部分无效
-   （`interp3_conflict_agreement_prevails`），未同时具备协议与遗嘱时返回 `none`
+   （`interp3_conflict_agreement_prevails`），未同时具备协议与遗嘱时不作推定，留待有权机关核定或者当事人另行主张后认定
    （`interp3_missing_agreement_or_will_none`）；遗产按协议处分部分、无抵触遗嘱处分部分与剩余法定继承
    部分之和恒等于遗产总额（`interp3_estate_allocation_conserved`）。
 
-4. **具体算例**（第 1158 条、继承编解释（一）第 3 条、第 40 条）：设协议约定遗赠房产价值 800,000 元
-   （80,000,000 分），扶养人已支付供养费用 120,000 元（12,000,000 分）。继承人以外的个人依约履行义务的
-   取得 800,000 元遗赠；若系法定继承人签订则主体不适格；若扶养人无正当理由不履行致解除则丧失受遗赠权且
-   120,000 元供养费一般不予补偿；若遗赠人无正当理由不履行致解除则应偿还 120,000 元供养费；金额为 `none`
-   时返回 `none`（`art1158_interp40_eligibility_and_breach_concrete`）。另设总遗产 1,000,000 元
-   （100,000,000 分），协议处分 600,000 元、无抵触遗嘱处分 250,000 元，剩余 150,000 元归法定继承且
-   三项之和守恒；存在抵触时按协议处理（`interp3_will_coordination_concrete`）。
+4. **具体算例**（第 1158 条、继承编解释（一）第 3 条、第 40 条）：以协议约定遗赠房产价值 800,000 元
+   （80,000,000 分）、扶养人已支付供养费用 120,000 元（12,000,000 分）为例，继承人以外的个人依约履行义务的
+   取得 800,000 元遗赠；法定继承人签订的，主体不适格；扶养人无正当理由不履行致解除的，丧失受遗赠权且
+   120,000 元供养费一般不予补偿；遗赠人无正当理由不履行致解除的，应偿还 120,000 元供养费；金额为 `none`
+   时不作推定，留待有权机关核定或者当事人另行主张后认定（`art1158_interp40_eligibility_and_breach_concrete`）。再以总遗产 1,000,000 元
+   （100,000,000 分）为例，协议处分 600,000 元、无抵触遗嘱处分 250,000 元、剩余 150,000 元归法定继承，
+   三项之和等于遗产总额；存在抵触时按协议处理（`interp3_will_coordination_concrete`）。
 
 建模边界：本模块不建模“无正当理由”的个案事实认定、扶养义务履行程度酌情折抵、一般不予补偿之例外酌定、
 遗赠扶养协议书面形式与意思表示瑕疵，亦不重复建模《民法典》第 1123 条继承方式一般顺位（见既有
@@ -163,7 +163,7 @@ def evalWillCoordination (hasAgreement hasWill hasConflict : Bool) :
 def residualStatutoryShare (totalEstateFen agreementFen willFen : Nat) : Nat :=
   totalEstateFen - agreementFen - willFen
 
-/-! ## 三、规则定理、守恒定理与具体算例 -/
+/-! ## 三、规则定理、恒等式定理与具体算例 -/
 
 /-- 主体适格充要定理（第 1158 条）：相对方适格当且仅当其非法定继承人。 -/
 theorem art1158_eligible_iff_not_heir (c : CounterpartyStatus) :

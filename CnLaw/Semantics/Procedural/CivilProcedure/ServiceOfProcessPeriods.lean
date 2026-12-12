@@ -1,28 +1,28 @@
 import Init
 
 /-!
-# CnLaw.Semantics.ServiceOfProcessPeriods — 《民事诉讼法》送达方式、送达日期与公告送达期间语义建模与守恒证明
+# CnLaw.Semantics.ServiceOfProcessPeriods — 《民事诉讼法》送达方式、送达日期与公告送达期间语义建模与核验
 
 版本与口径：本模块依据外部官本《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2023 年 9 月 1 日通过，2024 年 1 月 1 日起施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本为 `batch5_fulltexts/civil_procedure_law.txt`）第八十八条至第九十一条、第九十五条（并参照第八十五条期间起算口径），对直接送达、留置送达、电子送达、邮寄送达及公告送达的法定要件、送达日期确定规则与三十日公告期间进行 Lean 4 正面核验。汉字条号在本模块注释中以阿拉伯数字第 88–91、95 条简称指代。
 
-计量口径：本模块不涉货币金额；日期以日序号自然数表示，各送达方式的签收日、留置记录日、到达特定系统日、邮寄回执收件日、发出公告日及核查日均以 `Option Nat` 承载（`none` 表示尚未发生或未核定，不静默归零）。公告送达三十日按第 85 条“期间开始的时和日，不计算在期间内”之口径，自发出公告次日起计满三十日（即 `issueDay + 30` 日）视为送达，与 `CivilTimeLimits.lean` 口径一致。
+计量口径：本模块不涉货币金额；日期以日序号自然数表示，各送达方式的签收日、留置记录日、到达特定系统日、邮寄回执收件日、发出公告日及核查日均以 `Option Nat` 承载（`none` 表示尚未发生或未核定，不作推定）。公告送达三十日按第 85 条“期间开始的时和日，不计算在期间内”之口径，自发出公告次日起计满三十日（即 `issueDay + 30` 日）视为送达，与 `CivilTimeLimits.lean` 口径一致。
 
-1. **五类国内法定送达方式守恒与直接送达签收主体**（第 88–91、95 条）：以 `ServiceMethod` 枚举直接送达、留置送达、电子送达、邮寄送达与公告送达五类方式，证明编号覆盖 1 至 5 且彼此互斥（`art88_95_five_service_methods_conserved`、`art88_95_service_method_number_injective`）；以 `DirectRecipientKind` 枚举第 88 条五类法定签收主体并核验总数守恒（`art88_five_direct_recipients_conserved`）。直接送达以送达回证上签收的日期为送达日期，签收日期缺失时返回 `none`（`art88_direct_service_uses_receipt_sign_day`、`art88_direct_missing_date_returns_none`）。
+1. **五类国内法定送达方式列举与直接送达签收主体**（第 88–91、95 条）：以 `ServiceMethod` 列举直接送达、留置送达、电子送达、邮寄送达与公告送达五类方式，证明编号覆盖 1 至 5 且彼此互斥（`art88_95_five_service_methods_conserved`、`art88_95_service_method_number_injective`）；以 `DirectRecipientKind` 列举第 88 条五类法定签收主体并核验总数为 5（`art88_five_direct_recipients_conserved`）。直接送达以送达回证上签收的日期为送达日期，签收日期缺失时不作推定，留待有权机关核定或者当事人另行主张后认定（`art88_direct_service_uses_receipt_sign_day`、`art88_direct_missing_date_returns_none`）。
 
-2. **留置送达的双重前提与两种法定方式**（第 89 条）：“受送达人或者他的同住成年家属拒绝接收诉讼文书的，送达人可以邀请有关基层组织或者所在单位的代表到场，说明情况，在送达回证上记明拒收事由和日期，由送达人、见证人签名或者盖章，把诉讼文书留在受送达人的住所；也可以把诉讼文书留在受送达人的住所，并采用拍照、录像等方式记录送达过程，即视为送达。”经证明：未发生拒收情形不得适用留置送达（`art89_left_without_refusal_invalid`）；留置方式或记录日期缺失时返回 `none`（`art89_left_missing_mode_or_date_returns_none`）；满足拒收前提并完成法定留置方式时，以留置记录日视为送达（`art89_left_valid_served_on_record_day`）。
+2. **留置送达的双重前提与两种法定方式**（第 89 条）：“受送达人或者他的同住成年家属拒绝接收诉讼文书的，送达人可以邀请有关基层组织或者所在单位的代表到场，说明情况，在送达回证上记明拒收事由和日期，由送达人、见证人签名或者盖章，把诉讼文书留在受送达人的住所；也可以把诉讼文书留在受送达人的住所，并采用拍照、录像等方式记录送达过程，即视为送达。”经证明：未发生拒收情形不得适用留置送达（`art89_left_without_refusal_invalid`）；留置方式或记录日期缺失时不作推定，留待有权机关核定或者当事人另行主张后认定（`art89_left_missing_mode_or_date_returns_none`）；满足拒收前提并完成法定留置方式时，以留置记录日视为送达（`art89_left_valid_served_on_record_day`）。
 
 3. **电子送达的同意要件、到达系统日期与纸质文书提供义务**（第 90 条）：“经受送达人同意，人民法院可以采用能够确认其收悉的电子方式送达诉讼文书。通过电子方式送达的判决书、裁定书、调解书，受送达人提出需要纸质文书的，人民法院应当提供。”“采用前款方式送达的，以送达信息到达受送达人特定系统的日期为送达日期。”经证明：未经受送达人同意或无法确认其收悉的，电子送达不成立（`art90_electronic_without_consent_invalid`、`art90_electronic_unconfirmable_invalid`）；具备两项要件且信息到达特定系统时，以到达日为送达日期（`art90_electronic_valid_served_on_system_arrival_day`）；判决书、裁定书、调解书经电子送达且受送达人提出需要纸质文书时，法院应当提供纸质文书（`art90_paper_copy_duty_iff`）。
 
 4. **邮寄送达回执收件日与公告送达三十日期间**（第 91、95 条）：“邮寄送达的，以回执上注明的收件日期为送达日期。”“受送达人下落不明，或者用本节规定的其他方式无法送达的，公告送达。自发出公告之日起，经过三十日，即视为送达。”经证明：邮寄送达以回执注明收件日为送达日期（`art91_postal_service_uses_receipt_day`）；公告送达须以下落不明或其他方式无法送达为前提（`art95_public_notice_without_precondition_invalid`）；核查日早于发出日加 30 日时处于公告期内尚未视为送达，达到或超过发出日加 30 日时以 `issueDay + 30` 视为送达，且视为送达日与发出公告日恒相隔 30 日（`art95_public_notice_before_30_days_pending`、`art95_public_notice_on_or_after_30_days_served`、`art95_public_notice_exact_30_day_gap`）。
 
-5. **具体算例**（第 88–91、95 条）：设公告于第 100 日发出，第 129 日尚差 1 日满三十日仍处公告期未视为送达，第 130 日经过三十日即以第 130 日视为送达，第 135 日核查时送达日期仍锁定为第 130 日；同时核验直接送达第 105 日签收、留置送达拒收与未拒收两态、电子送达经同意与未经同意两态、邮寄送达第 108 日回执收件、判决书电子送达后纸质文书提供义务，以及日期为 `none` 时返回 `none` 的全部情形（`art88_91_95_service_periods_concrete`）。
+5. **具体算例**（第 88–91、95 条）：以公告于第 100 日发出为例，第 129 日距满三十日尚需 1 日，仍处公告期未视为送达；第 130 日经过三十日，以第 130 日视为送达；第 135 日核查时送达日期仍为第 130 日。同时核验直接送达第 105 日签收、留置送达拒收与未拒收两态、电子送达经同意与未经同意两态、邮寄送达第 108 日回执收件、判决书电子送达后纸质文书提供义务，以及日期为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定的全部情形（`art88_91_95_service_periods_concrete`）。
 
 建模边界：本模块不建模送达地址确认书及涉外公告送达 60 日期间（第 283 条）；不建模「受送达人下落不明」「用本节规定的其他方式无法送达」「能够确认其收悉」的个案事实认定，亦不建模期间届满最后一日遇法定休假日之顺延（个案适用的末日调整须另行核定），上述裁量事实由审理者认定。与仓库既有 `CnLaw/Semantics/Procedural/CivilProcedure/` 下各模块（保全、先予执行、支付令、公示催告、小额诉讼、执行时效与异议等）条文不重叠、分工互补。
 -/
 
 namespace CnLaw.Semantics.ServiceOfProcessPeriods
 
-/-! ## 一、法定送达方式与签收主体枚举（第 88–91、95 条） -/
+/-! ## 一、法定送达方式与签收主体列举（第 88–91、95 条） -/
 
 /-- 第 95 条：国内公告送达法定期间为三十日。 -/
 def publicNoticePeriodDays : Nat := 30
@@ -98,7 +98,7 @@ structure ServiceInput where
 def publicNoticeDeemedDay (issueDay : Nat) : Nat :=
   issueDay + publicNoticePeriodDays
 
-/-- 第 88–91、95 条：依送达方式与法定要件判定送达状态及送达日期；关键日期或留置方式缺失时返回 `none`。 -/
+/-- 第 88–91、95 条：依送达方式与法定要件判定送达状态及送达日期；关键日期或留置方式缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalService (inp : ServiceInput) : Option ServiceStatus :=
   match inp.method with
   | .direct =>
@@ -144,9 +144,9 @@ def mustProvidePaperCopy
     (recipientRequestsPaper : Bool) : Bool :=
   isElectronicServed && isJudgmentRulingOrMediation && recipientRequestsPaper
 
-/-! ## 三、守恒定理、规则定理与具体算例（第 88–91、95 条） -/
+/-! ## 三、核验定理、规则定理与具体算例（第 88–91、95 条） -/
 
-/-- 守恒算例（第 88–91、95 条）：五类国内法定送达方式总数为 5 且编号严格对应 1 至 5。 -/
+/-- 核验算例（第 88–91、95 条）：五类国内法定送达方式总数为 5 且编号严格对应 1 至 5。 -/
 theorem art88_95_five_service_methods_conserved :
     allServiceMethods.length = 5 ∧
     allServiceMethods.map serviceMethodNumber = [1, 2, 3, 4, 5] := by
@@ -157,7 +157,7 @@ theorem art88_95_service_method_number_injective (m1 m2 : ServiceMethod)
     (h : serviceMethodNumber m1 = serviceMethodNumber m2) : m1 = m2 := by
   cases m1 <;> cases m2 <;> simp [serviceMethodNumber] at h <;> rfl
 
-/-- 守恒算例（第 88 条）：直接送达法定签收主体共五类。 -/
+/-- 核验算例（第 88 条）：直接送达法定签收主体共五类。 -/
 theorem art88_five_direct_recipients_conserved :
     allDirectRecipientKinds.length = 5 := by
   decide
@@ -168,7 +168,7 @@ theorem art88_direct_service_uses_receipt_sign_day (inp : ServiceInput) (d : Nat
     evalService inp = some (.servedOn d) := by
   simp [evalService, hm, hd]
 
-/-- 缺失保留定理（第 88 条）：直接送达尚未在送达回证上签收（`none`）时返回 `none`，不静默归零。 -/
+/-- 缺失保留定理（第 88 条）：直接送达尚未在送达回证上签收（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art88_direct_missing_date_returns_none (inp : ServiceInput)
     (hm : inp.method = .direct) (hd : inp.receiptSignDay = none) :
     evalService inp = none := by
@@ -180,7 +180,7 @@ theorem art89_left_without_refusal_invalid (inp : ServiceInput)
     evalService inp = some .invalidPreconditionNotMet := by
   simp [evalService, hm, hr]
 
-/-- 缺失保留定理（第 89 条）：留置送达在拒收成立但未核定留置方式或记录日期时返回 `none`。 -/
+/-- 缺失保留定理（第 89 条）：留置送达在拒收成立但未核定留置方式或记录日期时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art89_left_missing_mode_or_date_returns_none (inp : ServiceInput)
     (hm : inp.method = .leftAtResidence) (hr : inp.refusedReceipt = true)
     (hmiss : inp.leftMode = none ∨ inp.leftRecordDay = none) :
@@ -253,7 +253,7 @@ theorem art95_public_notice_on_or_after_30_days_served (inp : ServiceInput) (iss
     evalService inp = some (.servedOn (issue + 30)) := by
   simp [evalService, hm, hp, hi, hq, hge, publicNoticeDeemedDay, publicNoticePeriodDays]
 
-/-- 守恒定理（第 95 条）：公告视为送达日与发出公告日恒相隔 30 日。 -/
+/-- 核验定理（第 95 条）：公告视为送达日与发出公告日恒相隔 30 日。 -/
 theorem art95_public_notice_exact_30_day_gap (issue : Nat) :
     publicNoticeDeemedDay issue - issue = 30 := by
   simp [publicNoticeDeemedDay, publicNoticePeriodDays]

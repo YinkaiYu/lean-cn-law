@@ -7,15 +7,15 @@ import Init
 
 - **外部官本声明**：本模块依据《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2023 年 9 月 1 日修正，2024 年 1 月 1 日施行），经聚法现行有效版本核对（官本全文来源 `batch5_fulltexts/civil_procedure_law.txt`）；该法暂未收录于仓库 `corpus/`，待后续统一并入语料库后再回链至 `corpus/` 路径。
 - **重要条号勘误**：第五批原选题清单将申请再审六个月期限标注为第二百一十二条；经核对 2023 修正版官本原文，**第二百一十二条实为调解书申请再审**，**申请再审六个月期限位于第二百一十六条**。本模块以**第二百一十六条**为主，兼及**第二百一十二条**（调解书再审要件）、**第二百一十三条**（解除婚姻关系的判决、调解书不得申请再审）与**第二百一十五条**（人民法院三个月审查期限及院长批准延长）。
-- **计量口径**：日期以自然数“日序号”表示；期间计算遵循第八十五条第二款始日不计入规则（`startDay < d ∧ d ≤ deadline`）。默认 6 个月按 180 日、3 个月按 90 日计，系**平年整日算术近似**，实际大小月历差及法定休假日顺延均可通过外置参数调节。缺失日期以 `Option Nat` 承载，`none` 不作静默归零。
+- **计量口径**：日期以自然数“日序号”表示；期间计算遵循第八十五条第二款始日不计入规则（`startDay < d ∧ d ≤ deadline`）。默认 6 个月按 180 日、3 个月按 90 日计，系**平年整日算术近似**，实际大小月历差及法定休假日顺延均可通过外置参数调节。缺失日期以 `Option Nat` 承载，`none` 不作推定。
 
 ## 核验要点
 
-1. **申请再审六个月期限与双起算点**（第二百一十六条）：当事人申请再审，应当在判决、裁定发生法律效力后六个月内提出；有第二百一十一条第一项（新的证据）、第三项（主要证据伪造）、第十二项（据以作出原裁判的法律文书被撤销或变更）、第十三项（审判人员贪污受贿、徇私舞弊、枉法裁判）规定情形的，自知道或者应当知道之日起六个月内提出。经证明四类特殊事由项号覆盖 `[1, 3, 12, 13]` 且彼此互斥；一般事由以生效日起算，四类特殊事由以知道或者应当知道之日起算，起算当日不计入，次日起至届满当日有效，届满次日逾期，缺失必要日期返回 `none`。
+1. **申请再审六个月期限与双起算点**（第二百一十六条）：当事人申请再审，应当在判决、裁定发生法律效力后六个月内提出；有第二百一十一条第一项（新的证据）、第三项（主要证据伪造）、第十二项（据以作出原裁判的法律文书被撤销或变更）、第十三项（审判人员贪污受贿、徇私舞弊、枉法裁判）规定情形的，自知道或者应当知道之日起六个月内提出。经证明四类特殊事由项号覆盖 `[1, 3, 12, 13]` 且彼此互斥；一般事由以生效日起算，四类特殊事由以知道或者应当知道之日起算，起算当日不计入，次日起至届满当日有效，届满次日逾期，缺失必要日期不作推定，留待有权机关核定或者当事人另行主张后认定。
 2. **解除婚姻关系判决与调解书绝对禁止申请再审**（第二百一十三条）：当事人对已经发生法律效力的解除婚姻关系的判决、调解书，不得申请再审。经证明无论是否在六个月内或存在何种事由，解除婚姻关系裁判一律判定为禁止申请再审。
 3. **调解书申请再审前置要件**（第二百一十二条）：当事人对已经发生法律效力的调解书，提出证据证明调解违反自愿原则或者调解协议的内容违反法律的，可以申请再审。经证明调解书既未违反自愿原则、内容亦未违反法律时，不符合再审申请要件。
 4. **人民法院三个月审查期限与院长批准延长**（第二百一十五条）：人民法院应当自收到再审申请书之日起三个月内审查，有特殊情况需要延长的，由本院院长批准。经证明审查起算日不计入，第 90 日（平年整日算术近似）仍属期内、第 91 日无批准即逾期，经本院院长批准延长后按批准天数顺延。
-5. **具体算例**：生效日第 100 日的一般判决，第 100 日不计入、第 101 日与第 280 日有效、第 281 日逾期；若属第 211 条第 1 项新证据且第 500 日方才知悉，则第 680 日提出仍有效、第 681 日逾期；解除婚姻关系判决在第 120 日提出亦被禁止；审查收案日第 200 日时，第 290 日有效、第 291 日无批准逾期、经院长批准延长 30 日后第 320 日有效。
+5. **具体算例**：以生效日第 100 日的一般判决为例，第 100 日不计入、第 101 日与第 280 日有效、第 281 日逾期；若属第 211 条第 1 项新证据且第 500 日方才知悉，则第 680 日提出仍有效、第 681 日逾期；解除婚姻关系判决在第 120 日提出亦被禁止；审查收案日第 200 日时，第 290 日有效、第 291 日无批准逾期、经院长批准延长 30 日后第 320 日有效。
 
 ## 建模边界
 
@@ -104,7 +104,7 @@ def retrialStartDay (inp : RetrialApplicationInput) : Option Nat :=
 /-- 当事人申请再审核心核定函数（第二百一十二条、第二百一十三条、第二百一十六条）。
     - 第二百一十三条：“当事人对已经发生法律效力的解除婚姻关系的判决、调解书，不得申请再审。”
     - 第二百一十二条：“当事人对已经发生法律效力的调解书，提出证据证明调解违反自愿原则或者调解协议的内容违反法律的，可以申请再审。经人民法院审查属实的，应当再审。”
-    - 缺失法定起算日或申请日时返回 `none`，不作静默归零。 -/
+    - 缺失法定起算日或申请日时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalRetrialApplication (inp : RetrialApplicationInput) : Option RetrialApplicationStatus :=
   match inp.instrumentKind with
   | .divorceJudgmentOrMediation => some .barredByArt213
@@ -165,9 +165,9 @@ def evalRetrialReviewPeriod (inp : RetrialReviewInput) : Option RetrialReviewSta
       some .overdueReviewPeriod
   | _, _ => none
 
-/-! ## 四、核心规范定理、守恒定理与具体算例 -/
+/-! ## 四、核心规范定理、核验定理与具体算例 -/
 
-/-- 第二百一十六条四类特殊事由总数守恒（具体核验）：总数恒为 4，法定项号为 `[1, 3, 12, 13]`。 -/
+/-- 第二百一十六条四类特殊事由总数核验（具体核验）：总数恒为 4，法定项号为 `[1, 3, 12, 13]`。 -/
 theorem art216_four_special_grounds_conserved :
     allSpecialKnowledgeGrounds.length = 4 ∧
     allSpecialKnowledgeGrounds.map specialGroundItemNumber = [1, 3, 12, 13] := by
@@ -178,7 +178,7 @@ theorem art216_special_ground_number_injective (a b : SpecialKnowledgeGround)
     (h : specialGroundItemNumber a = specialGroundItemNumber b) : a = b := by
   cases a <;> cases b <;> simp [specialGroundItemNumber] at h ⊢
 
-/-- 第二百一十三条解除婚姻关系裁判绝对禁止申请再审定理：无论日期或事由如何，一律返回 `.barredByArt213`。 -/
+/-- 第二百一十三条解除婚姻关系裁判绝对禁止申请再审定理：无论日期或事由如何，一律判定为 `.barredByArt213`。 -/
 theorem art213_divorce_always_barred (inp : RetrialApplicationInput)
     (h : inp.instrumentKind = .divorceJudgmentOrMediation) :
     evalRetrialApplication inp = some .barredByArt213 := by
@@ -208,14 +208,14 @@ theorem art212_mediation_timely_with_defect (inp : RetrialApplicationInput) (sDa
   | inr h2 =>
     simp [evalRetrialApplication, hKind, h2, hStart, hApp, hnotle, hle]
 
-/-- 第二百一十六条缺失法定起算日返回 `none` 定理：判决裁定再审申请缺失起算日时不作静默归零。 -/
+/-- 第二百一十六条缺失法定起算日不作推定定理：判决裁定再审申请缺失起算日时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art216_missing_start_day_returns_none (inp : RetrialApplicationInput)
     (hKind : inp.instrumentKind = .judgmentOrRuling)
     (hStart : retrialStartDay inp = none) :
     evalRetrialApplication inp = none := by
   simp [evalRetrialApplication, hKind, hStart]
 
-/-- 第二百一十六条缺失申请日返回 `none` 定理：判决裁定再审申请缺失申请日时不作静默归零。 -/
+/-- 第二百一十六条缺失申请日不作推定定理：判决裁定再审申请缺失申请日时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art216_missing_application_day_returns_none (inp : RetrialApplicationInput)
     (hKind : inp.instrumentKind = .judgmentOrRuling)
     (hApp : inp.applicationDay = none) :
@@ -287,7 +287,7 @@ theorem art216_special_ground_uses_knowledge_day (g : SpecialKnowledgeGround)
   have h1 : ¬(aDay ≤ kDay) := by omega
   simp [evalRetrialApplication, retrialStartDay, h1, hle]
 
-/-- 第二百一十五条缺失审查日期返回 `none` 定理。 -/
+/-- 第二百一十五条缺失审查日期不作推定定理。 -/
 theorem art215_missing_review_dates_returns_none (inp : RetrialReviewInput)
     (h : inp.receiptDay = none ∨ inp.decisionDay = none) :
     evalRetrialReviewPeriod inp = none := by

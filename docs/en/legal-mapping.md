@@ -5458,7 +5458,7 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 638-640, lines 663-669, q
 
 ## Special Rules on Labor Protection of Female Employees — Abortion Leave Days (`CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean`)
 
-Corpus source: `corpus/women_workers_protection.md` (Art. 2, Art. 7(2), lines 13 and 31, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/women_workers_protection.md` (Art. 2, Art. 7(2), lines 13 and 31, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5467,13 +5467,13 @@ Corpus source: `corpus/women_workers_protection.md` (Art. 2, Art. 7(2), lines 13
 | Art. 7(2): taken/remaining leave day conservation and over-taken rejection | `splitTakenRemaining` | `art7_2_taken_remaining_conserved`, `art7_2_over_taken_returns_none` |
 | Art. 2, Art. 7(2): concrete `decide` examples | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
 
-**Scope boundaries:** Not modeled: Art. 8 maternity allowance and medical expenses, provincial extended leave, or medical fact-finding of abortion and gestation duration. Orthogonal and complementary to `MaternityLeave.lean` (Art. 7(1) childbirth leave).
+**Scope boundaries:** The model does not address Art. 8 maternity allowance and medical expenses, provincial extended leave, or medical fact-finding of abortion and gestation duration. Distinct from and complementary to `MaternityLeave.lean` (Art. 7(1) childbirth leave).
 
 ---
 
 ## Work-Related Injury Insurance Regulations — Funeral and One-Time Death Grants (`CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean`)
 
-Corpus source: `corpus/work_injury_regulation_articles_39_41.md` (Art. 39(1)(i)(iii), lines 9, 11, 15, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/work_injury_regulation_articles_39_41.md` (Art. 39(1)(i)(iii), lines 9, 11, 15, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5482,13 +5482,13 @@ Corpus source: `corpus/work_injury_regulation_articles_39_41.md` (Art. 39(1)(i)(
 | Art. 39(1): `Option` missing-fact preservation and non-work-related exclusion | `DeathLumpSumInput`, `DeathLumpSumOutcome`, `evalDeathLumpSum` | `art39_missing_death_fact_returns_none`, `art39_non_work_death_not_applicable`, `art39_missing_wage_returns_none`, `art39_missing_income_returns_none` |
 | Art. 39(1)(i)(iii): concrete `decide` examples and negative witnesses | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
 
-**Scope boundaries:** Annual statistical parameters are externalized inputs in integer fen. Not modeled: Art. 39(1)(ii) survivor pension, Art. 39(2)-(3) disabled-worker death transitions, Art. 41 missing-worker advance, or work-injury determination fact-finding. Orthogonal and complementary to `SurvivorPension.lean`.
+**Scope boundaries:** Annual statistical parameters are supplied as external inputs in integer fen. The model does not address Art. 39(1)(ii) survivor pension, Art. 39(2)-(3) disabled-worker death transitions, Art. 41 missing-worker advance, or work-injury determination fact-finding. Distinct from and complementary to `SurvivorPension.lean`.
 
 ---
 
 ## Social Insurance Law Art. 60 Duties and Parameterized Base Bounds (`CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean`)
 
-Corpus source: `corpus/social_insurance_law.md` (Art. 60, lines 291, 293, quoted verbatim); 60%/300% bounds are explicitly documented as externalized administrative parameters rather than literal Art. 60 text. Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/social_insurance_law.md` (Art. 60, lines 291, 293, quoted verbatim); 60%/300% bounds are expressly recorded as administrative parameters supplied externally rather than as literal text of Art. 60. The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5496,13 +5496,13 @@ Corpus source: `corpus/social_insurance_law.md` (Art. 60, lines 291, 293, quoted
 | Externalized administrative parameters (generalized 60%/300%): exact integer cross-multiplication clamping, piecewise exactness, and monotonicity | `BaseBoundsParams`, `BaseZone`, `floorScaled100`, `ceilingScaled100`, `wageScaled100`, `classifyBaseZone`, `effectiveBaseScaled100`, `evalContributionBase` | `base_invalid_bounds_returns_none`, `base_missing_wage_returns_none`, `base_clamped_within_floor_and_ceiling`, `base_below_floor_lifts_to_floor`, `base_within_bounds_preserves_wage`, `base_above_ceiling_caps_at_ceiling`, `base_monotone_in_wage` |
 | Art. 60 and externalized 60%/300% concrete `decide` examples | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
 
-**Scope boundaries:** 60%/300% bounds are externalized administrative inputs, not attributed to Art. 60 literal text. Not modeled: insurance-specific contribution rates, provincial average wage values, or force-majeure fact-finding. Orthogonal and complementary to `Arrears.lean` (Art. 86) and `Assessment.lean` (Art. 62).
+**Scope boundaries:** 60%/300% bounds are supplied as external administrative inputs, not attributed to the literal text of Art. 60. The model does not address insurance-specific contribution rates, provincial average wage values, or force-majeure fact-finding. Distinct from and complementary to `Arrears.lean` (Art. 86) and `Assessment.lean` (Art. 62).
 
 ---
 
 ## Road Traffic Accident Interpretation I Arts. 12, 14, 15 Property Loss and Compulsory Insurance Scope (`CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean`)
 
-Corpus source: `corpus/traffic_accident_interp1.md` (Arts. 12, 14, 15, lines 49-57, 65, 67-75, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/traffic_accident_interp1.md` (Arts. 12, 14, 15, lines 49-57, 65, 67-75, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5511,13 +5511,13 @@ Corpus source: `corpus/traffic_accident_interp1.md` (Arts. 12, 14, 15, lines 49-
 | Art. 15: three statutory misconducts third-party personal injury payout, equal subrogation cap, and actual-payout-day limitation start | `Art15Misconduct`, `Art15SpecialAdvanceInput`, `Art15Result`, `Art15Outcome`, `evalArt15` | `art15_no_personal_injury_not_covered`, `art15_missing_injury_or_misconduct_returns_none`, `art15_subrogation_equals_payable_and_capped`, `art15_subrogation_start_day_matches_actual_payout` |
 | Arts. 12, 14, 15: concrete `decide` examples | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
 
-**Scope boundaries:** Amounts are in integer fen and compulsory insurance limits are externalized inputs. Not modeled: disability grading, traffic fault ratios, reasonableness discretion for downtime or substitute transport, or limitation suspension/interruption. Orthogonal and complementary to `TrafficCompensationOrder.lean`, `TrafficRecovery.lean`, and `TrafficVictimReservation.lean`.
+**Scope boundaries:** Amounts are in integer fen and compulsory insurance limits are supplied as external inputs. The model does not address disability grading, traffic fault ratios, reasonableness discretion for downtime or substitute transport, or limitation suspension/interruption. Distinct from and complementary to `TrafficCompensationOrder.lean`, `TrafficRecovery.lean`, and `TrafficVictimReservation.lean`.
 
 ---
 
 ## Ecological Tort Punitive Damages: Elements, 2x Cap, and Execution Priority (`CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean`)
 
-Corpus sources: `corpus/civil_code_tort.md` (Art. 1232, line 215) and `corpus/ecological_punitive_interp.md` (Arts. 3, 4, 8–11, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Sources: `corpus/civil_code_tort.md` (Art. 1232, line 215) and `corpus/ecological_punitive_interp.md` (Arts. 3, 4, 8–11, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5528,13 +5528,13 @@ Corpus sources: `corpus/civil_code_tort.md` (Art. 1232, line 215) and `corpus/ec
 | Interp. Art. 10(1)–(2): three-tier execution waterfall and exact fen conservation | `WaterfallResult`, `allocateExecutionAssets` | `art10_waterfall_asset_conservation`, `art10_other_civil_priority_over_punitive`, `art10_civil_priority_over_admin_criminal`, `art10_waterfall_no_overpayment`, `art10_sufficient_assets_full_satisfaction` |
 | Interp. Arts. 3–4, 8–10: concrete `decide` examples for 2x cap boundary, fine non-exemption, and waterfall priority | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
 
-**Scope boundaries:** Not modeled: ecological restoration cost appraisal and forensic assessment; Art. 5 statutory/regulatory norm retrieval; Arts. 6–7 multi-factor factual assessment of intent and serious consequences; Art. 9 discretionary multiplier sizing and fine-offset weight; and Art. 12 marine ecological tort rules.
+**Scope boundaries:** The model does not address ecological restoration cost appraisal and forensic assessment; Art. 5 statutory/regulatory norm retrieval; Arts. 6–7 multi-factor factual assessment of intent and serious consequences; Art. 9 discretionary multiplier sizing and fine-offset weight; and Art. 12 marine ecological tort rules.
 
 ---
 
 ## Ecological Concurrent Tort Liability Allocation, Total Harm Cap, and Internal Recourse (`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`)
 
-Corpus source: `corpus/ecological_tort_interp.md` (Arts. 5–11, 23–24, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/ecological_tort_interp.md` (Arts. 5–11, 23–24, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5544,13 +5544,13 @@ Corpus source: `corpus/ecological_tort_interp.md` (Arts. 5–11, 23–24, quoted
 | Arts. 23–24: exact cross-multiplied shares, compensatory recourse restoration, and punitive recourse bar | `proportionalShareExact`, `recourseAmountFen` | `art23_punitive_recourse_barred`, `art23_compensatory_recourse_restores_shares` |
 | Arts. 5–11, 23–24: concrete `decide` examples covering regimes, cap, prior harm, and recourse | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
 
-**Scope boundaries:** Orthogonal and complementary to `Tort/MultipleTortfeasors.lean` (Civil Code Arts. 1168, 1170–1172); does not model restoration plan selection, pollutant forensic appraisal, or discretionary weighting of Art. 24 factors.
+**Scope boundaries:** Distinct from and complementary to `Tort/MultipleTortfeasors.lean` (Civil Code Arts. 1168, 1170–1172); the model does not address restoration plan selection, pollutant forensic appraisal, or discretionary weighting of Art. 24 factors.
 
 ---
 
 ## Enterprise Bankruptcy Law Debt Discharge Remainder and Procedure Termination (`CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean`)
 
-Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 43(4), 94, 106, 120, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/enterprise_bankruptcy_law.md` (Arts. 43(4), 94, 106, 120, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5560,13 +5560,13 @@ Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 43(4), 94, 106, 120,
 | Arts. 43(4), 120(3): 15-day court ruling period (excluding receipt day) and announcement duty | `courtRulingWithin15Days`, `announcementRequiredOnTermination` | `art43_120_ruling_deadline_excludes_request_day`, `art43_120_ruling_deadline_bounds`, `art43_120_termination_requires_announcement` |
 | Arts. 43, 94, 106, 120: concrete `decide` examples for discharge, 1-fen expense boundary, and 15-day window | `evaluateDebtDischarge`, `administratorMustPetitionTermination`, `courtRulingWithin15Days` | `art94_art106_discharge_concrete`, `art43_120_termination_and_15day_concrete` |
 
-**Scope boundaries:** Orthogonal and complementary to `Bankruptcy/Basic.lean`, `Compromise.lean`, `ReorganizationPlan.lean`, and `SupplementaryFiling.lean`; does not model supplementary distribution for unfiled claims (Art. 56), two-year post-termination additional distribution (Art. 123), or guarantor/co-debtor continuing liability exceptions (Arts. 92(3), 101, 124); holiday end-date adjustments require separate calendar verification.
+**Scope boundaries:** Distinct from and complementary to `Bankruptcy/Basic.lean`, `Compromise.lean`, `ReorganizationPlan.lean`, and `SupplementaryFiling.lean`; the model does not address supplementary distribution for unfiled claims (Art. 56), two-year post-termination additional distribution (Art. 123), or guarantor/co-debtor continuing liability exceptions (Arts. 92(3), 101, 124); holiday end-date adjustments require separate calendar verification.
 
 ---
 
 ## Enterprise Bankruptcy Law Void Acts and Administrator Recovery (`CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean`)
 
-Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 33, 34, 128, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/enterprise_bankruptcy_law.md` (Arts. 33, 34, 128, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5575,13 +5575,13 @@ Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 33, 34, 128, quoted 
 | Art. 128: compensation liability of legal representative and directly responsible personnel | `responsiblePersonnelLiable` | `art128_responsible_personnel_liability`, `art128_no_harm_no_personal_liability` |
 | Arts. 33, 34, 128: concrete `decide` examples for 1,000-day pre-acceptance transfer, estate restoration, and liability | `isVoidAct`, `recoverableAmountFen`, `applyRecovery`, `responsiblePersonnelLiable` | `art33_34_evasion_and_no_lookback_concrete`, `art34_128_restoration_and_liability_concrete` |
 
-**Scope boundaries:** Orthogonal and complementary to `Bankruptcy/Basic.lean` (Arts. 31–32 voidable acts); does not model subjective bad-faith proof for debt evasion, accounting forensics for fabricated debts, Art. 123 two-year additional distribution, or civil execution reversal procedures.
+**Scope boundaries:** Distinct from and complementary to `Bankruptcy/Basic.lean` (Arts. 31–32 voidable acts); the model does not address subjective bad-faith proof for debt evasion, accounting forensics for fabricated debts, Art. 123 two-year additional distribution, or civil execution reversal procedures.
 
 ---
 
 ## Enterprise Bankruptcy Law Cross-Border Insolvency Effect and Recognition (`CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean`)
 
-Corpus source: `corpus/enterprise_bankruptcy_law.md` (Art. 5, lines 19-21, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/enterprise_bankruptcy_law.md` (Art. 5, lines 19-21, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5590,13 +5590,13 @@ Corpus source: `corpus/enterprise_bankruptcy_law.md` (Art. 5, lines 19-21, quote
 | Art. 5(2): enforced vs. retained domestic property conservation and `none` preservation | `enforcedDomesticPropertyFen`, `retainedDomesticPropertyFen` | `art5_para2_unknown_domestic_property_preserves_none`, `art5_para2_domestic_property_conserved` |
 | Art. 5: concrete `decide` examples covering extraterritorial effect and foreign ruling recognition | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
 
-**Scope boundaries:** Not modeled: factual review of foreign insolvency proceedings, judicial policy standards for reciprocity, or service of judicial assistance documents. Non-overlapping and complementary to `Bankruptcy/Basic.lean`, `Procedure.lean`, `ReorganizationPlan.lean`, and `Compromise.lean`.
+**Scope boundaries:** The model does not address factual review of foreign insolvency proceedings, judicial policy standards for reciprocity, or service of judicial assistance documents. Distinct from and complementary to `Bankruptcy/Basic.lean`, `Procedure.lean`, `ReorganizationPlan.lean`, and `Compromise.lean`.
 
 ---
 
-## Individual Income Tax Law Annual Reconciliation Windows and Conservation (`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`)
+## Individual Income Tax Law Annual Reconciliation Windows and Settlement Balances (`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`)
 
-Corpus source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5604,13 +5604,13 @@ Corpus source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted ve
 | Arts. 11-12: exact refund-supplement conservation, mutual exclusion, underpaid/overpaid/balanced branches, and missing-input `none` preservation | `SettlementInput`, `SettlementDirection`, `supplementFen`, `refundFen`, `evalSettlementAmount` | `reconciliation_tax_balance_conserved`, `reconciliation_supplement_refund_exclusive`, `reconciliation_underpaid_yields_supplement`, `reconciliation_overpaid_yields_refund`, `reconciliation_exact_prepaid_balanced`, `reconciliation_missing_due_or_prepaid_none` |
 | Arts. 11-12: concrete `decide` examples for calendar windows and settlement balances | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
 
-**Scope boundaries:** Annual tax due and prepaid tax are external assessed inputs (fen); rate brackets, annual bonus rules, itemized deductions, departmental filing waivers, and holiday deadline extensions are not modeled. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+**Scope boundaries:** Annual tax due and prepaid tax are external assessed inputs (fen); the model does not address rate brackets, annual bonus rules, itemized deductions, departmental filing waivers, and holiday deadline extensions. Distinct from and complementary to `Economic/Taxation/IncomeTax.lean`.
 
 ---
 
 ## Individual Income Tax Law Exempt Items and Reduction Rules (`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`)
 
-Corpus source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5618,13 +5618,13 @@ Corpus source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbat
 | Art. 5: provincial/State Council authorization and filing, pending preservation, expired-term restoration, reduction conservation, and cross-multiplication bound | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
 | Arts. 4-5: concrete `decide` examples for filing tiers and 10,000 CNY reduction calculations | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
 
-**Scope boundaries:** Not modeled: factual qualification of specific state subsidies/allowances, disaster loss valuation, or annual bonus preferential rules. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+**Scope boundaries:** The model does not address factual qualification of specific state subsidies/allowances, disaster loss valuation, or annual bonus preferential rules. Distinct from and complementary to `Economic/Taxation/IncomeTax.lean`.
 
 ---
 
-## Civil Code Divorce Economic Compensation and Asset Conservation (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`)
+## Civil Code Divorce Economic Compensation and Asset Balances (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`)
 
-Corpus source: `corpus/civil_code_family.md` (Art. 1088, line 231, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/civil_code_family.md` (Art. 1088, line 231, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5633,13 +5633,13 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1088, line 231, quoted verbat
 | Art. 1088: payment ceiling, bilateral total asset conservation, and transfer symmetry | `actualPaidFen`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_paid_le_obligor_assets`, `art1088_both_parties_assets_conserved`, `art1088_transfer_symmetry` |
 | Art. 1088: concrete `decide` examples for prerequisites, two-stage paths, and asset conservation | `compensationDutyTriggered`, `compensationPath`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_prerequisites_concrete`, `art1088_agreement_court_conservation_concrete` |
 
-**Scope boundaries:** Not modeled: valuation formulas for housework labor, factual intensity thresholds, or installment/in-kind settlement forms. Orthogonal to `DivorceEconomicAid.lean` (Art. 1090) and `DivorceDamagesList.lean` (Art. 1091).
+**Scope boundaries:** The model does not address valuation formulas for housework labor, factual intensity thresholds, or installment/in-kind settlement forms. Distinct from `DivorceEconomicAid.lean` (Art. 1090) and `DivorceDamagesList.lean` (Art. 1091).
 
 ---
 
 ## Civil Code: Divorce Common-Property Division Principles (`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`)
 
-Corpus source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5648,13 +5648,13 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quot
 | Common-property total conservation, mismatch rejection, and Art. 1087(2) rural land contract right protection | `DivisionVerdict`, `evalDivorceDivision` | `art1087_judgment_conserved`, `art1087_any_approved_conserved`, `art1087_mismatch_sum_rejected`, `art1087_land_right_unprotected_rejected` |
 | `Option Nat` isolation and 1-fen-precision concrete examples | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
 
-**Scope boundaries:** Orthogonal to `HiddenCommonPropertyPenalty.lean` (Art. 1092) and `SpousalProperty.lean` (Arts. 1062/1063/1065). Not modeled: discretionary tilt percentages, revocation of divorce property agreements (Family Interp 1 Art. 70), or valuation methods for rural land contract management rights.
+**Scope boundaries:** Distinct from `HiddenCommonPropertyPenalty.lean` (Art. 1092) and `SpousalProperty.lean` (Arts. 1062/1063/1065). The model does not address discretionary tilt percentages, revocation of divorce property agreements (Family Interp 1 Art. 70), or valuation methods for rural land contract management rights.
 
 ---
 
 ## Civil Code Family Interpretation (I): Child-Support Increase Grounds (`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`)
 
-Corpus source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 215, and 217; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 215, and 217; quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5663,13 +5663,13 @@ Corpus source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 2
 | Increase-delta conservation and local living shortfall conservation invariants | `increaseDeltaFen`, `livingShortfallFen` | `art58_increase_delta_conserved`, `art58_living_shortfall_conserved` |
 | `Option` isolation and 1-fen-precision concrete examples | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
 
-**Scope boundaries:** Orthogonal to `ChildSupportRatio.lean` (Art. 49). Not modeled: asset verification of parental ability to pay, case-by-case determination of other justified reasons under Art. 58(3), or discretionary sizing of the increase amount.
+**Scope boundaries:** Distinct from `ChildSupportRatio.lean` (Art. 49). The model does not address asset verification of parental ability to pay, case-by-case determination of other justified reasons under Art. 58(3), or discretionary sizing of the increase amount.
 
 ---
 
 ## Civil Code & Family Interpretation (I): Visitation Suspension, Restoration, and Enforcement Bounds (`CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean`)
 
-Corpus sources: `corpus/civil_code_family.md` (Art. 1086, lines 221, 223, 225) and `corpus/civil_code_family_interp1.md` (Arts. 65-68, lines 233, 235, 237, 239; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Sources: `corpus/civil_code_family.md` (Art. 1086, lines 221, 223, 225) and `corpus/civil_code_family_interp1.md` (Arts. 65-68, lines 233, 235, 237, 239; quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5678,13 +5678,13 @@ Corpus sources: `corpus/civil_code_family.md` (Art. 1086, lines 221, 223, 225) a
 | Art. 1086(3) & Interp 1 Art. 66: restoration requirements and suspend-restore state round-trip | `evalRestoration`, `nextStateAfterSuspension`, `nextStateAfterRestoration` | `art66_restore_requires_party_request`, `art66_restore_cause_none_undetermined`, `art1086_art66_restore_when_cause_ended`, `art1086_art66_suspend_restore_roundtrip` |
 | Interp 1 Art. 68: universal prohibition against enforcing on child's person or visitation act and concrete examples | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
 
-**Scope boundaries:** Not modeled: clinical assessment of harm to a child's physical or mental health, ascertainment of the child's true wishes, or judicial discretion over detention duration and fine amounts under Art. 68.
+**Scope boundaries:** The model does not address clinical assessment of harm to a child's physical or mental health, ascertainment of the child's true wishes, or judicial discretion over detention duration and fine amounts under Art. 68.
 
 ---
 
 ## Civil Code: Adoption Age Gap and Adoptee Consent (`CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean`)
 
-Corpus source: `corpus/civil_code_family.md` (Art. 1098(5), Art. 1102, Art. 1104, lines 277, 287, 299, 303; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/civil_code_family.md` (Art. 1098(5), Art. 1102, Art. 1104, lines 277, 287, 299, 303; quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5693,13 +5693,13 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1098(5), Art. 1102, Art. 1104
 | Art. 1104: mutual voluntariness and consent requirement for adoptees aged 8+ | `AdoptionCase`, `AdoptionVerdict` | `art1104_requires_mutual_voluntariness`, `art1104_age8_consent_none_undetermined`, `art1104_age8_consent_false_rejected`, `art1104_age8_consent_true_compliant`, `art1104_under_8_no_consent_needed` |
 | 1-year-difference concrete examples at ages 29/30, 44/45, and 7/8 | `evalAdoptionAgeAndConsent` | `art1098_art1102_age_boundaries_concrete`, `art1104_consent_and_none_concrete` |
 
-**Scope boundaries:** Not modeled: adoption capacity evaluation (Art. 1098(1)-(4)), collateral blood-relative exception within three generations (Art. 1099), stepchild adoption exception (Art. 1103), or civil affairs registration procedure (Art. 1105).
+**Scope boundaries:** The model does not address adoption capacity evaluation (Art. 1098(1)-(4)), collateral blood-relative exception within three generations (Art. 1099), stepchild adoption exception (Art. 1103), or civil affairs registration procedure (Art. 1105).
 
 ---
 
 ## Civil Code Bequest-Support Agreement Rules (`CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean`)
 
-Corpus source: `corpus/civil_code_succession.md` (Art. 1158, line 189) and `corpus/civil_code_succession_interp1.md` (Arts. 3 & 40, lines 19 & 111), quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/civil_code_succession.md` (Art. 1158, line 189) and `corpus/civil_code_succession_interp1.md` (Arts. 3 & 40, lines 19 & 111), quoted verbatim. The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5708,13 +5708,13 @@ Corpus source: `corpus/civil_code_succession.md` (Art. 1158, line 189) and `corp
 | Succession Interp. I Art. 3: will coordination and estate allocation conservation | `WillCoordinationEffect`, `evalWillCoordination`, `residualStatutoryShare` | `interp3_no_conflict_separate_execution`, `interp3_conflict_agreement_prevails`, `interp3_missing_agreement_or_will_none`, `interp3_estate_allocation_conserved` |
 | Concrete `decide` examples | `evalBequestSupport`, `evalWillCoordination`, `residualStatutoryShare` | `art1158_interp40_eligibility_and_breach_concrete`, `interp3_will_coordination_concrete` |
 
-**Scope boundaries:** Not modeled: factual standards for unjustified non-performance, proportional reduction, exceptions to non-compensation, or validity defects. Orthogonal to `Succession/Basic.lean` (Art. 1123).
+**Scope boundaries:** The model does not address factual standards for unjustified non-performance, proportional reduction, exceptions to non-compensation, or validity defects. Distinct from `Succession/Basic.lean` (Art. 1123).
 
 ---
 
 ## Company Law Judicial Dissolution Suit (`CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean`)
 
-Corpus source: `corpus/company_law.md` (Art. 231, line 1245, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/company_law.md` (Art. 231, line 1245, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5722,13 +5722,13 @@ Corpus source: `corpus/company_law.md` (Art. 231, line 1245, quoted verbatim). P
 | Art. 231: `Option Nat` preservation, invalid/insufficient vote bars, three substantive conditions, and full biconditional | `DissolutionSuitInput`, `DissolutionSuitStanding`, `evalDissolutionSuit` | `art231_missing_total_votes_none`, `art231_missing_held_votes_none`, `art231_invalid_votes_rejected`, `art231_below_ten_percent_barred`, `art231_missing_difficulty_barred`, `art231_missing_major_loss_barred`, `art231_other_means_available_barred`, `art231_all_conditions_met_standing`, `art231_standing_iff_all_four` |
 | Art. 231: concrete `decide` examples covering divisible/non-divisible ratios and joint standing | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
 
-**Scope boundaries:** Not modeled: factual standards for severe management difficulty, major shareholder loss, or exhaustion of other remedies, nor post-dissolution liquidation.
+**Scope boundaries:** The model does not address factual standards for severe management difficulty, major shareholder loss, or exhaustion of other remedies; nor does it address post-dissolution liquidation.
 
 ---
 
 ## Company Law Employee Representative Director Rules (`CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean`)
 
-Corpus source: `corpus/company_law.md` (Art. 68(1), line 385; Art. 120(1)-(2), lines 669-671, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/company_law.md` (Art. 68(1), line 385; Art. 120(1)-(2), lines 669-671, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5736,13 +5736,13 @@ Corpus source: `corpus/company_law.md` (Art. 68(1), line 385; Art. 120(1)-(2), l
 | Arts. 68(1) & 120(2): 3-member board minimum, compliance evaluation, joint-stock equivalence, and seat conservation | `CompanyForm`, `BoardEmployeeRepInput`, `BoardComplianceStatus`, `evalBoardCompliance`, `nonEmployeeDirectorCount` | `art68_missing_board_or_emp_compliance_none`, `art68_board_below_three_noncompliant`, `art68_mandatory_zero_emp_director_noncompliant`, `art68_mandatory_with_emp_director_compliant`, `art68_optional_board_at_least_three_compliant`, `art120_joint_stock_same_as_llc`, `art68_board_seat_partition_conserved` |
 | Concrete `decide` examples | `evalEmployeeDirectorRequirement`, `evalBoardCompliance` | `art68_300_employee_boundary_concrete`, `art68_art120_exemption_and_form_concrete` |
 
-**Scope boundaries:** Not modeled: employee assembly democratic election procedures or Art. 128 small joint-stock board exceptions. Orthogonal to `Company/BoardRecusal.lean`.
+**Scope boundaries:** The model does not address employee assembly democratic election procedures or Art. 128 small joint-stock board exceptions. Distinct from `Company/BoardRecusal.lean`.
 
 ---
 
 ## Company Law Liquidation Committee Duties and Periods (`CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean`)
 
-Corpus source: `corpus/company_law.md` (Arts. 232, 234, and 235, lines 1247-1275, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: `corpus/company_law.md` (Arts. 232, 234, and 235, lines 1247-1275, quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5751,13 +5751,13 @@ Corpus source: `corpus/company_law.md` (Arts. 232, 234, and 235, lines 1247-1275
 | Art. 235: 10-day notice, 60-day announcement, 30/45-day creditor declaration windows, `Option Nat` preservation, and payment prohibition | `withinPeriodAfter`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art235_notice_within_10_days_iff`, `art235_announcement_within_60_days_iff`, `art235_notice_deadline_before_announcement`, `art235_notified_creditor_30_days_iff`, `art235_unnotified_creditor_45_days_iff`, `art235_declaration_missing_date_none`, `art235_no_payment_during_declaration_period` |
 | Concrete `decide` examples covering all five periods and payment bar | `isCommitteeTimelyFormed`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art232_art235_committee_periods_concrete`, `art235_creditor_declaration_and_payment_bar_concrete` |
 
-**Scope boundaries:** Not modeled: liquidation plan voting, obligor liability damages assessment, or holiday end-day adjustments (handled separately via `Calendar`). Orthogonal to `Company/Basic.lean` (Arts. 236-237).
+**Scope boundaries:** The model does not address liquidation plan voting, obligor liability damages assessment, or holiday end-day adjustments (handled separately via `Calendar`). Distinct from `Company/Basic.lean` (Arts. 236-237).
 
 ---
 
 ## Work Injury Insurance Regulation Monthly Disability Allowance Rates (`CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean`)
 
-External official statute: *Work Injury Insurance Regulation (2010 Revision)* (State Council Decree No. 586, effective 2011-01-01; verified against the current effective text on Jufa, not yet in repository `corpus/`), Arts. 35(1)(2) and 36(1)(2) quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Statute: *Work Injury Insurance Regulation (2010 Revision)* (State Council Decree No. 586, effective 2011-01-01; verified against the current effective text on Jufa, not yet in repository `corpus/`), Arts. 35(1)(2) and 36(1)(2) quoted verbatim. The module provides a positive Lean 4 verification of the cited provisions (16 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -5765,7 +5765,7 @@ External official statute: *Work Injury Insurance Regulation (2010 Revision)* (S
 | Arts. 35–36: exact 1/100-fen minimum-wage supplement conservation, floor guarantee, and monotonicity | `rawAllowanceCentiFen`, `isBelowLocalMinWage`, `minWageSupplementCentiFen`, `payableAllowanceCentiFen` | `art35_36_allowance_supplement_conserved`, `art35_36_payable_meets_both_floors`, `art35_36_supplement_positive_iff`, `art35_36_no_supplement_when_at_least_min_wage`, `art35_36_topped_up_to_min_wage_when_below`, `art35_36_payable_monotone_in_wage` |
 | `Option Nat` non-zeroing and concrete examples | `AllowanceCase` | `art35_36_missing_wage_returns_none`, `art35_36_missing_min_wage_returns_none`, `art35_36_rates_and_payer_concrete`, `art35_36_min_wage_supplement_concrete` |
 
-**Orthogonality & scope boundaries:** Orthogonal to `WorkInjury/RetirementSupplement.lean` (Art. 35(1)(3) retirement transition) and `WorkInjury/DisabilityGrant.lean` (Art. 37 lump-sum grants). Not modeled: disability grade appraisal, Art. 64 wage-base caps, or local minimum-wage updates.
+**Orthogonality & scope boundaries:** Distinct from `WorkInjury/RetirementSupplement.lean` (Art. 35(1)(3) retirement transition) and `WorkInjury/DisabilityGrant.lean` (Art. 37 lump-sum grants). The model does not address disability grade appraisal, Art. 64 wage-base caps, or local minimum-wage updates.
 
 <!-- mapping-shards:start -->
 
@@ -6972,7 +6972,7 @@ In December 2026, the deterministic Z3 `4.15.4` numeric and boundary solver (`sc
 
 ## Medical Damage Judicial Interpretation Compensation & Causation Allocation (`CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean`)
 
-External official statute: *SPC Interpretation on Medical Damage Liability Disputes (2020 Revision)* (Fa Shi [2020] No. 17, effective 2021-01-01; verified against Jufa, not yet in `corpus/`), Arts. 12, 17, 21–24 quoted verbatim. Positive rule verification (17 public theorems).
+Statute: *SPC Interpretation on Medical Damage Liability Disputes (2020 Revision)* (Fa Shi [2020] No. 17, effective 2021-01-01; verified against Jufa, not yet in `corpus/`), Arts. 12, 17, 21–24 quoted verbatim. The module provides a positive Lean 4 verification of the cited provisions (17 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -6980,13 +6980,13 @@ External official statute: *SPC Interpretation on Medical Damage Liability Dispu
 | Arts. 21–22: pure recourse direction, joint causation conservation, and blood isomorphism | `PureDefectRecourse`, `JointCausationCase`, `hospitalShareScaled`, `hospitalJointRecourseScaled` | `art21_pure_recourse_direction`, `art22_joint_shares_conserved`, `art22_overpayment_equals_underpayment`, `art22_joint_recourse_mutually_exclusive`, `art22_unqualified_blood_isomorphic` |
 | Arts. 23–24: 2x punitive cap, cross-region higher standard, and concrete examples | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
 
-**Orthogonality & scope boundaries:** Orthogonal to Batch 4 `MedicalThreeImmunities.lean` (Civil Code Art. 1224). Not modeled: factual fault appraisal, Arts. 13–15 expert witness procedure, or judicial damage valuation.
+**Orthogonality & scope boundaries:** Distinct from `MedicalThreeImmunities.lean` (Civil Code Art. 1224). The model does not address factual fault appraisal, Arts. 13–15 expert witness procedure, or judicial damage valuation.
 
 ---
 
 ## Food Safety Law Tenfold-Price / Threefold-Loss Punitive Damages (`CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodSafetyTenfold.lean`)
 
-External official statute: *Food Safety Law of the PRC (2025 Amendment)* (promulgated 2025-09-12, effective 2025-12-01; verified against Jufa, not yet in `corpus/`), Art. 148(1)–(2) quoted verbatim. Positive rule verification (16 public theorems).
+Statute: *Food Safety Law of the PRC (2025 Amendment)* (promulgated 2025-09-12, effective 2025-12-01; verified against Jufa, not yet in `corpus/`), Art. 148(1)–(2) quoted verbatim. The module provides a positive Lean 4 verification of the cited provisions (16 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -6994,13 +6994,13 @@ External official statute: *Food Safety Law of the PRC (2025 Amendment)* (promul
 | Art. 148(2): tenfold price / threefold loss, 1,000-yuan floor conservation, and optimal choice | `minPunitiveFloorFen`, `rawPunitiveFen`, `floorSupplementFen`, `increasedCompensationFen`, `optimalIncreasedFen` | `art148_floor_at_least_1000_yuan`, `art148_floor_supplement_conserved`, `art148_tenfold_at_least_100_yuan_no_floor_topup`, `art148_tenfold_below_100_yuan_hits_floor`, `art148_threefold_above_floor_no_topup`, `art148_threefold_below_floor_hits_floor`, `art148_optimal_dominates_all_three` |
 | Art. 148(1)–(2): parallel conservation with actual loss, `Option Nat` non-zeroing, and concrete examples | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
 
-**Orthogonality & scope boundaries:** Orthogonal to `ConsumerProtection/Fraud.lean` (Consumer Protection Law Art. 55). Not modeled: factual determination of label-defect safety impact or personal-consumption scope.
+**Orthogonality & scope boundaries:** Distinct from `ConsumerProtection/Fraud.lean` (Consumer Protection Law Art. 55). The model does not address factual determination of label-defect safety impact or personal-consumption scope.
 
 ---
 
 ## Construction Quality Deposit Measures Retention & Return (`CnLaw/Semantics/CivilCommercial/Contracts/ContractorPaymentRetention.lean`)
 
-External official statute: *Administrative Measures for Construction Quality Retention Deposits (2017 Revision)* (Jian Zhi [2017] No. 138, effective 2017-07-01; verified against Jufa, not yet in `corpus/`), Arts. 2(3), 6, 7, 8, 11 quoted verbatim. Positive rule verification (16 public theorems).
+Statute: *Administrative Measures for Construction Quality Retention Deposits (2017 Revision)* (Jian Zhi [2017] No. 138, effective 2017-07-01; verified against Jufa, not yet in `corpus/`), Arts. 2(3), 6, 7, 8, 11 quoted verbatim. The module provides a positive Lean 4 verification of the cited provisions (16 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7008,13 +7008,13 @@ External official statute: *Administrative Measures for Construction Quality Ret
 | Art. 7: exact 3% cap, split conservation, and bank guarantee parity | `withinThreePercentCap`, `legalRetentionCentiFen`, `excessRetentionCentiFen` | `art7_retention_split_conserved`, `art7_within_cap_iff_zero_excess`, `art7_bank_guarantee_same_cap_as_cash` |
 | Arts. 8, 11: 90-day auto-entry, 14+14-day verification/urge deemed approval, and concrete examples | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
 
-**Orthogonality & scope boundaries:** Orthogonal to `ConstructionPricePriority.lean` and `ConstructionTerminationPrice.lean`. Not modeled: technical defect-cause appraisal, repair cost valuation, or holiday extensions.
+**Orthogonality & scope boundaries:** Distinct from `ConstructionPricePriority.lean` and `ConstructionTerminationPrice.lean`. The model does not address technical defect-cause appraisal, repair cost valuation, or holiday extensions.
 
 ---
 
 ## Negotiable Instruments Law Bill Limitation Periods and Enrichment Restitution (`CnLaw/Semantics/CivilCommercial/Bills/BillLimitationPeriods.lean`)
 
-External official source: Negotiable Instruments Law of the PRC (2004) (Presidential Order No. 22, effective 2004-08-28, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 17-18 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: Negotiable Instruments Law of the PRC (2004) (Presidential Order No. 22, effective 2004-08-28, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 17-18 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (18 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7023,13 +7023,13 @@ External official source: Negotiable Instruments Law of the PRC (2004) (Presiden
 | Art. 18: face-amount payment conservation, enrichment restitution on expiry/defective particulars, and active/paid/target exclusions | `RestitutionClaimInput`, `RestitutionOutcome`, `unpaidBillAmountFen`, `evalRestitutionClaim` | `art18_payment_conservation`, `art18_missing_face_returns_none`, `art18_active_bill_right_no_restitution`, `art18_expired_right_triggers_restitution`, `art18_defective_record_triggers_restitution`, `art18_fully_paid_no_restitution`, `art18_non_drawer_acceptor_no_restitution` |
 | Arts. 17-18: concrete `decide` examples covering limitation boundaries and Art. 18 handover | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
 
-**Scope boundaries:** Not modeled: negotiable instrument signature formal requirements, underlying commercial transactions, limitation suspension/interruption, or exact calendar month/leap-year day counts. Non-overlapping and complementary to `LostBillNotice.lean` and `CivilTimeLimits.lean`.
+**Scope boundaries:** The model does not address negotiable instrument signature formal requirements, underlying commercial transactions, limitation suspension/interruption, or exact calendar month/leap-year day counts. Distinct from and complementary to `LostBillNotice.lean` and `CivilTimeLimits.lean`.
 
 ---
 
 ## Deposit Insurance Regulation Cap and 7-Workday Repayment (`CnLaw/Semantics/Economic/Finance/DepositInsuranceCap.lean`)
 
-External official source: Deposit Insurance Regulation (2015) (State Council Decree No. 660, effective 2015-05-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 4, 5, 19 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: Deposit Insurance Regulation (2015) (State Council Decree No. 660, effective 2015-05-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 4, 5, 19 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7038,13 +7038,13 @@ External official source: Deposit Insurance Regulation (2015) (State Council Dec
 | Art. 19: four repayment triggers, 7-workday deadline with next-workday start, and `Option Nat` missing dates | `RepaymentTriggerEvent`, `allRepaymentTriggers`, `evalRepaymentTimeliness` | `art19_four_trigger_events`, `art19_missing_date_returns_none`, `art19_start_workday_excluded`, `art19_day7_timely`, `art19_day8_overdue` |
 | Arts. 4, 5, 19: concrete `decide` examples at 500,000.00 vs. 500,000.01 yuan and workday 17 vs. 18 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
 
-**Scope boundaries:** Not modeled: premium rate schedules, risk disposal option selection, foreign-exchange conversion rules, Art. 5(4) separate rules for social insurance and housing provident funds, or actual liquidation recovery ratios. Non-overlapping and complementary to `Bankruptcy/Deposit.lean` and `Insurance/Subrogation.lean`.
+**Scope boundaries:** The model does not address premium rate schedules, risk disposal option selection, foreign-exchange conversion rules, Art. 5(4) separate rules for social insurance and housing provident funds, or actual liquidation recovery ratios. Distinct from and complementary to `Bankruptcy/Deposit.lean` and `Insurance/Subrogation.lean`.
 
 ---
 
 ## Urban Maintenance and Construction Tax Law Rates and Exemptions (`CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean`)
 
-External official source: Urban Maintenance and Construction Tax Law of the PRC (2020) (Presidential Order No. 51, effective 2021-09-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 2-5 quoted verbatim). Education surcharge (3%) and local education surcharge (2%) are not part of this verbatim official text and are exposed only via an optional external parameter. Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: Urban Maintenance and Construction Tax Law of the PRC (2020) (Presidential Order No. 51, effective 2021-09-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 2-5 quoted verbatim). Education surcharge (3%) and local education surcharge (2%) are not part of this verbatim official text and are supplied only as an optional external parameter. The module provides a positive Lean 4 verification of the cited provisions (15 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7054,13 +7054,13 @@ External official source: Urban Maintenance and Construction Tax Law of the PRC 
 | Art. 5: exact division-remainder conservation, whole-yuan cross-multiplication, monotonicity, and inter-tier exact ratios | `computeTaxFen`, `computeTaxRemainderFen` | `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base`, `art4_art5_tier_ratio_cross_multiply` |
 | External surcharge parameter interface and Arts. 2-5 concrete `decide` examples | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
 
-**Scope boundaries:** Not modeled: underlying VAT and consumption tax calculation, Art. 4(2) provincial location rules, Art. 6 State Council exemptions, or statutory rules for education surcharge and local education surcharge omitted from this verbatim official text. Non-overlapping and complementary to `VatGeneralMainline.lean`, `VatCreditCarryforward.lean`, and `TaxRecovery.lean`.
+**Scope boundaries:** The model does not address underlying VAT and consumption tax calculation, Art. 4(2) provincial location rules, Art. 6 State Council exemptions, or statutory rules for education surcharge and local education surcharge omitted from this verbatim official text. Distinct from and complementary to `VatGeneralMainline.lean`, `VatCreditCarryforward.lean`, and `TaxRecovery.lean`.
 
 ---
 
 ## Urban Land Use Tax Regulation Rate Brackets and Start Timing (`CnLaw/Semantics/Economic/Taxation/UrbanLandUseTaxBrackets.lean`)
 
-External official source: Interim Regulation on Urban Land Use Tax of the PRC (State Council Decree No. 709, effective 2019-03-02, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 3, 4, 5(3), 9 quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Source: Interim Regulation on Urban Land Use Tax of the PRC (State Council Decree No. 709, effective 2019-03-02, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 3, 4, 5(3), 9 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (15 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7069,13 +7069,13 @@ External official source: Interim Regulation on Urban Land Use Tax of the PRC (S
 | Art. 9: newly expropriated arable (12 months) vs. non-arable (+1 month) start timing and `Option Nat` missing months | `ExpropriatedLandKind`, `startDelayMonths`, `evalNewLandCommencement` | `art9_missing_month_returns_none`, `art9_arable_land_start_month`, `art9_non_arable_land_start_month`, `art9_arable_vs_non_arable_gap` |
 | Arts. 3, 4, 5, 9: concrete `decide` examples at 105 vs. 104 fen and months 21/22 vs. 10/11 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
 
-**Scope boundaries:** Not modeled: local land grade classifications, Art. 5(3) Ministry of Finance approvals for higher rates in developed regions, Art. 6 statutory exemptions, Art. 7 hardship reductions, or Art. 8 provincial installment schedules. Non-overlapping and complementary to `LandAppreciationTail.lean`.
+**Scope boundaries:** The model does not address local land grade classifications, Art. 5(3) Ministry of Finance approvals for higher rates in developed regions, Art. 6 statutory exemptions, Art. 7 hardship reductions, or Art. 8 provincial installment schedules. Distinct from and complementary to `LandAppreciationTail.lean`.
 
 ---
 
 ## Property Tax Regulation (2011 Revision) Rates, Tax Bases, and Exemptions (`CnLaw/Semantics/Economic/Taxation/PropertyTaxRates.lean`)
 
-External official text: Interim Regulation of the PRC on Property Tax (2011 Revision; Guo Fa [1986] No. 90, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-5 quoted verbatim). Positive verification (16 public theorems); no new `SEMANTIC_FAULTS`.
+Text: Interim Regulation of the PRC on Property Tax (2011 Revision; Guo Fa [1986] No. 90, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-5 quoted verbatim). The module provides a positive verification of the cited provisions (16 public theorems) and adds no new `SEMANTIC_FAULTS`.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7084,13 +7084,13 @@ External official text: Interim Regulation of the PRC on Property Tax (2011 Revi
 | Art. 4: exact 1.2% vs 12% rates, 10x ratio, 0.84%-1.08% bounds, and monotonicity | `taxFromResidualTenThousandthFen`, `taxFromRentTenThousandthFen`, `taxFromOriginalHundredThousandthFen` | `art4_rent_rate_is_ten_times_residual_rate`, `art4_from_original_ten_percent_upper_bound`, `art4_from_original_thirty_percent_lower_bound`, `art4_exact_conversion_for_yuan_original`, `art3_art4_taxable_nonneg_monotone` |
 | Arts. 3-5: concrete `decide` examples for ad-valorem, rental, out-of-range, and exemptions | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
 
-**Scope boundaries:** Provincial deduction ratios within 10%-30% are parameterized externally; local deduction schedules, tax-authority assessment when original value is absent, MOF ad-hoc exemptions, and Art. 6 hardship reductions are not modeled.
+**Scope boundaries:** Provincial deduction ratios within 10%-30% are supplied as external parameters; the model does not address local deduction schedules, tax-authority assessment when original value is absent, MOF ad-hoc exemptions, and Art. 6 hardship reductions.
 
 ---
 
 ## Land Appreciation Tax Regulation (2011 Revision) Four-Tier Super-Rate and 20% Exemption (`CnLaw/Semantics/Economic/Taxation/LandAppreciationSuperRate.lean`)
 
-External official text: Interim Regulation of the PRC on Land Appreciation Tax (2011 Revision; State Council Decree No. 138, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 4, 7-8 quoted verbatim). Orthogonal to `Taxation/LandAppreciationTail.lean`; 16 public theorems; no new `SEMANTIC_FAULTS`.
+Text: Interim Regulation of the PRC on Land Appreciation Tax (2011 Revision; State Council Decree No. 138, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 4, 7-8 quoted verbatim). Distinct from `Taxation/LandAppreciationTail.lean`; the module provides a positive verification of the cited provisions (16 public theorems) and adds no new `SEMANTIC_FAULTS`.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7099,13 +7099,13 @@ External official text: Interim Regulation of the PRC on Land Appreciation Tax (
 | Art. 8: ordinary-residence 20% exemption, full taxation above 20%, and state expropriation exemption | `TransferCategory`, `LandAppreciationInput`, `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_missing_or_zero_deduction_returns_none`, `art8_ordinary_residential_exempt_le_20pct`, `art8_state_expropriation_exempt`, `art8_ordinary_residential_above_20pct_full_tax`, `art8_ordinary_residential_nonmonotone_exists` |
 | Arts. 4, 7-8: concrete `decide` examples for all four tiers, 20% comparison, and expropriation | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
 
-**Scope boundaries:** Orthogonal to existing `Taxation/LandAppreciationTail.lean`; does not model Art. 6 itemized cost aggregation or Art. 9 real-estate appraisal valuation.
+**Scope boundaries:** Distinct from existing `Taxation/LandAppreciationTail.lean`; the model does not address Art. 6 itemized cost aggregation or Art. 9 real-estate appraisal valuation.
 
 ---
 
 ## Stamp Tax Law Unilateral Securities Tax, Tax Bases, Multi-Item Rules, and Filing Deadlines (`CnLaw/Semantics/Economic/Taxation/StampTaxSchedules.lean`)
 
-External official text: Stamp Tax Law of the PRC (Presidential Order No. 89, enacted 2021-06-10, effective 2022-07-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3, 5, 8-11, 16 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+Text: Stamp Tax Law of the PRC (Presidential Order No. 89, enacted 2021-06-10, effective 2022-07-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3, 5, 8-11, 16 quoted verbatim). The module provides a positive verification of the cited provisions (16 public theorems) and adds no new `SEMANTIC_FAULTS`.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7114,13 +7114,13 @@ External official text: Stamp Tax Law of the PRC (Presidential Order No. 89, ena
 | Art. 16: 15-day regular filing and 5-day weekly securities withholding windows | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
 | Arts. 3, 5, 8-11, 16: concrete `decide` examples for taxation and filing windows | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
 
-**Scope boundaries:** Specific schedule rates are parameterized externally in `1/100000` units; instrument classification, Arts. 6-7 unpriced valuation, Art. 12 exemptions, and holiday extensions are not modeled.
+**Scope boundaries:** Specific schedule rates are supplied as external parameters in `1/100000` units; the model does not address instrument classification, Arts. 6-7 unpriced valuation, Art. 12 exemptions, and holiday extensions.
 
 ---
 
 ## R&D Super-Deduction Policy (`CnLaw/Semantics/Economic/Taxation/RdSuperDeduction.lean`)
 
-External official texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, effective 2023-01-01), CaiShui [2015] No. 119, and CaiShui [2018] No. 64 (verified via Jufa currently effective editions, not yet in repository `corpus/`; core rules quoted verbatim). 18 public theorems; no new `SEMANTIC_FAULTS`.
+Texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, effective 2023-01-01), CaiShui [2015] No. 119, and CaiShui [2018] No. 64 (verified via Jufa currently effective editions, not yet in repository `corpus/`; core rules quoted verbatim). The module provides a positive verification of the cited provisions (18 public theorems) and adds no new `SEMANTIC_FAULTS`.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7131,13 +7131,13 @@ External official texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, 
 | CaiShui [2015] No. 119 Arts. 3(2), 4, 5(1): 7 excluded industries, audit-assessed resident, separate accounting, `Option Nat` | `ExcludedIndustry`, `RdEnterpriseQualification`, `evalExtraSuperDeductionFen` | `negative_list_seven_industries_conserved`, `negative_list_industry_injective`, `notice119_ineligible_enterprise_zero`, `notice119_missing_expense_returns_none` |
 | Concrete `decide` examples across all rules | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
 
-**Scope boundaries:** Does not model the 50% primary-revenue industry test, 120%/220% special semiconductor/machine-tool policies, transfer-pricing adjustments, or technology-contract registration procedures.
+**Scope boundaries:** The model does not address the 50% primary-revenue industry test, 120%/220% special semiconductor/machine-tool policies, transfer-pricing adjustments, or technology-contract registration procedures.
 
 ---
 
 ## Deed Tax Law (2020) Rate Band, Tax Bases, Exemptions, and Pre-Registration Refund (`CnLaw/Semantics/Economic/Taxation/DeedTaxRateBand.lean`)
 
-External official text: Deed Tax Law of the PRC (2020; Presidential Order No. 52, enacted 2020-08-11, effective 2021-09-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-6, 12 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+Text: Deed Tax Law of the PRC (2020; Presidential Order No. 52, enacted 2020-08-11, effective 2021-09-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-6, 12 quoted verbatim). The module provides a positive verification of the cited provisions (16 public theorems) and adds no new `SEMANTIC_FAULTS`.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7147,13 +7147,13 @@ External official text: Deed Tax Law of the PRC (2020; Presidential Order No. 52
 | Art. 12: four invalidation grounds and pre-registration refund rules | `ContractInvalidationGround`, `RefundClaimInput`, `evalPreRegistrationRefundFen` | `art12_four_invalidation_grounds_conserved`, `art12_refund_before_registration_full`, `art12_no_refund_after_registration_or_valid_contract` |
 | Arts. 3-6, 12: concrete `decide` examples for taxation and refund | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
 
-**Scope boundaries:** Provincial rates within 3%-5% are parameterized externally; local differential rates, low-price re-assessments, and exemption/reduction approvals are not modeled.
+**Scope boundaries:** Provincial rates within 3%-5% are supplied as external parameters; the model does not address local differential rates, low-price re-assessments, and exemption/reduction approvals.
 
 ---
 
 ## Vehicle and Vessel Tax Law (2019) Taxation, Exemptions, and Monthly Proration (`CnLaw/Semantics/Economic/Taxation/VehicleVesselTax.lean`)
 
-External official source: Vehicle and Vessel Tax Law of the PRC (2019) (Presidential Order No. 29, effective 2019-04-23), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (19 public theorems).
+Source: Vehicle and Vessel Tax Law of the PRC (2019) (Presidential Order No. 29, effective 2019-04-23), verified against Jufa currently-effective text, not yet in repository `corpus/`. The module provides a positive verification of the cited provisions (19 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7162,13 +7162,13 @@ External official source: Vehicle and Vessel Tax Law of the PRC (2019) (Presiden
 | Art. 8: acquisition-month start, exact twelfths conservation, monotonicity, and `Option Nat` preservation | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
 | Art. 6 & concrete examples: compulsory motor insurer withholding and concrete `decide` checks | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
 
-**Scope boundaries:** Schedule brackets and provincial rates are externalized as parameters; does not model Art. 4 energy-saving/new-energy vehicle catalog recognition or Art. 5 local periodic reductions.
+**Scope boundaries:** Schedule brackets and provincial rates are supplied as external parameters; the model does not address Art. 4 energy-saving/new-energy vehicle catalog recognition or Art. 5 local periodic reductions.
 
 ---
 
 ## Civil Procedure Law (2023 Amendment) Appeal Periods (`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean`)
 
-External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (16 public theorems).
+Source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. The module provides a positive verification of the cited provisions (16 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7177,13 +7177,13 @@ External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presi
 | Art. 85(3)-(4): statutory holiday extension, window conservation, and postal transit exclusion | `baseDeadline`, `effectiveDeadline`, `evalAppealTimeliness` | `art85_effective_deadline_ge_base`, `art85_window_length_conserved`, `art85_holiday_extension_cures_base_deadline`, `art85_mailing_excludes_transit_time` |
 | Arts. 171, 85: concrete `decide` examples | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
 
-**Scope boundaries:** Orthogonal to `CivilProcedure/AppealPanel.lean` (Arts. 41-43); does not model foreign-related 30-day appeal periods or service validity disputes.
+**Scope boundaries:** Distinct from `CivilProcedure/AppealPanel.lean` (Arts. 41-43); the model does not address foreign-related 30-day appeal periods or service validity disputes.
 
 ---
 
 ## Civil Procedure Law (2023 Amendment) Retrial Application Window (`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean`)
 
-External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Article-number correction: 6-month retrial window is Art. 216 (not Art. 212). Positive verification (16 public theorems).
+Source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Article-number correction: 6-month retrial window is Art. 216 (not Art. 212). The module provides a positive verification of the cited provisions (16 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7192,13 +7192,13 @@ External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presi
 | Art. 215: 3-month court review period and president-approved extension | `RetrialReviewInput`, `evalRetrialReviewPeriod` | `art215_missing_review_dates_returns_none`, `art215_review_start_and_deadline`, `art215_president_extension_extends_review` |
 | Arts. 212, 213, 215, 216: concrete `decide` examples | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
 
-**Scope boundaries:** Does not model substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.
+**Scope boundaries:** The model does not address substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.
 
 ---
 
 ## Arbitration Law (2025 Revision) Award Set-Aside (`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`)
 
-External official source: Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, effective 2026-03-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Major statutory revision: Arts. 71-74, 77 with 3-month application window (Art. 72). Positive verification (17 public theorems).
+Source: Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, effective 2026-03-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Major statutory revision: Arts. 71-74, 77 with 3-month application window (Art. 72). The module provides a positive verification of the cited provisions (17 public theorems).
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7207,13 +7207,13 @@ External official source: Arbitration Law of the PRC (2025 Revision) (Presidenti
 | Arts. 73, 74, 77: 2-month adjudication deadline, re-arbitration transitions, and enforcement linkage | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
 | Arts. 71-74, 77: concrete `decide` examples | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
 
-**Scope boundaries:** Does not model factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
+**Scope boundaries:** The model does not address factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
 
 ---
 
 ## Civil Procedure Law (2023 Amendment) Service of Process and Deemed-Service Periods (`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`)
 
-External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 88-91 and 95 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 88-91 and 95 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (18 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7222,13 +7222,13 @@ External official statute source: Civil Procedure Law of the PRC (2023 Amendment
 | Arts. 89-90: left-at-residence refusal precondition/modes, electronic consent/confirmability, and paper-copy duty | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
 | Art. 95 & concrete example: public-notice precondition, 30-day pending vs. deemed-served boundary, and concrete `decide` example | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
 
-**Scope boundaries:** Not modeled: service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
+**Scope boundaries:** The model does not address service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
 
 ---
 
 ## Civil Procedure Law (2023 Amendment) Evidence Submission Deadline and Overdue Sanction Branches (`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`)
 
-External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Art. 68 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Art. 68 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (17 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7237,13 +7237,13 @@ External official statute source: Civil Procedure Law of the PRC (2023 Amendment
 | Art. 68: mandatory explanation order, justified overdue admission, and mutual exclusion between exclusion and admission with sanction | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
 | Art. 68: concrete `decide` examples for deadline extensions and overdue sanction branches | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
 
-**Scope boundaries:** Models only the statutory procedural branches of Art. 68; does not model substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
+**Scope boundaries:** The model addresses only the statutory procedural branches of Art. 68; the model does not address substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
 
 ---
 
 ## Civil Procedure Law (2023 Amendment) Judicial Confirmation of Mediation Agreements (`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`)
 
-External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 205-206 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 205-206 quoted verbatim). The module provides a positive Lean 4 verification of the cited provisions (18 public theorems) and records no new `SEMANTIC_FAULTS` or amendment proposal.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -7252,4 +7252,4 @@ External official statute source: Civil Procedure Law of the PRC (2023 Amendment
 | Art. 205: joint application, jurisdiction check, and full admissibility | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
 | Art. 206 & concrete examples: enforcement upon valid ruling, remedies upon dismissal, and concrete `decide` examples | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
 
-**Scope boundaries:** Not modeled: substantive legality or voluntariness review of the mediation agreement, qualification of lawfully established mediation organizations, jurisdictional objection procedures, same-day filing exceptions, or statutory holiday end-day adjustments.
+**Scope boundaries:** The model does not address substantive legality or voluntariness review of the mediation agreement, qualification of lawfully established mediation organizations, jurisdictional objection procedures, same-day filing exceptions, or statutory holiday end-day adjustments.

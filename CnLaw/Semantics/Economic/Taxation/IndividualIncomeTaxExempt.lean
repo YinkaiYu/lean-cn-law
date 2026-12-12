@@ -1,17 +1,17 @@
 import Init
 
 /-!
-# CnLaw.Semantics.IndividualIncomeTaxExempt — 《个人所得税法》第 4、5 条免征清单与减征授权守恒语义建模
+# CnLaw.Semantics.IndividualIncomeTaxExempt — 《个人所得税法》第 4、5 条免征清单与减征授权语义建模与核验
 
 版本与口径：本模块依据《中华人民共和国个人所得税法》（1980 年 9 月 10 日通过，2018 年 8 月 31 日第七次修正，
 2019 年 1 月 1 日起全面施行）第四条、第五条（语料 `corpus/income_tax_law.md` 第 57–88 行），
 对十项法定免征个人所得税清单、第十项免税备案义务、第五条减征情形与省级/国务院分级授权备案机制，
-以及经批准减征幅度与实纳税额之间的精确守恒进行 Lean 4 正面核验。
+以及经批准减征幅度与实纳税额之间的精确核算进行 Lean 4 正面核验。
 语料汉字条号在本模块注释中以阿拉伯数字第 4 条、第 5 条简称指代。
 
 计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；减征幅度以万分比整数 `rateBps` 表示
 （0 至 10000，例如 5000 表示减征 50%），所有比例约束均采用精确整数运算与交叉相乘；
-未经核定的减征幅度与批准期限状态以 `Option` 承载（`none` 表示尚未核定，不静默归零）。
+未经核定的减征幅度与批准期限状态以 `Option` 承载（`none` 表示尚未核定，不作推定）。
 
 1. **十项法定免征个人所得税清单与备案规则**（第 4 条）：“下列各项个人所得，免征个人所得税：”
    列明省级人民政府及国务院部委等颁发奖金、国债与国家发行金融债券利息、国家统一规定补贴津贴、
@@ -29,16 +29,16 @@ import Init
    经证明前两项由省级人民政府规定并报同级人大常委会备案（`art5_provincial_grounds_authorization`），
    其他减税情形由国务院规定并报全国人大常委会备案（`art5_state_council_ground_authorization`）。
 
-3. **经批准减征的精确整数守恒与未核定保留**（第 5 条）：属第 5 条减征情形但幅度或期限未核定（`none`），
+3. **经批准减征的精确整数核算与未核定保留**（第 5 条）：属第 5 条减征情形但幅度或期限未核定（`none`），
    或减征幅度超出 100%（> 10000 万分比）的，均保持待核定状态（`art5_missing_rate_pending`、
    `art5_missing_term_pending`、`art5_invalid_rate_over_10000_pending`）；超出批准期限的恢复全额纳税
    （`art5_outside_term_standard_tax`）；批准有效时减征额与实纳税额之和恒等于原应纳税额，
    且减征额满足精确整数交叉相乘上界（`art5_reduction_conserved`、`art5_reduction_cross_mul_bound`、
    `art5_zero_rate_no_reduction`、`art5_full_rate_zero_payable`）。
 
-4. **具体算例**（第 4 条、第 5 条）：其一，国债利息与保险赔款全额免征且无需报全国人大常委会备案，
+4. **具体算例**（第 4 条、第 5 条）：以国债利息、保险赔款为例，二者全额免征且无需报全国人大常委会备案，
    国务院规定的其他免税所得须报全国人大常委会备案，第 5 条两类地方减征与国务院其他减税授权层级各归其位
-   （`art4_art5_exempt_and_filing_concrete`）；其二，以原应纳税额 10,000 元（1,000,000 分）为例，
+   （`art4_art5_exempt_and_filing_concrete`）；以原应纳税额 10,000 元（1,000,000 分）为例，
    残疾人员在批准期限内减征 50%（5000 万分比）时减征 500,000 分、实纳 500,000 分，减征 100% 时实纳 0 分，
    超出批准期限时恢复实纳 1,000,000 分，幅度或期限为 `none` 时保持待核定（`art5_reduction_calculation_concrete`）。
 
@@ -111,7 +111,7 @@ def requiresNpcStandingCommitteeFiling (item : ExemptItem) : Bool :=
   | .stateCouncilOtherExempt => true
   | _ => false
 
-/-- 第 4 条第 1 款守恒定理：法定免征个人所得税清单共计 10 项且项号恰好覆盖 1 至 10。 -/
+/-- 第 4 条第 1 款清单计数定理：法定免征个人所得税清单共计 10 项且项号恰好覆盖 1 至 10。 -/
 theorem art4_ten_exempt_items_conserved :
     allExemptItems.length = 10 ∧
     allExemptItems.map exemptItemNumber = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] := by
@@ -128,7 +128,7 @@ theorem art4_only_tenth_item_requires_npc_filing (item : ExemptItem) :
     requiresNpcStandingCommitteeFiling item = true ↔ item = .stateCouncilOtherExempt := by
   cases item <;> simp [requiresNpcStandingCommitteeFiling]
 
-/-! ## 二、减征个人所得税情形、分级授权与守恒计算（第 5 条） -/
+/-! ## 二、减征个人所得税情形、分级授权与金额核算（第 5 条） -/
 
 /-- 第 5 条：可以减征个人所得税的三类情形（第 1 款两项及第 2 款国务院其他减税情形）。 -/
 inductive ReductionGround where
@@ -176,7 +176,7 @@ inductive TaxReliefOutcome where
   | standardTax (payableFen : Nat)
   deriving Repr, DecidableEq
 
-/-- 按万分比精确计算减征税额（单位：分），上限锁定 10000 万分比（100%）。 -/
+/-- 按万分比精确计算减征税额（单位：分），上限为 10000 万分比（100%）。 -/
 def calcReductionFen (origFen rateBps : Nat) : Nat :=
   (origFen * min rateBps 10000) / 10000
 
@@ -203,7 +203,7 @@ def evalTaxRelief (c : TaxReliefCase) : TaxReliefOutcome :=
           | some _, some false => .standardTax c.grossTaxBeforeReliefFen
           | _, _ => .pendingApproval
 
-/-- 从处理结果提取实纳税额（单位：分）；待核定时返回 `none`。 -/
+/-- 从处理结果提取实纳税额（单位：分）；待核定时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def outcomePayableFen (o : TaxReliefOutcome) : Option Nat :=
   match o with
   | .fullyExempt _ => some 0
@@ -264,7 +264,7 @@ theorem art5_invalid_rate_over_10000_pending (c : TaxReliefCase) (g : ReductionG
   have hnot : ¬ rate ≤ 10000 := by omega
   simp [evalTaxRelief, he, hg, hr, ht, hnot]
 
-/-- 第 5 条金额守恒定理：经批准减征的减征额与实纳税额之和，恒等于原应纳税额。 -/
+/-- 第 5 条金额恒等定理：经批准减征的减征额与实纳税额之和，恒等于原应纳税额。 -/
 theorem art5_reduction_conserved (origFen rateBps : Nat) :
     calcReductionFen origFen rateBps + calcPayableAfterReductionFen origFen rateBps = origFen := by
   unfold calcPayableAfterReductionFen calcReductionFen
@@ -334,7 +334,7 @@ theorem art5_reduction_calculation_concrete :
     outcomePayableFen (evalTaxRelief pendingRate) = none := by
   decide
 
-/-- Main.lean 演示输出入口：展示第 4、5 条十项免税清单、分级授权与减征守恒算例。 -/
+/-- Main.lean 演示输出入口：展示第 4、5 条十项免税清单、分级授权与减征核算算例。 -/
 def demoOutput : IO Unit := do
   let exemptCase : TaxReliefCase :=
     { grossTaxBeforeReliefFen := 1000000

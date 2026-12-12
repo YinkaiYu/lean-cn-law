@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# CnLaw.Semantics.EmployeeRepresentativeDirector — 《公司法》职工董事强制设置语义建模与守恒证明
+# CnLaw.Semantics.EmployeeRepresentativeDirector — 《公司法》职工董事强制设置语义建模与核验
 
 版本与口径：本模块依据《中华人民共和国公司法》（2023 年 12 月 29 日第十四届全国人民代表大会常务委员会
 第七次会议第二次修订，2024 年 7 月 1 日起施行）第六十八条第一款（语料 `corpus/company_law.md` 第 385 行）
@@ -10,17 +10,19 @@ import Init
 语料汉字条号在本模块注释中以阿拉伯数字第 68 条、第 120 条简称指代。
 
 计量口径：本模块不涉货币金额；职工人数与董事会成员人数均以 `Option Nat` 承载（`none` 表示尚未核定，
-不静默归零）。
+不作推定）。
 
 1. **三百人以上强制设置与监事会豁免规则**（第 68 条第 1 款）：“有限责任公司董事会成员为三人以上，其成员中可以有公司职工代表。职工人数三百人以上的有限责任公司，除依法设监事会并有公司职工代表的外，其董事会成员中应当有公司职工代表。”经证明：豁免强制设置职工董事当且仅当公司依法设监事会并有公司职工代表
    （`art68_exempt_iff_supervisory_board_with_rep`）；仅设审计委员会而不设监事会不构成豁免
    （`art68_audit_committee_not_exempt`）；职工人数不足 300 人时为可以而非应当（`art68_below_300_optional`）；
    职工人数达到 300 人以上且不具豁免情形时应当有公司职工代表，反之具备豁免情形时非强制
    （`art68_300_or_more_non_exempt_mandatory`、`art68_300_or_more_exempt_optional`、`art68_mandatory_iff`）；
-   职工人数缺失（`none`）时返回 `none`（`art68_missing_employee_count_req_none`）。
+   职工人数缺失（`none`）时，不作推定，留待有权机关核定或者当事人另行主张后认定
+   （`art68_missing_employee_count_req_none`）。
 
 2. **董事会合规核验与股份有限公司准用**（第 68 条第 1 款、第 120 条）：“股份有限公司设董事会，本法第一百二十八条另有规定的除外。”“本法第六十七条、第六十八条第一款、第七十条、第七十一条的规定，适用于股份有限公司。”经证明：
-   职工人数或董事会人数缺失时合规核验返回 `none`（`art68_missing_board_or_emp_compliance_none`）；董事会成员少于
+   职工人数或董事会人数缺失时，合规核验不作推定，留待有权机关核定或者当事人另行主张后认定
+   （`art68_missing_board_or_emp_compliance_none`）；董事会成员少于
    3 人直接判定不合规（`art68_board_below_three_noncompliant`）；强制情形下董事会无职工代表不合规，至少设 1 名
    职工代表且总人数不少于 3 人时合规（`art68_mandatory_zero_emp_director_noncompliant`、
    `art68_mandatory_with_emp_director_compliant`）；非强制情形下董事会人数不少于 3 人即合规
@@ -28,11 +30,12 @@ import Init
    （`art120_joint_stock_same_as_llc`）；职工董事席位与非职工董事席位之和恒等于董事会总人数
    （`art68_board_seat_partition_conserved`）。
 
-3. **具体算例**（第 68 条第 1 款、第 120 条）：设公司仅设审计委员会而不设监事会、董事会成员 5 人：职工人数
+3. **具体算例**（第 68 条第 1 款、第 120 条）：以公司仅设审计委员会而不设监事会、董事会成员 5 人为例，职工人数
    299 人时设职工董事为非强制且零职工董事合规，职工人数 300 人时转为强制、零职工董事不合规而设 1 名职工董事
-   合规；职工人数或董事会人数为 `none` 时返回 `none`（`art68_300_employee_boundary_concrete`）。另设职工
-   500 人的有限责任公司与股份有限公司：依法设监事会并有职工代表时零职工董事仍合规；设监事会但无职工代表或
-   仅设审计委员会时零职工董事不合规；董事会成员仅 2 人时不合规（`art68_art120_exemption_and_form_concrete`）。
+   合规；职工人数或董事会人数为 `none` 时，不作推定，留待有权机关核定或者当事人另行主张后认定
+   （`art68_300_employee_boundary_concrete`）。另以职工 500 人的有限责任公司与股份有限公司为例，依法设监事会
+   并有职工代表时零职工董事仍合规；设监事会但无职工代表或仅设审计委员会时零职工董事不合规；董事会成员仅
+   2 人时不合规（`art68_art120_exemption_and_form_concrete`）。
 
 建模边界：本模块不建模职工代表大会、职工大会或其他民主选举产生程序，不建模第 128 条规模较小或股东人数较少
 股份有限公司不设董事会的例外，亦不重复建模董事会表决与关联回避（见既有 `Company/BoardRecusal.lean`）。
@@ -76,7 +79,7 @@ inductive EmployeeDirectorRequirement where
   | optional
   deriving Repr, DecidableEq
 
-/-- 职工董事设置义务判定（第 68 条第 1 款、第 120 条第 2 款）：职工人数缺失时返回 `none`。 -/
+/-- 职工董事设置义务判定（第 68 条第 1 款、第 120 条第 2 款）：职工人数缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalEmployeeDirectorRequirement (employeeCount : Option Nat)
     (sup : SupervisoryStructure) : Option EmployeeDirectorRequirement :=
   match employeeCount with
@@ -115,11 +118,11 @@ inductive BoardComplianceStatus where
   | invalidEmployeeDirectorExceedsBoard
   deriving Repr, DecidableEq
 
-/-- 董事会非职工董事席位数（用于席位守恒校验）。 -/
+/-- 董事会非职工董事席位数（用于席位划分校验）。 -/
 def nonEmployeeDirectorCount (boardMemberCount employeeDirectorCount : Nat) : Nat :=
   boardMemberCount - employeeDirectorCount
 
-/-- 董事会职工代表合规核验函数（第 68 条第 1 款、第 120 条）：人数缺失时返回 `none`。 -/
+/-- 董事会职工代表合规核验函数（第 68 条第 1 款、第 120 条）：人数缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalBoardCompliance (inp : BoardEmployeeRepInput) : Option BoardComplianceStatus :=
   match evalEmployeeDirectorRequirement inp.employeeCount inp.supervisoryStructure,
         inp.boardMemberCount with
@@ -140,7 +143,7 @@ def evalBoardCompliance (inp : BoardEmployeeRepInput) : Option BoardComplianceSt
       | .optional =>
         some .compliantOptional
 
-/-! ## 二、规则定理、准用定理、席位守恒与具体算例 -/
+/-! ## 二、规则定理、准用定理、席位划分与具体算例 -/
 
 /-- 监事会豁免充要定理（第 68 条第 1 款）：豁免当且仅当依法设监事会并有公司职工代表。 -/
 theorem art68_exempt_iff_supervisory_board_with_rep (s : SupervisoryStructure) :
@@ -152,7 +155,7 @@ theorem art68_audit_committee_not_exempt :
     isExemptBySupervisoryBoard .auditCommitteeOnly = false := by
   decide
 
-/-- 职工人数缺失保留定理（第 68 条第 1 款）：职工人数为 `none` 时返回 `none`。 -/
+/-- 职工人数缺失保留定理（第 68 条第 1 款）：职工人数为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_missing_employee_count_req_none (sup : SupervisoryStructure) :
     evalEmployeeDirectorRequirement none sup = none := by
   simp [evalEmployeeDirectorRequirement]
@@ -180,7 +183,7 @@ theorem art68_mandatory_iff (emp : Nat) (sup : SupervisoryStructure) :
       emp ≥ 300 ∧ sup ≠ .supervisoryBoardWithEmployeeRep := by
   cases sup <;> simp [evalEmployeeDirectorRequirement, isExemptBySupervisoryBoard]
 
-/-- 合规核验人数缺失保留定理（第 68 条第 1 款）：职工人数或董事会人数为 `none` 时返回 `none`。 -/
+/-- 合规核验人数缺失保留定理（第 68 条第 1 款）：职工人数或董事会人数为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_missing_board_or_emp_compliance_none (inp : BoardEmployeeRepInput)
     (h : inp.employeeCount = none ∨ inp.boardMemberCount = none) :
     evalBoardCompliance inp = none := by
@@ -250,14 +253,14 @@ theorem art120_joint_stock_same_as_llc (emp board : Option Nat)
         employeeDirectorCount := empDir } := by
   rfl
 
-/-- 董事会席位守恒定理：职工董事人数与非职工董事人数之和恒等于董事会总人数。 -/
+/-- 董事会席位划分定理：职工董事人数与非职工董事人数之和恒等于董事会总人数。 -/
 theorem art68_board_seat_partition_conserved (board empDir : Nat) (hle : empDir ≤ board) :
     empDir + nonEmployeeDirectorCount board empDir = board := by
   unfold nonEmployeeDirectorCount
   omega
 
 /-- 具体算例一（第 68 条第 1 款）：仅设审计委员会、董事会 5 人时，职工 299 人非强制且零职工董事合规，
-职工 300 人强制且零职工董事不合规、设 1 名职工董事合规；人数为 `none` 时返回 `none`。 -/
+职工 300 人强制且零职工董事不合规、设 1 名职工董事合规；人数为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_300_employee_boundary_concrete :
     evalEmployeeDirectorRequirement (some 299) .auditCommitteeOnly = some .optional ∧
     evalEmployeeDirectorRequirement (some 300) .auditCommitteeOnly = some .mandatory ∧

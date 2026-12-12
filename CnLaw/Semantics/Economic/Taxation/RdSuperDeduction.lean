@@ -126,8 +126,8 @@ def extraSuperDeductionFen (treatment : RdAccountingTreatment) (amountFen : Nat)
 
 /--
 结合企业主体/行业/核算前提与 `Option Nat` 费用额，计算税前总扣除/摊销基数（单位：分）。
-- 费用额缺失（`none`）返回 `none`（禁止静默归零）；
-- 不符合主体、行业或分别核算前提时，加计扣除不适用（返回 `some 0` 表示加计扣除额为 0）。
+- 费用额缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定；
+- 不符合主体、行业或分别核算前提时，加计扣除不适用（加计扣除额为 0）。
 -/
 def evalExtraSuperDeductionFen
     (q : RdEnterpriseQualification)
@@ -160,7 +160,7 @@ def totalEligibleRdNinthFen (baseFiveFen otherActualFen : Nat) : Nat :=
 /--
 财税〔2015〕119 号第二条 1：境内委托外部机构或个人进行研发活动，
 按实际发生额的 80% 计入委托方研发费用并计算加计扣除，受托方不得再进行加计扣除。
-返回值单位为 `1/100` 分（即 `80 * actualFen` 表示 `80% * actualFen`）。
+计算结果单位为 `1/100` 分（即 `80 * actualFen` 表示 `80% * actualFen`）。
 -/
 def domesticEntrustmentEligibleHundredthFen (role : EntrustmentRole) (actualFen : Nat) : Nat :=
   match role with
@@ -172,7 +172,7 @@ def domesticEntrustmentEligibleHundredthFen (role : EntrustmentRole) (actualFen 
 - 委托境外机构：按费用实际发生额的 80% 计入委托方的委托境外研发费用，且不超过境内符合条件的研发费用
   三分之二（`2/3`）的部分可加计扣除；
 - 委托境外个人：不包括在内，不得加计扣除（恒为 0）。
-返回值单位为 `1/300` 分：`240 * overseasActualFen` 精确等于 `80% * overseasActualFen`（以 `1/300` 分计），
+计算结果单位为 `1/300` 分：`240 * overseasActualFen` 精确等于 `80% * overseasActualFen`（以 `1/300` 分计），
 `200 * domesticEligibleFen` 精确等于 `(2/3) * domesticEligibleFen`（以 `1/300` 分计）。
 -/
 def overseasEntrustmentEligibleThreeHundredthFen
@@ -300,7 +300,7 @@ theorem notice119_ineligible_enterprise_zero
     | none => simp [he] at h3
     | some _ => simp
 
-/-- 16. 费用额缺失（`none`）时返回 `none`，不得静默归零。 -/
+/-- 16. 费用额缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem notice119_missing_expense_returns_none
     (q : RdEnterpriseQualification) (treatment : RdAccountingTreatment) :
     evalExtraSuperDeductionFen q treatment none = none := by

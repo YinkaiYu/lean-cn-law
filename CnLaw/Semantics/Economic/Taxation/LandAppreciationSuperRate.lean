@@ -6,14 +6,14 @@ import Init.Omega
 ## 版本、外部官本与口径说明
 
 - **外部官本声明**：本模块依据《中华人民共和国土地增值税暂行条例（2011 修订）》（1993 年 12 月 13 日国务院令第 138 号发布，2011 年 1 月 8 日《国务院关于废止和修改部分行政法规的决定》国务院令第 588 号修订，2011-01-08 施行）。经聚法现行有效版本核对，全文暂未收录于仓库 `corpus/`，本模块注释内全部中文引号引文均逐字抄录自随批核对的官本全文 `land_appreciation_tax_regulation.txt`。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）。为避免 50% 分段出现奇数分除 2 舍入误差，四级超率累进的逐级分段累加定义采用 `1/200` 分（二百分之一分）精确整数口径，速算扣除公式同时给出 `1/100` 分（百分之一分）与 `1/200` 分口径，并证明逐级分段累加税额恒等于 `2 × 速算扣除税额（1/100 分）`，全程零除法、零舍入。未知收入或未知扣除项目金额以 `Option Nat` 承载，缺失或扣除项目金额为 0 时返回 `none`。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）。为避免 50% 分段出现奇数分除 2 舍入误差，四级超率累进的逐级分段累加定义采用 `1/200` 分（二百分之一分）精确整数口径，速算扣除公式同时给出 `1/100` 分（百分之一分）与 `1/200` 分口径，并证明逐级分段累加税额恒等于 `2 × 速算扣除税额（1/100 分）`，全程零除法、零舍入。未知收入或未知扣除项目金额以 `Option Nat` 承载，缺失或扣除项目金额为 0 时，以 `none` 表示，不作推定。
 
 ## 核心规范与机器核验结论
 
-1. **增值额定义与收入守恒**（第 4 条）：纳税人转让房地产所取得的收入减除本条例第六条规定扣除项目金额后的余额为增值额。经证明：收入不大于扣除项目金额时增值额为 0；收入不小于扣除项目金额时，扣除项目金额与增值额之和恒等于转让收入。
+1. **增值额定义与收入划分**（第 4 条）：纳税人转让房地产所取得的收入减除本条例第六条规定扣除项目金额后的余额为增值额。经证明：收入不大于扣除项目金额时增值额为 0；收入不小于扣除项目金额时，扣除项目金额与增值额之和恒等于转让收入。
 2. **四级超率累进分段累加与速算扣除严格等价性**（第 7 条）：增值额未超过扣除项目金额 50% 的部分税率 30%，超过 50% 至 100% 的部分税率 40%，超过 100% 至 200% 的部分税率 50%，超过 200% 的部分税率 60%。经证明：四级分段长度之和恒等于 2 倍增值额；逐级分段累加税额与四级速算扣除公式（30%、40%-5%、50%-15%、60%-35%）对所有自然数增值额与扣除项目金额严格相等；应纳税额恒不超过增值额的 60%。
 3. **未免税情形下税后净增值单调不减**（第 7 条）：经证明：在固定扣除项目金额（大于 0）且不触发第 8 条免征的情形下，随着增值额增加，应纳税额单调不减，税后净增值亦单调不减（不会出现增值额增加反致税后净增值下降的现象）。
-4. **普通标准住宅 20% 免征与全额计税对比**（第 8 条）：纳税人建造普通标准住宅出售、增值额未超过扣除项目金额 20% 的免征土地增值税；因国家建设需要依法征收、收回的房地产免征土地增值税。经证明：普通标准住宅一旦增值额超过扣除项目金额 20%，即丧失免征资格而须就全部增值额按 30% 计税，导致税后净增值在越过 20% 处发生显著反向下降。具体算例：扣除项目金额 1,000,000 元的普通标准住宅，增值 200,000 元（恰好 20%）免征、税后净增值 200,000 元；增值 200,001 元（超过 20% 仅 1 元）须全额按 30% 缴税 60,000.30 元、税后净增值骤降至 140,000.70 元——多增值 1 元反亏 59,999.30 元。
+4. **普通标准住宅 20% 免征与全额计税对比**（第 8 条）：纳税人建造普通标准住宅出售、增值额未超过扣除项目金额 20% 的免征土地增值税；因国家建设需要依法征收、收回的房地产免征土地增值税。经证明：普通标准住宅一旦增值额超过扣除项目金额 20%，即丧失免征资格而须就全部增值额按 30% 计税，导致税后净增值在越过 20% 处发生显著反向下降。具体算例：以扣除项目金额 1,000,000 元的普通标准住宅为例，增值 200,000 元（恰好 20%）免征，税后净增值 200,000 元；增值 200,001 元（超过 20% 仅 1 元）须全额按 30% 缴税 60,000.30 元，税后净增值 140,000.70 元，多增值 1 元致税后净增值减少 59,999.30 元。
 
 ## 建模边界
 
@@ -150,7 +150,7 @@ inductive TransferCategory where
   deriving DecidableEq, Repr
 
 /-- 土地增值税核算输入（第 4 条、第 7 条、第 8 条）。
-收入与扣除项目金额以 `Option Nat` 承载，缺失时不静默归零。 -/
+收入与扣除项目金额以 `Option Nat` 承载，缺失时不作推定。 -/
 structure LandAppreciationInput where
   revenueFen : Option Nat
   deductionFen : Option Nat
@@ -158,7 +158,7 @@ structure LandAppreciationInput where
   deriving DecidableEq, Repr
 
 /-- 土地增值税最终应纳税额（以 `1/100` 分计，零舍入）。
-因国家建设需要依法征收、收回的直接免征；其他情形须收入与正数扣除项目金额齐备，缺失或扣除为 0 返回 `none`。 -/
+因国家建设需要依法征收、收回的直接免征；其他情形须收入与正数扣除项目金额齐备，缺失或扣除为 0 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalLandAppreciationTaxHundredthFen (inp : LandAppreciationInput) : Option Nat :=
   match inp.category with
   | .stateConstructionExpropriation => some 0
@@ -188,7 +188,7 @@ def evalNetAppreciationHundredthFen (inp : LandAppreciationInput) : Option Nat :
   | some rev, some ded, some tax => some (100 * appreciationFen rev ded - tax)
   | _, _, _ => none
 
-/-- 定理 9（第 4 条、第 7 条）：非国家建设征收情形下，收入缺失、扣除缺失或扣除项目金额为 0 时均返回 `none`。 -/
+/-- 定理 9（第 4 条、第 7 条）：非国家建设征收情形下，收入缺失、扣除缺失或扣除项目金额为 0 时均不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art7_missing_or_zero_deduction_returns_none (cat : TransferCategory)
     (hcat : cat ≠ .stateConstructionExpropriation) (rev ded : Option Nat)
     (h : rev = none ∨ ded = none ∨ ded = some 0) :
@@ -207,7 +207,7 @@ theorem art7_missing_or_zero_deduction_returns_none (cat : TransferCategory)
     · cases rev <;> rfl
     · cases rev <;> simp [evalLandAppreciationTaxHundredthFen]
 
-/-- 定理 10（第 8 条第 1 项）：普通标准住宅出售且增值额未超过扣除项目金额 20%（`5 * gain ≤ ded`）时，免征土地增值税（返回 `some 0`）。 -/
+/-- 定理 10（第 8 条第 1 项）：普通标准住宅出售且增值额未超过扣除项目金额 20%（`5 * gain ≤ ded`）时，免征土地增值税（应纳税额为零）。 -/
 theorem art8_ordinary_residential_exempt_le_20pct (rev ded : Nat)
     (hded : ded > 0) (h20 : 5 * appreciationFen rev ded ≤ ded) :
     evalLandAppreciationTaxHundredthFen
@@ -215,7 +215,7 @@ theorem art8_ordinary_residential_exempt_le_20pct (rev ded : Nat)
       some 0 := by
   simp [evalLandAppreciationTaxHundredthFen, Nat.ne_of_gt hded, h20]
 
-/-- 定理 11（第 8 条第 2 项）：因国家建设需要依法征收、收回的房地产，一律免征土地增值税（返回 `some 0`）。 -/
+/-- 定理 11（第 8 条第 2 项）：因国家建设需要依法征收、收回的房地产，一律免征土地增值税（应纳税额为零）。 -/
 theorem art8_state_expropriation_exempt (rev ded : Option Nat) :
     evalLandAppreciationTaxHundredthFen
       { revenueFen := rev, deductionFen := ded, category := .stateConstructionExpropriation } =
@@ -255,7 +255,7 @@ theorem art8_ordinary_residential_nonmonotone_exists :
 - 增值 800,000 元（80%）：税额 270,000 元；
 - 增值 1,500,000 元（150%）：税额 600,000 元；
 - 增值 2,500,000 元（250%）：税额 1,150,000 元；
-- 扣除为 0 或收入缺失返回 `none`。 -/
+- 扣除为 0 或收入缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art7_four_brackets_concrete :
     segmentedTaxTwoHundredthFen 50000000 100000000 = 3000000000 ∧
     evalLandAppreciationTaxHundredthFen
@@ -291,7 +291,7 @@ theorem art8_twenty_percent_comparison_concrete :
   decide
 
 /-- 定理 16（第 8 条具体算例）：
-因国家建设需要依法征收、收回的房地产一律免征（返回 `some 0`）；
+因国家建设需要依法征收、收回的房地产一律免征（应纳税额为零）；
 非普通标准住宅即使增值率恰好为 20%（扣除 1,000,000 元、增值 200,000 元）仍须全额按 30% 缴税 60,000 元。 -/
 theorem art8_expropriation_and_non_ordinary_concrete :
     evalLandAppreciationTaxHundredthFen

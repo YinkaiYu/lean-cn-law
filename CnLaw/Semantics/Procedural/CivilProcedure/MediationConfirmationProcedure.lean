@@ -5,17 +5,17 @@ import Init
 
 版本与口径：本模块依据外部官本《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2023 年 9 月 1 日通过，2024 年 1 月 1 日起施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本为 `batch5_fulltexts/civil_procedure_law.txt`）第二百零五条、第二百零六条（并参照第八十五条期间起算口径），对调解协议司法确认三十日申请期间、双方共同申请要件、管辖法院路由以及裁定有效后的强制执行与裁定驳回后的变更协议/另行起诉路径进行 Lean 4 正面核验。汉字条号在本模块注释中以阿拉伯数字第 205–206 条简称指代。
 
-计量口径：本模块不涉货币金额；日期以日序号自然数表示，调解协议生效之日与提出司法确认申请之日均以 `Option Nat` 承载（`none` 表示尚未生效、尚未提出或未核定，不静默归零）。三十日申请期间按第 85 条“期间开始的时和日，不计算在期间内”及 `CivilTimeLimits.lean` 口径，自调解协议生效次日起计至第 30 日闭区间（`effectiveDay < applicationDay ∧ applicationDay ≤ effectiveDay + 30`）。
+计量口径：本模块不涉货币金额；日期以日序号自然数表示，调解协议生效之日与提出司法确认申请之日均以 `Option Nat` 承载（`none` 表示尚未生效、尚未提出或未核定，不作推定）。三十日申请期间按第 85 条“期间开始的时和日，不计算在期间内”及 `CivilTimeLimits.lean` 口径，自调解协议生效次日起计至第 30 日闭区间（`effectiveDay < applicationDay ∧ applicationDay ≤ effectiveDay + 30`）。
 
-1. **三类调解来源与管辖法院路由守恒**（第 205 条）：“经依法设立的调解组织调解达成调解协议，申请司法确认的，由双方当事人自调解协议生效之日起三十日内，共同向下列人民法院提出：”“人民法院邀请调解组织开展先行调解的，向作出邀请的人民法院提出；”“调解组织自行开展调解的，向当事人住所地、标的物所在地、调解组织所在地的基层人民法院提出；调解协议所涉纠纷应当由中级人民法院管辖的，向相应的中级人民法院提出。”以 `MediationOrigin` 与 `CompetentCourt` 建立三类情形一一对应映射，证明总数守恒为 3 且管辖路由单射互斥（`art205_three_origins_conserved`、`art205_route_competent_court_injective`）。
+1. **三类调解来源与管辖法院路由**（第 205 条）：“经依法设立的调解组织调解达成调解协议，申请司法确认的，由双方当事人自调解协议生效之日起三十日内，共同向下列人民法院提出：”“人民法院邀请调解组织开展先行调解的，向作出邀请的人民法院提出；”“调解组织自行开展调解的，向当事人住所地、标的物所在地、调解组织所在地的基层人民法院提出；调解协议所涉纠纷应当由中级人民法院管辖的，向相应的中级人民法院提出。”以 `MediationOrigin` 与 `CompetentCourt` 建立三类情形一一对应映射，证明总数恒为 3 且管辖路由单射互斥（`art205_three_origins_conserved`、`art205_route_competent_court_injective`）。
 
 2. **三十日申请期间次日起算与首尾四点核验**（第 205 条、第 85 条）：经证明，申请期间长度恒为 30 日（`art205_window_length_is_30`），起算当日（生效当日）不计入期间、生效次日计入期间、第 30 日仍在期间内、第 31 日超出期间（`art205_start_day_excluded`、`art205_next_day_included`、`art205_day_30_included`、`art205_day_31_excluded`）。
 
-3. **司法确认申请受理要件与缺失保留**（第 205 条）：经证明，调解协议生效日或申请日为 `none` 时返回 `none` 不静默归零（`art205_missing_effective_day_returns_none`、`art205_missing_application_day_returns_none`）；非双方共同申请（单方申请）或向无管辖权法院提出的均不予受理（`art205_unilateral_application_rejected`、`art205_wrong_court_rejected`）；同时满足依法设立调解组织、双方共同申请、三十日期间内且管辖正确时具备受理要件（`art205_all_requirements_admissible`）。
+3. **司法确认申请受理要件与缺失保留**（第 205 条）：经证明，调解协议生效日或申请日为 `none` 时，不作推定，留待有权机关核定或者当事人另行主张后认定（`art205_missing_effective_day_returns_none`、`art205_missing_application_day_returns_none`）；非双方共同申请（单方申请）或向无管辖权法院提出的均不予受理（`art205_unilateral_application_rejected`、`art205_wrong_court_rejected`）；同时满足依法设立调解组织、双方共同申请、三十日期间内且管辖正确时具备受理要件（`art205_all_requirements_admissible`）。
 
-4. **审查裁定有效与驳回申请后的法定救济路径**（第 206 条）：“人民法院受理申请后，经审查，符合法律规定的，裁定调解协议有效，一方当事人拒绝履行或者未全部履行的，对方当事人可以向人民法院申请执行；不符合法律规定的，裁定驳回申请，当事人可以通过调解方式变更原调解协议或者达成新的调解协议，也可以向人民法院提起诉讼。”经证明：裁定有效且一方拒绝履行或未全部履行时，对方可申请强制执行（`art206_valid_refused_or_partial_allows_enforcement`）；已全部履行则无需申请执行（`art206_valid_fully_performed_no_enforcement`）；履行情况未核定（`none`）时返回 `none`（`art206_valid_missing_performance_returns_none`）；裁定驳回申请时，当事人可通过调解变更原协议、达成新协议或提起诉讼（`art206_dismissed_grants_remediation_or_lawsuit`）。
+4. **审查裁定有效与驳回申请后的法定救济路径**（第 206 条）：“人民法院受理申请后，经审查，符合法律规定的，裁定调解协议有效，一方当事人拒绝履行或者未全部履行的，对方当事人可以向人民法院申请执行；不符合法律规定的，裁定驳回申请，当事人可以通过调解方式变更原调解协议或者达成新的调解协议，也可以向人民法院提起诉讼。”经证明：裁定有效且一方拒绝履行或未全部履行时，对方可申请强制执行（`art206_valid_refused_or_partial_allows_enforcement`）；已全部履行则无需申请执行（`art206_valid_fully_performed_no_enforcement`）；履行情况未核定（`none`）时，不作推定，留待有权机关核定或者当事人另行主张后认定（`art206_valid_missing_performance_returns_none`）；裁定驳回申请时，当事人可通过调解变更原协议、达成新协议或提起诉讼（`art206_dismissed_grants_remediation_or_lawsuit`）。
 
-5. **具体算例**（第 205–206 条）：设调解协议于第 100 日生效，第 100 日（起算当日）不计入、第 101 日与第 130 日在三十日期间内符合受理要件、第 131 日逾期一日即超出期间；同时核验单方申请驳回、管辖错位驳回、`none` 分支（`art205_window_and_jurisdiction_concrete`），以及第 206 条裁定有效后拒绝履行/未全部履行/全部履行/`none` 四态与裁定驳回后救济路径（`art206_ruling_and_remedies_concrete`）。
+5. **具体算例**（第 205–206 条）：以调解协议于第 100 日生效为例，第 100 日（起算当日）不计入，第 101 日与第 130 日在三十日期间内符合受理要件，第 131 日逾期一日即超出期间；同时核验单方申请驳回、管辖错位驳回与 `none` 情形（`art205_window_and_jurisdiction_concrete`），以及第 206 条裁定有效后拒绝履行、未全部履行、全部履行与 `none` 四态和裁定驳回后救济路径（`art206_ruling_and_remedies_concrete`）。
 
 建模边界：不建模调解协议实质合法性与自愿性事实审查；不建模「依法设立的调解组织」资质认定、管辖权异议程序、调解协议生效当日即时递交的实务宽限以及期间届满最后一日遇法定休假日之顺延（个案适用的末日调整须另行核定），上述裁量事实由审理者认定。与仓库既有 `CnLaw/Semantics/Procedural/CivilProcedure/` 下各模块条文不重叠、分工互补。
 -/
@@ -86,7 +86,7 @@ inductive ApplicationAdmissibility where
   | rejectedWrongCourt (expected : CompetentCourt)
   deriving Repr, DecidableEq
 
-/-- 第 205 条：核验司法确认申请是否满足组织资质、双方共同申请、三十日期间及管辖要件；关键日期缺失时返回 `none`。 -/
+/-- 第 205 条：核验司法确认申请是否满足组织资质、双方共同申请、三十日期间及管辖要件；关键日期缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalApplicationAdmissibility (inp : ConfirmationApplicationInput) :
     Option ApplicationAdmissibility :=
   match inp.agreementEffectiveDay, inp.applicationDay with
@@ -131,7 +131,7 @@ inductive PostRulingRemedy where
 def evalCourtReview (conformsToLaw : Bool) : ReviewRuling :=
   if conformsToLaw then .rulingValid else .rulingDismissed
 
-/-- 第 206 条：依审查裁定与履行状态确定救济路径；裁定有效但履行状态未核定时返回 `none`。 -/
+/-- 第 206 条：依审查裁定与履行状态确定救济路径；裁定有效但履行状态未核定时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalPostRulingRemedy (ruling : ReviewRuling) (perf : Option PerformanceStatus) :
     Option PostRulingRemedy :=
   match ruling with
@@ -143,9 +143,9 @@ def evalPostRulingRemedy (ruling : ReviewRuling) (perf : Option PerformanceStatu
     | some .refusedToPerform => some .canApplyEnforcement
     | some .partiallyPerformed => some .canApplyEnforcement
 
-/-! ## 三、守恒定理、期间规则、救济定理与具体算例（第 205–206 条） -/
+/-! ## 三、来源计数定理、期间规则、救济定理与具体算例（第 205–206 条） -/
 
-/-- 守恒算例（第 205 条）：三类调解来源总数为 3 且编号严格对应 1 至 3。 -/
+/-- 来源计数算例（第 205 条）：三类调解来源总数为 3 且编号严格对应 1 至 3。 -/
 theorem art205_three_origins_conserved :
     allMediationOrigins.length = 3 ∧
     allMediationOrigins.map mediationOriginNumber = [1, 2, 3] := by
@@ -156,7 +156,7 @@ theorem art205_route_competent_court_injective (o1 o2 : MediationOrigin)
     (h : routeCompetentCourt o1 = routeCompetentCourt o2) : o1 = o2 := by
   cases o1 <;> cases o2 <;> simp [routeCompetentCourt] at h <;> rfl
 
-/-- 守恒定理（第 205 条）：司法确认申请期间届满日与生效日恒相隔 30 日。 -/
+/-- 期间长度定理（第 205 条）：司法确认申请期间届满日与生效日恒相隔 30 日。 -/
 theorem art205_window_length_is_30 (eff : Nat) :
     confirmationDeadlineDay eff - eff = 30 := by
   simp [confirmationDeadlineDay, confirmationWindowDays]
@@ -181,13 +181,13 @@ theorem art205_day_31_excluded (eff : Nat) :
     withinConfirmationWindow eff (eff + 31) = false := by
   simp [withinConfirmationWindow, confirmationWindowDays]
 
-/-- 缺失保留定理（第 205 条）：调解协议生效日缺失（`none`）时返回 `none`。 -/
+/-- 缺失保留定理（第 205 条）：调解协议生效日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art205_missing_effective_day_returns_none (inp : ConfirmationApplicationInput)
     (h : inp.agreementEffectiveDay = none) :
     evalApplicationAdmissibility inp = none := by
   simp [evalApplicationAdmissibility, h]
 
-/-- 缺失保留定理（第 205 条）：提出申请日缺失（`none`）时返回 `none`。 -/
+/-- 缺失保留定理（第 205 条）：提出申请日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art205_missing_application_day_returns_none (inp : ConfirmationApplicationInput)
     (h : inp.applicationDay = none) :
     evalApplicationAdmissibility inp = none := by
@@ -235,7 +235,7 @@ theorem art206_valid_fully_performed_no_enforcement :
     evalPostRulingRemedy .rulingValid (some .fullyPerformed) = some .noEnforcementNeeded := by
   rfl
 
-/-- 缺失保留定理（第 206 条）：裁定有效但履行情况未核定（`none`）时返回 `none`。 -/
+/-- 缺失保留定理（第 206 条）：裁定有效但履行情况未核定（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art206_valid_missing_performance_returns_none :
     evalPostRulingRemedy .rulingValid none = none := by
   rfl

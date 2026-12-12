@@ -6,18 +6,18 @@ import Init.Omega
 ## 版本、外部官本与口径说明
 
 - **外部官本声明**：本模块依据《中华人民共和国印花税法》（中华人民共和国主席令第 89 号，2021 年 6 月 10 日全国人民代表大会常务委员会通过，2022-07-01 施行）。经聚法现行有效版本核对，全文暂未收录于仓库 `corpus/`，本模块注释内全部中文引号引文均逐字抄录自随批核对的官本全文 `stamp_tax_law.txt`。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）。具体税目税率数值由本法所附《印花税税目税率表》确定，在本模块中外置为十万分率自然数参数 `ratePer100k`（例如 0.03% 对应 30、0.05% 对应 50、0.025% 对应 25、0.1% 对应 100），应纳税额统一以十万分之一分（`1/100000` 分）计，零除法、零舍入。日期以自然数日序号表示，期间口径遵循《民法典》第 201 条次日起算闭区间（`baseDay < d ∧ d ≤ baseDay + limitDays`）。未知金额或未知基准日以 `Option Nat` 承载，缺失时不作静默归零而返回 `none`。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）。具体税目税率数值由本法所附《印花税税目税率表》确定，在本模块中作为十万分率自然数参数 `ratePer100k` 外置输入（例如 0.03% 对应 30、0.05% 对应 50、0.025% 对应 25、0.1% 对应 100），应纳税额统一以十万分之一分（`1/100000` 分）计，零除法、零舍入。日期以自然数日序号表示，期间口径遵循《民法典》第 201 条次日起算闭区间（`baseDay < d ∧ d ≤ baseDay + limitDays`）。未知金额或未知基准日以 `Option Nat` 承载，缺失时 `none` 不作推定。
 
 ## 核心规范与机器核验结论
 
 1. **证券交易单边向出让方征收**（第 3 条）：证券交易印花税对证券交易的出让方征收，不对受让方征收。经证明：受让方应纳税额恒为 `some 0`，出让方按成交金额乘以适用税率计税。
-2. **四类计税依据与不含列明增值税**（第 5 条、第 8 条）：应税合同与应税产权转移书据的计税依据为所列金额扣除列明的增值税税款；应税营业账簿为实收资本（股本）与资本公积合计金额；证券交易为成交金额。经证明：四类计税依据编号覆盖 1 至 4；合同与产权转移书据列明增值税时，计税依据与列明增值税之和恒等于所列总金额；总金额缺失（`none`）或列明增值税超过总金额时返回 `none`。
-3. **一证多目分列与未分列从高、多方分别计税及营业账簿增量计税**（第 9 条、第 10 条、第 11 条）：经证明：同一应税凭证载有两个以上税目事项时，分别列明金额按各自税率计算的应纳税额恒不超过未分别列明金额从高适用税率时的应纳税额；多方当事人书立同一凭证各自按涉及金额计税之和恒等于各方涉及金额总和乘以适用税率；已缴印花税的营业账簿在以后年度未增加时增加部分应纳税额为 0，增加时已缴基数与增加额之和恒等于本年合计金额。具体算例：同一凭证载有买卖事项 200,000 元（十万分率 30）与借款事项 800,000 元（十万分率 5），分别列明应纳税 100 元，未分别列明从高适用十万分率 30 则应纳税 300 元，多缴 200 元。
-4. **按季/按年/按次 15 日申报与证券按周 5 日解缴**（第 16 条）：按季、按年、按次计征自终了之日或纳税义务发生之日起 15 日内申报缴纳，证券交易扣缴义务人自每周终了之日起 5 日内申报解缴。经证明：起算基准日当日不计入，次日起至届满日内按期，次日之后逾期；基准日缺失（`none`）返回 `none`。
+2. **四类计税依据与不含列明增值税**（第 5 条、第 8 条）：应税合同与应税产权转移书据的计税依据为所列金额扣除列明的增值税税款；应税营业账簿为实收资本（股本）与资本公积合计金额；证券交易为成交金额。经证明：四类计税依据编号覆盖 1 至 4；合同与产权转移书据列明增值税时，计税依据与列明增值税之和恒等于所列总金额；总金额缺失（`none`）或列明增值税超过总金额时不作推定，留待有权机关核定或者当事人另行主张后认定。
+3. **一证多目分列与未分列从高、多方分别计税及营业账簿增量计税**（第 9 条、第 10 条、第 11 条）：经证明：同一应税凭证载有两个以上税目事项时，分别列明金额按各自税率计算的应纳税额恒不超过未分别列明金额从高适用税率时的应纳税额；多方当事人书立同一凭证各自按涉及金额计税之和恒等于各方涉及金额总和乘以适用税率；已缴印花税的营业账簿在以后年度未增加时增加部分应纳税额为 0，增加时已缴基数与增加额之和恒等于本年合计金额。以同一凭证载有买卖事项 200,000 元（十万分率 30）与借款事项 800,000 元（十万分率 5）为例，分别列明应纳税 100 元，未分别列明从高适用十万分率 30 则应纳税 300 元，多缴 200 元。
+4. **按季/按年/按次 15 日申报与证券按周 5 日解缴**（第 16 条）：按季、按年、按次计征自终了之日或纳税义务发生之日起 15 日内申报缴纳，证券交易扣缴义务人自每周终了之日起 5 日内申报解缴。经证明：起算基准日当日不计入，次日起至届满日内按期，次日之后逾期；基准日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。
 
 ## 建模边界
 
-建模边界：具体税目税率数值由本法所附《印花税税目税率表》确定并外置为十万分率参数，本模块不建模凭证性质归类、第 6 条无列明金额时的市场价格/政府定价核定、第 7 条证券收盘价与面值确定、第 12 条八项法定免税凭证及国务院专项减免政策，亦不建模节假日顺延。
+建模边界：具体税目税率数值由本法所附《印花税税目税率表》确定并作为十万分率参数外置输入，本模块不建模凭证性质归类、第 6 条无列明金额时的市场价格/政府定价核定、第 7 条证券收盘价与面值确定、第 12 条八项法定免税凭证及国务院专项减免政策，亦不建模节假日顺延。
 -/
 
 namespace CnLaw.Semantics.StampTaxSchedules
@@ -62,7 +62,7 @@ inductive SecuritiesPartyRole where
   deriving DecidableEq, Repr
 
 /-- 合同或产权转移书据计税依据（分，第 5 条第 1、2 项）：
-扣除列明的增值税税款；若所列总金额为 `none`，或列明的增值税税款超过总金额，返回 `none`。 -/
+扣除列明的增值税税款；若所列总金额为 `none`，或列明的增值税税款超过总金额，不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def contractOrDeedTaxBase (statedAmountFen statedVatFen : Option Nat) : Option Nat :=
   match statedAmountFen, statedVatFen with
   | none, _ => none
@@ -82,7 +82,7 @@ def computeTaxPer100k (taxBaseFen ratePer100k : Nat) : Nat :=
   taxBaseFen * ratePer100k
 
 /-- 证券交易印花税应纳税额（以 `1/100000` 分计，第 3 条第 2 款、第 5 条第 4 项、第 8 条）。
-受让方一律不征收（返回 `some 0`）；出让方按成交金额乘以适用税率计算，成交金额缺失返回 `none`。 -/
+受让方一律不征收（`some 0`）；出让方按成交金额乘以适用税率计算，成交金额缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalSecuritiesStampTax (role : SecuritiesPartyRole) (tradeAmountFen : Option Nat)
     (ratePer100k : Nat) : Option Nat :=
   match role with
@@ -97,13 +97,13 @@ theorem art3_securities_transferee_zero_tax (tradeAmountFen : Option Nat) (rate 
     evalSecuritiesStampTax .transferee tradeAmountFen rate = some 0 := by
   rfl
 
-/-- 定理 3（第 3 条第 2 款、第 8 条）：证券交易出让方在成交金额明确时，按成交金额乘以适用税率计税；成交金额缺失时返回 `none`。 -/
+/-- 定理 3（第 3 条第 2 款、第 8 条）：证券交易出让方在成交金额明确时，按成交金额乘以适用税率计税；成交金额缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art3_securities_transferor_taxed (amt rate : Nat) :
     evalSecuritiesStampTax .transferor (some amt) rate = some (amt * rate) ∧
       evalSecuritiesStampTax .transferor none rate = none := by
   constructor <;> rfl
 
-/-- 定理 4（第 5 条第 1 项）：应税合同列明增值税税款且未超总金额时，计税依据为总金额减除列明增值税，且两者之和守恒等于总金额。 -/
+/-- 定理 4（第 5 条第 1 项）：应税合同列明增值税税款且未超总金额时，计税依据为总金额减除列明增值税，且两者之和等于总金额。 -/
 theorem art5_contract_excludes_stated_vat (total vat : Nat) (h : vat ≤ total) :
     contractOrDeedTaxBase (some total) (some vat) = some (total - vat) ∧
       (total - vat) + vat = total := by
@@ -111,19 +111,19 @@ theorem art5_contract_excludes_stated_vat (total vat : Nat) (h : vat ≤ total) 
   · simp [contractOrDeedTaxBase, h]
   · omega
 
-/-- 定理 5（第 5 条第 2 项）：应税产权转移书据未列明增值税时按所列全部金额计税，列明增值税超过总金额时返回 `none`。 -/
+/-- 定理 5（第 5 条第 2 项）：应税产权转移书据未列明增值税时按所列全部金额计税，列明增值税超过总金额时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art5_deed_excludes_stated_vat (total vat : Nat) (hgt : total < vat) :
     contractOrDeedTaxBase (some total) none = some total ∧
       contractOrDeedTaxBase (some total) (some vat) = none := by
   have hnot : ¬ (vat ≤ total) := by omega
   simp [contractOrDeedTaxBase, hnot]
 
-/-- 定理 6（第 5 条第 1、2 项）：合同或产权转移书据所列金额缺失（`none`）时，计税依据返回 `none`。 -/
+/-- 定理 6（第 5 条第 1、2 项）：合同或产权转移书据所列金额缺失（`none`）时，计税依据不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art5_missing_amount_returns_none (vat : Option Nat) :
     contractOrDeedTaxBase none vat = none := by
   rfl
 
-/-- 定理 7（第 5 条第 3 项）：营业账簿计税依据等于实收资本（股本）与资本公积之和；任一项缺失返回 `none`。 -/
+/-- 定理 7（第 5 条第 3 项）：营业账簿计税依据等于实收资本（股本）与资本公积之和；任一项缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art5_business_book_base_sum (cap res : Nat) :
     businessBookTaxBase (some cap) (some res) = some (cap + res) ∧
       businessBookTaxBase none (some res) = none ∧
@@ -250,13 +250,13 @@ def filingDeadlineDays : FilingSchedule → Nat
   | .securitiesWeekly => 5
 
 /-- 申报是否按期判定（遵循次日起算闭区间：`baseDay < filingDay ∧ filingDay ≤ baseDay + limitDays`，第 16 条）。
-起算基准日（终了之日或纳税义务发生之日）为 `none` 时返回 `none`。 -/
+起算基准日（终了之日或纳税义务发生之日）为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def isTimelyFiling (sched : FilingSchedule) (baseDay : Option Nat) (filingDay : Nat) : Option Bool :=
   match baseDay with
   | none => none
   | some b => some (decide (b < filingDay ∧ filingDay ≤ b + filingDeadlineDays sched))
 
-/-- 定理 12（第 16 条）：起算基准日缺失（`none`）时，申报期限判定返回 `none`，不静默归零。 -/
+/-- 定理 12（第 16 条）：起算基准日缺失（`none`）时，申报期限判定不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art16_filing_missing_base_day_returns_none (sched : FilingSchedule) (d : Nat) :
     isTimelyFiling sched none d = none := by
   rfl
@@ -284,9 +284,9 @@ theorem art16_securities_weekly_5_days_bounds (b : Nat) :
 /-- 定理 15（第 3 条、第 5 条、第 9 条、第 11 条具体算例）：
 - 合同总价 1,130,000 元含列明增值税 130,000 元，计税依据为 1,000,000 元（100,000,000 分）；
 - 证券交易成交 500,000 元（外置十万分率 100），出让方应纳税 500 元，受让方为 0 元；
-- 同一凭证载买卖 200,000 元（十万分率 30）与借款 800,000 元（十万分率 5），分别列明应纳税 100 元（1,000,000,000 × 1/100000 分），未分别列明从高适用十万分率 30 应纳税 300 元（3,000,000,000 × 1/100000 分）；
-- 营业账簿从已缴基数 1,000,000 元增至 1,500,000 元（十万分率 25），按增加额 500,000 元计税 125 元（1,250,000,000 × 1/100000 分）；
-- 合同金额为 `none` 时返回 `none`。 -/
+- 同一凭证载买卖 200,000 元（十万分率 30）与借款 800,000 元（十万分率 5），分别列明应纳税 100 元，未分别列明从高适用十万分率 30 应纳税 300 元；
+- 营业账簿从已缴基数 1,000,000 元增至 1,500,000 元（十万分率 25），按增加额 500,000 元计税 125 元；
+- 合同金额为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art3_art5_art9_art11_tax_concrete :
     contractOrDeedTaxBase (some 113000000) (some 13000000) = some 100000000 ∧
     contractOrDeedTaxBase none (some 13000000) = none ∧
@@ -301,7 +301,7 @@ theorem art3_art5_art9_art11_tax_concrete :
 基准日为第 100 日时：
 - 按季申报：第 100 日 `false`、第 101 日 `true`、第 115 日 `true`、第 116 日 `false`；
 - 证券按周解缴：第 100 日 `false`、第 101 日 `true`、第 105 日 `true`、第 106 日 `false`；
-- 基准日为 `none` 时返回 `none`。 -/
+- 基准日为 `none` 时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art16_filing_deadlines_concrete :
     isTimelyFiling .quarterly (some 100) 100 = some false ∧
     isTimelyFiling .quarterly (some 100) 101 = some true ∧

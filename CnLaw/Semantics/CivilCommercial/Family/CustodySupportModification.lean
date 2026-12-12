@@ -1,12 +1,12 @@
 import Init
 
 /-!
-# CnLaw.Semantics.CustodySupportModification — 《婚姻家庭编解释（一）》子女请求增加抚养费法定情形与增额守恒证明
+# CnLaw.Semantics.CustodySupportModification — 《婚姻家庭编解释（一）》子女请求增加抚养费法定情形与增额差额确定证明
 
 本模块基于仓库已收录的官方固定语料：
 - `corpus/civil_code_family_interp1.md`（《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》，法释〔2020〕22号，2020 年 12 月 25 日发布，2021 年 1 月 1 日起施行）第 58 条（第 211、213、215、217 行）。
 
-计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；原定抚养费数额、当地实际生活水平所需数额、子女患病上学实际需要数额与请求增加后数额均以 `Option Nat` 承载，父或母负担能力以 `Option Bool` 承载（`none` 表示尚未查明，不静默归零或推定）。条款编号以阿拉伯数字简称指代语料汉字条号。
+计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；原定抚养费数额、当地实际生活水平所需数额、子女患病上学实际需要数额与请求增加后数额均以 `Option Nat` 承载，父或母负担能力以 `Option Bool` 承载（`none` 表示尚未查明，不作推定）。条款编号以阿拉伯数字简称指代语料汉字条号。
 
 ## 核验要点与规范发现
 
@@ -15,10 +15,10 @@ import Init
    - 第 1 项：“原定抚养费数额不足以维持当地实际生活水平”；原定数额严格低于当地实际生活水平所需数额即单独触发支持（`art58_ground1_sufficient`、`art58_ground1_exact_equality_insufficient`）。
    - 第 2 项：“因子女患病、上学，实际需要已超过原定数额”；具备患病或上学事由且实际需要严格高于原定数额即单独触发支持，无该事由时不触发第 2 项（`art58_ground2_sufficient`、`art58_illness_flag_false_blocks_ground2`）。
    - 第 3 项：“有其他正当理由应当增加”；该项独立于前两项数额核查，即便当地生活水平数额尚未查明仍可支持（`art58_ground3_sufficient`）。
-3. **增额与缺口守恒及未查明事实隔离**：凡构成有效增额请求，原定数额与新增差额之和恒等于请求数额且新增差额为正（`art58_increase_delta_conserved`）；原定数额低于当地实际生活水平时，原定数额与生活缺口之和恒等于当地实际生活水平（`art58_living_shortfall_conserved`）；负担能力、原定数额或请求数额任一项为 `none` 时均返回待核定（`art58_ability_none_undetermined`、`art58_original_none_undetermined`、`art58_requested_none_undetermined`）。
+3. **增额与缺口的数额确定及未查明事实隔离**：凡构成有效增额请求，原定数额与新增差额之和恒等于请求数额且新增差额为正（`art58_increase_delta_conserved`）；原定数额低于当地实际生活水平时，原定数额与生活缺口之和恒等于当地实际生活水平（`art58_living_shortfall_conserved`）；负担能力、原定数额或请求数额任一项为 `none` 时均归入待核定（`art58_ability_none_undetermined`、`art58_original_none_undetermined`、`art58_requested_none_undetermined`）。
 4. **具体算例（原定抚养费 2,000 元两侧各差 1 分）**：以原定月抚养费 2,000.00 元（200,000 分）、子女请求增至 2,500.00 元（250,000 分）为例：
    - 当地实际生活水平所需为 2,000.00 元（200,000 分）时未构成不足而不予支持，为 2,000.01 元（200,001 分）时即构成不足而应予支持；因子女患病上学实际需要为 2,000.00 元时不触发，为 2,000.01 元时即应予支持——各差 1 分即发生支持与否转换（`art58_ground1_and_ground2_concrete`）。
-   - 父或母无负担能力时即便当地生活水平达 3,000.00 元仍不予支持；有其他正当理由时即便当地生活水平数额为 `none` 亦应予支持；请求数额仍为 2,000.00 元不构成增额，负担能力为 `none` 时返回待核定（`art58_ability_ground3_and_none_concrete`）。
+   - 父或母无负担能力时即便当地生活水平达 3,000.00 元仍不予支持；有其他正当理由时即便当地生活水平数额为 `none` 亦应予支持；请求数额仍为 2,000.00 元不构成增额，负担能力为 `none` 时归入待核定（`art58_ability_ground3_and_none_concrete`）。
 
 ## 建模边界
 
@@ -108,7 +108,7 @@ def evalSupportModification (c : SupportModCase) : SupportModVerdict :=
     else
       .noStatutoryGround
 
-/-! ## 三、规则定理与守恒证明（16 条公开定理） -/
+/-! ## 三、规则定理与数额核验（16 条公开定理） -/
 
 /-- 父或母负担能力尚未查明（`none`）时返回待核定，不静默推定。 -/
 theorem art58_ability_none_undetermined (c : SupportModCase)

@@ -5,15 +5,15 @@ import Init
 
 版本与口径：本模块依据外部官本《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2023 年 9 月 1 日通过，2024 年 1 月 1 日起施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本为 `batch5_fulltexts/civil_procedure_law.txt`）第六十八条，对法院确定举证期限、期限内确有困难申请适当延长以及逾期提供证据后责令说明理由、不予采纳或采纳并予以训诫/罚款的法定程序分支进行 Lean 4 正面核验。汉字条号在本模块注释中以阿拉伯数字第 68 条简称指代。
 
-计量口径：本模块不涉货币金额；日期以日序号自然数表示，初始举证期限届满日、延期申请日、法院批准延长天数与当事人实际提交证据日均以 `Option Nat` 承载（`none` 表示尚未确定或未提交，不静默归零）。期间计算口径与第 85 条及 `CivilTimeLimits.lean` 一致，本模块仅对既定届满日、批准延长天数与提交日作闭区间比较。
+计量口径：本模块不涉货币金额；日期以日序号自然数表示，初始举证期限届满日、延期申请日、法院批准延长天数与当事人实际提交证据日均以 `Option Nat` 承载（`none` 表示尚未确定或未提交，不作推定）。期间计算口径与第 85 条及 `CivilTimeLimits.lean` 一致，本模块仅对既定届满日、批准延长天数与提交日作闭区间比较。
 
-1. **法院确定举证期限与期限内延期申请**（第 68 条）：“人民法院根据当事人的主张和案件审理情况，确定当事人应当提供的证据及其期限。当事人在该期限内提供证据确有困难的，可以向人民法院申请延长期限，人民法院根据当事人的申请适当延长。”经证明：初始期限届满日或实际提交日缺失（`none`）时返回 `none`（`art68_missing_initial_deadline_returns_none`、`art68_missing_submission_day_returns_none`）；提出延期申请但申请日为 `none` 时返回 `none`（`art68_missing_extension_request_day_returns_none`）；在期限内确有困难并获法院批准延长时，有效举证期限单调不减（`art68_extension_monotonic`）；超过初始期限才申请延长的不产生延长效力（`art68_late_extension_request_no_effect`）；在有效举证期限内按期提交证据的，直接按期成立且不触发逾期说明或处罚程序（`art68_timely_submission_accepted`、`art68_timely_never_sanctioned`）。
+1. **法院确定举证期限与期限内延期申请**（第 68 条）：“人民法院根据当事人的主张和案件审理情况，确定当事人应当提供的证据及其期限。当事人在该期限内提供证据确有困难的，可以向人民法院申请延长期限，人民法院根据当事人的申请适当延长。”经证明：初始期限届满日或实际提交日缺失（`none`）时，不作推定，留待有权机关核定或者当事人另行主张后认定（`art68_missing_initial_deadline_returns_none`、`art68_missing_submission_day_returns_none`）；提出延期申请但申请日为 `none` 时，不作推定，留待有权机关核定或者当事人另行主张后认定（`art68_missing_extension_request_day_returns_none`）；在期限内确有困难并获法院批准延长时，有效举证期限单调不减（`art68_extension_monotonic`）；超过初始期限才申请延长的不产生延长效力（`art68_late_extension_request_no_effect`）；在有效举证期限内按期提交证据的，直接按期成立且不触发逾期说明或处罚程序（`art68_timely_submission_accepted`、`art68_timely_never_sanctioned`）。
 
-2. **逾期提供证据的强制责令说明理由与三类说明状态守恒**（第 68 条）：“当事人逾期提供证据的，人民法院应当责令其说明理由；拒不说明理由或者理由不成立的，人民法院根据不同情形可以不予采纳该证据，或者采纳该证据但予以训诫、罚款。”以 `OverdueExplanationStatus` 枚举理由成立、拒不说明理由与理由不成立三种法定状态，证明编号覆盖 1 至 3 且彼此互斥（`art68_three_explanation_statuses_conserved`、`art68_explanation_status_number_injective`）；逾期提供证据且法院尚未责令说明理由或说明结果尚未核定时，均处于待责令说明状态，不得径行排除或处罚（`art68_overdue_requires_explanation_order`、`art68_overdue_missing_explanation_pending`）。
+2. **逾期提供证据的强制责令说明理由与三类法定说明状态**（第 68 条）：“当事人逾期提供证据的，人民法院应当责令其说明理由；拒不说明理由或者理由不成立的，人民法院根据不同情形可以不予采纳该证据，或者采纳该证据但予以训诫、罚款。”以 `OverdueExplanationStatus` 列举理由成立、拒不说明理由与理由不成立三种法定状态，证明编号覆盖 1 至 3 且彼此互斥（`art68_three_explanation_statuses_conserved`、`art68_explanation_status_number_injective`）；逾期提供证据且法院尚未责令说明理由或说明结果尚未核定时，均处于待责令说明状态，不得径行排除或处罚（`art68_overdue_requires_explanation_order`、`art68_overdue_missing_explanation_pending`）。
 
-3. **理由成立与拒不说明/理由不成立的程序分流与互斥不变量**（第 68 条）：经证明，逾期提供证据但理由成立的，予以采纳且不触发本条后段训诫或罚款（`art68_justified_overdue_no_sanction`）；拒不说明理由或者理由不成立的，触发本条后段处置分支，法院可不予采纳该证据（`art68_refused_or_unjustified_exclude`），或者采纳该证据但予以训诫、罚款（`art68_refused_or_unjustified_accept_with_sanction`）；且不予采纳与采纳并予以训诫/罚款彼此互斥，不予采纳不叠加本条后段采纳并处罚后果（`art68_excluded_never_imposes_sanction`）。
+3. **理由成立与拒不说明/理由不成立的程序分流与互斥关系**（第 68 条）：经证明，逾期提供证据但理由成立的，予以采纳且不触发本条后段训诫或罚款（`art68_justified_overdue_no_sanction`）；拒不说明理由或者理由不成立的，触发本条后段处置分支，法院可不予采纳该证据（`art68_refused_or_unjustified_exclude`），或者采纳该证据但予以训诫、罚款（`art68_refused_or_unjustified_accept_with_sanction`）；且不予采纳与采纳并予以训诫/罚款彼此互斥，不予采纳不叠加本条后段采纳并处罚后果（`art68_excluded_never_imposes_sanction`）。
 
-4. **具体算例**（第 68 条）：设法院确定初始举证期限于第 30 日届满，第 30 日提交按期成立、第 31 日提交即属逾期；第 25 日以确有困难申请延长并获批 15 日后，有效期限延至第 45 日，第 45 日提交按期成立、第 46 日提交即属逾期；第 31 日逾期才提出延期申请的不产生延长效力，第 35 日提交仍属逾期（`art68_deadline_and_extension_concrete`）。逾期提交后，未责令说明理由时处于待说明状态；经责令说明且理由成立则采纳无处罚；拒不说明理由而选择不予采纳则排除证据；理由不成立而选择采纳并罚款则采纳且触发罚款处置，并核验 `none` 分支（`art68_overdue_sanction_branches_concrete`）。
+4. **具体算例**（第 68 条）：以法院确定初始举证期限于第 30 日届满为例，第 30 日提交按期成立，第 31 日提交即属逾期；以第 25 日提出确有困难的延长申请并获批 15 日为例，有效期限延至第 45 日，第 45 日提交按期成立，第 46 日提交即属逾期；第 31 日逾期才提出延期申请的不产生延长效力，第 35 日提交仍属逾期（`art68_deadline_and_extension_concrete`）。以逾期提交为例，未责令说明理由时处于待说明状态；经责令说明且理由成立则采纳无处罚；拒不说明理由而选择不予采纳则排除证据；理由不成立而选择采纳并罚款则采纳且触发罚款处置，并核验 `none` 情形（`art68_overdue_sanction_branches_concrete`）。
 
 建模边界：仅建模第 68 条法定程序分支，不建模证据能力与证明力实体审查；不建模「确有困难」「适当延长」「理由成立」「不同情形」及具体训诫方式、罚款数额幅度的个案裁量，亦不建模司法解释中举证期限具体天数或失权细则，上述裁量事实由审理者认定。与仓库既有 `CnLaw/Semantics/Procedural/CivilProcedure/` 下各模块条文不重叠、分工互补。
 -/
@@ -76,7 +76,7 @@ structure EvidenceSubmissionInput where
 /-! ## 二、有效举证期限计算与程序分支判定（第 68 条） -/
 
 /-- 第 68 条：“当事人在该期限内提供证据确有困难的，可以向人民法院申请延长期限，人民法院根据当事人的申请适当延长。”
-在初始期限内申请且确有困难并获法院批准延长天数时，有效期限为 `initialDeadline + ext`；提出申请但申请日缺失时返回 `none`。 -/
+在初始期限内申请且确有困难并获法院批准延长天数时，有效期限为 `initialDeadline + ext`；提出申请但申请日缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def effectiveDeadline (initialDeadline : Nat) (extReq : Option ExtensionRequest) : Option Nat :=
   match extReq with
   | none => some initialDeadline
@@ -102,7 +102,7 @@ def outcomeImposesSanction : EvidenceSubmissionOutcome → Bool
   | .overdueAcceptedWithSanction _ => true
   | _ => false
 
-/-- 第 68 条：举证期限与逾期提供证据程序分支判定；关键日期或待定处置缺失时返回 `none`。 -/
+/-- 第 68 条：举证期限与逾期提供证据程序分支判定；关键日期或待定处置缺失时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def evalEvidenceSubmission (inp : EvidenceSubmissionInput) : Option EvidenceSubmissionOutcome :=
   match inp.initialDeadlineDay, inp.submissionDay with
   | some initD, some subD =>
@@ -124,9 +124,9 @@ def evalEvidenceSubmission (inp : EvidenceSubmissionInput) : Option EvidenceSubm
           | some s => some (.overdueAcceptedWithSanction s)
   | _, _ => none
 
-/-! ## 三、守恒定理、程序不变量与具体算例（第 68 条） -/
+/-! ## 三、状态计数定理、程序互斥关系与具体算例（第 68 条） -/
 
-/-- 守恒算例（第 68 条）：逾期说明理由状态共 3 类，编号严格对应 1 至 3。 -/
+/-- 状态计数算例（第 68 条）：逾期说明理由状态共 3 类，编号严格对应 1 至 3。 -/
 theorem art68_three_explanation_statuses_conserved :
     allExplanationStatuses.length = 3 ∧
     allExplanationStatuses.map explanationStatusNumber = [1, 2, 3] := by
@@ -137,19 +137,19 @@ theorem art68_explanation_status_number_injective (s1 s2 : OverdueExplanationSta
     (h : explanationStatusNumber s1 = explanationStatusNumber s2) : s1 = s2 := by
   cases s1 <;> cases s2 <;> simp [explanationStatusNumber] at h <;> rfl
 
-/-- 缺失保留定理（第 68 条）：初始举证期限届满日缺失（`none`）时返回 `none`。 -/
+/-- 缺失保留定理（第 68 条）：初始举证期限届满日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_missing_initial_deadline_returns_none (inp : EvidenceSubmissionInput)
     (h : inp.initialDeadlineDay = none) :
     evalEvidenceSubmission inp = none := by
   simp [evalEvidenceSubmission, h]
 
-/-- 缺失保留定理（第 68 条）：当事人实际提交证据日缺失（`none`）时返回 `none`。 -/
+/-- 缺失保留定理（第 68 条）：当事人实际提交证据日缺失（`none`）时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_missing_submission_day_returns_none (inp : EvidenceSubmissionInput)
     (h : inp.submissionDay = none) :
     evalEvidenceSubmission inp = none := by
   cases hi : inp.initialDeadlineDay <;> simp [evalEvidenceSubmission, hi, h]
 
-/-- 缺失保留定理（第 68 条）：提出延期申请但申请日为 `none` 时，有效期限返回 `none`。 -/
+/-- 缺失保留定理（第 68 条）：提出延期申请但申请日为 `none` 时，有效期限不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 theorem art68_missing_extension_request_day_returns_none (initD : Nat) (req : ExtensionRequest)
     (h : req.requestDay = none) :
     effectiveDeadline initD (some req) = none := by
@@ -195,7 +195,7 @@ theorem art68_timely_submission_accepted (inp : EvidenceSubmissionInput) (initD 
     evalEvidenceSubmission inp = some .timelySubmitted := by
   simp [evalEvidenceSubmission, hi, hs, heff, hle]
 
-/-- 不变量定理（第 68 条）：按期提供证据永不触发第 68 条后段训诫或罚款处置。 -/
+/-- 程序互斥定理（第 68 条）：按期提供证据永不触发第 68 条后段训诫或罚款处置。 -/
 theorem art68_timely_never_sanctioned :
     outcomeImposesSanction .timelySubmitted = false := by
   decide
@@ -270,7 +270,7 @@ theorem art68_refused_or_unjustified_accept_with_sanction (inp : EvidenceSubmiss
     | acceptWithFine => simp [evalEvidenceSubmission, hi, hs, heff, hnot, hord, hexp, hch]
     | acceptWithAdmonitionAndFine => simp [evalEvidenceSubmission, hi, hs, heff, hnot, hord, hexp, hch]
 
-/-- 互斥不变量（第 68 条）：不予采纳该证据与采纳并予以训诫/罚款彼此互斥，不予采纳不叠加采纳并处罚后果。 -/
+/-- 互斥关系（第 68 条）：不予采纳该证据与采纳并予以训诫/罚款彼此互斥，不予采纳不叠加采纳并处罚后果。 -/
 theorem art68_excluded_never_imposes_sanction :
     outcomeImposesSanction .overdueExcluded = false ∧
     outcomeImposesSanction (.overdueAcceptedWithSanction .acceptWithAdmonition) = true ∧

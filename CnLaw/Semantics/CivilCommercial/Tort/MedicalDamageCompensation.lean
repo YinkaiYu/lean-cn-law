@@ -1,17 +1,17 @@
 import Init
 
 /-!
-# CnLaw.Semantics.MedicalDamageCompensation — 《医疗损害责任司法解释》原因力分担、缺陷产品连带追偿与惩罚性赔偿语义建模与守恒证明
+# CnLaw.Semantics.MedicalDamageCompensation — 《医疗损害责任司法解释》原因力分担、缺陷产品连带追偿与惩罚性赔偿语义建模与核验
 
 ## 外部官本声明与计量口径
 - **外部官本来源**：《最高人民法院关于审理医疗损害责任纠纷案件适用法律若干问题的解释（2020修正）》（法释〔2020〕17号，2020年12月29日发布，2021年1月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`）。
 - **条文覆盖说明**：原清单列示第 12–16 条偏重医疗损害鉴定人出庭与质证程序，本模块结合第 12 条（六档原因力表述）、第 17 条（违反告知义务但未造成人身损害不予支持赔偿）、第 21–22 条（缺陷医疗产品与不合格血液连带责任及按原因力大小追偿）、第 23 条（明知缺陷二倍以下惩罚性赔偿）与第 24 条（多医疗机构跨地赔偿标准择高规则）作完整赔偿与原因力分担建模。
-- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；原因力追偿分担采用精确整数加权比例（分子为各自原因力权重、分母为权重之和 `totalWeight > 0`），全程无整数除法截断误差；未知或未核定金额以 `Option Nat` 承载，不静默归零。
+- **计量口径**：统一以分（fen）为货币计量单位（1 元 = 100 分）；原因力追偿分担采用精确整数加权比例（分子为各自原因力权重、分母为权重之和 `totalWeight > 0`），全程无整数除法截断误差；未知或未核定金额以 `Option Nat` 承载，不作推定。
 
 ## 核心发现与机器核验内容
 1. **六档原因力序关系**（第十二条）：鉴定意见按全部原因、主要原因、同等原因、次要原因、轻微原因或与患者损害无因果关系六档表述原因力大小；经证明六档等级严格全序递减，仅“与患者损害无因果关系”一档不具因果关系。
 2. **违反告知义务但未造成人身损害不赔**（第十七条）：医务人员违反《民法典》第一千二百一十九条第一款规定义务，但未造成患者人身损害的，损害赔偿请求不予支持，应付额为 `none`。
-3. **缺陷医疗产品与不合格血液的连带责任及原因力追偿守恒**（第二十一条、第二十二条）：单纯缺陷医疗产品或不合格血液致害时，医疗机构先行赔付后可向生产者、销售者、药品上市许可持有人或血液提供机构追偿，但因医疗机构过错致缺陷或血液不合格的由后者向医疗机构追偿；共同致害时对外承担连带责任，对内按原因力权重分担，经全称证明双方原因力份额之和恒等于总损害额（加权精确守恒），且超额赔付方追偿后双方净承担额守恒；不合格血液与缺陷医疗产品规则完全同构。
+3. **缺陷医疗产品与不合格血液的连带责任及原因力追偿**（第二十一条、第二十二条）：单纯缺陷医疗产品或不合格血液致害时，医疗机构先行赔付后可向生产者、销售者、药品上市许可持有人或血液提供机构追偿，但因医疗机构过错致缺陷或血液不合格的由后者向医疗机构追偿；共同致害时对外承担连带责任，对内按原因力权重分担，经全称证明双方原因力份额之和恒等于总损害额（加权精确核算），且超额赔付方追偿后双方净承担额之和恒等于总损害额；不合格血液与缺陷医疗产品规则完全同构。
 4. **明知缺陷二倍以下惩罚性赔偿**（第二十三条）：仅当生产者、销售者、药品上市许可持有人明知存在缺陷仍生产销售且造成患者死亡或者健康严重损害时，支持损失赔偿及二倍以下惩罚性赔偿，惩罚性赔偿以实际损失二倍为上限，总赔偿额不超过实际损失的三倍。以实际损失 500,000.00 元为例，请求惩罚性赔偿 1,000,000.00 元（恰为二倍）全额支持，请求 1,000,000.01 元则超出 1 分部分不予支持、仍以 1,000,000.00 元为限。
 5. **多医疗机构跨地赔偿标准择高规则**（第二十四条）：受诉法院所在地医疗机构依法不承担责任、其他医疗机构承担责任时，仅一个外地医疗机构担责的按该地标准执行，两个以上外地医疗机构均担责的按其中赔偿标准较高者所在地标准执行（不低于任一担责医疗机构所在地标准）。
 
@@ -59,7 +59,7 @@ structure DisclosureClaim where
 def disclosureDamagesSupported (c : DisclosureClaim) : Bool :=
   c.violatedArt1219 && c.personalInjuryOccurred
 
-/-- 违反告知义务应付赔偿额（分）：未造成人身损害或未违反义务时返回 `none`。 -/
+/-- 违反告知义务应付赔偿额（分）：未造成人身损害或未违反义务时不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def disclosurePayableFen (c : DisclosureClaim) : Option Nat :=
   if disclosureDamagesSupported c then c.claimedLossFen else none
 
@@ -141,7 +141,7 @@ structure PunitiveClaim where
 def punitiveEligible (c : PunitiveClaim) : Bool :=
   c.knownDefect && c.deathOrSevereInjury
 
-/-- 核准支持的惩罚性赔偿额（分）：满足要件且实际损失与请求额均已核定时，在二倍实际损失上限内支持；否则返回 `none`。 -/
+/-- 核准支持的惩罚性赔偿额（分）：满足要件且实际损失与请求额均已核定时，在二倍实际损失上限内支持；否则不作推定，留待有权机关核定或者当事人另行主张后认定。 -/
 def supportedPunitiveFen (c : PunitiveClaim) : Option Nat :=
   if punitiveEligible c then
     match c.actualLossFen, c.requestedPunitiveFen with
@@ -177,7 +177,7 @@ def selectCrossRegionStandard (forumLiable : Bool) (forumStdFen : Option Nat)
   else
     maxNatList otherLiableStdsFen
 
-/-! ## 五、规则定理与守恒不变量 -/
+/-! ## 五、规则定理与份额恒等关系 -/
 
 /-- 第十二条六档原因力严格递减定理。 -/
 theorem art12_causation_six_tiers_ordered :
@@ -198,7 +198,7 @@ theorem art17_no_injury_no_damages (c : DisclosureClaim) (h : c.personalInjuryOc
     disclosureDamagesSupported c = false ∧ disclosurePayableFen c = none := by
   simp [disclosureDamagesSupported, disclosurePayableFen, h]
 
-/-- 第十七条未核定损失不静默归零定理：构成要件齐备但损失为 `none` 时应付额为 `none`。 -/
+/-- 第十七条未核定损失不作推定定理：构成要件齐备但损失为 `none` 时应付额为 `none`。 -/
 theorem art17_missing_loss_returns_none (c : DisclosureClaim) (h : c.claimedLossFen = none) :
     disclosurePayableFen c = none := by
   simp [disclosurePayableFen, h]
@@ -211,7 +211,7 @@ theorem art21_pure_recourse_direction (r : PureDefectRecourse) :
       hospitalPureRecourseFen r = 0 ∧ supplierPureRecourseFen r = r.supplierPaidFen) := by
   constructor <;> intro h <;> simp [hospitalPureRecourseFen, supplierPureRecourseFen, h]
 
-/-- 第二十二条原因力份额守恒定理：医疗机构与缺陷产品方/血液提供机构按原因力权重分担的精确份额之和恒等于总损害额乘以总权重。 -/
+/-- 第二十二条原因力份额恒等定理：医疗机构与缺陷产品方/血液提供机构按原因力权重分担的精确份额之和恒等于总损害额乘以总权重。 -/
 theorem art22_joint_shares_conserved (j : JointCausationCase) :
     hospitalShareScaled j + supplierShareScaled j = j.totalDamageFen * totalWeight j := by
   unfold hospitalShareScaled supplierShareScaled totalWeight
@@ -280,7 +280,7 @@ theorem art23_missing_element_no_punitive (c : PunitiveClaim)
   · simp [punitiveEligible, supportedPunitiveFen, h1]
   · simp [punitiveEligible, supportedPunitiveFen, h2]
 
-/-- 第二十三条未核定损失或请求额不静默归零定理。 -/
+/-- 第二十三条未核定损失或请求额不作推定定理。 -/
 theorem art23_missing_amount_returns_none (c : PunitiveClaim)
     (h : c.actualLossFen = none ∨ c.requestedPunitiveFen = none) :
     supportedPunitiveFen c = none := by
@@ -300,7 +300,7 @@ theorem art24_two_external_hospitals_higher_standard (forumStd : Option Nat) (s1
   simp [selectCrossRegionStandard, maxNatList]
   omega
 
-/-- 第二十四条无外地担责医院时返回 `none` 定理。 -/
+/-- 第二十四条无外地担责医院时不作推定定理。 -/
 theorem art24_no_liable_hospital_returns_none (forumStd : Option Nat) :
     selectCrossRegionStandard false forumStd [] = none := by
   simp [selectCrossRegionStandard, maxNatList]
