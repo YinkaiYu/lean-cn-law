@@ -358,6 +358,14 @@ def mirror_article_url(mirror_path: str, art_no: Any) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _checked_status(solver: Any, context: str) -> Any:
+    z = require_z3()
+    status = solver.check()
+    if status == z.unknown:
+        raise RuntimeError(f"Z3 unknown for {context}: {solver.reason_unknown()}")
+    return status
+
+
 def z3_solve_penalty_inversion(
     *,
     mode: str,
@@ -381,24 +389,22 @@ def z3_solve_penalty_inversion(
     z = require_z3()
     x_min = threshold_fen if mode == "threshold_lt" else (0 if mode == "severity_zero_allowed" else 100)
 
-    def _opt_min_x(cond: Any) -> int | None:
+    def _opt_min_x(cond: Any, query: str) -> int | None:
         opt = z.Optimize()
         x = z.Int("x_fen")
         opt.add(x >= x_min, cond(x))
         opt.minimize(x)
-        st = opt.check()
+        st = _checked_status(opt, f"penalty inversion {query} ({mode}, threshold={threshold_fen})")
         if st == z.sat:
             return int(opt.model()[x].as_long())
-        if st == z.unsat:
-            return None
-        raise RuntimeError(f"Z3 unknown: {opt.reason_unknown()}")
+        return None
 
     p_hi_num, p_hi_den = int(prop_hi.numerator), int(prop_hi.denominator)
     p_lo_num, p_lo_den = int(prop_lo.numerator), int(prop_lo.denominator)
 
-    ceil_x = _opt_min_x(lambda x: p_hi_num * x < fix_hi_fen * p_hi_den)
-    floor_x = _opt_min_x(lambda x: p_lo_num * x < fix_lo_fen * p_lo_den) if fix_lo_fen > 0 else None
-    complete_x = _opt_min_x(lambda x: p_hi_num * x < fix_lo_fen * p_hi_den) if fix_lo_fen > 0 else None
+    ceil_x = _opt_min_x(lambda x: p_hi_num * x < fix_hi_fen * p_hi_den, "ceiling")
+    floor_x = _opt_min_x(lambda x: p_lo_num * x < fix_lo_fen * p_lo_den, "floor") if fix_lo_fen > 0 else None
+    complete_x = _opt_min_x(lambda x: p_hi_num * x < fix_lo_fen * p_hi_den, "complete") if fix_lo_fen > 0 else None
 
     # Verify monotone patch: max(fix_hi, prop_hi * x) for ceiling, max(fix_lo, prop_lo * x) for floor
     patch_ok = False
@@ -411,7 +417,7 @@ def z3_solve_penalty_inversion(
             return z.If(p_hi_num * xv < fix_hi_fen * p_hi_den, fix_hi_fen * p_hi_den, p_hi_num * xv)
 
         s_patch.add(x1 >= 0, x2 >= x1, patched_ceil_scaled(x2) < patched_ceil_scaled(x1))
-        patch_ok = s_patch.check() == z.unsat
+        patch_ok = _checked_status(s_patch, f"penalty inversion patch ({mode}, threshold={threshold_fen})") == z.unsat
 
     ceil_upper_fen = (Fraction(fix_hi_fen) / prop_hi) if prop_hi > 0 else None
     floor_upper_fen = (Fraction(fix_lo_fen) / prop_lo) if (fix_lo_fen > 0 and prop_lo > 0) else None
@@ -450,14 +456,12 @@ def z3_solve_ratio_unsat(
             d * int(f_lo.denominator) >= int(f_lo.numerator) * n_val,
             d * int(f_hi.denominator) <= int(f_hi.numerator) * n_val,
         )
-        st = sol.check()
+        st = _checked_status(sol, f"ratio n={n_val}")
         if st == z.unsat:
             unsat_ns.append(n_val)
         elif st == z.sat and first_sat_n is None:
             first_sat_n = n_val
             first_sat_d = int(sol.model()[d].as_long())
-        elif st == z.unknown:
-            raise RuntimeError(f"Z3 unknown for ratio n={n_val}: {sol.reason_unknown()}")
 
     # Verify patch: for all n in unsat_ns, set d = 1 (c = n + 1); check every n in 1..max_n has >=1 solution!
     patch_all_sat = True
@@ -472,7 +476,7 @@ def z3_solve_ratio_unsat(
                 d * int(f_lo.denominator) >= int(f_lo.numerator) * n_val,
                 d * int(f_hi.denominator) <= int(f_hi.numerator) * n_val,
             )
-        if sol.check() != z.sat:
+        if _checked_status(sol, f"ratio patch n={n_val}") != z.sat:
             patch_all_sat = False
             break
 
@@ -491,7 +495,7 @@ def z3_solve_boundary_gap(threshold: Fraction) -> dict[str, Any]:
     t = z.Q(int(threshold.numerator), int(threshold.denominator))
     sol = z.Solver()
     sol.add(z.Not(x > t), z.Not(x < t))
-    st = sol.check()
+    st = _checked_status(sol, f"boundary gap threshold={threshold}")
     if st != z.sat:
         return {"gap_sat": False, "witness": None, "patch_verified": False}
     witness_str = str(sol.model()[x])
@@ -501,7 +505,7 @@ def z3_solve_boundary_gap(threshold: Fraction) -> dict[str, Any]:
     return {
         "gap_sat": True,
         "witness": witness_str,
-        "patch_verified": s_patch.check() == z.unsat,
+        "patch_verified": _checked_status(s_patch, f"boundary gap patch threshold={threshold}") == z.unsat,
     }
 
 
@@ -520,7 +524,7 @@ def z3_solve_boundary_overlap(
     t = z.Q(int(threshold.numerator), int(threshold.denominator))
     sol = z.Solver()
     sol.add(x >= t, x <= t)
-    st = sol.check()
+    st = _checked_status(sol, f"boundary overlap threshold={threshold}")
     if st != z.sat:
         return {"overlap_sat": False, "substantive_conflict": False}
     witness_str = str(sol.model()[x])
@@ -531,7 +535,9 @@ def z3_solve_boundary_overlap(
         a = z.Q(int(lo_val_at_thr.numerator), int(lo_val_at_thr.denominator))
         b = z.Q(int(hi_val_at_thr.numerator), int(hi_val_at_thr.denominator))
         s_eq.add(a != b)
-        continuous = (s_eq.check() == z.unsat) and (lo_modality == hi_modality)
+        continuous = (_checked_status(s_eq, f"boundary overlap continuity threshold={threshold}") == z.unsat) and (
+            lo_modality == hi_modality
+        )
 
     # Verify patched strict partition (x < t) vs (x >= t) has zero overlap (UNSAT)
     s_patch = z.Solver()
@@ -541,7 +547,7 @@ def z3_solve_boundary_overlap(
         "witness": witness_str,
         "continuous_harmless": continuous,
         "substantive_conflict": not continuous,
-        "patch_verified": s_patch.check() == z.unsat,
+        "patch_verified": _checked_status(s_patch, f"boundary overlap patch threshold={threshold}") == z.unsat,
     }
 
 
@@ -552,7 +558,7 @@ def z3_solve_age_overlap(min_age: int, max_age_inclusive: int, dismissal_age_inc
     opt = z.Optimize()
     opt.add(age >= min_age, age <= max_age_inclusive, age >= dismissal_age_inclusive)
     opt.minimize(age)
-    if opt.check() != z.sat:
+    if _checked_status(opt, f"age overlap [{min_age}, {max_age_inclusive}], dismissal={dismissal_age_inclusive}") != z.sat:
         return {"overlap_sat": False, "witness_age": None, "patch_verified": False}
     witness_age = int(opt.model()[age].as_long())
     # Patch: eligibility strictly < dismissal_age_inclusive
@@ -561,7 +567,7 @@ def z3_solve_age_overlap(min_age: int, max_age_inclusive: int, dismissal_age_inc
     return {
         "overlap_sat": True,
         "witness_age": witness_age,
-        "patch_verified": s_patch.check() == z.unsat,
+        "patch_verified": _checked_status(s_patch, f"age overlap patch dismissal={dismissal_age_inclusive}") == z.unsat,
     }
 
 
@@ -573,7 +579,7 @@ def z3_solve_leadtime_unsat(cap_months: int, lead_months: int) -> dict[str, Any]
         r = z.Int("report_month")
         sol = z.Solver()
         sol.add(r >= 0, r + lead_months <= t_val)
-        if sol.check() == z.unsat:
+        if _checked_status(sol, f"leadtime T={t_val}, lead={lead_months}") == z.unsat:
             unsat_ts.append(t_val)
     return {"unsat_months": unsat_ts, "cap_months": cap_months, "lead_months": lead_months}
 
@@ -587,13 +593,15 @@ def z3_solve_reconsideration_clash(special_days: int, general_days: int = 60) ->
     # AND special_days fails Art. 20's sole exception guard (special_days > general_days).
     opt.add(special_days < general_days, day > special_days, day <= general_days)
     opt.minimize(day)
-    if opt.check() != z.sat:
+    if _checked_status(opt, f"reconsideration minimum ({special_days}, {general_days})") != z.sat:
         return {"clash_sat": False}
     min_day = int(opt.model()[day].as_long())
     opt_max = z.Optimize()
     opt_max.add(special_days < general_days, day > special_days, day <= general_days)
     opt_max.maximize(day)
-    assert opt_max.check() == z.sat
+    context = f"reconsideration maximum ({special_days}, {general_days})"
+    if _checked_status(opt_max, context) != z.sat:
+        raise RuntimeError(f"Z3 unexpected unsat for {context}")
     max_day = int(opt_max.model()[day].as_long())
     return {
         "clash_sat": True,
@@ -610,7 +618,7 @@ def z3_solve_deadline_order_clash(submit_days: int, objection_days: int) -> dict
     opt = z.Optimize()
     opt.add(day > submit_days, day <= objection_days)
     opt.minimize(day)
-    if opt.check() != z.sat:
+    if _checked_status(opt, f"deadline order ({submit_days}, {objection_days})") != z.sat:
         return {"clash_sat": False}
     return {
         "clash_sat": True,
@@ -1526,7 +1534,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
                 raised, min_thr = z.Ints("raised min_thr")
                 sol = z.Solver()
                 sol.add(min_thr > 0, raised == min_thr, z.Not(raised > min_thr), raised >= min_thr)
-                if sol.check() == z.sat:
+                if _checked_status(sol, f"C2 strict minimum {s.short_title} art{art_str}") == z.sat:
                     prov = _attach_provenance(
                         short_title=s.short_title,
                         art_str=art_str,
