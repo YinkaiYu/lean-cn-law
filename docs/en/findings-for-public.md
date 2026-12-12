@@ -1009,6 +1009,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
 
+## Does an expired objection end a property claim?
+
+An objection is registered on day 100. With no deadline extension, filing on day 116 does not revive it. A civil title suit otherwise admissible must still be heard. Success under Article 2 requires proof both that the register is wrong and that the claimant currently holds the right.
+
+Suppose an unauthorized seller transfers a home on day 116 under a valid contract at a reasonable price, with no other barriers. A buyer who knew the registered holder was wrong on day 115 cannot acquire in good faith. A buyer who learns only on day 117 and was not grossly negligent at registration can. In the latter case the former owner may claim damages from the unauthorized seller. Proof that the buyer should have known of the lack of authority at registration establishes gross negligence even if actual knowledge is denied.
+
+The [paired cases](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean) do not decide whether arbitration preserves an objection or quantify damages.
+
 ## Does copyright change two years after delivery?
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)
@@ -1039,6 +1047,12 @@ The [proof](../../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementObjection
 Count publication as day 0 and suppose payment is due on day 55. Day 60 is only five days after payment falls due. Without extensions, day 70 is the earliest expiry satisfying both limits. If the court sets day 75, a claim on day 71 is still within time. If it sets day 70, the claim is late. While proceedings remain open and before judgment, a valid claim by an interested party presenting the same bill still requires a ruling terminating proceedings and notice to the applicant and payer, even if the applicant has already timely requested judgment.
 
 The court must notify the claimant to produce the bill and the applicant to inspect it within a specified period. A mismatch requires a ruling rejecting that claim. Expiry alone does not invalidate the bill. If nobody claims or the claim is rejected, the applicant must request judgment within one month from expiry. Failure to apply in time ends proceedings. Invalidation requires judgment, and the applicant may demand payment from publication of the judgment. This analysis identifies procedural boundaries without alleging a legislative defect.
+
+## Can a mortgagee demand payment again after the insurer paid the mortgagor?
+
+Suppose property covered by a second-ranking mortgage is lost during the security period. The insurer pays the mortgagor in full at time 8. If it receives the mortgagee's demand for payment to the mortgagee only at time 9, the court rejects the claim for repeat payment. Receipt at time 7 triggers an exception if the insurer still pays the mortgagor. Whether the insurer must pay again then requires separate review. If both events are recorded at time 8, their order remains uncertain.
+
+In all three scenarios the mortgagee claims priority in the insurance proceeds at the original second rank. The law also permits a deposit of the proceeds before the debt falls due. [Security Interpretation, Article 42](https://www.court.gov.cn/zixun/xiangqing/282721.html) · [Model and proofs](../../CnLaw/Semantics/CivilCommercial/Property/MortgageProceeds.lean)
 
 ## Does a transfer restriction affect the contract and title in the same way?
 
@@ -1134,6 +1148,12 @@ An employer with a union satisfies Article 39 of the Labor Contract Law but omit
 
 Both cities initially have territorial jurisdiction over the same dispute. When the parties file separately in the two cities, Shanghai takes priority as the sole place of performance. For workplaces in multiple jurisdictions, the model compares when the workplace commissions accepted the case. A move alone leaves jurisdiction unchanged after lawful acceptance. [Beijing–Shanghai example](../../CnLaw/Semantics/Procedural/LaborArbitration/Jurisdiction.lean)
 
+## Must a case stay in Shanghai after arbitration there?
+
+The employer is based in Beijing and the worker works only in Shanghai. Separate arbitration applications in the two cities give Shanghai's commission jurisdiction. Suppose both parties can sue and challenge the same award in different competent primary courts in the two cities. If Beijing accepts first, Shanghai must transfer its case to Beijing. Even if both parties file on the same day, the order of acceptance still matters.
+
+If both sue in the same competent court, the court must consolidate the cases. If one party withdraws, the court continues to hear the other party's claims. [Labor Dispute Interpretation (I), Articles 3 and 4](../../corpus/labor_dispute_interp1.md#L45-L51)
+
 ## Can a worker seek review after the reassessment deadline?
 
 Suppose an injured worker applied for assessment, received the city committee’s finding on the day it was made, disputes it and believes the disability has changed. Under Articles 26 and 28 of the Regulation on Work Injury Insurance (State Council Order No. 586 revision, effective 1 January 2011), at 11 months the 15 days from receipt have elapsed and review is still premature. At 13 months the worker may seek review. The waiting period runs from issuance. Review does not reopen the original reassessment window.
@@ -1220,6 +1240,10 @@ Assume the revised regulations effective 1 July 2026 apply, only the amount is d
 
 No. Suppose a beneficiary allegedly concealed a person’s loss of eligibility, failed to give the required notice and continued to collect basic pension payments unlawfully. A verified real-name reporter requests notice on a first report identifying the subject and providing effective leads. Even if the competent authority reviews it on working day five, acceptance dates back to receipt. Counting from receipt, notice of the decision on working day ten is timely and on day eleven is late. If only jurisdiction is lacking, the authority must transfer the report to the competent human resources and social security authority and tell the real-name reporter where it went, even without a request. [Order 49, arts. 7(4), 21–22](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html) · [Rule check](../../CnLaw/Semantics/Social/SocialInsurance/FundReportIntake.lean)
 
+## Does an unnotified shareholder always get sixty days after learning of a resolution?
+
+Take the resolution as day 0. The shareholder first knew or should have known of it on day 320. In this example, the one-year period ends on day 365. A request for annulment on day 365 is in time. Day 366 is late even though just 46 days have elapsed since knowledge. Grounds for annulment require separate review. [Company Law Article 26](../../CnLaw/Semantics/CivilCommercial/Company/ResolutionRemedies.lean)
+
 ## Must a shareholder wait thirty days to bring a derivative suit?
 
 A shareholder has held exactly 1% of a company limited by shares for 180 consecutive days when its board of supervisors receives a proper written demand concerning a director whose unlawful conduct in office caused the company loss. The stake remains unchanged. The board neither refuses nor sues, and there is no emergency. After 29 full days the shareholder cannot yet sue on this basis in their own name for the company. After 30 full days without suit they can. Refusal ends the wait immediately. An eligible shareholder can skip the demand if the situation is urgent and delay would cause hard-to-remedy harm to the company. Urgency cannot cure deficient standing. [Lean proof](../../CnLaw/Semantics/CivilCommercial/Company/DerivativeSuit.lean)
@@ -1239,6 +1263,12 @@ Two defendants are tried together for a joint crime. All other conditions are me
 ## Can an applicant request review after learning which document the authority relied on?
 
 An applicant unaware at filing that an act relied on a county government normative document later considers the document unlawful. The applicant may request incidental review before the reconsideration decision is made. An authority lacking power must refer the matter to a competent administrative authority within seven working days from suspension. An authority with power cannot discharge its duty by referral even on the same day. Departmental rules instead follow the review procedures specified by laws and administrative regulations.
+
+## Does a timely hearing request mean everyone had enough notice?
+
+An authority proposes revoking a permit. If the party requests a hearing on the fifth working day after being informed of that right, the authority must organize one. A request on working day six falls outside this period. That alone does not prohibit a hearing.
+
+The party and all other required recipients learn the hearing time seven working days in advance. All but one receive the location at the same time. The last person learns the location only six working days ahead. Notice falls short. Giving that person the location seven working days ahead instead meets the notice condition in this example. [The two checks](../../CnLaw/Semantics/Administrative/AdministrativePenalty/Hearing.lean) count forward from notice of the right and backward from the hearing, respectively. Both exclude statutory holidays.
 
 ## Can an officer refuse to hear a defence after giving notice of a proposed 500 yuan fine?
 
@@ -1293,6 +1323,12 @@ Article 7(ii) of the [Measures for the Administration of Employment Subsidy Fund
 ## Can a training completion certificate support both subsidies?
 
 A registered unemployed urban resident who completes qualifying employment skills training can meet the certificate requirement in point 1 with a training completion certificate alone. Even after a first assessment pass in that trade, point 4 still requires an appropriate assessment certificate. Two prior vocational training subsidies leave room for one more. Three exhaust the personal limit. Each claim also requires checks for duplicate benefits for the same project and staffed establishment posts in government organs or public institutions. [Employment Subsidy Fund Measures, Articles 6(I), 9 and 10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
+
+## Must an interpreter stop working during reconsideration of recusal?
+
+A party gives reasons for seeking an interpreter's recusal. With no need for urgent measures, the interpreter must pause participation before the initial decision. The applicant challenges a rejection once upon receipt. The interpreter continues during reconsideration. The same decision cannot be challenged a second time through this procedure.
+
+Assume neither deadline shifts for holidays. For a request on day 0, the initial decision on day 3 is timely. If reconsideration is requested upon receipt on day 5, the court must decide by day 8. Day 9 is one day late. [Civil Procedure Law Articles 47–50 and 85](legal-mapping.md#participation-during-civil-recusal-requests-and-reconsideration)
 
 ## Can agreement bring RMB 200,000.01 within small claims?
 
@@ -1434,11 +1470,11 @@ Rule check under Article 26(1). Four employer representatives, three employee re
 
 ## VAT rate treatment under Articles 12 and 13
 
-For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
+For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatRateEdges.lean) · [模型边界 / Scope](../topics/economic/vat-rate-edges.md)
 
 ## Exact output-tax calculation at ordinary positive rates
 
-RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../topics/economic/vat-domestic-output.md)
 
 ## How do verified domestic special VAT invoices feed 0B02?
 
@@ -1465,6 +1501,12 @@ In a separate example, two insurers cover the same property, interest and event.
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
+
+## Does it matter who gives notice of set-off when A’s claim is time-barred?
+
+A and B owe each other ordinary debts, both due. Only A’s claim against B is time-barred. Assume that B has not agreed to perform after expiry and that all other requirements for set-off are met. If A gives notice and B properly raises the limitation defence, the court should uphold that defence. If B gives notice instead, the expired period concerns the debt B owes. The court should uphold B’s set-off.
+
+Now change just one fact. B owes damages for infringing the personal rights of A, a natural person. The court should reject set-off by B as the tortfeasor. [The model](../../CnLaw/Semantics/CivilCommercial/Contracts/SetoffDefences.lean) checks these two restrictions separately under Articles 57 and 58 of the SPC interpretation on the general provisions of the Contracts Book.
 
 ## Who initiated an insolvency set-off matters
 
@@ -1532,9 +1574,23 @@ A covered Hong Kong, Macao or Taiwan resident works successively in A, B and C u
 
 After a court upholds subrogation, the debtor’s counterparty pays the creditor. If the two claims are CNY 80,000 and 50,000, receiving 30,000 leaves 50,000 and 20,000. Subsequent receipts count toward the same award. [Legal source](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
 
+## Can a good-faith counterparty revoke the act after the ratification letter has been sent?
+
+A person with limited capacity for civil conduct performs an act that requires ratification by their legal representative. The counterparty acts in good faith, has made no demand for ratification and has not revoked the act. The representative has not refused ratification. A ratification letter is in transit and reaches the counterparty at time 12. The counterparty can still revoke by notice at time 11. That window closes at time 12 when ratification takes effect.
+
+No ratification is needed for a purely beneficial act, an act found appropriate to the person's capacity or one covered by prior consent. The [model](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/LimitedCapacityRatification.lean) distinguishes silence without a demand from uncertainty about when a ratification letter arrived. The latter calls for verification before deciding whether the window is open.
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## How much of the RMB 4,000 withheld after an installment sale ends can the buyer recover?
+
+The buyer agreed to pay the price in three installments over a year. The seller received RMB 6,000. The contract allowed the seller to retain payments upon termination. After lawful termination the seller withheld RMB 4,000. The buyer requested a refund of the entire excess. The assessed fee for using the item was RMB 1,200 and compensation for damage to it was RMB 300.
+
+Under [Article 28 of the SPC interpretation on sales contracts](https://cicc.court.gov.cn/html/1/218/62/84/12840.html), the court should uphold the claim for **RMB 4,000 − 1,200 − 300 = 2,500**. The calculation starts with the RMB 4,000 actually withheld. The other RMB 2,000 requires separate accounting.
+
+Withholding RMB 1,500 leaves no excess. At RMB 1,500.01 the refund is one fen. If the fee for use still awaits assessment, the calculation stops. The seller’s figure alone cannot establish the fee. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentRefund.lean) · [Issue #1462](https://github.com/lean-cn-law/lean-cn-law/issues/1462)
 
 ## Can a rehired pensioner keep paying for employee medical insurance individually?
 
@@ -1588,7 +1644,7 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 
 ## Additional VAT credit: detail-to-main return
 
-With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
+With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatAdditionalCredit.lean) · [模型边界 / Scope](../topics/economic/vat-additional-credit.md)
 
 ## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
 
@@ -1596,17 +1652,23 @@ If qualifying single items of mixed-use equipment have original values of RMB 5 
 
 ## Current VAT due for the general-items column
 
-RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../topics/economic/vat-current-settlement.md)
 
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
 
-- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../vat-credit-transition.md). This verifies the rule rather than alleging a defect.
+- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../topics/economic/vat-credit-transition.md). This verifies the rule rather than alleging a defect.
 
 ## Why did the mental-distress award rise when the detention period stayed the same?
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
+
+## Does the first buyer to pay always have the better claim for delivery?
+
+Both sale contracts are valid, A and B both seek actual performance, and neither has received the item. For ordinary equipment, A pays first and can seek delivery. For a motor vehicle, A still pays first but B registers the transfer first. B can seek delivery.
+
+Now suppose the seller has already delivered the vehicle to A and then registers it to B. A can seek registration in A's name. See [Articles 6 and 7 of the sale contract interpretation](https://www.court.gov.cn/fabu/xiangqing/282621.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Contracts/MultipleSales.lean) in `different_buyers`. If the order of receipt is unclear, the model cannot simply defer to registration.
 
 ## Must a refrigerator buyer sue within six months?
 
@@ -1615,6 +1677,10 @@ Under Article 23(3) of the Consumer Rights Protection Law, the six-month test tu
 ## Consumer-fraud additional compensation (phase 3)
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
+
+## What is the punitive damages ceiling for knowingly supplying a defective product or service?
+
+Suppose a business knowingly supplied something defective to a consumer and thereby caused serious harm to health. Under Article 55(2) of the Consumer Rights Protection Law, RMB 20,000 in assessed loss gives a punitive damages ceiling of RMB 40,000. RMB 40,000.01 exceeds it. If the harm is confirmed to fall below the statutory threshold, the provision is inapplicable. If knowledge or loss remains to be established, the model leaves the result open. [Lean examples](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/DefectPunitiveCap.lean)
 
 ## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
 
@@ -1636,13 +1702,21 @@ Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 2
 
 An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. [Issue and 100-owner example](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## How much of RMB 100,000 in elevator advertising revenue can owners share?
+
+Suppose the owners share an elevator that generates RMB 100,000 in advertising revenue. After deducting RMB 20,000 in verified reasonable costs, **the owners jointly own the net proceeds of RMB 80,000** under Civil Code Article 282. The amount available for distribution depends on the lawful use of those proceeds. Article 54 of the Property Management Regulation directs owners to use the proceeds primarily to replenish the special maintenance fund and also permits use as decided by the owners’ assembly. [Civil Code Articles 282–283](../../corpus/civil_code_property.md) · [Property Management Regulation](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml)
+
+Suppose all RMB 80,000 has been lawfully cleared for distribution to two owners whose exclusive portions have an area ratio of 1 to 3. Under Article 283, a valid agreement to split equally gives each RMB 40,000. If there is no agreement or its terms are unclear, the area ratio gives them RMB 20,000 and RMB 60,000. Even a single fen split in a ratio of 1 to 2 yields exact shares of 1/3 and 2/3 of a fen, totaling one fen. Settlement of fractional amounts is a separate decision.
+
+If a property manager conducts business on common property without authorization, a right holder may request that the net proceeds replenish the special maintenance fund or serve another purpose jointly decided by the owners. The operator bears the burden of proving both the expenditure and its reasonableness. The model accepts verified zero costs and defers calculation where costs are still under review. [SPC interpretation on condominium ownership, Article 14(2)](../../corpus/condominium_ownership_interp.md) · [Model and proofs](../../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean)
+
 ## Post-employment non-compete compensation
 
 The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)
 
 ## Credit carryforward between consecutive official VAT returns
 
-With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCreditCarryforward.lean) · [模型边界 / Model scope](../topics/economic/vat-credit-carryforward.md)
 
 ## Can the investment manager stop setting aside reserves when the trustee reaches 5%?
 
@@ -1664,7 +1738,7 @@ A public-sector retiree chose monthly payments based on the divisor applicable a
 
 ## Cost recovery for nonresident equity-transfer installments
 
-For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/Economic/Taxation/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/Economic/Taxation/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../topics/economic/nonresident-equity-installments.md)
 
 ## Legacy acceptance and parties to proceedings
 
@@ -1709,11 +1783,23 @@ The model and its 17 public theorems are in [`LiabilityBoundaries.lean`](../../C
 
 ---
 
+## Pay RMB 800, get RMB 200 in bonus credit and use RMB 900. Is another RMB 100 due on termination?
+
+Assume a single-purpose salon card charged per visit, a terminated contract and no more favorable valuation agreement. Under Arts. 15(1) and 18–20 of the [interpretation on prepaid consumption](https://www.court.gov.cn/zixun/xiangqing/459321.html) (Fa Shi [2025] No. 4, effective 1 May 2025), a refund for trader reasons values the visits at 80% of RMB 900, or RMB 720, leaving RMB 80 in principal. For consumer reasons at original prices, no principal remains. In both cases RMB 720 falls within the RMB 800 paid, so the court denies the trader’s claim for another RMB 100. Even at exactly RMB 1,000 in visits, the promotional value equals the amount paid and the claim for another RMB 200 still fails.
+
+## Does taking the first class after signing defeat a seven-day refund claim?
+
+For a covered series of classes under [Article 14 of the prepaid consumption interpretation](https://www.court.gov.cn/zixun/xiangqing/459321.html), first receiving the same service after signing does not trigger the prior receipt exception. A claim for prepaid principal by the cutoff on day seven, counting from the day after payment, qualifies. If the consumer had already received the same service elsewhere when signing, the statutory seven-day rule alone gives no basis. Even then, an unconditional ten-day refund promise from payment covers day eight. Settlement is a separate question.
+
+---
+
 ## When the refund is due after notice on day seven
 
 Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
 
-- **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
+Each clock uses its own holiday adjustment and closing time. A preselected box does not establish an active choice by the consumer for this order. [Implementing Regulations, Article 19](https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html)
+
+- **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../topics/economic/domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
 
 ### How does a VAT-inclusive price split into sales and output VAT?
 
@@ -1730,6 +1816,13 @@ For one confirmed full-price ordinary domestic goods transaction, with a qualify
 ### What if monthly small-scale sales exactly reach the VAT threshold?
 
 For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility confirmed and no waiver, tax-exclusive monthly sales of RMB 99,999.99 are below the exemption threshold. At RMB 100,000 the 1% rate applies to the full qualifying base, yielding RMB 1,000. Unresolved evidence gives no decision; fractional fen are not rounded. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
+
+### VAT territorial nexus for goods, real estate and natural resources
+
+Goods located abroad with an unknown dispatch origin leave the nexus unresolved. A confirmed domestic origin establishes it. Confirmed absence of transport with goods abroad fails this test. None of these results alone determines liability. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatLocationNexus.lean)
+### VAT Law Article 5: three grounds for deemed taxable transactions
+
+An entity’s internal use of purchased goods for collective welfare does not meet item (1). A separately confirmed gratuitous transfer of purchased goods by the entity meets item (2). An individual acting outside the household business capacity does not meet item (2) by giving away goods but meets item (3) by transferring a financial product for free. An ordinary free service without a listed asset transfer matches none of the three. `some .noMatch` is limited to this inquiry: it does not establish exemption or non-taxability. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDeemedTransaction.lean)
 
 ### VAT monthly and quarterly period and filing baseline
 
@@ -1791,9 +1884,21 @@ A participant withdrew personal pension funds while receiving minimum living ass
 
 Yes. If the presiding arbitrator proposes CNY 10,000 and both others propose CNY 20,000, the award is CNY 20,000. The dissent must be recorded even if the presiding arbitrator chooses to sign. If the last proposal changes to CNY 30,000, no majority remains and the award is CNY 10,000. [Rule verification and scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#split-opinions-in-a-three-member-labor-arbitration-tribunal)
 
+## Does a labor tribunal’s refusal on jurisdictional grounds take the case straight to court?
+
+Under Article 5 of [Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html), the court first checks jurisdiction. If the tribunal had jurisdiction, the court directs the party to seek arbitration and sends the tribunal its opinion in writing. A continued refusal then requires the court to accept a fresh suit on the same matter. A different claim cannot rely on that refusal alone.
+
+Article 7 covers a written refusal for lack of party eligibility. If the court confirms the defect, it declines the suit or dismisses it by ruling if already accepted. That ruling leaves the merits of any wage claim undecided.
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
+
+## Can a party sue after a final ruling sets aside a labor award?
+
+An employer asks the intermediate court to set aside a final labor arbitration award. The collegiate panel may dispense with a hearing only after reviewing the file, investigating and questioning the parties, with no new facts, evidence or reasons and a panel determination that a hearing is unnecessary. New evidence alone requires a hearing.
+
+Both dismissal of the application and setting aside the award are final rulings. Only the latter gives each party 15 days from its own receipt of that ruling to sue over the original labor dispute. With no extension, day 15 is in time and day 16 is late. [The model](../../CnLaw/Semantics/Procedural/LaborArbitration/SetAsideReview.lean) distinguishes a suit over the dispute from an appeal against the ruling.
 
 ## When only some workers challenge a single award
 
@@ -1810,6 +1915,12 @@ Verification of existing rules. If the project owner's late disbursement caused 
 ## Ten years of combined work at height and underground in Shanghai
 
 Under Shanghai’s rule, 60 months working at height followed by 59 months underground total 119 months. Combining the periods leaves the worker one month short of the longer 120-month requirement for work at height. One more month underground satisfies the service condition. Other eligibility criteria require separate checks. [Provisions, proofs and scope](legal-mapping.md#combining-service-in-special-occupations-in-shanghai)
+
+## Does it matter who proposes ending the employment contract by agreement?
+
+A worker was previously ineligible for unemployment benefits with only 11 months of contributions. One further insured month after reemployment brings the total to 12. The worker has registered as unemployed and is seeking work. With other statutory grounds excluded, an agreed termination proposed by the employer qualifies for a new award. The same agreement proposed by the worker does not.
+
+Termination by the worker under Labor Contract Law Article 38 also counts as involuntary job loss. The retained 11 months count toward contributions and cannot be added again as months of benefits. [Implementing provisions, Articles 13 and 14](../../corpus/social_insurance_law_implementation.md#L53-L67)
 
 ## Who pays the medical insurance premium while unemployment benefits are being paid?
 
@@ -1866,6 +1977,10 @@ Yes. Under Article 24(3) of the Regulations on Social Insurance Administration, 
 ## Processing deadlines for maternity expenses and maternity allowance
 
 An agency receives two complete applications on the same day. One is for manual reimbursement of maternity medical expenses in special circumstances. The other is an insured individual’s maternity allowance claim. Under [Article 20(2)–(3)](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), if both remain pending, neither is overdue during working day 10. Only the allowance claim is overdue on working days 11 through 30. Once working day 30 ends, both are overdue. This checks processing deadlines only. Eligibility and payment dates are separate questions.
+
+## Whose signature determines when a court settlement takes effect?
+
+A mediation statement requiring signed receipts takes effect on day 5 if one party signs for it on day 2 and the other on day 5. In another case, both parties agree on effectiveness upon signing or sealing. The court confirms the agreement and attaches it to the case file. Both parties and the adjudicators sign on day 2. The clerk completes the signatures on day 3, when the agreement takes effect. Refusing a statement issued later on request leaves that effect intact. Without the clerk's signature or seal, the second route remains incomplete. [Civil Procedure Law, Arts. 100–101](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [SPC Interpretation, Arts. 149 and 151](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)
 
 ## What happens when an objection succeeds on only one payment claim?
 
@@ -1967,6 +2082,12 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 When the court accepts a bankruptcy application, assume that one account of the debtor is already frozen as a civil preservation measure, an enforcement proceeding against the debtor’s property is pending and an ordinary arbitration concerning the debtor is underway. Under Articles 19 and 20 of the Enterprise Bankruptcy Law, the freeze must be lifted and both proceedings suspended. If the administrator takes over the debtor’s property the next day, arbitration continues. Enforcement remains suspended and takeover alone does not reinstate the freeze. The next day is illustrative. Appointment alone does not establish takeover.
 
 The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.
+
+## When is an incomplete license application accepted if the agency stays silent?
+
+A competent agency receives an incomplete application on working-day index 10. A single notice listing all required supplements on the fifth working day (index 15) is timely. The agency must accept once the applicant supplies everything requested. For another application still without any notice on the sixth working day (index 16), acceptance dates back to receipt at index 10. The licensing decision remains subject to review of the application.
+
+A timely notice omitting some required items is flagged as incomplete. Its effect on acceptance remains open. [Administrative Licensing Law Articles 32 and 82](legal-mapping.md#supplement-notices-and-the-date-of-acceptance-for-administrative-licensing)
 
 ## What happens after three years of suspended administrative enforcement?
 
@@ -2236,6 +2357,12 @@ Under [Company Law Article 163(2)](../../corpus/company_law.md#L939), splitting 
 
 Suppose a direct challenge is available and the authority gave no notice of the filing period. You knew the contents and the implementing authority on the day of the act. You learned of the filing period ten months later and had no reason to know it earlier. Six more months would take you to month 16, but the one-year cap comes first. Within the ordinary five-year limit, filing at 11 months is timely and at 13 months is late. This checks time alone and assumes no special period, excluded time, extension or holiday adjustment. [Rules and scope](legal-mapping.md#knowledge-and-outer-limits-for-direct-administrative-actions)
 
+## Is publication on day 31 late for both capital reduction and liquidation?
+
+Assume no holiday extensions. Publication on day 31 after the shareholders resolve to reduce capital misses the 30-day deadline for both an ordinary reduction and a qualifying reduction to cover losses. Publication on day 31 after the liquidation committee forms falls within its 60-day limit.
+
+In that liquidation, A receives notice on day 10 and has until day 40 to file a claim. B is confirmed to have received no notice, so the deadline runs from publication on day 31 to day 76. Both file on day 41. A is late and B is on time. If the only evidence is that notice was sent, the [model](../../CnLaw/Semantics/CivilCommercial/Company/CreditorNotice.lean) leaves timing unresolved. Whether a late filing can be accepted requires separate review.
+
 ## If the parent pays one more yuan, who can still omit a shareholder resolution?
 
 A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its articles of association allow the statutory shortcut. At a price of CNY 1 million for the absorption, both companies qualify. At CNY 1,000,001, only the subsidiary qualifies. Conversely, if the stake falls to 89% while the parent relationship and the CNY 1 million price remain unchanged, only the parent qualifies.
@@ -2267,6 +2394,12 @@ By `manager_only_band`, given those qualitative conditions and sufficient net as
 Two co-owners by shares agree to keep the property undivided for five years to preserve co-ownership. In year two, either may request partition if a serious reason makes it necessary. Even if the property is divisible, when division would reduce its value and the parties cannot agree on a method, they must divide the monetary equivalent or the proceeds of auction or sale. Without a serious reason, the restriction still binds the requesting party.
 
 `CoOwnershipPartition` verifies eligibility and the conditions for the statutory methods. The model imposes no fallback method while negotiations continue or once a method has been agreed. This example verifies existing rules and adds no defect entry.
+
+## Does collateral one fen below the claim make a payment avoidable?
+
+An enterprise already meeting the insolvency conditions pays one creditor 50 fen on a 100-fen claim one day before bankruptcy acceptance. If the enterprise's own collateral was worth 100 fen at payment, the administrator's Article 32 request fails. At 99 fen the collateral still covers the payment, but this security alone no longer bars avoidance.
+
+An ordinary direct payment with no other exception can be challenged successfully. The request still fails for a payment through arbitration without malicious collusion harming other creditors, or for a payment of wages. See [Articles 14–16 of Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/282631.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/PaymentAvoidance.lean) in `overlapping_exceptions`.
 
 ## Rule check — Does a bankruptcy compromise still need a court ruling after the vote?
 
@@ -2340,6 +2473,10 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 ## Can one legal basis cover a second social insurance document automatically?
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
+
+## Must a buyer first pursue a carrier that caused a product defect?
+
+If the carrier's fault caused a defect that injured someone, the injured person can claim against the seller or producer. A seller who pays can then seek recourse against the carrier. Danger alone can justify preventive relief. Even a prompt and effective recall after distribution leaves producers and sellers responsible for necessary expenses the injured person incurred because of the recall, down to one fen. See Civil Code Articles 1202–1206 and `carrier_fault`, `danger_only` and `prompt_recall` in [ProductDefect.lean](../../CnLaw/Semantics/CivilCommercial/Tort/ProductDefect.lean).
 
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
@@ -2701,18 +2838,6 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
-### Which patent dates govern filing, grant and marketing approval?
-
-For ordinary domestic applications filed on 1 June 2024, the base terms end on 1 June 2044 for inventions, 1 June 2034 for utility models and 1 June 2039 for designs. Announcing the grant a day later moves commencement one day later and leaves all three endpoints unchanged. Each endpoint is the first day outside the term. Even without evidence of announcement, a certified filing date, type and calendar suffice to calculate the base term.
-
-**The two forms of compensation use different starting points.** Grant delay runs only once four years from filing and three years from the effective examination anchor have both elapsed. Of 100 days until grant announcement, deduct 20 days of reasonable delay and 15 days of unreasonable delay attributable to the applicant. Disjoint counts leave 65 days. Even a single overlapping day requires review. Marketing compensation also depends on the existing term. On exact anniversaries with no other adjustment, approval after 12 years leaves eight years. The five-year cap limits the seven-year candidate. Approval after eight years leaves 12 years, so the 14-year post-approval limit reduces the three-year candidate to two years. The cap does not shorten the existing term.
-
-**Publication, licensing and awards have separate conditions.** Once an open-license declaration is published, an individual licensee still needs written notice to the patentee and payment on the published terms. Announced withdrawal preserves earlier acquisitions. For a service invention patented by the employer, the default award requires confirmed absence of both an applicable agreement and lawfully adopted award rules. Paying CNY 3,999.99 for an invention on the certified final day of the three-month period is timely but one fen short. Paying CNY 4,000 the next day meets the minimum but is late. Preferential treatment and reasonable remuneration after implementation require separate review.
-
-These checks assume established facts. They establish neither continued patent validity in an individual case nor a legislative defect.
-
----
-
 ### Civil Code Contracts Book Verification: Sale Risk Transfer on Delivery, Buyer Breach, In-Transit Goods, and Carrier Handover (Arts. 604-607)
 
 `CnLaw/Semantics/CivilCommercial/Contracts/RiskTransferDelivery.lean` provides a positive Lean 4 verification of Civil Code Arts. 604-607 (16 public theorems, no new defect entries). Corpus source: `corpus/civil_code_contracts.md` lines 581-589, quoted verbatim. Non-overlapping and complementary to `InstallmentSaleTermination.lean` (Art. 634), `RetentionOfTitleSale.lean` (Arts. 641-643), `SaleInspectionPeriod.lean` (Arts. 620-623), and sibling topic `TrialSaleRules` (Arts. 638-640, where Art. 640 operates as a statutory exception to Art. 604).
@@ -2740,3 +2865,658 @@ These checks assume established facts. They establish neither continued patent v
 - **Two statutory tiers, exact boundary, and monotonicity**: under 4 completed months yields 15 days and 4 completed months or more yields 42 days, with exact 27-day step between month 3 and month 4, monotonicity in completed months, and exhaustive two-value range ([`art7_2_tier_under_four_iff`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_under_four_months_fifteen`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_four_months_or_more_fortytwo`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_three_vs_four_months_exact`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_entitled_days_monotone`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_entitled_days_two_values`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_entitled_days_bounds`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)).
 - **`Option`-based unknown-fact preservation and negative cases**: missing scope, missing abortion confirmation, or missing gestation months return `none` without silent defaults; explicit out-of-scope or non-abortion inputs return `notApplicable` ([`art7_2_missing_scope_returns_none`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_missing_abortion_fact_returns_none`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_missing_months_returns_none`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_out_of_scope_not_applicable`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_no_abortion_not_applicable`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_confirmed_entitled_exact`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)).
 - **Taken/remaining conservation and concrete examples**: taken plus remaining days conserve statutory entitlement when `taken ≤ entitled`, returning `none` if exceeded; two concrete `decide` theorems verify all boundaries ([`art7_2_taken_remaining_conserved`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_over_taken_returns_none`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_concrete_tiers_and_none`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean), [`art7_2_concrete_split_conservation`](../../CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean)).
+
+---
+
+### Work-Related Injury Insurance Regulations Verification: Funeral and One-Time Death Grants (Art. 39(1)(i)(iii))
+
+`CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean` provides a positive Lean 4 verification of Art. 39(1)(i) funeral grant (6x local previous-year monthly average wage) and Art. 39(1)(iii) one-time work-related death grant (20x national previous-year urban per capita disposable income) in integer fen (16 public theorems, no new defect entries). Corpus source: `corpus/work_injury_regulation_articles_39_41.md` lines 9, 11, 15, quoted verbatim. Orthogonal and complementary to `CnLaw/Semantics/Social/WorkInjury/SurvivorPension.lean` (Art. 39(1)(ii) survivor pension cap allocation).
+
+- **Exact formulas and total conservation**: proves 6x funeral grant, 20x one-time death grant, combined total conservation, and reversible decomposition without double counting ([`art39_funeral_exact`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_one_time_exact`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_combined_total_conserved`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_no_double_counting`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean)).
+- **Monotonicity, linear increments, and positivity**: grants and combined total are monotone in externalized statistical parameters, increase by `6 * d` and `20 * d` fen per `d`-fen increment, and remain strictly positive for positive parameters ([`art39_funeral_monotone`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_one_time_monotone`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_combined_monotone`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_funeral_linear_increment`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_one_time_linear_increment`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_positive_params_yield_positive_grants`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean)).
+- **Externalized `Option` parameters and concrete examples**: missing determination or missing statistical parameters return `none`, non-work-related deaths return `notApplicable`, and two `decide` examples verify concrete fen totals and negative witnesses ([`art39_missing_death_fact_returns_none`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_non_work_death_not_applicable`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_missing_wage_returns_none`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_missing_income_returns_none`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_concrete_lump_sum_example`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean), [`art39_concrete_negative_none_and_increment`](../../CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean)).
+
+---
+
+### Social Insurance Law Verification: Art. 60 Employer Duties and Parameterized Base Bounds
+
+`CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean` provides a positive Lean 4 verification of Social Insurance Law (2018) Art. 60 employer declaration, timely full payment, force-majeure deferral restriction, withholding, and monthly disclosure duties, paired with an externalized administrative base-bounds clamping model (explicitly documenting 60%/300% as externalized administrative parameters rather than literal Art. 60 text; 17 public theorems, no new defect entries). Corpus source: `corpus/social_insurance_law.md` lines 291 and 293, quoted verbatim. Orthogonal and complementary to `Arrears.lean` (Art. 86) and `Assessment.lean` (Art. 62).
+
+- **Art. 60 compliance, deferral restriction, and direct flexible-worker channel**: verifies prohibition of deferral/reduction without statutory grounds, direct payment channel for flexible workers, full compliance vs. non-compliance conditions, and `none` preservation for unknown facts ([`art60_deferral_prohibited_without_statutory_ground`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_deferral_permitted_with_statutory_ground`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_deferral_none_returns_none`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_flexible_workers_direct_channel`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_missing_any_duty_fact_returns_none`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_full_performance_compliant`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_unpaid_without_ground_noncompliant`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_missing_withholding_or_disclosure_noncompliant`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean)).
+- **Externalized base bounds with exact integer cross-multiplication**: uses exact `1/100`-fen scaling to prove closed-interval clamping, floor lifting, in-bounds preservation, ceiling capping, wage monotonicity, and `none` rejection on inverted bounds or missing wage ([`base_invalid_bounds_returns_none`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_missing_wage_returns_none`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_clamped_within_floor_and_ceiling`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_below_floor_lifts_to_floor`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_within_bounds_preserves_wage`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_above_ceiling_caps_at_ceiling`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`base_monotone_in_wage`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean)).
+- **Concrete examples**: two `decide` theorems verify externalized 60%/300% boundaries at 10,000.00 CNY average wage and Art. 60 compliance branches ([`base_concrete_60_300_boundaries`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean), [`art60_concrete_compliance_and_deferral`](../../CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean)).
+
+---
+
+### Road Traffic Accident Interpretation I Verification: Property Loss and Compulsory Insurance Scope (Arts. 12, 14, 15)
+
+`CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean` provides a positive Lean 4 verification of SPC Road Traffic Accident Interpretation I (Fa Shi [2020] No. 17) Art. 12 four-item property loss conservation, Art. 14 permitted-driver injury to policyholder with on-board exclusion, and Art. 15 compulsory insurance payout and subrogation for third-party personal injury under three enumerated misconducts (17 public theorems, no new defect entries). Corpus source: `corpus/traffic_accident_interp1.md` lines 49-57, 65, 67-75, quoted verbatim. Orthogonal and complementary to `TrafficCompensationOrder.lean`, `TrafficRecovery.lean`, and `TrafficVictimReservation.lean`.
+
+- **Art. 12 property loss categories and conservation**: bijective numbering 1..4, total conservation across four items, mutual exclusion between commercial downtime (item 3) and non-commercial substitute transport (item 4), repair-cost monotonicity, and `none` preservation when commercial status is unknown ([`art12_four_categories_conserved`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_category_number_injective`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_total_conserved`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_commercial_excludes_substitute`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_noncommercial_excludes_downtime`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_missing_commercial_status_returns_none`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_total_monotone_in_repair`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean)).
+- **Art. 14 permitted driver injuring policyholder**: excludes on-board policyholders and unpermitted drivers, caps off-board permitted-driver payout at `min damage limit`, and returns `none` when prerequisite facts are missing ([`art14_onboard_policyholder_excluded`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art14_unpermitted_driver_excluded`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art14_permitted_offboard_capped`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art14_missing_facts_returns_none`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean)).
+- **Art. 15 statutory misconducts, subrogation, and concrete examples**: restricts coverage to third-party personal injury, equates subrogation ceiling to actual payout within compulsory limit, preserves actual payout day as subrogation limitation start day, and verifies all branches via two concrete `decide` theorems ([`art15_no_personal_injury_not_covered`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art15_missing_injury_or_misconduct_returns_none`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art15_subrogation_equals_payable_and_capped`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art15_subrogation_start_day_matches_actual_payout`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art12_art14_concrete_examples`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean), [`art15_concrete_three_misconducts_and_subrogation`](../../CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean)).
+
+---
+
+### Civil Code Art. 1232 & Ecological Punitive Damages Interpretation: Elements, 2x Cap, and Execution Priority
+
+`CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean` provides a positive Lean 4 verification of Civil Code Art. 1232 and the SPC Ecological Punitive Damages Interpretation (Fa Shi [2026] No. 16 amendment, effective 2026-08-15) Arts. 3, 4, and 8–11 (16 public theorems, no new defect entries). Corpus sources: `corpus/civil_code_tort.md` line 215 and `corpus/ecological_punitive_interp.md`, quoted verbatim.
+
+- **Subsequent-suit bar and three substantive elements**: claims omitted from the original ecological tort suit are inadmissible if re-filed after judgment; substantive liability requires unlawful conduct, intent, and serious consequences ([`art3_subsequent_suit_inadmissible`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art4_all_three_elements_required`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art4_missing_any_element_not_eligible`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean)).
+- **Dual calculation bases, 2x general cap, and non-exemption by fines**: private tort base sums personal injury and property loss while public-interest base sums interim service loss and permanent ecological loss (preserving `none` when unvalued); punitive damages generally do not exceed 2x the base, and administrative/criminal fines never exempt punitive liability while remaining a sizing factor ([`art8_private_base_exact`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art8_private_missing_loss_pending`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art11_public_interest_base_exact`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art9_general_cap_is_double_base`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art9_fine_never_exempts_punitive`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art9_fine_recorded_for_consideration`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean)).
+- **Two-tier execution priority waterfall and asset conservation**: insufficient assets satisfy non-punitive civil liability first, punitive damages second, and administrative/criminal fines last, with exact fen conservation and zero overpayment ([`art10_waterfall_asset_conservation`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art10_other_civil_priority_over_punitive`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art10_civil_priority_over_admin_criminal`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art10_waterfall_no_overpayment`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art10_sufficient_assets_full_satisfaction`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean)).
+- **Concrete examples**: two `decide` theorems verify the 1,000,000.00 vs. 1,000,000.01 yuan 2x cap boundary on a 500,000 yuan base alongside administrative fine non-exemption, and compare 800,000 vs. 1,000,000 yuan asset waterfall allocations ([`art9_cap_and_fine_concrete`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), [`art10_waterfall_priority_concrete`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean)).
+
+---
+
+### Ecological Tort Interpretation Verification: Concurrent Tortfeasors, Total Harm Cap, and Internal Recourse (Arts. 5–11, 23–24)
+
+`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean` provides a positive Lean 4 verification of the SPC Ecological Tort Interpretation (Fa Shi [2026] No. 16 amendment, effective 2026-08-15) Arts. 5–11, 23, and 24 (16 public theorems, no new defect entries). Corpus source: `corpus/ecological_tort_interp.md`, quoted verbatim. Orthogonal and complementary to `Tort/MultipleTortfeasors.lean` (Civil Code Arts. 1168, 1170–1172).
+
+- **Liability regime classification**: requires at least two actors; jointly sufficient separate acts (Art. 5), interacting emissions (Art. 9), and intentional or grossly negligent assistance (Arts. 10, 11(2)) impose joint and several liability; proven individually insufficient acts impose proportionate liability while unproven claims default to joint liability (Art. 6); ordinary negligence assistance imposes fault-proportional liability (Art. 11(1)) ([`single_actor_not_concurrent`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art5_each_sufficient_joint`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art6_each_insufficient_proven_proportionate`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art6_unproven_insufficiency_joint`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art7_mixed_regime`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art9_chemical_interaction_joint`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art10_11_assistance_fault_ladder`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean)).
+- **Mixed-harm cap and prior-harm conservation**: under Art. 7, overlap plus exclusive harm equals total harm and victim recovery is capped at total harm; under Art. 8, proven prior-harm reduction plus remaining liability equals total harm while unvalued prior harm preserves `none` ([`art7_overlap_exclusive_conservation`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art7_recovery_capped_by_total_harm`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art8_proven_prior_harm_conservation`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art8_unproven_no_reduction`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art8_proven_unspecified_prior_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean)).
+- **Internal recourse and punitive non-recourse**: compensatory joint recourse restores exact individual shares with total conservation, while Art. 23 unconditionally bars recourse for punitive damages ([`art23_punitive_recourse_barred`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art23_compensatory_recourse_restores_shares`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean)).
+- **Concrete examples**: two `decide` theorems verify regime routing, the 1,000,000 yuan cap, 300,000 yuan prior-harm deduction, 3:2 exact cross-multiplied shares, and 400,000 yuan compensatory recourse vs. 0 yuan punitive recourse ([`art5_to_11_regime_and_art7_8_concrete`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean), [`art23_recourse_and_punitive_bar_concrete`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean)).
+
+---
+
+### Enterprise Bankruptcy Law Verification: Debt Discharge on Completion and Procedure Termination (Arts. 43(4), 94, 106, 120)
+
+`CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean` provides a positive Lean 4 verification of Enterprise Bankruptcy Law Arts. 43(4), 94, 106, and 120 (16 public theorems, no new defect entries). Corpus source: `corpus/enterprise_bankruptcy_law.md`, quoted verbatim. Orthogonal and complementary to `Bankruptcy/Basic.lean`, `Compromise.lean`, `ReorganizationPlan.lean`, and `SupplementaryFiling.lean`.
+
+- **Discharge timing and conservation for reorganization and compromise**: debts reduced under a reorganization plan (Art. 94) or compromise agreement (Art. 106) are discharged only upon full execution completion; both tracks are symmetric, total debt is conserved across plan-payable, discharged, and surviving reduced components, and unvalued amounts preserve `none` ([`art94_reorg_completed_discharges_reduced`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art106_compromise_completed_discharges_reduced`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art94_art106_incomplete_no_discharge`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art94_art106_track_symmetry`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art94_art106_reduction_conservation`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art94_art106_total_debt_conservation`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art94_art106_unspecified_amount_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean)).
+- **Three termination petition grounds and 15-day ruling period**: the administrator must petition for termination when estate assets are strictly less than bankruptcy expenses (Art. 43(4)), when distributable assets are zero (Art. 120(1)), or when final distribution is completed and the report is submitted (Art. 120(2)); the court's 15-day ruling window excludes the receipt day (Civil Code Art. 201(1)) and termination orders require public announcement ([`art43_insufficient_for_expenses_triggers_termination`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art43_exact_expenses_not_insufficient`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art120_no_distributable_assets_triggers_termination`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art120_final_distribution_requires_report`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art43_120_ruling_deadline_excludes_request_day`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art43_120_ruling_deadline_bounds`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art43_120_termination_requires_announcement`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean)).
+- **Concrete examples**: two `decide` theorems verify a 10,000,000 yuan debt with 6,000,000 yuan reduction across executing vs. completed states, a 1-fen difference around 500,000 yuan expenses, and the 15-day window starting from day 100 ([`art94_art106_discharge_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean), [`art43_120_termination_and_15day_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean)).
+
+---
+
+### Enterprise Bankruptcy Law Verification: Void Acts, Unbounded Lookback, and Administrator Recovery (Arts. 33, 34, 128)
+
+`CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean` provides a positive Lean 4 verification of Enterprise Bankruptcy Law Arts. 33, 34, and 128 (16 public theorems, no new defect entries). Corpus source: `corpus/enterprise_bankruptcy_law.md`, quoted verbatim. Orthogonal and complementary to `Bankruptcy/Basic.lean` (Arts. 31–32 voidable preferences/transfers).
+
+- **Art. 33 void act elements and time invariance**: requires debtor property plus debt-evasion concealment/transfer or fabricated/untrue debt; unlike Arts. 31–32 lookback periods, Art. 33 voidness is invariant to the time elapsed before bankruptcy acceptance ([`art33_requires_debtor_property`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_item1_conceal_transfer_evasion_void`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_item1_without_evasion_not_void`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_item2_fabricated_debt_void`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_item2_untrue_debt_void`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_no_lookback_period_limit`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean)).
+- **Art. 34 administrator recovery and estate conservation**: void acts trigger administrator recovery of the full valued property while unvalued amounts preserve `none`; post-recovery estate plus transferee retained balance strictly equals pre-recovery estate plus acquired property ([`art34_void_act_triggers_recovery`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_non_void_no_art33_recovery`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_recovery_amount_exact`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_non_void_recovery_zero`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_unspecified_property_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_estate_restoration_conservation`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean)).
+- **Art. 128 personnel liability and concrete examples**: legal representatives and directly responsible personnel bear compensation liability iff an Art. 33 void act harms creditor interests; two `decide` theorems verify a 2,000,000 yuan debt-evasion transfer 1,000 days before acceptance, estate restoration from 5,000,000 to 7,000,000 yuan, and Art. 128 liability ([`art128_responsible_personnel_liability`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art128_no_harm_no_personal_liability`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art33_34_evasion_and_no_lookback_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean), [`art34_128_restoration_and_liability_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean)).
+
+---
+
+### Enterprise Bankruptcy Law Verification: Cross-Border Insolvency Effect and Recognition Rules (Art. 5)
+
+`CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean` provides a positive Lean 4 verification of Enterprise Bankruptcy Law Art. 5 (16 public theorems, no new defect entries). Corpus source: `corpus/enterprise_bankruptcy_law.md` lines 19-21, quoted verbatim. Non-overlapping and complementary to `Bankruptcy/Basic.lean`, `Procedure.lean`, `ReorganizationPlan.lean`, `Compromise.lean`, `Contracts.lean`, `Setoff.lean`, and `Meeting.lean`.
+
+- **Art. 5(1) extraterritorial effect and estate conservation**: domestic bankruptcy proceedings commenced under the law take effect over the debtor's foreign property ([`art5_para1_extraterritorial_iff`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)); uncommenced proceedings or unknown foreign property (`none`) preserve `none` without silent zeroing ([`art5_para1_uncommenced_no_estate`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para1_unknown_foreign_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)); ascertained foreign property sums exactly with domestic property ([`art5_para1_total_estate_conserved`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)).
+- **Art. 5(2) recognition prerequisites, treaty/reciprocity basis, and four veto grounds**: recognition requires a legally effective foreign ruling involving domestic property and an application/request, plus either an international treaty or reciprocity ([`art5_para2_procedural_missing_unrecognized`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_no_treaty_no_reciprocity_refused`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_treaty_satisfies_basis`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_reciprocity_satisfies_basis`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)); the four veto grounds conserve a partition sum of 4 and any single triggered ground bars recognition ([`art5_para2_veto_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_no_veto_iff_count_zero`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_each_veto_refuses`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_recognized_iff`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)).
+- **Domestic property conservation and concrete examples**: enforced and retained domestic property amounts sum to the ascertained total while preserving `none` when unassessed ([`art5_para2_unknown_domestic_property_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_domestic_property_conserved`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)); two concrete `decide` examples verify all statutory branches ([`art5_para1_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean), [`art5_para2_concrete`](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean)).
+
+---
+
+### Individual Income Tax Law Verification: Annual Reconciliation Windows and Refund-Supplement Conservation (Arts. 11-12)
+
+`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean` provides a positive Lean 4 verification of Individual Income Tax Law Arts. 11-12 (16 public theorems, no new defect entries). Corpus source: `corpus/income_tax_law.md` lines 143-150, quoted verbatim. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean` (seven-bracket rate table, annual bonus taxation, itemized additional deductions).
+
+- **Arts. 11-12 scope and statutory filing windows**: nonresident four-item income with a withholding agent requires no reconciliation, whereas business income always requires reconciliation ([`art11_nonresident_no_reconciliation`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art12_business_always_requires_reconciliation`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean)); comprehensive income runs from March 1 to June 30 of the following year, business income through March 31, overlapping across March, with missing or invalid calendar dates returning `none` ([`art11_comprehensive_window_iff`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art11_comprehensive_missing_date_none`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art11_comprehensive_invalid_date_none`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art12_business_window_iff`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art12_business_missing_date_none`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art12_business_window_subsumes_march`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean)).
+- **Exact refund-supplement conservation and missing-input preservation**: for externally assessed annual tax due and prepaid tax (in fen), `prepaid + supplement = due + refund` holds universally, supplement and refund are mutually exclusive, and missing inputs preserve `none` ([`reconciliation_tax_balance_conserved`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`reconciliation_supplement_refund_exclusive`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`reconciliation_underpaid_yields_supplement`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`reconciliation_overpaid_yields_refund`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`reconciliation_exact_prepaid_balanced`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`reconciliation_missing_due_or_prepaid_none`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean)).
+- **Concrete examples**: two `decide` examples verify calendar window boundaries (including leap vs. non-leap Feb 29) and supplement/refund/balanced settlements ([`art11_art12_window_concrete`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean), [`art11_art12_settlement_concrete`](../../CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean)).
+
+---
+
+### Individual Income Tax Law Verification: Ten Exempt Items and Reduction Authorization Rules (Arts. 4-5)
+
+`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean` provides a positive Lean 4 verification of Individual Income Tax Law Arts. 4-5 (17 public theorems, no new defect entries). Corpus source: `corpus/income_tax_law.md` lines 57-88, quoted verbatim. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean` and `ComprehensiveIncomeReconciliation.lean`.
+
+- **Art. 4 ten statutory exempt items and filing rule**: enumerates all 10 statutory exemptions with injective numbering 1..10, proves only item 10 (State Council other exemptions) triggers NPC Standing Committee filing, and establishes exemption precedence yielding zero payable tax ([`art4_ten_exempt_items_conserved`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art4_exempt_item_number_injective`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art4_only_tenth_item_requires_npc_filing`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art4_exempt_overrides_reduction`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art4_exempt_zero_tax`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean)).
+- **Art. 5 tiered authorization and exact integer reduction conservation**: maps disability/elderly/martyr-family and natural-disaster grounds to provincial government authorization with provincial people's congress standing committee filing, and State Council other reductions to NPC Standing Committee filing ([`art5_provincial_grounds_authorization`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_state_council_ground_authorization`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean)); missing rate/term or rate > 10000 bps remains pending, expired term restores full tax, and approved reductions satisfy exact sum conservation and integer cross-multiplication bounds ([`art5_missing_rate_pending`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_missing_term_pending`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_outside_term_standard_tax`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_invalid_rate_over_10000_pending`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_reduction_conserved`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_reduction_cross_mul_bound`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_zero_rate_no_reduction`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_full_rate_zero_payable`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean)).
+- **Concrete examples**: two `decide` examples verify filing tiers and 10,000 CNY reduction scenarios ([`art4_art5_exempt_and_filing_concrete`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean), [`art5_reduction_calculation_concrete`](../../CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean)).
+
+---
+
+### Civil Code Family Book Verification: Divorce Economic Compensation Prerequisites, Two-Stage Path, and Asset Conservation (Art. 1088)
+
+`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean` provides a positive Lean 4 verification of Civil Code Art. 1088 (17 public theorems, no new defect entries). Corpus source: `corpus/civil_code_family.md` line 231, quoted verbatim. Orthogonal and complementary to `DivorceEconomicAid.lean` (Art. 1090), `DivorceDamagesList.lean` (Art. 1091), and existing Family Book modules.
+
+- **Art. 1088 extra-duty profile and request prerequisites**: the three enumerated duties (child-rearing, elder care, assisting the other spouse's work) conserve a partition sum of 3 ([`art1088_enumerated_duty_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean)); any heavier duty at divorce establishes the compensation right, whereas non-divorce or absence of extra duty bars it, and an unrequested right does not trigger the payment path ([`art1088_each_duty_establishes_right`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_right_iff`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_not_divorcing_no_right`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_no_extra_duty_no_right`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_unrequested_no_duty`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean)).
+- **Agreement-first and court-fallback two-stage path**: mutual agreement takes precedence over judicial determination; when agreement fails (`none`), the path falls back to court judgment while preserving `none` until fixed ([`art1088_no_duty_path_and_none`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_agreement_precedence_path`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_agreement_fixes_amount`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_court_fallback_path`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_unfixed_court_preserves_none`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_court_fixes_amount`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean)).
+- **Bilateral asset conservation and concrete examples**: actual payment never exceeds obligor assets, combined pre- and post-payment assets are conserved, and claimant gain equals obligor deduction ([`art1088_paid_le_obligor_assets`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_both_parties_assets_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_transfer_symmetry`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean)); two concrete `decide` examples verify all paths ([`art1088_prerequisites_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean), [`art1088_agreement_court_conservation_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean)).
+
+---
+
+### Civil Code Family Book Verification: Divorce Common-Property Division Principles and Conservation (Art. 1087)
+
+`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean` provides a positive Lean 4 verification of Art. 1087 of the Civil Code (16 public theorems, no new defect entries). Corpus source: `corpus/civil_code_family.md` lines 227 and 229, quoted verbatim. All amounts are in integer fen with `Option Nat` isolating undetermined facts.
+
+- **Agreement priority (Art. 1087(1), first clause)**: any conserved agreement that protects rural land contract rights is approved directly regardless of judicial care-principle tilt ([`art1087_agreement_priority_over_care_tilt`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_agreement_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)).
+- **Judicial care-principle tilt (Art. 1087(1), second clause)**: absent agreement, when total common property is positive and one spouse holds a net advantage across the three statutory factors (child custody, female spouse, innocent spouse), an approved judgment must allocate strictly more to that spouse; net advantages are mutually exclusive and scores are bounded by 3 ([`art1087_care_tilt_favoring_A_requires_more`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_care_tilt_favoring_B_requires_more`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_care_tilt_antireflexive`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_care_score_bounded`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)).
+- **Total conservation, rural land contract protection, and `none` isolation (Art. 1087(2))**: every approved division conserves the common property total; any sum mismatch or unprotected family rural land contract right is rejected; missing totals or shares yield `insufficientData` ([`art1087_any_approved_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_mismatch_sum_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_land_right_unprotected_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_total_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)).
+- **Concrete examples**: for 1,000,000.00 RMB (100,000,000 fen) common property, a conserved 40/60 agreement overrides care tilt, a 1-fen sum shortfall fails conservation, and in court judgment for an advantaged wife, an equal 500,000.00 RMB split fails while 500,000.01 RMB passes unless rural land contract rights are left unprotected ([`art1087_agreement_and_conservation_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean), [`art1087_court_tilt_and_land_right_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)).
+
+---
+
+### Civil Code Family Interpretation (I) Verification: Child-Support Increase Grounds and Delta Conservation (Art. 58)
+
+`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean` provides a positive Lean 4 verification of Art. 58 of the Supreme People's Court Interpretation (I) on the Marriage and Family Book of the Civil Code (Fa Shi [2020] No. 22) (16 public theorems, no new defect entries). Corpus source: `corpus/civil_code_family_interp1.md` lines 211, 213, 215, and 217, quoted verbatim. All amounts are in integer fen with `Option` isolating undetermined facts.
+
+- **Ability-to-pay prerequisite and strict increase (Art. 58 lead-in)**: lacking ability to pay defeats the claim even when statutory grounds exist; non-increasing requests are rejected; every supported claim entails verified ability to pay and a strict increase ([`art58_lacks_ability_not_supported`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_non_increase_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_supported_implies_ability_and_increase`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)).
+- **Disjunctive sufficiency of the three statutory grounds (Art. 58(1)-(3))**: insufficiency for local living standards (strictly below), illness/schooling actual needs exceeding original support (requiring the event flag), or any other justified reason (independent of missing baseline figures) each suffice ([`art58_ground1_sufficient`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_ground2_sufficient`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_ground3_sufficient`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_ground1_exact_equality_insufficient`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_illness_flag_false_blocks_ground2`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)).
+- **Delta/shortfall conservation and `none` isolation**: original support plus increase delta equals requested support; original support plus living shortfall equals local living cost; `none` ability, original support, or requested support yields `insufficientData` ([`art58_increase_delta_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_living_shortfall_conserved`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_ability_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_original_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_requested_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)).
+- **Concrete examples**: with 2,000.00 RMB (200,000 fen) original support, local living cost or illness/schooling need at 200,000 fen is rejected while 200,001 fen is supported; lack of ability, Ground 3 independence, non-increase, and `none` ability are verified by `decide` ([`art58_ground1_and_ground2_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean), [`art58_ability_ground3_and_none_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)).
+
+---
+
+### Civil Code & Family Interpretation (I) Verification: Visitation Suspension, Restoration, and Enforcement Bounds (Art. 1086; Interp 1 Arts. 65-68)
+
+`CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean` provides a positive Lean 4 verification of Civil Code Art. 1086 and Family Interpretation (I) Arts. 65-68 (16 public theorems, no new defect entries). Corpus sources: `corpus/civil_code_family.md` lines 221, 223, 225 and `corpus/civil_code_family_interp1.md` lines 233, 235, 237, 239, quoted verbatim.
+
+- **Standalone suit admissibility (Interp 1 Art. 65)**: an effective divorce judgment silent on visitation admits a standalone suit, while an already-addressed judgment is not reopened and `none` yields `insufficientData` ([`art65_unaddressed_effective_admissible`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art65_addressed_not_reopened`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art65_unknown_addressed_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean)).
+- **Suspension standing and prerequisites (Interp 1 Arts. 66-67; Art. 1086(3))**: standing is strictly restricted to the minor child, custodial parent, and other statutory guardians; suspension requires party consultation and a finding of harm to the child's physical or mental health ([`art67_standing_iff`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art67_non_statutory_applicant_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art66_requires_consultation`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art1086_suspend_when_harmful`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art1086_harmful_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean)).
+- **Restoration and state round-trip invariant (Art. 1086(3); Interp 1 Art. 66)**: restoration requires a party request and termination of the suspension cause; active -> suspended -> active forms a closed round-trip ([`art66_restore_requires_party_request`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art1086_art66_restore_when_cause_ended`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art1086_art66_suspend_restore_roundtrip`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean)).
+- **Enforcement prohibition and concrete examples (Interp 1 Art. 68)**: enforcement against the child's person or the visitation act itself is universally forbidden in every state; two `decide` examples verify all branches ([`art68_never_enforce_child_or_act`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art65_art67_art1086_suspension_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean), [`art66_art68_restoration_and_enforcement_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean)).
+
+---
+
+### Civil Code Family Book Verification: Adoption Age Gap, Voluntariness, and Adoptee Consent (Arts. 1098, 1102, 1104)
+
+`CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean` provides a positive Lean 4 verification of Civil Code Art. 1098(5), Art. 1102, and Art. 1104 (16 public theorems, no new defect entries). Corpus source: `corpus/civil_code_family.md` lines 277, 287, 299, and 303, quoted verbatim. Ages use `Option Nat` and adoptee consent uses `Option Bool`.
+
+- **Minimum age 30 and 40-year age gap for single opposite-sex adoption (Art. 1098(5), Art. 1102)**: meeting the 40-year gap (`adopteeAge + 40 <= adopterAge`) implies `adopterAge >= 40` and thus subsumes Art. 1098(5), while conserving `adopteeAge + (adopterAge - adopteeAge) = adopterAge`; married adopters and same-sex adoptions are exempt from the 40-year gap ([`art1098_under_30_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1102_gap_iff`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1102_gap_implies_adopter_ge_40_and_30`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1102_gap_conservation`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1102_married_not_subject_to_40_gap`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1102_same_sex_not_subject_to_40_gap`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean)).
+- **Mutual voluntariness and consent of adoptees aged 8+ (Art. 1104)**: lack of voluntariness by either party defeats compliance; for adoptees aged 8 or older, `none` consent yields `insufficientData`, `some false` yields `lacksAdopteeConsent`, and `some true` passes, whereas under 8 requires no consent ([`art1104_requires_mutual_voluntariness`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1104_age8_consent_none_undetermined`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1104_age8_consent_false_rejected`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1104_age8_consent_true_compliant`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1104_under_8_no_consent_needed`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean)).
+- **Concrete examples**: 1-year differences at ages 29/30, 44/45 (for a 5-year-old opposite-sex child), and 7/8 are verified by `decide` alongside `none` isolation ([`art1098_art1102_age_boundaries_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean), [`art1104_consent_and_none_concrete`](../../CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean)).
+
+---
+
+### Civil Code Succession Book Verification: Bequest-Support Agreement Eligibility, Breach Linkage, and Will Coordination (Art. 1158; Succession Interp. I Arts. 3 & 40)
+
+`CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean` provides a positive Lean 4 verification of Civil Code Art. 1158 (`corpus/civil_code_succession.md` line 189) and SPC Succession Interpretation I Arts. 3 and 40 (`corpus/civil_code_succession_interp1.md` lines 19 and 111) with 16 public theorems and no new defect entries. Orthogonal and complementary to `Succession/Basic.lean` (Art. 1123 priority), `Succession/LegacyAcceptance.lean` (Art. 1124), and `Succession/EstateDebts.lean` (Arts. 1159-1162).
+
+- **Art. 1158 counterparty eligibility and performance linkage**: a counterparty is eligible iff it is an organization or individual outside the statutory heirs ([`art1158_eligible_iff_not_heir`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`art1158_statutory_heir_invalid`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`art1158_org_and_individual_eligible`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean)); performance entitles an eligible counterparty to the legacy while `none` legacy values return `none` ([`art1158_performed_entitled_to_legacy`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`art1158_performed_missing_legacy_none`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean)).
+- **Succession Interp. I Art. 40 rescission and support-cost conservation**: unjustified non-performance by the supporter forfeits the legacy without compensation, whereas unjustified non-performance by the testator requires reimbursement of paid support costs; the two outcomes are mutually exclusive and reimbursed plus uncompensated amounts always sum to paid support costs ([`interp40_supporter_breach_forfeits_legacy_no_comp`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp40_testator_breach_reimburses_paid_cost`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp40_testator_breach_missing_cost_none`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp40_support_cost_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp40_reimburse_and_forfeit_mutually_exclusive`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean)).
+- **Succession Interp. I Art. 3 will coordination and concrete examples**: non-conflicting agreements and wills execute separately with conserved estate shares, while conflicting wills are invalidated to the extent of conflict ([`interp3_no_conflict_separate_execution`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp3_conflict_agreement_prevails`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp3_missing_agreement_or_will_none`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp3_estate_allocation_conserved`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean)); two concrete `decide` examples verify all cases ([`art1158_interp40_eligibility_and_breach_concrete`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean), [`interp3_will_coordination_concrete`](../../CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean)).
+
+---
+
+### Company Law Verification: Judicial Dissolution Suit 10% Voting Power and Four-Condition Linkage (Art. 231)
+
+`CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean` provides a positive Lean 4 verification of Art. 231 of the 2023 Company Law (`corpus/company_law.md` line 1245) with 16 public theorems and no new defect entries. Orthogonal and complementary to `Company/Basic.lean` and `Company/DerivativeSuit.lean`.
+
+- **Exact integer cross-multiplication for 10% voting power and conservation**: uses `totalVotes > 0 ∧ 10 * heldVotes ≥ totalVotes` to avoid integer-division truncation, proving biconditional characterization, zero-total rejection, monotonicity, voting-power partition conservation, and joint-suit additivity ([`art231_ten_percent_iff`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_zero_total_votes_false`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_ten_percent_monotone`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_voting_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_joint_votes_additive`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean)).
+- **Four statutory conditions and `Option Nat` preservation**: missing vote counts return `none`; invalid vote counts, sub-10% holdings, or absence of any of the three substantive conditions bar standing, with a full biconditional theorem ([`art231_missing_total_votes_none`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_missing_held_votes_none`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_invalid_votes_rejected`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_below_ten_percent_barred`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_missing_difficulty_barred`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_missing_major_loss_barred`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_other_means_available_barred`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_all_conditions_met_standing`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_standing_iff_all_four`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean)).
+- **Concrete `decide` examples**: cover 99,999 vs. 100,000 of 1,000,000 votes, non-divisible 33 vs. 34 of 333 votes, missing substantive conditions, and joint 60,000 + 40,000 voting aggregation ([`art231_ten_percent_boundary_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean), [`art231_substantive_and_joint_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean)).
+
+---
+
+### Company Law Verification: Mandatory Employee Representative Directors and Supervisory Board Exemption (Arts. 68(1) & 120)
+
+`CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean` provides a positive Lean 4 verification of Arts. 68(1) and 120 of the 2023 Company Law (`corpus/company_law.md` lines 385 and 669-671) with 16 public theorems and no new defect entries. Orthogonal and complementary to `Company/BoardRecusal.lean`.
+
+- **300-employee requirement and supervisory-board exemption**: exemption holds iff the company maintains a supervisory board with employee representatives; an audit committee alone does not exempt. Companies with 300 or more employees and no exemption must include employee representative directors, while `none` employee counts return `none` ([`art68_exempt_iff_supervisory_board_with_rep`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_audit_committee_not_exempt`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_missing_employee_count_req_none`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_below_300_optional`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_300_or_more_exempt_optional`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_300_or_more_non_exempt_mandatory`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_mandatory_iff`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean)).
+- **Board compliance, joint-stock equivalence, and seat conservation**: boards below 3 members or mandatory boards with zero employee directors are non-compliant; Art. 120(2) applies Art. 68(1) identically to joint-stock companies; employee and non-employee seats sum to total board size ([`art68_missing_board_or_emp_compliance_none`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_board_below_three_noncompliant`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_mandatory_zero_emp_director_noncompliant`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_mandatory_with_emp_director_compliant`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_optional_board_at_least_three_compliant`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art120_joint_stock_same_as_llc`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_board_seat_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean)).
+- **Concrete `decide` examples**: cover 299 vs. 300 employees under an audit committee and 500-employee LLC/joint-stock exemption cases ([`art68_300_employee_boundary_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean), [`art68_art120_exemption_and_form_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean)).
+
+---
+
+### Company Law Verification: Liquidation Obligors, Seven Statutory Powers, and Notice/Declaration Periods (Arts. 232, 234 & 235)
+
+`CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean` provides a positive Lean 4 verification of Arts. 232(1)-(2), 234 (all 7 enumerated statutory powers in the 2023 text), and 235 of the 2023 Company Law (`corpus/company_law.md` lines 1247-1275) with 17 public theorems and no new defect entries. Orthogonal and complementary to `Company/Basic.lean` (Arts. 236-237); all periods follow Civil Code Art. 201(1) next-day closed-interval semantics aligned with `CivilTimeLimits.lean`.
+
+- **Art. 232 obligors, composition, and 15-day formation window**: liquidation is required for all statutory dissolution causes except merger/division, directors form the committee by default absent charter or shareholder override, and the 15-day formation period excludes the dissolution day while preserving `none` dates ([`art232_requires_liquidation_iff_not_merger`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art232_default_committee_is_directors`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art232_formation_missing_date_none`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art232_formation_within_15_days_iff`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art232_formation_start_day_excluded`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean)).
+- **Art. 234 seven statutory powers conservation**: enumerates items (1)-(7) with bijective numbering 1..7 and exercised/unexercised partition summing to 7 ([`art234_seven_powers_conserved`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art234_power_number_injective`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art234_power_partition_conserved`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean)).
+- **Art. 235 10/60/30/45-day periods, payment bar, and concrete examples**: proves biconditional characterizations for notice (10 days), announcement (60 days), notified creditor declaration (30 days), unnotified creditor declaration (45 days), 10-day subsumption into 60-day, missing-date preservation, and the declaration-period payment prohibition, plus two concrete `decide` examples ([`art235_notice_within_10_days_iff`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_announcement_within_60_days_iff`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_notice_deadline_before_announcement`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_notified_creditor_30_days_iff`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_unnotified_creditor_45_days_iff`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_declaration_missing_date_none`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_no_payment_during_declaration_period`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art232_art235_committee_periods_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean), [`art235_creditor_declaration_and_payment_bar_concrete`](../../CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean)).
+
+---
+
+### Work Injury Insurance Regulation Verification: Monthly Disability Allowance Rates and Minimum-Wage Supplement (Arts. 35–36)
+
+`CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean` provides a positive Lean 4 verification (16 public theorems, no new defect entries) of Arts. 35(1)(2) and 36(1)(2) of the *Work Injury Insurance Regulation (2010 Revision)* (State Council Decree No. 586, effective 2011-01-01; verified against the current effective text on Jufa and not yet archived in repository `corpus/`).
+
+- **Six-tier rates and payer separation** (Arts. 35(1)(2), 36(1)(2)): grades 1–4 receive 90%/85%/80%/75% of personal wage from the work injury insurance fund; grades 5–6 when the employer cannot arrange suitable work receive 70%/60% from the employer; grades 5–6 with arranged work, grades 7–10, and retired employees receive no monthly disability allowance ([`art35_36_rates_strictly_decreasing`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_grades1to4_fund_pays`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art36_grades5to6_unable_employer_pays`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art36_grades5to6_arranged_no_allowance`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean)).
+- **Exact minimum-wage supplement and conservation** (Arts. 35(1)(2), 36(1)(2)): using exact hundredths of a fen (`1/100` fen) and integer cross-multiplication with zero rounding loss, raw allowance plus supplement always equals payable allowance, payable allowance meets both floors, and missing wage or minimum-wage inputs return `none` ([`art35_36_allowance_supplement_conserved`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_36_payable_meets_both_floors`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_36_min_wage_supplement_concrete`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean)).
+
+## Does collective discussion dispense with legal review of a penalty?
+
+Suppose a proposed penalty under the ordinary procedure directly affects a third party’s major rights or interests and no other review ground applies. Under [the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), Art. 58(1)(ii), that connection alone does not trigger review before a hearing. Once the hearing procedure is complete, the decision is barred if review is missing or failed, even after collective discussion by the heads of the authority.
+
+Conversely, for complex circumstances or a major violation, successful review cannot replace the collective discussion and decision required by Art. 57(2). This check leaves open whether a hearing may be omitted. [Rules and proofs](legal-mapping.md#collective-decisions-and-legal-review-of-administrative-penalties)
+
+## Why both kinds of preferred shares count toward one cap
+
+Under Articles 17, 22 and 59 of [Order 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), from 1 January 2027 while the original ratios apply, the National Social Security Fund counts preferred shares of listed and unlisted companies in separate categories and also tests them together. Suppose domestic and overseas costs total RMB 10 billion and all other ratios pass. RMB 300 million of each kind totals 6%, above the cap. Exchanging RMB 100 million for Treasury bonds at equal cost brings the total to exactly 5%. Bond repo financing is tested separately against each trading day’s net asset value. This example checks the rule and makes no finding of a legislative defect.
+
+## Subtenants and overdue rent
+
+What if the tenant falls behind on rent? While the sublease binds the lessor, Article 719 allows the subtenant to pay the arrears and contractual penalty on the tenant’s behalf. Suppose the subtenant owes the tenant 6,000 yuan in rent. A payment of exactly 6,000 yuan can be credited in full. One fen more gives the subtenant a claim against the tenant for that one fen, assuming both payments are within the total arrears and penalty. This route is unavailable if the sublease does not bind the lessor.
+
+## Three concentration limits for domestic investment by the National Social Security Fund
+
+Under Article 19 of Order No. 117, effective 1 January 2027, two portfolios of one manager each hold 5% of a company’s sole homogeneous issue at equal unit cost in this example. Moving one unit between them leaves their combined 10% and the 8% cost share unchanged. The recipient exceeds 5%. [Scope and proofs](legal-mapping.md#three-concentration-limits-for-domestic-investment-by-the-national-social-security-fund)
+
+## When must an unlawfully granted licence remain in place?
+
+Under Article 69 of the [Administrative Licensing Law](https://qhca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_954fae3da24640c396747eb94c697709.html) (2019 amendment), suppose the granting agency acts on its own initiative and revocation poses no risk of serious harm to the public interest. If the sole ground is excess of authority, the agency may revoke. If instead the licensee obtained the licence by deception, revocation is mandatory. A risk of serious harm to the public interest from revocation bars it in either case.
+
+Paragraph 4 depends on actual revocation. If revocation under paragraph 1 harms the licensee’s lawful rights and interests, the agency must pay compensation according to law. Upon revocation under paragraph 2, benefits derived from the licence lose protection. These proofs establish the scope of the rules and make no finding of legislative defect.
+
+## Can one officer continue after conversion to ordinary administrative reconsideration?
+
+Article 39 of the Implementing Regulations, effective 1 July 2026, allows one reconsideration officer to conduct summary review. Under Article 55 of the Administrative Reconsideration Law, the institution may switch to ordinary review if it finds summary review unsuitable and its head approves. Approval leaves the choice open. Once the switch occurs, at least two reconsideration officers must participate.
+
+`ReconsiderationSummary` also checks the Article 53 threshold. Suppose the authority considers the facts clear, the rights and duties clear and the dispute minor. No other listed ground applies and unanimous consent is absent. One officer may conduct summary review at CNY 3,000. One fen more closes the amount route. With all parties’ consent, even CNY 3,001 can qualify. If summary review continues, Article 62(2) requires a decision within 30 days of acceptance. This check makes no finding of legislative defect.
+
+## Must a court notify the legal aid agency for a defendant from a wealthy family?
+
+In an ordinary first-instance trial, the court must notify the agency for a 17-year-old defendant without retained counsel. Change only the age at trial to 18 and, absent other mandatory grounds, notice is discretionary under Legal Aid Law Art. 25(2) alone. Local rules or defense coverage pilots applicable at the time and place may still require notice. Criminal Procedure Law Arts. 35 and 278 and Legal Aid Law Arts. 24–25 distinguish general applications from official notification. This example checks a rule boundary and identifies no legislative defect. See `CriminalDefenseNotice` in this phase's legal mapping.
+
+## What if newly discovered assets exactly cover distribution costs?
+
+Consider Article 123 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007). Proceedings closed under Article 120 after final distribution. Other distributable assets are discovered 18 months later and a creditor applies to the court that day. If distribution costs are CNY 1,000 and the assets total only CNY 999, the court transfers all CNY 999 to the state treasury. At exactly CNY 1,000 nothing remains after costs, yet the shortfall condition for transfer is unmet. Previously deposited allocations are excluded from the new assets. This [boundary check](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/AdditionalDistribution.lean) makes no finding of a legislative defect.
+
+## Can a manager recover RMB 800 when the benefit is only RMB 500?
+
+Assume someone manages another person's affairs without a statutory or agreed duty. The beneficiary has not ratified the management. The manager seeks only reimbursement of necessary expenses already incurred.
+
+- Under Civil Code Article 979, the manager may claim RMB 800 if acting to prevent loss to another's interests and in accordance with the beneficiary's true wishes. A departure from those wishes does not bar recovery if the wishes violate the law or offend public order or good morals.
+- Suppose instead that the preventive purpose is absent and only Article 980 is independently found to apply. An actual benefit of RMB 500 caps the claim at RMB 500. The benefit amount alone cannot establish applicability.
+
+Under Article 984, subsequent ratification by the beneficiary makes the relevant mandate contract provisions applicable from the start of management unless the manager expresses a different intention. This example tests the rules and excludes appropriate compensation for the manager's own losses.
+
+## May an agent who knows of the principal’s death continue acting?
+
+Under [China’s Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) (adopted 28 May 2020, effective 1 January 2021), Article 173(4) makes the principal’s death a ground for termination of agency by agreement. Article 174, paragraph 1 separately addresses the effect of individual acts. For a natural person as principal, within the original authority and absent any other ground for termination, any one of four grounds suffices. The agent neither knew nor should have known of the death, the heirs recognize the act, the authorization expressly ends the authority upon completion of the matter, or the agent had already acted before death and continues for the heirs’ benefit.
+
+Suppose the agent knows of the death, the heirs have not recognized the act and there is no such express term. Continuing the same matter for the heirs’ benefit is effective if the agent already acted before death. Acting for the first time after death, even for the same purpose, leaves no basis under this paragraph. This rule check leaves other grounds of validity and the survival of the mandate contract open.
+
+## What if a limited partner gives advice and later trades in the firm’s name?
+
+Under Articles 68 and 76 of the Partnership Enterprise Law (2006 revision, effective 1 June 2007), giving management advice or lawfully providing security for the firm alone does not count as conducting partnership affairs. Suppose A then transacts in the firm's name without authorization. If the third party has reason to believe A is a general partner, A bears the same liability as a general partner for that transaction. Article 76(2) imposes no compensation if neither the firm nor any other partner suffers loss as a result. Loss caused to another partner alone suffices in this scenario. [Rule verification](../../CnLaw/Semantics/CivilCommercial/Partnership/LimitedPartner.lean)
+
+## If the seller misses batch 2, can termination reach batch 1 already delivered?
+
+Consider four batches delivered in order. Under Civil Code Article 633, if failure to deliver batch 2 defeats the contractual purpose of that batch alone, the buyer may terminate as to batch 2. If the breach also defeats the purpose of both remaining deliveries, termination can cover batches 2–4. Neither route reaches batch 1 when the batches are independent. Paragraph 3 allows termination across all four if the buyer has terminated as to batch 2 and that batch is interdependent with all the others.
+
+## Rule check · Can a trustee’s personal creditor enforce against trust property?
+
+Suppose a trustee of a valid, subsisting trust personally owes CNY 1 million. That ordinary claim alone cannot support enforcement against trust property, however large the debt grows. If the same amount is a tax chargeable to the trust property itself, Article 17(1)(3) of the Trust Law lifts this bar. Other enforcement requirements still need review. If enforcement takes place in violation of paragraph 1, the settlor, trustee and beneficiary may each object to the people’s court.
+
+## Can a court skip a hearing when an administrative appeal raises only new grounds?
+
+Under Article 86 of the Administrative Litigation Law, new grounds alone require a hearing even without new facts or evidence. If none of the three is raised, the court has reviewed the file, investigated and questioned the parties, and the panel considers a hearing unnecessary, the court may omit the hearing or still hold one. In either mode, Article 86 requires a collegial panel and Article 87 requires full review of both the original decision and the challenged administrative act. For two categories of appeal, see [Article 16 of the streamlining opinion and the model’s limits](topics/procedural/admin-appeal-hearing.md).
+
+## Is both parties’ consent enough for judicial confirmation?
+
+A court invites a lawfully established organization to mediate an ordinary debt before litigation. On day 30 after the agreement takes effect, a joint application to that court can proceed to review if the other conditions hold. Change only the request to confirmation of the validity of a parent-child relationship and the court must refuse acceptance despite consent. Discovery after acceptance requires dismissal. The same applies to determinations of title to property or intellectual property. A promise to repay alone does not determine title.
+
+Civil Procedure Law arts. 205–206 and SPC Interpretation art. 355 distinguish application, review and enforcement. Day 31 falls outside the ordinary period, subject to separate assessment of special timing rules. Once the court confirms validity, refusal or incomplete performance by one party allows the other to seek enforcement. See `day30_contrast` and `enforcement_iff`. This checks a procedural boundary and makes no finding of a legislative defect.
+
+## Who decides whether the arbitration agreement survives an invalid contract?
+
+Consider an invalid domestic commercial contract. Both parties expressly agreed to arbitrate an identifiable matter and later clarified the initially ambiguous institution by mutual agreement. Assume the dispute is arbitrable, both parties have full civil capacity and neither compelled the other to agree to arbitration. Invalidity of the main contract alone leaves the concluded arbitration agreement unaffected. If the institution remains uncertain, Article 29 distinguishes ongoing negotiations from inability to reach a supplementary agreement. Only the latter triggers invalidity on this ground.
+
+Before the tribunal’s first hearing, one party asks the tribunal and the other asks a people’s court to determine the arbitration agreement’s validity. Both requests are pending. Under [Article 31 of the Arbitration Law](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html), the court rules. This allocation leaves the outcome open. The example verifies the revised rules and records no defect.
+
+## What happens to family cash when all property is confiscated?
+
+In this single-debt example under Criminal Law Articles 59–60, the offender owns CNY 200,000 and the family separately owns CNY 100,000. Assessed living expenses for the offender and dependent family members are CNY 30,000. A creditor requests payment of a lawful CNY 50,000 debt incurred before the judgment took effect. Payment from this property is necessary. With no competing claims, CNY 120,000 remains for confiscation. Increasing only the family's cash leaves that amount unchanged. This example verifies statutory protections and makes no finding of legislative defect.
+
+## Must a company pay again after paying the bankrupt debtor?
+
+After the court accepts a bankruptcy petition, a company intentionally breaches its duty to pay the administrator and pays the debtor RMB 300,000 instead. If the money disappears and this causes creditors loss, Article 17(2) of the Enterprise Bankruptcy Law leaves the original obligation in place. If the administrator recovers the full sum and creditors suffer no loss, that paragraph alone supports neither a demand for repeat payment nor a finding of discharge. The same test applies to delivery of property. [Conditions](legal-mapping.md#who-should-receive-performance-after-acceptance)
+
+## How much of a claim can an insurer deny for late notice?
+
+Assume all other payment conditions are met. The insured learns of the event but reports it late through gross negligence. Of a RMB 100,000 claim, RMB 80,000 can be established and only RMB 20,000 remains unascertainable because of the delay. If the insurer neither knew nor should have known of the event in time through other channels, [Article 21 of the Insurance Law (2015 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) limits relief to RMB 20,000. Relief falls to zero if a third party informed the insurer in time, if the insurer should have known in time through other channels, or if the delay involved only ordinary negligence. This limit alone does not determine the final payment. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Insurance/InsuranceNotice.lean)
+
+## When does the original judgment take effect after a criminal appeal is withdrawn?
+
+Assume one valid appeal, no procuratorial protest, a common deadline and no separate approval requirement. Under Arts. 380, 383 and 386 of the [SPC Interpretation on the Criminal Procedure Law](https://www.court.gov.cn/zixun/xiangqing/286491.html) (Fa Shi [2021] No. 1, effective 1 March 2021), day 1 follows receipt of the written judgment. Assume the periods expire on day 10.
+
+- Withdrawal requested and completed on day 8 leaves the judgment effective from day 10. A request made before expiry on the last day must also be allowed.
+- The appellant applies on day 12. The appellate court finds the facts and application of law correct and the sentence appropriate. It grants withdrawal by ruling on day 14 and serves the written ruling on the appellant on day 16. The judgment takes effect on day 16. The ruling date alone is insufficient.
+
+After expiry, a definite error in the original judgment requires refusal and continued appellate proceedings. The same duty applies when a defendant sentenced to immediate execution appeals and seeks withdrawal after the appellate hearing opens but before pronouncement. The [Lean model](../../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalAppealWithdrawal.lean) checks procedural boundaries without classifying a defect.
+
+## Can a repair shop keep a third party’s car for an old bill?
+
+Repair shop A and customer B are enterprises. B brings C’s car to A for repair. Assume lawful possession, an unpaid debt already due, no statutory or contractual bar to retention and an indivisible car.
+
+- For the current repair bill, A may retain the car and claim priority. The court denies C’s request for return based on ownership alone.
+- Suppose only an earlier bill remains unpaid and the earlier contract gives rise to a separate legal relationship. The court supports C’s request even if the claim arose in ongoing business. If it arose outside ongoing business, B may also seek return on that ground.
+
+Counting contracts cannot establish whether the legal relationship is the same. This boundary follows from Civil Code Arts. 447–450 and Art. 62 of the security interpretation. No legislative defect is asserted.
+
+## Does common control make C liable for B’s debts?
+
+Common control alone is insufficient under [Article 23(2) of the Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html). Suppose A is a shareholder of B and controls B, C and D. A uses B and C to abuse separate corporate personality and shareholder limited liability to evade debts, seriously harming the interests of B’s creditors. A under paragraph 1 and C under paragraph 2 are each jointly and severally liable for B’s debts. D was outside the conduct and remains outside this group.
+
+Remove the abuse and both grounds fall away. If A is B’s sole shareholder and cannot prove that B’s property is independent of A’s own, paragraph 3 still imposes joint and several liability on A. Pending proof remains unresolved in the input. This check takes factual findings as given and applies the 2023 revision effective 1 July 2024.
+
+## Must the administrator pay RMB 800,000 to recover property worth RMB 500,000?
+
+The court has accepted the petition. A valid pledge secures RMB 800,000 and the current market value is confirmed at RMB 500,000. With procedural requirements met, [Enterprise Bankruptcy Law Article 37](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) allows redemption by paying RMB 500,000. Substitute security of RMB 500,000 also works if accepted by the creditor. If refused, that offer alone cannot compel return. The same limit applies to property held under a lien.
+
+Raising the claim to RMB 900,000 leaves the ceiling at RMB 500,000 if market value stays fixed. Redemption alone does not establish that the RMB 300,000 difference after payment in the original example is extinguished. Providing security does not itself constitute payment.
+
+## Can the creditor still claim against B after a company division?
+
+The [Company Law of the People’s Republic of China](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised in 2023 and took effect on 1 July 2024 under Article 266. The model tests only external liability under Article 223 for completed divisions governed by this edition.
+
+A company owes CNY 1 million and divides into A and B. Internally, A takes all the debt. Even with public announcement and a creditor who receives notice without objecting, those facts alone leave A and B jointly and severally liable for the same balance. If the original company and that creditor agree in writing before division that A alone will repay this debt, B falls outside the default rule. In `million_yuan` the balance is 100,000,000 fen. The amounts shown for individual companies cannot be added together.
+
+## Who must be notified if measures effectively prevent harm from a possible disclosure?
+
+Under [Article 57 of the Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), consider a handler that immediately takes remedial action, effectively prevents harm and sends a complete notice to the department responsible for personal information protection. The handler may omit individual notice. Even if the department sees possible harm, the question remains whether it has exercised its power. Once it requires notification, the handler must also send the individual a complete notice. [Three executable examples](../../CnLaw/Semantics/Economic/PersonalInformation/PiplIncident.lean)
+
+## Must the RMB 100,000 licence fee be refunded after patent invalidation?
+
+The parties fully performed the patent licence before invalidation. The licensee paid RMB 100,000. The patent right is deemed never to have existed. If the patentee acted without bad faith and retention does not manifestly violate fairness, invalidation alone triggers no automatic refund. If retention manifestly violates fairness, a full or partial refund is mandatory. The model checks amounts from 1 to 10,000,000 fen inclusive. The actual award remains discretionary. Compensation for loss caused to others by the patentee’s bad faith is assessed separately. [Lean](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentInvalidation.lean) · `licence_example`
+
+## What if the assignee knew of the restriction?
+
+Assume that neither the nature of the claim nor the law bars assignment and all other requirements are met. C knew of the restriction agreed between A and B and was found to lack good faith. If A assigns a CNY 100,000 purchase price claim against B to C, Article 545(2) of the Civil Code prevents B from invoking that restriction against C. If A instead assigns a claim for delivery by B, C lacks that protection. A good-faith assignee of the delivery claim would be protected.
+
+This distinction concerns only the contractual restriction. Whether B received notice and whether A is liable to B for breach remain separate questions.
+
+## Does splitting a knowing purchase of unsafe food give the buyer a second allowance?
+
+A buyer who knows the food fails safety standards buys two boxes twice in quick succession at RMB 100 per box. The buyer sues the same producer for separate tenfold awards. If the court finds that three boxes meet reasonable living consumption needs, only three of the four count. The base is RMB 300 and punitive damages are RMB 3,000. For separate suits the same calculation requires a court finding that both share that allowance. Three boxes is an assumption in this example. [Interpretation, Arts. 12–14](https://www.court.gov.cn/zixun/xiangqing/440841.html)
+
+## If CNY 200,000 of a CNY 1 million secured claim is disputed, can the court address the balance first?
+
+Yes. Assume the court has properly accepted the application, the claim is divisible and no arbitration exception applies. After review, the court finds a substantive dispute over only CNY 200,000 and all conditions for realization met for the remaining CNY 800,000. Under [Article 370(2) of the SPC Interpretation of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision), the court may authorize auction or sale of the collateral for that balance. A partial dispute alone does not compel dismissal of the entire application. Nor must the court grant the balance.
+
+CNY 800,000 is the ceiling on the claim covered by this special procedure in the example. Sale proceeds and ultimate recovery require separate determinations.
+
+## Who pays when a director harms a customer while performing duties?
+
+Under Art. 191 of the [2023 Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (effective 1 July 2024), ordinary negligence in this example leaves only the company liable under that article. With gross negligence or intent, the director also owes compensation. That alone does not establish joint and several liability. The same rule covers senior managers.
+
+Art. 192 asks who instructed whom to do what. If an actual controller instructs that director to engage in conduct harming shareholder interests, both bear joint and several liability. The same applies to a controlling shareholder giving such instructions. Customer loss alone does not establish harm to company or shareholder interests.
+
+## Does counsel’s objection require a different sentence?
+
+In ordinary first-instance proceedings, the defendant accepts the alleged facts, pleads guilty and accepts punishment. Only defence counsel objects to a recommendation of one year in prison. Assume no exception to general adoption applies and the court has found no manifest impropriety. Article 201(2) of the Criminal Procedure Law permits the procuratorate to revise the recommendation. Counsel’s objection alone establishes neither a denial of the facts by the defendant nor a particular sentence. If the procuratorate makes no change, the court must decide according to law. A one-year sentence remains possible. This verifies a procedural rule without alleging a legislative defect.
+
+## Does appointing the former manager give the debtor control in reorganization?
+
+Appointment alone cannot establish self-management. Under [Articles 73–74 of the Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), suppose the administrator has taken over property and business affairs and appoints the debtor's former manager to run operations. If the court refuses the debtor's application, the administrator retains control even though the same person runs daily operations. If the court grants the application and approval remains effective, the administrator must hand property and business affairs back to the debtor and supervise self-management.
+
+`ReorganizationManagement.appointments_preserve_authority` extends the comparison to any roster. This distinction between two allocations of authority establishes no legislative defect.
+
+## Can 40 votes carry a resolution to continue after dissolution?
+
+Under Article 230 of the [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024), suppose the term set by the articles has expired and no property has been distributed to shareholders. Of 100 voting rights, 60 are represented and 40 favour continuation. A joint-stock company reaches exactly two thirds of the rights represented. A limited liability company needs at least 67 votes out of 100. This checks the statutory voting threshold alone. The validity of the resolution requires separate review.
+
+## Can a director run a competing business if the company cannot use an opportunity?
+
+That fact alone gives no such permission. A director uses their position to seek a company opportunity for themselves and separately runs the same kind of business. Neither matter was reported or approved. The articles of association bar the company from using the opportunity, so seeking it does not violate Article 183. The separate business still violates Article 184. Under Article 186, the RMB 80,000 the director earned from that business belongs to the company. [See the Company Law model and proofs](legal-mapping.md).
+
+## Can an agent settle on a bare grant of “full authority”?
+
+No. Under Civil Procedure Law Article 62 and SPC Interpretation Article 89, assume a duly filed written appointment and no later ratification. Specific authority to settle alone lets the agent settle but gives no power to counterclaim. Adding that power still gives no authority to appeal. This checks only the special authorization requirement.
+
+When authority changes or ends, Article 63 requires the party to inform the court in writing and the court to notify the opposing party.
+
+## Checking remedies under Article 36(2)–(5) of the State Compensation Law
+
+Once infringement of property rights causing harm is established, damaged equipment due for return must be restored if possible. If seizure caused the damage, the seizure must also be lifted. Loss calls for corresponding compensation. In a separate non-auction sale for RMB 60,000 (6,000,000 fen), the proceeds are payable in full if manifest undervaluation has been ruled out. A finding that the price was manifestly below the property's value requires assessment of corresponding compensation. The model defers pending that finding. The exception in item (5) applies only to non-auction sales. This check makes no finding of a legislative defect.
+
+## Who applies to the court when a fine remains unpaid after reconsideration?
+
+Agency A imposes a fine and agency B reviews it. Assume the instrument has taken effect, the applicant has let the time to sue expire without filing suit, the fine is overdue and neither agency has statutory power to enforce it directly. If B upholds the decision, A applies to the court for enforcement. If B changes the fine, B applies. B also applies for enforcement of a reconsideration mediation instrument under the same conditions.
+
+Identify the responsible agency from the instrument, then check its statutory power for that obligation. The model flags unresolved authority for verification. Applying to a court does not guarantee enforcement.
+
+## Civil Code Arts. 889, 897 and 898 — Safekeeping fees and declarations of valuables
+
+An undeclared valuable is damaged during safekeeping because the custodian failed to care for it properly. The custodian proves only ordinary negligence occurred. If the fee term is unclear and Art. 510 leaves it unresolved, the arrangement is deemed gratuitous and the custodian is exempt. With an agreed fee of RMB 50 (5,000 fen), the custodian is liable and may compensate as for an ordinary item. The fee does not determine the damages.
+
+Even in gratuitous safekeeping the custodian must establish both absence of intent and absence of gross negligence. If either remains unproved when evidence closes, the Art. 897 exception fails. That failure alone establishes neither intent nor gross negligence. This is a check of existing rules and makes no finding of a legislative defect.
+
+## Why does only the first of three records from one device pass Article 41(2) of the Administrative Penalty Law?
+
+Under Article 41 of the 2021 revision, a compliant device cannot substitute for the authority’s review of each record. In `three_records`, the first record is reviewed and found truthful, clear, complete and accurate. The second is unreviewed. Review of the third reveals a blurred image. Neither of the latter two may serve as evidence for an administrative penalty. Only the first passes paragraph 2. Procedural safeguards still require a separate check. In this example other measures provide the required assistance and the rights to make statements and present a defense are unrestricted, yet late notice of the facts of the violation fails paragraph 3.
+
+## How much can the organizer deduct after termination of a package tour?
+
+Under [Tourism Law Article 67](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html) (second amendment, 2018), suppose force majeure affects the itinerary, performance cannot continue and the tourist terminates. The organizer collected RMB 6,000 and paid the receiving agency RMB 2,000, of which RMB 500 is recoverable. With no other deductions, the organizer deducts RMB 1,500 and refunds RMB 4,500. With other entries unchanged and both settlements valid, each extra fen recoverable adds one fen to the refund (`recovery_delta`).
+
+If tourists are also stranded, they bear additional board and lodging. The agency and tourists share additional return costs. Item (4) specifies no ratio. The model assumes no equal split and does not automatically offset either expense against the refund. This calculation makes no claim of a legislative defect.
+
+## Does the next tier receive anything when one beneficiary dies first?
+
+A personal insurance policy pays CNY 100,000. A, B and C hold 50%, 30% and 20% in the first tier. D is next in line. A dies before the insured event and the policy is silent on how to handle A’s share. B and C remain eligible and split A’s CNY 50,000 in a 3 to 2 ratio. They gain CNY 30,000 and 20,000 respectively. Including their original shares, B receives CNY 60,000, C receives CNY 40,000 and D receives zero. If nobody in the first tier remained eligible and D alone qualified in the next tier, D would take all CNY 100,000.
+
+This illustrates Article 12(4) of Insurance Law Interpretation III. Without specified shares, Article 12(3) would give B and C CNY 50,000 each.
+
+## Can disclosure under compulsory measures still count as surrender?
+
+Yes. Assume the original allegations are substantiated and the suspect has no independent ground for surrender, such as voluntary presentation. If the suspect truthfully discloses another offence of their own to the judicial authorities while under criminal compulsory measures, it counts as surrender when the offence was previously unknown to them and is of a different kind.
+
+Change only the authorities’ prior knowledge and Article 67(3) of the Criminal Law applies instead. A lighter punishment is possible. Mitigation is also possible if the truthful disclosure prevented especially serious consequences. A previously unknown offence of the same kind requires separate review under Article 4 of the judicial interpretation. This [rule check](legal-mapping.md) makes no sentencing prediction or finding of a legislative defect.
+
+## Voting and advance reporting for major disposals in bankruptcy
+
+An administrator intends to transfer all inventory. The creditors’ meeting has approved the realization plan and no creditors’ committee exists. The administrator must report in writing to the court. Nine days’ notice falls short. Ten days’ notice and conformity with the plan satisfy all three checks. Even with proper notice, the court must order the administrator to stop if it finds a departure from the approved plan.
+
+The court receives the report in place of the committee. The creditors’ meeting still votes on the plan. This check covers the administrator’s disposal after the first meeting, with no effective substitute court order.
+
+## Can criminal summary procedure apply if the possible sentence is three years and one month?
+
+Yes. Consider a public prosecution of adults within a basic people's court's jurisdiction. Assume clear facts, sufficient evidence and no exclusions. All defendants confess, accept the charged facts and consent to summary procedure. If the court chooses that procedure and the possible prison term is three years, a single judge or a panel may hear the case and must conclude it within twenty days of acceptance. One more month requires a panel. The twenty-day limit remains the default and may be extended to one and a half months. The procuratorate must send a representative in both cases.
+
+If defense counsel argues innocence, summary procedure is unavailable even if the defendant confesses. Eligibility therefore comes before selecting the bench and determining the time limit. See Arts. 214–216 and 220 of the Criminal Procedure Law (2018 amendment), Arts. 359–360 of the Supreme People's Court interpretation (effective 2021), and the `CriminalSummary` entry in the provision mapping. This review identifies no legislative defect.
+
+## Does lawful termination of an administrative agreement settle compensation?
+
+Suppose the respondent terminates an administrative agreement in the public interest and the reconsideration authority finds the termination lawful. If compensation was legally due but unpaid, or the payment was unreasonable, the authority must order the respondent to provide reasonable compensation according to law. A lawful and reasonable payment leaves no further trigger for that order on the same ground. An unlawful termination instead requires a choice of liability under paragraph 1. Unlawfulness alone does not determine damages. The same analysis applies to modification. The public interest in this example establishes neither lawfulness nor entitlement. See [Administrative Reconsideration Law, Article 71](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html) (2023 revision, effective 1 January 2024).
+
+## Can a younger brother claim because the mother refuses to sue?
+
+No. Suppose the deceased’s reputation was infringed, the deceased has no spouse or children, and the father has died. If the mother is alive but refuses to sue, the younger brother still lacks [entitlement under Civil Code Article 994](legal-mapping.md). If both parents have died, he qualifies. If the mother’s survival is unknown, the result remains unresolved.
+
+## If A owns a short video, can B exercise copyright in its score separately?
+
+Assume the video qualifies as an audiovisual work other than a film or television drama. C produced it. B composed a score that can be used separately and holds the right in question. There is no separate assignment. Under [Article 17 of the Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) (2020 amendment effective 1 June 2021), B can exercise that right separately when a clear agreement gives A copyright in the whole. With no agreement or unclear terms, C owns the whole and B can still exercise that right separately. If separate usability remains unknown, authorship alone cannot establish the same conclusion. This checks statutory conditions and identifies no legislative defect.
+
+## Can proceeds earmarked for restitution also be confiscated?
+
+Under the general rule in [Article 28 of the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html), if unlawful receipts total CNY 10,000 and the law requires restitution of CNY 6,500, the authority must confiscate the remaining CNY 3,500. The calculation uses the amount legally due regardless of how much has already been paid. If restitution covers the entire amount, confiscation falls to zero. When imposing a penalty, the authority must still order correction of the violation, with or without a specified deadline.
+
+This check assumes the extent of restitution is established. Any applicable special calculation rule in a law, administrative regulation or departmental rule takes precedence.
+
+## Why does possession matter if the tenant signed early?
+
+An outsider signs a valid written lease with the judgment debtor at time 3. A mortgage is created at 5 and the court seizes the asset at 10. Assume the tenant has paid rent as agreed and seeks protection only during the lease term. If lawful possession and use begin at 6, [Article 20(1) of the SPC interpretation on enforcement objection suits](https://www.court.gov.cn/zixun/xiangqing/471731.html) supports the tenant against an ordinary claim alone. Moving that event to 5 still falls short against the mortgage. At 4 both tests pass, and at 10 both fail. Equal times mean simultaneous events. Events on the same day may still have a provable order.
+
+The tenant seeks to prevent enforcement free of the lease. Satisfying these conditions does not itself prevent an auction subject to the lease.
+
+## When do three actors divide liability equally?
+
+Three separate torts contribute to the same harm. No single act would have caused the entire harm. Assume no special rule applies and the award is 100 fen. Under Civil Code Article 1172, a 2:3:5 ratio gives 20, 30 and 50 fen. If the shares are difficult to determine, each actor bears 100/3 fen, still totaling 100 fen.
+
+Now assume all three endangered another person’s safety. Only one caused the harm, but that person cannot be identified. Article 1170 imposes joint and several liability on all three. The theorem `uncertainty_boundary` checks the distinction for any group of at least two actors and any award.
+
+## A third party pays 35 yuan of a 100-yuan debt. Who holds the balance?
+
+Assume the debt is due and unpaid, the transferee of collateral has a recognized legitimate interest, the creditor accepts payment, personal performance is unnecessary and the debtor and transferee have no contrary agreement. Under Civil Code Article 524 and Article 30 of the SPC Interpretation on the General Provisions of the Contracts Book, the creditor retains a claim for 65 yuan and the transferee acquires a claim for 35 yuan against the debtor. Together they still total 100 yuan. Even when seeking only 35 yuan, the transferee must not prejudice the creditor’s interests.
+
+## Does leave to withdraw the main claim end the counterclaim too?
+
+No. Consider an ordinary first-instance civil case with an accepted, pending counterclaim. After debate closes but before judgment is pronounced, the plaintiff applies to withdraw and the defendant objects. Under Article 148(1) of the Civil Procedure Law (2023 amendment) and Articles 238–239 of its judicial interpretation (2022 amendment), the court may refuse. If it grants leave, it must continue hearing the counterclaim. If the defendant then separately applies to withdraw the counterclaim before judgment is pronounced, the court must grant that request. This example assumes no special circumstances.
+
+## Rule check for a claim of 100 fen filed in each of two proceedings
+
+Under [Article 5 of the SPC bankruptcy provisions (III)](https://www.court.gov.cn/zixun/xiangqing/148662.html), suppose both debtor and surety have been ordered into bankruptcy proceedings and the creditor has filed the same 100-fen claim in full in both. After receiving 60 fen from the debtor’s estate, the creditor still has 100 fen on file in the surety’s proceeding. Even if that estate proposes 50 fen, the creditor may collect only 40 more. The surety has no further recourse after performance.
+
+The [Lean proof](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DualBankruptcy.lean) takes the largest amount within the remaining cap at each step. Reordering the same proposed payments can change individual receipts while leaving their sum unchanged. This check verifies a recovery limit and makes no defect finding.
+
+## Does an invalid gift entitle a spouse to partition during marriage?
+
+One spouse gives joint property to someone else for the purpose of cohabiting with another person. The court must uphold the other spouse’s claim that the gift is void on public policy or morality grounds and apply Civil Code Article 157, even without serious harm to the spouses’ joint property interests. Even if a transfer is established, without that harm the gift alone cannot support partition during marriage under Article 7(2) of Marriage and Family Interpretation II.
+
+A court may classify livestream tipping with joint property as dissipation if the other spouse did not consent, the amount clearly exceeds ordinary household spending and the tipping seriously harms joint property interests. Those facts alone do not establish invalidity under Article 7.
+
+## Does an additional group offence extend every principal’s liability?
+
+Three people form a relatively stable organization to commit crimes jointly with shared intent. The group commits A and B. Both count for the ringleader who organizes or leads the group. Another principal, independently found to play a major role, directed only A and neither participated in, organized nor directed B. Only A counts for that person. If B is established as a group offence after A, with roles and individual conduct fixed, only the ringleader’s set strictly grows under Criminal Law Article 26. `strict_expansion` proves this for any fresh offence ID. Recording an existing offence again adds nothing to the set. This checks the statutory allocation of responsibility without calculating sentences or alleging a defect.
+
+## Do two letters titled “Liquidity Support” both make the signer a co-debtor?
+
+A clearly undertakes to share the debtor’s obligation. This is debt accession. Unless the creditor expressly refuses within a reasonable time, the creditor may hold A jointly and severally liable with the debtor to the extent A undertook. For B, interpretation leaves only two alternatives, suretyship and debt accession, with no way to choose between them. B’s undertaking is treated as suretyship. Its form is a separate question. An absent or unclear term on form leads to general suretyship.
+
+If another letter falls outside the first three paragraphs, the court will reject claims based on that letter for surety liability or joint and several liability. Claims for agreed performance or corresponding civil liability remain open for separate consideration.
+
+## What changes when an employer with only an audit committee grows from 299 to 300 employees?
+
+Consider a limited liability company or company limited by shares under the general rules, with a board of directors and an audit committee exercising supervisory board powers. An employee director is optional at 299 employees and mandatory at 300. If the company then switches to a lawfully established supervisory board with employee representation, that duty ends. Even a voluntary employee director must be democratically elected by company employees. Direct appointment fails this requirement.
+
+See [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised in 2023, effective 1 July 2024), Articles 68(1), 69, 120 and 121. Article 173 separately governs wholly state-owned companies.
+
+## Does a fine survive completion of the principal sentence?
+
+Under Criminal Law Article 53 and Criminal Procedure Law Interpretation Articles 523–524, outstanding fines survive completion of the principal sentence. Suppose the entire CNY 30,000 is overdue without justification. Payments after compulsory collection total CNY 10,000, with no remission. Recovering CNY 8,000 in newly discovered net executable assets leaves CNY 12,000 due. Applying for hardship relief alone does not reduce the balance. [Scope and instalment examples](topics/criminal/criminal-fine.md)
+
+## Can a defendant address the merits after objecting to jurisdiction?
+
+Yes. In ordinary domestic first-instance civil proceedings, the court must examine a jurisdictional objection filed on the final day for submitting a defence, even if the defendant answers the complaint at the same time. A later defence on the merits likewise preserves a timely objection. Examination does not guarantee that the objection will succeed.
+
+If territorial jurisdiction alone is lacking, a counterclaim without any objection results in deemed jurisdiction. A statement on the merits alone has that effect only if the court exercises its discretion to treat it as a defence. Neither appearance nor a counterclaim cures a violation of the rules on court level or exclusive jurisdiction.
+
+## Does a lower security deposit balance defeat priority?
+
+A debtor opens a dedicated account to secure performance. The creditor retains actual control. With 80 yuan of secured debt outstanding, the balance falls from 100 to 50 yuan. Under [Article 70 of the SPC security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), fluctuation alone cannot defeat priority. The two coverage limits are 80 and 50 yuan respectively. A zero balance leaves nothing to pay at that time. A deposit made for a non-security purpose gives no priority under this article. Other statutory or contractual claims remain open.
+
+## A acknowledges receipt of payment and B says nothing. Is proof still needed?
+
+Suppose the opposing party alleges that A and B received payment jointly. The fact is adverse to both, eligible for admission and consistent with established findings. A acknowledges it. In necessary joint litigation, B’s initial silence alone does not establish a collective admission. If B still gives no clear answer after the judge explains the matter and asks for a response, both are deemed to have admitted it. If B expressly denies receipt, even A’s admission has no effect, so the opposing party cannot rely on it to dispense with proof. In ordinary joint litigation, A’s admission remains effective against A despite B’s denial. Other evidence may still establish receipt. See Articles 3, 4, 6 and 8 of the [SPC Provisions on Evidence in Civil Litigation](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 revision effective 1 May 2020).
+
+## What if the agency imposes the same CNY 5,000 fine twice?
+
+Current rule check. Suppose the court ordered a new act and did not annul the original for breach of statutory procedure. If only the document number changes, the facts and grounds remain identical and the acts are substantially similar, the court must annul the new act in whole or in part and proceed under Article 96 of the Administrative Litigation Law. If the principal facts or principal grounds change, the same fine does not trigger Article 71. Other questions of legality remain open. See `AdministrativeRemaking` in the [Phase 3 mapping](legal-mapping.md).
+
+## Does an unfiled claim return to face value after composition?
+
+Assume a creditor held an unsecured claim for CNY 100 when the court accepted the bankruptcy application. Filing was required but omitted, and the creditor has received nothing. Under a court-recognized composition providing for 40% payment, the creditor cannot exercise the claim against the debtor during performance. Once performance is complete, the creditor may claim CNY 40 on the agreed terms. The debtor is released from the remaining CNY 60. See [Enterprise Bankruptcy Law, Arts. 100, 101 and 106](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007).
+
+The composition itself leaves existing rights against guarantors and other jointly and severally liable debtors intact. This does not permit double recovery. Under [SPC Civil Code Security Interpretation, Art. 24](https://www.court.gov.cn/fabu/xiangqing/282721.html) (effective 1 January 2021), a creditor who knew or should have known of the bankruptcy and neither filed nor notified the security provider may have prevented advance recourse. In that case the provider is discharged to the extent recoverable in bankruptcy, unless its own fault caused the failure to seek recourse. The model takes these independent limits as given.
+
+## Must a court confirm authenticity just because the printout came directly from the data?
+
+A direct printout alone leaves authenticity open to holistic assessment. Under Articles 15(2), 93 and 94 of the [SPC Provisions on Evidence in Civil Proceedings](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 amendment, effective 1 May 2020), it counts as an original. Assume there is no contrary evidence. If a neutral third-party platform that records and preserves the data confirms them, the court may confirm authenticity. If a notarial office also notarizes the content, the court must confirm authenticity.
+
+Contrary evidence that suffices to rebut but falls short of overturning removes the ordinary basis for confirmation while leaving the duty arising from notarization intact. Evidence sufficient to overturn removes that duty too. Authenticity alone does not establish the fact at issue.
+
+## Must someone file for divorce before a close relative seeks a personal safety protection order for them?
+
+No. If serious illness prevents filing and a close relative applies in accordance with the person's wishes on grounds of domestic violence, the court must accept the application when the other filing conditions are met. Even without past violence, real danger of domestic violence can independently support an order. The court assesses substantial likelihood on the evidence. The respondent must be identifiable and the request specific.
+
+## Does A remain liable when goods are lost on B’s leg?
+
+A contracts with the consignor. A and B carry the goods by the same mode under a through arrangement. Under ordinary cargo rules, absent proof of exemption, A remains jointly and severally liable with B even after the loss is traced to B’s leg. If the carriers establish force majeure as the cause and are exempt, freight remains a separate question. Unless another statute provides otherwise, the consignor may seek return of the CNY 60 collected (6,000 fen). If wholly unpaid, the carrier cannot demand payment. A right to seek repayment does not establish actual receipt. [Civil Code Articles 832, 834 and 835](https://ipc.court.gov.cn/zh-cn/news/view-371.html) · [Rule check](../../CnLaw/Semantics/CivilCommercial/Contracts/ThroughFreight.lean)
+
+## Is filing within 24 hours enough?
+
+Officers lawfully restrict personal liberty on site in an emergency. They return to the authority at hour 2 and could act immediately, but wait without justification until hour 8 to report to its head and complete the approval formalities. Both steps fall within 24 hours, yet the delay fails Article 20(1)(2) of the Administrative Coercion Law. Completing both immediately upon return passes both timing tests. The example assumes all other procedures are satisfied and observes the measure through hour 8 under a hypothetical 12-hour limit.
+
+## Does a read report establish electronic service?
+
+Assume the court has found consent and the method can confirm receipt. On day 1 the document reaches an address verified as the recipient’s but neither voluntarily supplied nor confirmed by that person. Arrival alone is insufficient. On day 2 a system read report alone supports a presumption of service. Proof that the report was erroneous and the recipient did not receive the content defeats that presumption. If the recipient voluntarily supplied the address and arrival on day 1 remains established, service took place on day 1. A false read report and an erroneous arrival record are distinct issues.
+
+Under Arts. 29–31 of the Online Litigation Rules and Art. 90 of the Civil Procedure Law, acknowledgement or a corresponding procedural act based on the content can independently support service. The example illustrates an evidentiary boundary without identifying a legislative defect.
+
+## How much can an operating lender recover from the only collateral?
+
+After acceptance of the petition and before the first creditors' meeting, the administrator obtains court permission and borrows 30 fen to continue operations. In liquidation the sole asset sells for 100 fen and the earlier secured creditor exercises its right to recover 80 fen. With no expenses, new security or competing priorities, the lender can recover at most 20 fen and ordinary creditors receive zero. `ContinuationLoan.maximal_recovery` proves the general bound.
+
+## Can a losing bid extend an online judicial auction?
+
+Yes. Under Articles 20–21 of Fa Shi [2016] No. 18, the extension depends on when a valid bid enters the platform system. Bidding is due to close at noon. A bids CNY 100 at 11:58, moving the deadline to 12:03. B matches at 12:02 with a superior right of first refusal. B wins at 12:07 if nobody else bids. With equal priority, A wins and the deadline is still 12:07.
+
+## When may a criminal appellate court proceed without a hearing?
+
+A receives a death sentence and does not appeal. Only co-defendant B appeals. Even without any objection to facts or evidence, the appellate court must hold a hearing. If the court finds on review that the original judgment rests on unclear facts and insufficient evidence and that remand for retrial is necessary, it may dispense with the hearing. The ground alone does not suffice.
+
+Under Articles 393, 394 and 400 of the 2021 Interpretation (Fa Shi [2021] No. 1), when a hearing is lawfully omitted, the court must still question the defendant and hear the views of other parties, defenders and litigation agents. Every panel member must read the file. Written review opinions are required when necessary.
+
+## Can a legal aid letter replace permission to meet a detained suspect?
+
+Under [Article 39 of the Criminal Procedure Law (2018 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html), the letter can replace the authorization letter. The lawyer still needs a practicing certificate and proof from the law firm. During investigation of crimes endangering national security or involving terrorist activities, the defense lawyer must also obtain the investigating authority’s permission to meet the detained suspect. Lawyers can verify evidence from the day of transfer for review for prosecution.
+
+In ordinary cases with complete papers, 48 counted hours is within the cap and 49 exceeds it. Promptness requires separate assessment. Paragraph 5 excludes this cap for residential surveillance. The `DefenseMeeting` model checks these boundaries without finding a defect.
+
+## Can a third party challenge just the division of their property in a divorce judgment?
+
+Suppose a third party claims an independent right to the property, was unaware of the suit, did not participate, was unlisted as a party and bore no obvious fault. In the fifth month after actual or constructive knowledge of harm (four full months plus one day), they file with the court that issued the effective judgment. They provide evidence of excused absence, error in the operative terms and resulting harm. The property term passes this screen. A challenge solely to dissolution of the marriage falls under the status exclusion. Asking only to change the reasons also fails the target test.
+
+See Civil Procedure Law Art. 59(3), SPC Interpretation Arts. 290 and 293–295, and `ThirdPartyRevocation.divorce_split` and `filing_witness`. Passing guarantees neither docketing nor success on the merits.
+
+## Can a child claim support after the parents agreed to waive it?
+
+Under Article 16 of the [Marriage and Family Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html) (Fa Shi [2025] No. 1, effective 1 February 2025), the waiver binds both parents. If a minor's necessary and reasonable medical expenses increase significantly after divorce, the court supports the child's claim against the other parent even if the finances of the parent providing direct care have stayed the same. The court weighs several factors to set the amount. The increase in medical bills alone does not determine the award.
+
+If the divorce agreement required payment and CNY 3,000 has fallen due and remains unpaid, Article 17 applies. Once the child is an adult able to live independently, the parent providing direct care can still claim the CNY 3,000 from the other parent without proving any significant increase in expenses.
+
+## Does failing to seek intervention immediately after self-help suffice for damages?
+
+The omission alone cannot support damages under [Civil Code Article 1177](https://ipc.court.gov.cn/zh-cn/news/view-371.html), paragraph 2. Suppose the victim meets all conditions for permission when acting but fails to immediately ask the relevant state authority to intervene and causes no harm to anyone else. The duty was breached, yet the harm requirement is missing. Conversely, an immediate request leaves the grounds for tort liability under paragraph 2 intact if an improper measure caused harm to another.
+
+## Oral ratification and withdrawal of consent to death cover
+
+A policyholder with an insurable interest at formation insures another fully capable adult. The insured later orally ratifies the cover and accepts the agreed CNY 200,000, then gives written notice of withdrawal only to the insurer. Consent was established. That notice alone does not support termination on this ground. Even written notice to both parties leaves the decision to the court. [Rule and scope](topics/civil-commercial/death-insurance-consent.md)
+
+## Can the court find foreign law unascertainable if neither party provides it?
+
+If the parties did not choose that law and the court only asked them for help, their failure to assist alone cannot justify that finding. The court must try a different route. If both chose that law and failed without justification to supply it within the court’s deadline including any granted extension, the court has discretion to make the finding once the deadline passes. It must give reasons in the judgment if it does so. See the [proofs for Articles 1, 2, 9 and 10 of Interpretation (II)](legal-mapping.md).
+
+## Where may a prior trademark user continue using the mark?
+
+A first used the mark in 2018. B first used it in 2019, filed in 2020 and later obtained registration. Assume similar goods, identical marks and a certain degree of influence from A’s use before filing. A continues using the mark in two settings. Unit 1 falls within the original scope and unit 2 is an expansion. Under Article 59(3) of the PRC Trademark Law as amended in 2019, B cannot prohibit continued use in unit 1 but may require an appropriate distinguishing sign. Paragraph 3 supplies no defence for unit 2. If A first used the mark in June 2019 and B in January 2019, neither unit qualifies even though A preceded filing.
+
+## When can the customer rescind a contract for work after delegation?
+
+Under Civil Code Articles 772 and 773, the customer’s consent to delegate principal work affects rescission. The contractor remains responsible for the third party’s results.
+
+Assume packing is auxiliary and machining is principal work under one contract. The contractor delegates packing. The parties agree that the contractor may use the customer’s equipment for machining. That term alone gives no authority to delegate machining.
+
+| Work delegated | Ground for rescission under Article 772(2) | Third-party results for which the contractor answers to the customer |
+|---|---|---|
+| Packing alone | No | Packing |
+| Packing and machining without consent to delegate machining | Yes | Packing and machining |
+| Packing and machining with contractual authorization to delegate machining | No | Packing and machining |
+
+## How does emergency subdelegation differ from later ratification?
+
+Under [Civil Code Article 923](topics/civil-commercial/submandate.md), ratification after subdelegation without consent lets the principal instruct the third party directly on the entrusted matter. The mandatary answers only for selection and the instructions the mandatary gives that party. Without consent or ratification, emergency delegation necessary to protect the principal’s interests excludes the default liability for the third party’s acts. That exception alone establishes neither direct authority to instruct nor blanket immunity.
+
+## Does one first-instance appearance count on appeal?
+
+No. Under Articles 2 and 7 of the [Supreme People’s Court provisions on appearances by heads of administrative agencies](https://www.court.gov.cn/fabu/xiangqing/238121.html) (Fa Shi [2020] No. 3, effective 1 July 2020), suppose the defendant agency’s deputy head attends the first hearing. At a second hearing in that same proceeding, the court may generally recognize performance unless it has called for another appearance. On appeal, if only the head of a subordinate agency attends after notice, neither that person nor the first-instance record supplies the required appearance. The court reviews reasons and evidence for absence separately.
+
+## How does a legal aid means exemption differ from a waiver of verification?
+
+Consider only Articles 32 and 42 of the [Legal Aid Law](https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html), with no other grounds. A domestic violence victim asserting rights arising from that violence is exempt from the financial hardship condition under Article 32 alone. A migrant worker in a city seeking only unpaid wages, with evidence establishing the relevant category, qualifies for a waiver of hardship verification under Article 42 alone. Both articles apply if the victim in the first example also documents social assistance recipient status.
+
+Failure to trigger Article 42 does not imply a duty to verify. Neither flag alone decides whether aid is granted.
+
+## Can a stepfather seek living expenses from an adult stepchild after divorcing the child’s mother?
+
+Suppose the court finds that the stepfather raised and educated the stepchild. After the divorce, there is no lawful adoption and they no longer live together. The court must uphold a party’s claim that the Civil Code provisions on parent–child relations should cease to apply between them. Either lawful adoption or continued shared residence precludes that conclusion under [Article 19(1) of Marriage and Family Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html).
+
+Once the relationship has ended, a stepfather who lacks both capacity to work and means of subsistence seeks living expenses from that adult stepchild. The court may weigh the circumstances of upbringing, the stepchild’s ability to pay and other factors in deciding whether to grant relief. Past abuse or abandonment of the stepchild or a similar exclusion bars relief under paragraph 2.
+
+## How much of the deposit reaches creditors when the buyer backs out?
+
+Under [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html) (Fa Shi [2016] No. 18, effective 1 January 2017), a buyer who backs out after the sale forfeits the deposit and cannot bid at that reauction. In fen, suppose the opening and original sale prices are both 150 and the deposit is 30. Auction expenses and losses take 5. A resale at 130 absorbs another 20 to cover the price shortfall. Only 5 goes toward the case debt of 10. The separate property-related debt of 8 receives nothing and no balance remains.
+
+Setting both the opening and original sale prices to 100 and the resale price to 80 still yields 5, 20, 5 and 0. This tests arithmetic alone because 30 exceeds the usual Article 17 cap of 20 fen (20% of the opening price). This rule check makes no finding of a legislative defect.
+
+## When can compulsory deregistration restart after a last-day objection?
+
+A creditor objects on day 90. If the authority upholds the objection, it must end the proceedings. Even if the business licence was revoked years ago, two years and eleven months after termination is still too early. After three full years from termination, the authority may restart if the Measures apply and the company still has not applied for deregistration. Subsequent compulsory deregistration leaves existing liabilities of former shareholders and persons obliged to liquidate intact. [Company Law Art. 241 and Measures Arts. 2–7 and 9](legal-mapping.md#objections-and-restart-in-compulsory-company-deregistration)
+
+---
+
+### Medical Damage Judicial Interpretation Verification: Causation Shares, Recourse Conservation, Punitive Cap, and Cross-Region Standard (Arts. 12, 17, 21–24)
+
+`CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean` provides a positive Lean 4 verification (17 public theorems, no new defect entries) of Arts. 12, 17, and 21–24 of the *SPC Interpretation on Medical Damage Liability Disputes (2020 Revision)* (Fa Shi [2020] No. 17, effective 2021-01-01; verified against the current effective text on Jufa and not yet archived in repository `corpus/`). While the original checklist listed Arts. 12–16 (which focus on appraisal procedure), this module models Arts. 12, 17, and 21–24 for substantive compensation and causation allocation.
+
+- **Six-tier causation and no-injury bar** (Arts. 12, 17): proves strict ordering across the six causation degrees and bars damages where breach of disclosure duty caused no personal injury ([`art12_causation_six_tiers_ordered`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean), [`art17_no_injury_no_damages`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)).
+- **Defective medical product / unqualified blood recourse conservation** (Arts. 21–22): proves exact weighted causation-share conservation, mutual exclusion of excess recourse, and isomorphism between defective products and unqualified blood ([`art22_joint_shares_conserved`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean), [`art22_joint_recourse_mutually_exclusive`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean), [`art22_unqualified_blood_isomorphic`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)).
+- **2x punitive cap and cross-region higher-standard rule** (Arts. 23–24): proves punitive damages are capped at 2x actual loss (3x total) and cross-region multi-hospital liability selects the higher local standard ([`art23_punitive_cap_and_total_bound`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean), [`art24_two_external_hospitals_higher_standard`](../../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)).
