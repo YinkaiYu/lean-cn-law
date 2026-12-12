@@ -1,0 +1,10 @@
+name: "微信群二维码失效 / Expired WeChat QR code"
+description: "通知维护者更新入群二维码，可直接提交。 / Request a new group QR code."
+title: "社区微信群二维码失效，请更新"
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: "问题描述 / Report"
+      value: |
+        [Lean CN Law 社区入群页](https://lean-cn-law.com/wechat/)上的二维码已无法用于入群，请帮忙更新，谢谢！

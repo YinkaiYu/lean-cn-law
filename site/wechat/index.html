@@ -43,7 +43,7 @@
       border-radius: 6px;
     }
 
-    .group-code [hidden], .portal-actions [hidden] { display: none; }
+    .group-code [hidden] { display: none; }
 
     @media (max-width: 960px) {
       .header-nav { display: none; }
@@ -119,8 +119,7 @@
       </div>
 
       <div class="portal-actions">
-        <a class="action-primary" id="original" href="./uplocal/qrcode.png">查看原图 <span aria-hidden="true">↗</span></a>
-        <a class="action-secondary" href="https://github.com/lean-cn-law/lean-cn-law/issues">反馈群码失效</a>
+        <a class="action-secondary" href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml">反馈群码失效</a>
       </div>
     </section>
   </main>
@@ -128,17 +127,14 @@
   <script src="../assets/app.js?v=20261210a" defer></script>
   <script>
     const groupCode = document.getElementById("group-code");
-    const original = document.getElementById("original");
     groupCode.addEventListener("load", () => { groupCode.hidden = false; });
     groupCode.addEventListener("error", () => {
-      original.hidden = true;
       document.getElementById("unavailable").hidden = false;
     });
-    const imageUrl = new URL(original.href);
+    const imageUrl = new URL("./uplocal/qrcode.png", document.baseURI);
     if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
       imageUrl.searchParams.set("v", Date.now());
     }
-    original.href = imageUrl.href;
     groupCode.src = imageUrl.href;
   </script>
 </body>
