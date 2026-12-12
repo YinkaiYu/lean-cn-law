@@ -1,4 +1,4 @@
-"""Offline consumer tests: synthetic law text is explicitly marked as a fixture.
+"""Offline consumer tests: synthetic fixtures and pinned historical excerpts.
 
 Optional real acceptance (no generation/import from PR #1012 here):
 NORM_REVIEW_GAPS=/path/gaps.json NORM_REVIEW_MIRROR=/path/china-law \
@@ -17,9 +17,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from build_national_skeleton import parse_unnumbered_markdown
 from national_norm_review import ROOT, ReviewError, build_packet, read_json
+from parsers import ARTICLE_RE, HEADING_RE, article_parts, parse_china_law_dir
 from statute_catalog import read_decision, read_instrument
 
 
@@ -28,6 +31,97 @@ SCRIPT = ROOT / "scripts/national_norm_review.py"
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def assert_gap_snapshot(case, report, index, catalog, mirror):
+    """Check every input position; no particular law or gap count is required."""
+    packet = build_packet(report, index, catalog, mirror)
+    key = lambda row: (row["law_id"], row["article"], row["suffix"], row["paragraph"], row["kind"])
+    case.assertEqual(Counter(map(key, report["gaps"])), Counter(map(key, packet["tasks"])))
+    case.assertEqual(packet["task_count"], len(report["gaps"]))
+    case.assertEqual(packet["task_count"], report["totals"]["missing_paragraphs"])
+    case.assertEqual(packet["pinned_mirror_commit"], report["pinned_mirror_commit"])
+    case.assertEqual(packet["as_of_date"], report["as_of_date"])
+    case.assertEqual(packet["input_totals"], report["totals"])
+    case.assertEqual(list(map(key, packet["tasks"])), sorted(map(key, packet["tasks"])))
+    for kind in ("whole", "partial"):
+        selected = [r for r in packet["tasks"] if r["kind"] == kind]
+        case.assertEqual(len(selected), report["totals"][kind + "_paragraphs"])
+        case.assertEqual(len({r["section_id"] for r in selected}), report["totals"][kind + "_units"])
+    inputs = {key(row): row for row in report["gaps"]}
+    laws = {law["law_id"]: law for law in index["statutes"]}
+    parsed = {}
+    for law_id in {row["law_id"] for row in report["gaps"]}:
+        law = laws[law_id]
+        path = mirror / law["mirror_path"]
+        if law["is_unnumbered_body"]:
+            path = path if path.is_file() else path / "全文.md"
+            articles = [parse_unnumbered_markdown(law["short_title"], path.relative_to(mirror).as_posix(),
+                                                 path.read_bytes().decode("utf-8"))]
+        else:
+            articles = parse_china_law_dir(law["short_title"], path, rel_root=mirror)
+        parsed[law_id] = {article_parts(article.article_no): article for article in articles}
+    for row in packet["tasks"]:
+        with case.subTest(position=key(row)):
+            gap, source, law = inputs[key(row)], row["source"], laws[row["law_id"]]
+            article = parsed[gap["law_id"]][(gap["article"], gap["suffix"])]
+            paragraph = next(p for p in article.paragraphs if p.para_no == gap["paragraph"])
+            text = "\n".join([paragraph.text, *paragraph.items])
+            case.assertEqual(row["paragraph_text"], text)
+            case.assertEqual(row["title_zh"], gap["title_zh"])
+            case.assertEqual(row["section_id"], gap["section_id"])
+            case.assertEqual(source["file"], gap["source"])
+            case.assertEqual(source["file"], article.source_file)
+            case.assertEqual(source["unit_line"], gap["unit_line"])
+            case.assertEqual(source["unit_line"], article.line_no)
+            case.assertEqual(source["instrument_sha256"], law["sha256"])
+            case.assertEqual(source["effective_date"], law["effective_date"])
+            case.assertIn(f'/blob/{report["pinned_mirror_commit"]}/', source["mirror_url"])
+            raw_bytes = (mirror / source["file"]).read_bytes()
+            raw = raw_bytes.decode("utf-8")
+            lines = raw.splitlines(keepends=True)
+            start, end = source["start_line"], source["end_line"]
+            case.assertTrue(1 <= start <= end <= len(lines))
+            case.assertEqual(start, paragraph.line_no)
+            physical = [line.strip() for line in lines[start - 1:end]]
+            if start == article.line_no and article.article_no != 0:
+                heading = ARTICLE_RE.match(physical[0].lstrip("#").strip())
+                case.assertIsNotNone(heading)
+                physical[0] = (heading["body"] or "").strip()
+            # Compare the full physical span to the parser's paragraph, so a
+            # self-consistent excerpt of a blank/different line cannot pass.
+            case.assertTrue(physical[-1])
+            case.assertFalse(HEADING_RE.match(physical[-1]))
+            case.assertEqual([line for line in physical if line and not HEADING_RE.match(line)],
+                             text.splitlines())
+            case.assertEqual(source["mirror_url"],
+                             f'https://github.com/lexifina/china-law/blob/{report["pinned_mirror_commit"]}/'
+                             f'{quote(gap["source"], safe="/")}#L{start}-L{end}')
+            case.assertEqual(source["file_sha256"], sha256(raw_bytes).hexdigest())
+            case.assertEqual(row["source_excerpt"], "".join(lines[start - 1:end]))
+            case.assertEqual(row["context"]["source_text"], raw)
+            case.assertEqual(row["review"], {"status": "unreviewed", "decision": None,
+                                           "reason": "", "reviewer": "", "reviewed_at": ""})
+    reverse = copy.deepcopy(report)
+    reverse["gaps"].reverse()
+    case.assertEqual(encoded(packet), encoded(build_packet(reverse, index, catalog, mirror)))
+    case.assertEqual(encoded(packet), encoded(build_packet(report, index, catalog, mirror)))
+    # Keep the original historical example when the input contains it. The
+    # complete snapshot checks above also run when later extraction filled it.
+    household = ("cn_04_001", 3, 0, 2)
+    if any(key(gap)[:4] == household for gap in report["gaps"]):
+        selected = [r for r in packet["tasks"] if key(r)[:4] == household]
+        case.assertEqual(len(selected), 1)
+        row = selected[0]
+        raw = (mirror / row["source"]["file"]).read_bytes().decode("utf-8")
+        lines = raw.splitlines()
+        matches = [i + 1 for i, line in enumerate(lines) if line.startswith("城市和设有公安派出所的镇")]
+        case.assertEqual(len(matches), 1)
+        case.assertEqual(row["source"]["start_line"], matches[0])
+        case.assertEqual(row["paragraph_text"], lines[matches[0] - 1])
+        case.assertNotEqual(row["source"]["unit_line"], row["source"]["start_line"])
+        case.assertEqual(row["context"]["source_text"], raw)
+    return packet
 
 
 class NormReviewTest(unittest.TestCase):
@@ -395,38 +489,107 @@ class NormReviewTest(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["task_count"], 0)
 
 
+class HistoricalSnapshotTest(unittest.TestCase):
+    """Fixed two-article subset, not a copied/generated national gap list.
+
+    Article bytes come from lexifina/china-law at
+    8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f:
+    法律/户口登记条例/第003条.md and 法律/刑法/第199条.md.
+    The small index, README metadata and gap counts below are fixture data.
+    """
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.mirror = Path(temporary.name)
+        household = ("# 第三条\n\n户口登记工作，由各级公安机关主管。\n\n"
+                     "城市和设有公安派出所的镇，以公安派出所管辖区为户口管辖区；乡和不设公安派出所的镇，"
+                     "以乡、镇管辖区为户口管辖区。乡、镇人民委员会和公安派出所为户口登记机关。\n\n"
+                     "居住在机关、团体、学校、企业、事业等单位内部和公共宿舍的户口，由各单位指定专人，"
+                     "协助户口登记机关办理户口登记；分散居住的户口，由户口登记机关直接办理户口登记。\n\n"
+                     "居住在军事机关和军人宿舍的非现役军人的户口，由各单位指定专人，协助户口登记机关办理户口登记。\n\n"
+                     "农业、渔业、盐业、林业、牧畜业、手工业等生产合作社的户口，由合作社指定专人，"
+                     "协助户口登记机关办理户口登记。合作社以外的户口，由户口登记机关直接办理户口登记。\n")
+        criminal = "# 第一百九十九条\n\n（删去）\n"
+        self.assertEqual(sha256(household.encode()).hexdigest(),
+                         "8d6a017e834227da40446e0b191b9e8c61f89294aad8ca4bea45389df70ee825")
+        self.assertEqual(sha256(criminal.encode()).hexdigest(),
+                         "e88ded2588442c581783ebfa6b0fe6c6200e36791259ba27a0547ed62f6585ad")
+        definitions = [("cn_04_001", "户口登记条例", "1958-01-09", 3, 5, household),
+                       ("cn_08_001", "刑法", "2024-03-01", 199, 1, criminal)]
+        files = []
+        for _, name, effective, article, _, text in definitions:
+            directory = self.mirror / "法律" / name
+            directory.mkdir(parents=True)
+            for filename, content in (("README.md", f"# {name}\n(the last from {effective})\n"),
+                                      (f"第{article:03}条.md", text)):
+                path = directory / filename
+                path.write_bytes(content.encode("utf-8"))
+                files.append(path.relative_to(self.mirror).as_posix())
+        git = lambda *args: subprocess.check_output(["git", "-C", str(self.mirror), *args],
+                                                    stderr=subprocess.PIPE).decode().strip()
+        git("init", "-q")
+        git("config", "user.name", "Historical subset fixture")
+        git("config", "user.email", "fixture@example.invalid")
+        git("add", "--", *files)
+        git("commit", "-qm", "Pinned excerpts with fixture metadata")
+        commit = git("rev-parse", "HEAD")
+        instruments, laws, gaps = [], [], []
+        for law_id, name, effective, article, paragraphs, _ in definitions:
+            relative = f"法律/{name}"
+            directory = self.mirror / relative
+            source = read_instrument(self.mirror, directory, sorted(directory.iterdir()))
+            instruments.append(source)
+            laws.append({"law_id": law_id, "title_zh": "中华人民共和国" + name, "short_title": name,
+                         "mirror_path": relative, "sha256": source["sha256"], "effective_date": effective,
+                         "article_count": 1, "paragraph_count": paragraphs, "is_unnumbered_body": False})
+            gaps.append({"law_id": law_id, "title_zh": laws[-1]["title_zh"],
+                         "section_id": f"{law_id}#art{article}", "article": article, "suffix": 0,
+                         "paragraph": 2 if name == "户口登记条例" else 1,
+                         "kind": "partial" if name == "户口登记条例" else "whole",
+                         "source": f"{relative}/第{article:03}条.md", "unit_line": 1})
+        self.catalog = {"commit": commit, "instruments": instruments}
+        self.index = {"pinned_mirror_commit": commit, "as_of_date": "2026-12-12", "statutes": laws,
+                      "totals": {"live_statutes": len(laws), "articles_and_bodies": len(laws),
+                                 "paragraphs": sum(law["paragraph_count"] for law in laws)}}
+        self.gaps = gaps
+
+    def report(self, gaps):
+        totals = {"statutes": len(self.index["statutes"]), "units": len(self.index["statutes"]),
+                  "empty_units": 0, "paragraphs": self.index["totals"]["paragraphs"],
+                  "missing_paragraphs": len(gaps)}
+        totals["items"] = totals["norms"] = totals["paragraphs"] - len(gaps)
+        for kind in ("whole", "partial"):
+            selected = [row for row in gaps if row["kind"] == kind]
+            totals[kind + "_paragraphs"] = len(selected)
+            totals[kind + "_units"] = len({row["section_id"] for row in selected})
+        return {"pinned_mirror_commit": self.catalog["commit"], "as_of_date": self.index["as_of_date"],
+                "totals": totals, "gaps": gaps}
+
+    def test_historical_household_gap_keeps_special_source_checks(self):
+        packet = assert_gap_snapshot(self, self.report(self.gaps), self.index, self.catalog, self.mirror)
+        row = next(row for row in packet["tasks"] if row["law_id"] == "cn_04_001")
+        self.assertEqual((row["source"]["start_line"], row["source"]["end_line"]), (5, 5))
+        self.assertEqual(len(row["context"]["paragraphs"]), 5)
+
+    def test_later_snapshot_without_household_checks_remaining_deleted_text(self):
+        gaps = [row for row in self.gaps if row["law_id"] != "cn_04_001"]
+        packet = assert_gap_snapshot(self, self.report(gaps), self.index, self.catalog, self.mirror)
+        for row in packet["tasks"]:
+            self.assertEqual(row["task_id"], "cn_08_001#art199/p1")
+            self.assertEqual(row["paragraph_text"], "（删去）")
+            self.assertEqual((row["source"]["start_line"], row["source"]["end_line"]), (3, 3))
+
+
 @unittest.skipUnless(os.environ.get("NORM_REVIEW_GAPS") and os.environ.get("NORM_REVIEW_MIRROR"),
                      "requires existing #1012 output and pinned local mirror; never regenerates them")
 class RealGapAcceptanceTest(unittest.TestCase):
-    def test_actual_whole_partial_bijection_reverse_repeat_and_household_paragraph(self):
+    def test_actual_snapshot_bijection_provenance_blank_review_reverse_and_repeat(self):
         report = read_json(Path(os.environ["NORM_REVIEW_GAPS"]))
         index = read_json(ROOT / "reports/national_300_skeleton_index.json")
         catalog = read_json(ROOT / "corpus/catalog/mirror_8cfb75c.json")
         mirror = Path(os.environ["NORM_REVIEW_MIRROR"])
-        packet = build_packet(report, index, catalog, mirror)
-        key = lambda row: (row["law_id"], row["article"], row["suffix"], row["paragraph"], row["kind"])
-        self.assertEqual(Counter(map(key, report["gaps"])), Counter(map(key, packet["tasks"])))
-        self.assertEqual(packet["task_count"], report["totals"]["missing_paragraphs"])
-        for kind in ("whole", "partial"):
-            selected = [r for r in packet["tasks"] if r["kind"] == kind]
-            self.assertEqual(len(selected), report["totals"][kind + "_paragraphs"])
-            self.assertEqual(len({r["section_id"] for r in selected}), report["totals"][kind + "_units"])
-        reverse = copy.deepcopy(report)
-        reverse["gaps"].reverse()
-        self.assertEqual(encoded(packet), encoded(build_packet(reverse, index, catalog, mirror)))
-        self.assertEqual(encoded(packet), encoded(build_packet(report, index, catalog, mirror)))
-        selected = [r for r in packet["tasks"] if key(r)[:4] == ("cn_04_001", 3, 0, 2)]
-        self.assertEqual(len(selected), 1)
-        row = selected[0]
-        raw = (mirror / row["source"]["file"]).read_text(encoding="utf-8")
-        lines = raw.splitlines()
-        matches = [i + 1 for i, line in enumerate(lines) if line.startswith("城市和设有公安派出所的镇")]
-        self.assertEqual(len(matches), 1)
-        self.assertEqual(row["source"]["start_line"], matches[0])
-        self.assertEqual(row["paragraph_text"], lines[matches[0] - 1])
-        self.assertNotEqual(row["source"]["unit_line"], row["source"]["start_line"])
-        self.assertEqual(row["context"]["source_text"], raw)
-        self.assertIsNone(row["review"]["decision"])
+        assert_gap_snapshot(self, report, index, catalog, mirror)
 
 
 if __name__ == "__main__":
