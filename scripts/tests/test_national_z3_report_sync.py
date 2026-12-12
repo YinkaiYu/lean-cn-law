@@ -67,7 +67,8 @@ class ReportSyncTests(unittest.TestCase):
 
     def test_json_change_makes_report_stale_without_changing_csv(self) -> None:
         payload = json.loads(sweep.OUT_JSON.read_bytes())
-        payload["summary"]["as_of"] = "1900-01-01"
+        # Exercise report rendering without tripping source or distribution checks.
+        payload["summary"]["articles_scanned"] += 1
         sweep.OUT_JSON.write_bytes(json.dumps(payload).encode("utf-8"))
         self.assertEqual(sweep.check_committed_outputs(), [
             "national_300_z3_audit.md is out of sync with z3_findings.json",
@@ -76,11 +77,10 @@ class ReportSyncTests(unittest.TestCase):
 
     def test_missing_report_keys_get_clear_diagnostics(self) -> None:
         committed = sweep.OUT_JSON.read_bytes()
-        for field in ("as_of", "novelty_status"):
+        for field in ("articles_scanned", "paragraphs_scanned"):
             with self.subTest(field=field):
                 payload = json.loads(committed)
-                section = payload["summary"] if field == "as_of" else payload["findings"][0]
-                del section[field]
+                del payload["summary"][field]
                 sweep.OUT_JSON.write_bytes(json.dumps(payload).encode("utf-8"))
                 self.check_cli(1, f"from z3_findings.json: missing key '{field}'")
 
