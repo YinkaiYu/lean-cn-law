@@ -2380,6 +2380,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+## 外币不含税销售额折合人民币：增值税法第 18 条
+
+依据自 2026 年 1 月 1 日起施行的[增值税法第 18 条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)和[实施条例第 17 条](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm)。仅核验已确认适用一般计税的单笔正向普通境内销售，不含税金额限美元、欧元和日元。外部确认销售额发生日（不从开票日或纳税义务日推定）、同一纳税人持续有效且未改变的既有取价方式，以及对应日有效的人民币汇率中间价。取价日是销售额发生当日或当月 1 日。条例规定确定折合率后 12 个月内不得变更；本模型只核验沿用同一方式，不计算锁定期的法定届满日或批准改选。报价统一为每一外币主单位对应的人民币元，不推定节假日补价。折算与销项要求能精确用分表示，销项复用已有价税拆分，不自动舍入、不判定适用税率、不填写申报表。[Lean](../CnLaw/Semantics/Economic/Taxation/VatForeignCurrency.lean)
+
 ## 事业单位处分跨年的考核与参评
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)

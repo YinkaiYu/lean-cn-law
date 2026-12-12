@@ -1722,6 +1722,10 @@ For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility c
 
 For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+### Converting foreign-currency sales to RMB: the selection method, not the rate, stays fixed
+
+Assume a verified domestic general-method sale with a tax-exclusive amount of USD 100 and an independently confirmed 6% rate. Using the elected sale-date method and an illustrative effective central parity of RMB 7.20 per USD gives RMB 720 and RMB 43.20 output VAT. In a separate scenario, the elected first-of-month method and an illustrative RMB 7.10 per USD give RMB 710 and RMB 42.60. These are not interchangeable options for a single sale. The model verifies continued use of a previously confirmed method, not when it can be changed; it does not substitute the liability date for the sales date, impute holiday quotations, or round. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatForeignCurrency.lean)
+
 ## Specialized training service period penalty cap
 
 This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 36 months served, once uniform allocation and a qualifying trigger are established, an agreed RMB 20,000 yields a claim ceiling of RMB 12,000 and an agreed RMB 10,000 yields a ceiling of RMB 10,000. Termination by the worker under Article 38 is not a service-period breach. For employer termination the model separates Article 26 listed grounds, termination without worker fault and cases pending verification. [Provisions, assumptions and proofs](legal-mapping.md#remaining-share-cap-on-specialized-training-service-period-penalties)

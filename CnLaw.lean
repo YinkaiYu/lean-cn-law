@@ -329,6 +329,7 @@ import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
 import CnLaw.Semantics.Economic.Taxation.VatCurrentSettlement
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
 import CnLaw.Semantics.Economic.Taxation.VatFilingBaseline
+import CnLaw.Semantics.Economic.Taxation.VatForeignCurrency
 import CnLaw.Semantics.Economic.Taxation.VatGeneralMainline
 import CnLaw.Semantics.Economic.Taxation.VatGoodsTaxPoint
 import CnLaw.Semantics.Economic.Taxation.VatGrossNet
