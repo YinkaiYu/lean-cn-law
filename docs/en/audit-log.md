@@ -596,3 +596,7 @@ An independent review used exact fractions to check all 29,791 combinations with
 ## Security and applications for court enforcement of social insurance arrears
 
 [Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.
+
+## Patent terms, open licensing and service invention awards (#1273–#1277)
+
+Independent review found that the draft used conditional marketing approval as the cutoff for the grant announcement test. Part V, Chapter 9, §3.2 of the Patent Examination Guidelines assigns distinct dates to filing a request and calculating compensation. Section 3.1(1) does not expressly address grants between those approvals there. The revision routes grants announced on or after conditional approval but before formal approval to individual review. The theorem `grant_between_approvals` proves that routing. Examples retain the separate functions of the two dates. Term calculations rely on a certified calendar. The applicable award regime requires separate confirmation because the transitional measures cover examination business.
