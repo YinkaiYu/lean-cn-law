@@ -1982,6 +1982,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "online_judicial_auction",
+      "title_zh": "最高人民法院关于人民法院网络司法拍卖若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "",
+      "articles": 38,
+      "paragraphs": 64,
+      "items": 56,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "discretionaryMay": 13,
+        "reasonableScope": 3,
+        "indeterminateStandard": 1,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "sme_payment_regulation",
       "title_zh": "保障中小企业款项支付条例",
       "norm_level": "adminRegulation",
@@ -1999,15 +2016,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4879,
+    "corpora_count": 131,
+    "articles": 4917,
     "unnumbered_sections": 10,
-    "paragraphs": 7377,
-    "items": 2547,
-    "open_texture_articles": 1670,
+    "paragraphs": 7441,
+    "items": 2603,
+    "open_texture_articles": 1685,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1201,
-    "in_scope_resolved_refs": 1201,
+    "resolved_refs": 1206,
+    "in_scope_resolved_refs": 1206,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
