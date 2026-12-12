@@ -1368,6 +1368,7 @@ def main : IO Unit := do
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput
   CnLaw.Semantics.CoOwnershipPartition.demoOutput
+  CnLaw.Semantics.CommonIncome.demoOutput
   CnLaw.Semantics.LostBillNotice.demoOutput
   showBankruptcyCompromise
   CnLaw.Semantics.EnforcementObjection.demoOutput
@@ -1467,4 +1468,10 @@ def main : IO Unit := do
   CnLaw.Semantics.BankruptcyVoidActs.demoOutput
   CnLaw.Semantics.BankruptcyCrossBorder.demoOutput
   CnLaw.Semantics.ComprehensiveIncomeReconciliation.demoOutput
+  CnLaw.Semantics.IndividualIncomeTaxExempt.demoOutput
+  CnLaw.Semantics.DivorceEconomicCompensation.demoOutput
+  CnLaw.Semantics.DivorcePropertyDivision.demoOutput
+  CnLaw.Semantics.CustodySupportModification.demoOutput
+  CnLaw.Semantics.VisitationRightEnforcement.demoOutput
+  CnLaw.Semantics.AdoptionAgeGap.demoOutput
   IO.println "======================================================================"
