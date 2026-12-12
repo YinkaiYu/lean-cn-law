@@ -515,6 +515,7 @@ import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.TrainingServicePeriod
 import CnLaw.Semantics.TrainingSubsidy
+import CnLaw.Semantics.UltraViresCorporateSurety
 import CnLaw.Semantics.UnauthorizedAgencyTriple
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.UnemploymentMedicalInsurance
