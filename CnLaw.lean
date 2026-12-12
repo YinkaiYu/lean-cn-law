@@ -258,6 +258,7 @@ import CnLaw.Semantics.CivilCommercial.Family.DivorceDamagesList
 import CnLaw.Semantics.CivilCommercial.Family.DivorceEconomicAid
 import CnLaw.Semantics.CivilCommercial.Family.DivorceEconomicCompensation
 import CnLaw.Semantics.CivilCommercial.Family.DivorceLitigation
+import CnLaw.Semantics.CivilCommercial.Family.DivorcePropertyDivision
 import CnLaw.Semantics.CivilCommercial.Family.DivorceRegistration
 import CnLaw.Semantics.CivilCommercial.Family.HiddenCommonPropertyPenalty
 import CnLaw.Semantics.CivilCommercial.Family.MarriageInvalidity
