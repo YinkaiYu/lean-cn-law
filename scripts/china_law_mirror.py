@@ -255,6 +255,16 @@ def batch_git_directory_history(
 
     Keys are relative directory paths like ``行政法规/<dir_name>``.
     """
+    shallow = subprocess.check_output(
+        ["git", "-C", str(mirror), "rev-parse", "--is-shallow-repository"],
+        text=True,
+    ).strip()
+    if shallow != "false":
+        raise ValueError(
+            "Directory history requires a full mirror. For a shallow clone, "
+            "run `git fetch --unshallow` in the mirror or use a full clone."
+        )
+
     fmt = f"{_COMMIT_START_MARKER}%n%H%x1f%ad%x1f%an%n%B%n{_COMMIT_BODY_END_MARKER}"
     proc = subprocess.run(
         [

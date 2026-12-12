@@ -17,7 +17,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from functools import partial
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -142,6 +144,40 @@ class StatutoryBasisTests(unittest.TestCase):
 
 
 class SyntheticMirrorAndReconciliationTests(unittest.TestCase):
+    def test_shallow_mirror_cannot_write_truncated_history(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            source.mkdir()
+            _init_repo(source)
+            article = source / "行政法规" / "测试条例" / "第001条.md"
+            article.parent.mkdir(parents=True)
+            for year, kind in [(2020, "enactment"), (2021, "amendment")]:
+                article.write_text(f"第一条 测试{year}。\n", encoding="utf-8")
+                _git(source, "add", "行政法规/测试条例")
+                _git(source, "commit", "-m", f"测试条例\n\nKind: {kind}\nPromulgated: {year}-01-01",
+                     env_date=f"{year}-01-01")
+            head = _git(source, "rev-parse", "HEAD")
+            full, shallow = root / "full", root / "shallow"
+            _git(root, "clone", source.as_uri(), str(full))
+            _git(root, "clone", "--depth=1", source.as_uri(), str(shallow))
+            for mirror in (full, shallow):
+                clm.verify_pinned_mirror(mirror, scopes=(arc.SCOPE,), commit=head)
+
+            lock = arc.build_lockfile_from_mirror(full, commit=head)
+            self.assertEqual(lock["counts"]["archived_versions_total"], 2)
+            lock_path, report_path = root / "lock.json", root / "report.md"
+            argv = ["admin_reg_catalog.py", "--mirror", str(shallow), "--write",
+                    "--lock-output", str(lock_path), "--report-output", str(report_path)]
+            build = partial(arc.build_lockfile_from_mirror, commit=head)
+            with patch.object(sys, "argv", argv), patch.object(arc, "build_lockfile_from_mirror", build):
+                with self.assertRaisesRegex(ValueError, "shallow.*fetch --unshallow"):
+                    arc.main()
+            self.assertFalse(lock_path.exists())
+            self.assertFalse(report_path.exists())
+            _git(shallow, "fetch", "--unshallow")
+            self.assertEqual(arc.build_lockfile_from_mirror(shallow, commit=head), lock)
+
     def test_single_version_no_readme_multiversion_repeal_and_fulltext_preface(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "china-law"
