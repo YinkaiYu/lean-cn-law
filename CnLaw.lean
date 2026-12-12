@@ -167,6 +167,7 @@ import CnLaw.Semantics.ExceptionCases
 import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.FlexibleRetirement
+import CnLaw.Semantics.HighwayFine
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff

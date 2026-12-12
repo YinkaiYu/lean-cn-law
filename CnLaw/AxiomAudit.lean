@@ -1729,6 +1729,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
 
+-- Highway Law Art. 74 (phase 3).
+#print axioms CnLaw.Semantics.HighwayFine.inversion_iff
+#print axioms CnLaw.Semantics.HighwayFine.above_zero_ceiling_iff
+#print axioms CnLaw.Semantics.HighwayFine.strict_mono_of_pos
+#print axioms CnLaw.Semantics.HighwayFine.boundary_witnesses
+
 -- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound

@@ -1028,6 +1028,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 模型证明当期增值额不超过扣除额 20% 时免税，超过 20% 且不超过 50% 时对全额增值按 30% 计算。总局算例中，收入 3,000 万元、扣除 2,800 万元，免税。对同一项目的两笔假设成交，119 万元和 121 万元各扣除 100 万元，同季申报为零，分季申报为 0 元和 63,000 元。模型使用分作输入，按百分之一分保存精确计算结果。算例给出各季申报时的计算值，售罄后是否重算及实际缴款取决于适用规则和实务证据。[总局解读及算例](https://fgk.chinatax.gov.cn/zcfgk/c100015/c5246546/content.html) · [#224](https://github.com/lean-cn-law/lean-cn-law/issues/224) · [Lean 模型](../CnLaw/Semantics/LandAppreciationTail.lean)
 
+## 公路法第74条的罚款上限
+
+[经济法清单第 4 项](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7640619502)仅核验[《中华人民共和国公路法》](https://www.bjhr.gov.cn/zt/xzzfxxgs/ztqzfbm/bjhrcsglw/cgwzfyj/202606/t20260630_4739428.html)第九条、第七十四条所涉场景。采用 2017 年 11 月 4 日第五次修正文本，[修改决定](https://kjs.mof.gov.cn/gongzuodongtai/201711/t20171106_2744313.htm)自次日施行。前提是违反法律或者国务院有关规定，擅自在公路上设卡、收费，且已确定适用第七十四条。该条罚款部分原文为“可以处违法所得三倍以下的罚款，没有违法所得的，可以处二万元以下的罚款”。交通主管部门责令停止违法行为、没收违法所得和对相关责任人员的处分另计。
+
+[Lean 模型](../CnLaw/Semantics/HighwayFine.lean)以已查明的违法所得为输入，零表示没有违法所得，金额未明时不能填零。按“以下”含本数，`ceilingFen` 在零点取 2,000,000 分，正值取所得的三倍。`inversion_iff` 和 `above_zero_ceiling_iff` 分别证明低于零点上限当且仅当所得为 1 至 666,666 分，高于它当且仅当所得至少为 666,667 分。`strict_mono_of_pos` 证明正值段严格递增。运行 `lake env lean CnLaw/Semantics/HighwayFine.lean` 复核上述证明及 `boundary_witnesses`，输入 0、1、100、666666、666667 分依次得到上限 2000000、3、300、1999998、2000001 分。
+
+**仍需法学复核。** [《收费公路管理条例》](https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3307999.html)（国务院令第 417 号，2004 年 11 月 1 日施行）第四十九条针对擅设站卡收取车辆通行费或应停收而不停收另定幅度，有所得时没收并处二至五倍罚款，无所得时罚一万至五万元。[《行政处罚法》](https://sdca.miit.gov.cn/zwgk/fgbz/art/2025/art_db14a5b4181a47ba864b3da3ab409336.html)（2021 年 7 月 15 日起施行的修订本）第二十八条第二款涉及所得计算、特别规定及退赔例外。须结合第十一条第二款对行政法规具体规定的限制、第二十九条对同一行为不得重复罚款及符合条件时按较高规定处罚的要求，审查行为是否重合、何种幅度适用。模型不直接选取较高上限，不推断实际罚款、总负担或立法瑕疵。
+
 ## 道路交通安全法及实施条例的语料骨架
 
 [《中华人民共和国道路交通安全法》](../corpus/road_traffic_safety_law.md)收录 2021 年 4 月 29 日第三次修正版本的第 1–124 条。[《中华人民共和国道路交通安全法实施条例》](../corpus/road_traffic_safety_law_impl.md)收录 2017 年 10 月 7 日修订版本的第 1–115 条。语料清单锁定正式来源、版本及文件摘要，Lean 骨架核验条号连续性和可定位的条、款引用。两份文本保留原条文所列的 2004 年初次施行日期。[国家法律法规数据库（法律）](https://flk.npc.gov.cn/detail?id=ff8081817ab231eb017abd617ef70519) · [国家法律法规数据库（条例）](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40f566c10e23) · [法律官方转载](https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html) · [国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=75)
