@@ -6190,6 +6190,160 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_elements_concrete
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_fee_resolution_concrete
 
+-- TenderAmounts
+#print axioms CnLaw.Semantics.TenderAmounts.maximum_iff
+#print axioms CnLaw.Semantics.TenderAmounts.maximum_boundary
+#print axioms CnLaw.Semantics.TenderAmounts.security_missing_or_inapplicable
+#print axioms CnLaw.Semantics.TenderAmounts.accepted_security_iff
+#print axioms CnLaw.Semantics.TenderAmounts.checked_boundary
+#print axioms CnLaw.Semantics.TenderAmounts.zero_base
+#print axioms CnLaw.Semantics.TenderAmounts.rejection_cases
+#print axioms CnLaw.Semantics.TenderAmounts.price_reference_irrelevant
+#print axioms CnLaw.Semantics.TenderAmounts.verified_price_grounds
+#print axioms CnLaw.Semantics.TenderAmounts.price_boundary
+#print axioms CnLaw.Semantics.TenderAmounts.one_fen_below_cost
+#print axioms CnLaw.Semantics.TenderAmounts.price_uncertainty
+#print axioms CnLaw.Semantics.TenderAmounts.security_examples
+#print axioms CnLaw.Semantics.TenderAmounts.price_examples
+
+-- TenderSecurityReturn
+#print axioms CnLaw.Semantics.TenderSecurityReturn.pending_or_uncollected
+#print axioms CnLaw.Semantics.TenderSecurityReturn.withdrawal_due_iff
+#print axioms CnLaw.Semantics.TenderSecurityReturn.discretion_iff
+#print axioms CnLaw.Semantics.TenderSecurityReturn.simultaneous
+#print axioms CnLaw.Semantics.TenderSecurityReturn.mismatch
+#print axioms CnLaw.Semantics.TenderSecurityReturn.paid_on_time_iff
+#print axioms CnLaw.Semantics.TenderSecurityReturn.refund_boundary
+#print axioms CnLaw.Semantics.TenderSecurityReturn.inconsistent_refund_dates
+#print axioms CnLaw.Semantics.TenderSecurityReturn.shortened_period
+#print axioms CnLaw.Semantics.TenderSecurityReturn.unpaid_cases
+#print axioms CnLaw.Semantics.TenderSecurityReturn.unverified_refund
+#print axioms CnLaw.Semantics.TenderSecurityReturn.return_examples
+
+-- TenderConsortia
+#print axioms CnLaw.Semantics.TenderConsortia.same_members_iff
+#print axioms CnLaw.Semantics.TenderConsortia.member_change_iff
+#print axioms CnLaw.Semantics.TenderConsortia.member_change_reordering
+#print axioms CnLaw.Semantics.TenderConsortia.member_change_pending
+#print axioms CnLaw.Semantics.TenderConsortia.overlap_iff
+#print axioms CnLaw.Semantics.TenderConsortia.membership_order_invariant
+#print axioms CnLaw.Semantics.TenderConsortia.distinct_projects_or_self
+#print axioms CnLaw.Semantics.TenderConsortia.two_consortia_iff
+#print axioms CnLaw.Semantics.TenderConsortia.solo_in_both_directions
+#print axioms CnLaw.Semantics.TenderConsortia.no_overlap
+#print axioms CnLaw.Semantics.TenderConsortia.missing_identity
+#print axioms CnLaw.Semantics.TenderConsortia.duplicate_symmetric
+#print axioms CnLaw.Semantics.TenderConsortia.assessment_iff
+#print axioms CnLaw.Semantics.TenderConsortia.pending_iff
+#print axioms CnLaw.Semantics.TenderConsortia.affected_iff
+#print axioms CnLaw.Semantics.TenderConsortia.affected_order_invariant
+#print axioms CnLaw.Semantics.TenderConsortia.both_affected
+#print axioms CnLaw.Semantics.TenderConsortia.unrelated_unaffected
+#print axioms CnLaw.Semantics.TenderConsortia.consortium_examples
+
+-- TenderOpening
+#print axioms CnLaw.Semantics.TenderOpening.same_people_same_count
+#print axioms CnLaw.Semantics.TenderOpening.repeat_not_counted
+#print axioms CnLaw.Semantics.TenderOpening.precheck_threshold
+#print axioms CnLaw.Semantics.TenderOpening.prequalification_evidence
+#print axioms CnLaw.Semantics.TenderOpening.refusal_iff
+#print axioms CnLaw.Semantics.TenderOpening.counted_iff
+#print axioms CnLaw.Semantics.TenderOpening.receipt_pending
+#print axioms CnLaw.Semantics.TenderOpening.unreceived
+#print axioms CnLaw.Semantics.TenderOpening.withdrawn_not_counted
+#print axioms CnLaw.Semantics.TenderOpening.received_iff
+#print axioms CnLaw.Semantics.TenderOpening.stop_at_prequalification
+#print axioms CnLaw.Semantics.TenderOpening.opening_pending_iff
+#print axioms CnLaw.Semantics.TenderOpening.opening_threshold
+#print axioms CnLaw.Semantics.TenderOpening.duplicate_record
+#print axioms CnLaw.Semantics.TenderOpening.opening_examples
+
+-- TenderComplaint
+#print axioms CnLaw.Semantics.TenderComplaint.objection_scope
+#print axioms CnLaw.Semantics.TenderComplaint.covered_iff
+#print axioms CnLaw.Semantics.TenderComplaint.same_coverage
+#print axioms CnLaw.Semantics.TenderComplaint.duplicate_period
+#print axioms CnLaw.Semantics.TenderComplaint.split_period
+#print axioms CnLaw.Semantics.TenderComplaint.no_deduction
+#print axioms CnLaw.Semantics.TenderComplaint.required_gate
+#print axioms CnLaw.Semantics.TenderComplaint.required_dates
+#print axioms CnLaw.Semantics.TenderComplaint.direct_complaint
+#print axioms CnLaw.Semantics.TenderComplaint.mandatory_pending
+#print axioms CnLaw.Semantics.TenderComplaint.timing_iff
+#print axioms CnLaw.Semantics.TenderComplaint.direct_boundary
+#print axioms CnLaw.Semantics.TenderComplaint.complaint_examples
+
+-- ProcurementAdditions
+#print axioms CnLaw.Semantics.ProcurementAdditions.cap_iff
+#print axioms CnLaw.Semantics.ProcurementAdditions.cap_boundary
+#print axioms CnLaw.Semantics.ProcurementAdditions.cap_last_fen
+#print axioms CnLaw.Semantics.ProcurementAdditions.cap_split
+#print axioms CnLaw.Semantics.ProcurementAdditions.art31_entry_iff
+#print axioms CnLaw.Semantics.ProcurementAdditions.art49_entry_iff
+#print axioms CnLaw.Semantics.ProcurementAdditions.art31_passed_iff
+#print axioms CnLaw.Semantics.ProcurementAdditions.art49_passed_iff
+#print axioms CnLaw.Semantics.ProcurementAdditions.art31_order_invariant
+#print axioms CnLaw.Semantics.ProcurementAdditions.art49_order_invariant
+#print axioms CnLaw.Semantics.ProcurementAdditions.art31_missing
+#print axioms CnLaw.Semantics.ProcurementAdditions.art49_missing
+#print axioms CnLaw.Semantics.ProcurementAdditions.art31_zero_entry
+#print axioms CnLaw.Semantics.ProcurementAdditions.art49_zero_entry
+#print axioms CnLaw.Semantics.ProcurementAdditions.outside_ordinary
+#print axioms CnLaw.Semantics.ProcurementAdditions.additions_examples
+
+-- ProcurementSameBrand
+#print axioms CnLaw.Semantics.ProcurementSameBrand.eligible_iff
+#print axioms CnLaw.Semantics.ProcurementSameBrand.candidates_order_invariant
+#print axioms CnLaw.Semantics.ProcurementSameBrand.selection_order_invariant
+#print axioms CnLaw.Semantics.ProcurementSameBrand.effect_order_invariant
+#print axioms CnLaw.Semantics.ProcurementSameBrand.other_brand_unchanged
+#print axioms CnLaw.Semantics.ProcurementSameBrand.duplicate_bidder
+#print axioms CnLaw.Semantics.ProcurementSameBrand.no_candidate
+#print axioms CnLaw.Semantics.ProcurementSameBrand.unique_candidate
+#print axioms CnLaw.Semantics.ProcurementSameBrand.tie_procedures
+#print axioms CnLaw.Semantics.ProcurementSameBrand.failed_screening
+#print axioms CnLaw.Semantics.ProcurementSameBrand.losing_bid_effects
+#print axioms CnLaw.Semantics.ProcurementSameBrand.selected_effects
+#print axioms CnLaw.Semantics.ProcurementSameBrand.same_brand_examples
+
+-- ProcurementChallenge
+#print axioms CnLaw.Semantics.ProcurementChallenge.continue_iff
+#print axioms CnLaw.Semantics.ProcurementChallenge.pending_findings
+#print axioms CnLaw.Semantics.ProcurementChallenge.possible_impact_same_remedy
+#print axioms CnLaw.Semantics.ProcurementChallenge.documents_remedy
+#print axioms CnLaw.Semantics.ProcurementChallenge.process_result_same_remedy
+#print axioms CnLaw.Semantics.ProcurementChallenge.determine_another_iff
+#print axioms CnLaw.Semantics.ProcurementChallenge.restart_iff
+#print axioms CnLaw.Semantics.ProcurementChallenge.pending_reselection_iff
+#print axioms CnLaw.Semantics.ProcurementChallenge.reporting_cases
+#print axioms CnLaw.Semantics.ProcurementChallenge.challenge_examples
+
+-- ProcurementComplaint
+#print axioms CnLaw.Semantics.ProcurementComplaint.scope_iff
+#print axioms CnLaw.Semantics.ProcurementComplaint.scope_reply_exception
+#print axioms CnLaw.Semantics.ProcurementComplaint.incomplete_materials
+#print axioms CnLaw.Semantics.ProcurementComplaint.missing_materials_assessment
+#print axioms CnLaw.Semantics.ProcurementComplaint.unverified_route
+#print axioms CnLaw.Semantics.ProcurementComplaint.scope_requires_review
+#print axioms CnLaw.Semantics.ProcurementComplaint.empty_matter_list_with_compliant_document
+#print axioms CnLaw.Semantics.ProcurementComplaint.routes
+#print axioms CnLaw.Semantics.ProcurementComplaint.only_document_defect
+#print axioms CnLaw.Semantics.ProcurementComplaint.missing_challenge_evidence_only
+#print axioms CnLaw.Semantics.ProcurementComplaint.overlaps_iff
+#print axioms CnLaw.Semantics.ProcurementComplaint.cure_outcomes
+#print axioms CnLaw.Semantics.ProcurementComplaint.deadline_missing
+#print axioms CnLaw.Semantics.ProcurementComplaint.deadline_insufficient_coverage
+#print axioms CnLaw.Semantics.ProcurementComplaint.deadline_after_start
+#print axioms CnLaw.Semantics.ProcurementComplaint.no_timing_result
+#print axioms CnLaw.Semantics.ProcurementComplaint.timing_boundary
+#print axioms CnLaw.Semantics.ProcurementComplaint.receipt_notice_deadlines
+#print axioms CnLaw.Semantics.ProcurementComplaint.three_day_notice_no_start
+#print axioms CnLaw.Semantics.ProcurementComplaint.three_day_notice_verified_start
+#print axioms CnLaw.Semantics.ProcurementComplaint.receipt_notice_timing
+#print axioms CnLaw.Semantics.ProcurementComplaint.three_day_notice_no_timing_result
+#print axioms CnLaw.Semantics.ProcurementComplaint.three_day_notice_timing
+#print axioms CnLaw.Semantics.ProcurementComplaint.complaint_examples
+
 -- 《民法典》婚姻家庭编隐瞒重大疾病可撤销婚姻与一年除斥期间（第 1053 条、第 201 条第 1 款）
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_ground_iff
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_no_illness_no_ground

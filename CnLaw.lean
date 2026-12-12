@@ -332,6 +332,15 @@ import CnLaw.Semantics.Criminal.WageOffences.UnpaidWagesSentencing
 import CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnership
 import CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform
 import CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementAdditions
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementChallenge
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementSameBrand
+import CnLaw.Semantics.Economic.MarketRegulation.TenderAmounts
+import CnLaw.Semantics.Economic.MarketRegulation.TenderComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.TenderConsortia
+import CnLaw.Semantics.Economic.MarketRegulation.TenderOpening
+import CnLaw.Semantics.Economic.MarketRegulation.TenderSecurityReturn
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
 import CnLaw.Semantics.Economic.PersonalInformation.Deletion
 import CnLaw.Semantics.Economic.Taxation.AdvertisingCarryforward

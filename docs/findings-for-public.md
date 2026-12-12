@@ -2453,6 +2453,46 @@
 
 ---
 
+### 投标保证金和履约保证金都按项目估算价算吗？
+
+按《招标投标法实施条例》第 26、58 条，假设招标文件要求两类保证金，项目估算价 1,000 万元，中标合同金额 800 万元。投标保证金的比例上限为 20 万元，履约保证金的比例上限为 80 万元。[金额核验](../CnLaw/Semantics/Economic/MarketRegulation/TenderAmounts.lean)显示，两者分别再加一分即超限。履约保证金 90 万元不能借用较高的估算价通过检查。
+
+### 截止前后相差两秒，保证金如何处理？
+
+按实施条例第 35 条，招标人已收保证金，截止前一秒收到书面撤回通知，应在五日内退还。假设核定末日是第 6 日，当日退还及时，第 7 日退还逾期。若投标人在截止后一秒撤销投标，招标人可以不退还。[退款模型](../CnLaw/Semantics/Economic/MarketRegulation/TenderSecurityReturn.lean)把恰好同一时刻和缺少收件证据分别列出。
+
+### 一个成员参加两个联合体，哪些投标会受影响？
+
+按实施条例第 37 条，甲乙和乙丙两个联合体投同一项目，两份投标均因乙重复参投而无效，单独投标的丁不受此事牵连。另看通过资格预审的甲乙联合体，名单写成乙甲不影响成员构成，换成甲丙就触发[成员变更规则](../CnLaw/Semantics/Economic/MarketRegulation/TenderConsortia.lean)。
+
+### 报价偏离标底，能据此否决吗？
+
+按实施条例第 27、50、51 条，假设已核成本 80 万元，最高投标限价 100 万元，标底 120 万元。[报价核验](../CnLaw/Semantics/Economic/MarketRegulation/TenderAmounts.lean)显示，90 万元不能仅因偏离标底被否决。报价恰好等于成本或最高限价时，均未触发这两项否决事由。低于成本一分或高于最高限价一分则触发。
+
+### 四人通过资格预审，开标时只有两人投标怎么办？
+
+按实施条例第 19、36、44 条，首次招标仅两人通过预审应重新招标。即使四人通过预审，若开标时只有两名投标人，仍不得开标且应重新招标。[人数核验](../CnLaw/Semantics/Economic/MarketRegulation/TenderOpening.lean)按主体去重，重复记录不能凑成三人。恰好三人仅表示满足这一人数门槛。
+
+### 异议答复的三天怎样影响十日投诉期？
+
+按实施条例第 22、44、54、60 条，假设招标文件异议已依法提出，已核实从知道或应当知道的次日起算，无其他顺延。先过四日，扣除已核定的三日答复期，再过六日，恰为十个计期日，下一计期日就超期。[投诉模型](../CnLaw/Semantics/Economic/MarketRegulation/TenderComplaint.lean)对重叠日期只扣一次。应先异议却未提出的，即使尚未满十日也未满足前置条件。
+
+### 原合同 100 万元，添购 6 万元后还能添购 4 万元吗？
+
+《政府采购法》第 31 条第 3 项和第 49 条分别规定单一来源添购和合同履行中追加的条件。[金额模型](../CnLaw/Semantics/Economic/MarketRegulation/ProcurementAdditions.lean)按同一原合同、同一适用路径累计核算。6 万加 4 万恰达 10% 上限，再多一分就超限。即使金额只有 5%，添购时更换供应商或追加时改变其他合同条款，也不能通过相应条件检查。不能据此把两个上限相加。
+
+### 同品牌报价低的一方一定获得推荐资格吗？
+
+按财政部令第 87 号第 31 条，假设同一合同采购单一产品，同品牌甲乙均通过资格和符合性审查，核定报价分别为 90、100 元，综合得分分别为 85、92 分。最低评标价法下，甲参评，乙投标无效。综合评分法下，乙获推荐资格，甲不列为中标候选人。遇到并列，[同品牌模型](../CnLaw/Semantics/Economic/MarketRegulation/ProcurementSameBrand.lean)保留按招标文件处理或在文件未规定时随机抽取的步骤。
+
+### 质疑成立后一定要重新采购吗？
+
+按财政部令第 94 号第 16 条，质疑成立且可能影响结果时，若采购文件依法修改后能继续采购，就修改后继续。若质疑针对采购结果，合格供应商达到法定数量且可依法从合格候选人中另行确定，就应另行确定。仅把人数改成不足，[质疑答复模型](../CnLaw/Semantics/Economic/MarketRegulation/ProcurementChallenge.lean)即转为重新采购。答复导致结果实际改变的，还应书面报告本级财政部门。
+
+### 财政部门收到合格投诉书后，要再等五个工作日才受理吗？
+
+按财政部令第 94 号第 18 至 21 条和第 42 条，假设投诉事项符合范围要求、材料与条件齐备并属该部门管辖，收件即受理。审查期限不叠加到通知期限上。[收件模型](../CnLaw/Semantics/Economic/MarketRegulation/ProcurementComplaint.lean)按核定日历排除收件当日，第 8 个工作日发出投诉答复通知书及投诉书副本仍及时，第 9 个工作日已逾期。仅投诉书内容缺漏时，应在收件后 5 个工作日内一次性书面通知补正。仅无管辖权时，应在 3 个工作日内书面指引投诉人向有管辖权的部门投诉，起算日须另核。
+
 ### 《民法典》婚姻家庭编增补核验：隐瞒重大疾病可撤销婚姻与一年除斥期间（第 1053 条）
 
 本专题在 `CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean` 中对《民法典》第一千零五十三条（结合第二百零一条第一款期间起算规则）进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料来源为 `corpus/civil_code_family.md` 第 67–69 行（第 1053 条两款）及 `corpus/civil_code_general.md` 第 803 行（第 201 条第 1 款），逐字引用。与既有 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条一般除斥期间与诉讼时效）、`CnLaw/Semantics/CivilCommercial/Family/MarriageInvalidity.lean`（第 1047、1051 条无效婚姻）及 `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean`（第 1076–1082 条离婚规则）条文不重叠、分工互补。
