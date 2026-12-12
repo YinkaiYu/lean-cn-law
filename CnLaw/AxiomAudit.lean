@@ -4548,6 +4548,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ECommercePlatform.joint_iff
 #print axioms CnLaw.Semantics.ECommercePlatform.measures_preserve_second
 #print axioms CnLaw.Semantics.ECommercePlatform.second_only_iff
+-- CnLaw.Semantics.Economic.MarketRegulation.ExportControlFineJump
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_cliff_concrete
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_fineRange_none_iff
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_maxFine_of_atOrAbove
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_maxFine_of_below
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_maxFine_step_bound
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_minFine_below_lt_at_threshold
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_minFine_jump_at_threshold
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_minFine_mono
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_minFine_of_atOrAbove
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_minFine_of_below
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_patchedMinFine_step_bound
+#print axioms CnLaw.Semantics.ExportControlFineJump.art33_patched_agrees_atOrAbove_threshold
 -- CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
 #print axioms CnLaw.Semantics.MarketDominance.examples
 #print axioms CnLaw.Semantics.MarketDominance.invalid_iff
