@@ -19,6 +19,18 @@ This playbook guides repository maintainers and AI coding agents through PR tria
    - Pushes to external fork PR branches may pause GitHub Actions in `action_required`.
    - **Security rule**: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve`.
 
+### Read-only merge preview for parallel PRs
+
+From the root of a trusted checkout, substitute two locally available commit IDs or refs. Git must support `merge-tree --write-tree`, `--name-only` and `--no-messages`.
+
+```sh
+python scripts/preview_merge.py branch-a branch-b
+```
+
+The command prints both commit IDs and the conflict paths reported by Git. Exit code `0` means no conflicts reported, `1` means conflicts and `2` means the preview failed (for example, a missing commit or no common history). Review sources and mixed files manually, especially `corpus/manifest.json`, the axiom audit and hand-written sections of both README and STATUS translations. Only known common whole-file outputs receive regeneration and check commands. Review all other paths manually. Inspect the combined sources and scripts before running any suggested commands.
+
+The preview uses a temporary bare repository and reads local objects without fetching, switching branches, changing the index or working tree, or running code under review. It ignores custom merge drivers, so results may differ from merges using specialized configuration. A clean preview still requires diff review and full verification.
+
 ---
 
 ## 2. Single-Reviewer Three-Dimension Adversarial Review

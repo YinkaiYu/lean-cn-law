@@ -20,6 +20,18 @@
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
    - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
 
+### 并行 PR 的只读合并预检
+
+在可信的仓库根目录，用已在本地的两个提交号或引用替换示例参数。Git 需支持 `merge-tree --write-tree`、`--name-only` 和 `--no-messages`。
+
+```sh
+python scripts/preview_merge.py branch-a branch-b
+```
+
+命令打印两个提交号及 Git 报告的冲突路径。退出码 `0` 表示未报告冲突，`1` 表示有冲突，`2` 表示无法预检（如提交不存在或缺少共同历史）。先人工核对源文件和混合文件，特别是 `corpus/manifest.json`、公理审计和双语 README、STATUS 中的手写内容。仅对已确认由脚本整文件生成的常见路径提示重生成与检查命令，其他路径一律人工判断。执行提示前先审查合并后的源文件和脚本。
+
+预检在临时裸仓库中试合，只读取本地对象，不抓取、切换分支、改动索引或工作区，也不运行待审代码。它不加载自定义合并驱动，结果可能与使用专用配置的合并不同。无冲突仍需审查差异并完成全量核验。
+
 ---
 
 ## 二、单审三维独立对抗审查
