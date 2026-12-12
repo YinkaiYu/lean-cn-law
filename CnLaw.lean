@@ -309,6 +309,7 @@ import CnLaw.Semantics.CivilCommercial.Property.SecurityLiquidationAndLimits
 import CnLaw.Semantics.CivilCommercial.Property.SecurityPriority
 import CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossession
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
+import CnLaw.Semantics.CivilCommercial.Succession.BequestSupportAgreement
 import CnLaw.Semantics.CivilCommercial.Succession.EstateAdministrator
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.EstatePartitionFirst
