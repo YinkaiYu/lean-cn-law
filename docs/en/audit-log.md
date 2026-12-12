@@ -596,3 +596,7 @@ An independent review used exact fractions to check all 29,791 combinations with
 ## Security and applications for court enforcement of social insurance arrears
 
 [Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.
+
+## Five Tourism Law rules for package tour contracts
+
+The checks cover Articles 35(2)–(3), 63–65, 68 and 70(1)–(2). The source review used SAMR's text of the 2018 second amendment, the revised tourism-dispute interpretation effective in 2021, the Civil Code rules for periods and the 2025 holiday notice. The first independent review identified the need to verify the Article 65 cancellation ground and the Article 64 transfer proposal and to prove more missing-evidence branches. The model now uses shared cancellation grounds, checks the transfer proposal and requires an established domestic or outbound classification. It uses the applicable edition and the verified legal cutoff. [Provisions and proofs](../../site/en/research/phase-3.html#mapping)

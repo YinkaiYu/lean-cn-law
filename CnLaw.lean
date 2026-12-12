@@ -380,6 +380,7 @@ import CnLaw.Semantics.Economic.Taxation.VatMonthlySmallPolicy
 import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
+import CnLaw.Semantics.Economic.Tourism.PackageTourContract
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.DirectFiling
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.Evidence
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.IncidentalReview

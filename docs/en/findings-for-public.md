@@ -1005,6 +1005,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Five examples under package tour contracts
+
+These examples apply the Tourism Law as amended in 2018. Lean calculates amounts in fen and uses verified calendar dates. [Provision mapping and judicial interpretation](legal-mapping.md#five-package-tour-rules-under-the-tourism-law)
+
+- **Shopping and separately paid activities.** Mutual agreement does not suffice if the arrangement affects other tourists' itineraries. For an established violation, a tour ending March 16, 2025 reaches day 30 on April 15. A request by the verified closing time can seek a return of goods and an advance of the purchase-price refund, or an activity fee refund, as applicable. April 16 falls after this cutoff. Other remedies follow their own rules.
+- **Group size shortfall.** For a scheduled departure on June 10, 2025, six days' domestic notice is insufficient and seven days meets the requirement. For outbound travel, twenty-nine days is insufficient and thirty days meets the requirement. Oral consent does not satisfy the writing requirement for delegation. Where an actual termination on group-size grounds is established, the entire CNY 5,000 collected is refundable.
+- **Pre-departure transfer.** The agency must not refuse a proposed pre-departure transfer when it has no justified reason to refuse. An effective transfer that adds CNY 600 leaves the tourist and the transferee responsible for CNY 600 in total. Both a CNY 300/300 and a CNY 100/500 split satisfy the arithmetic check. The actual shares depend on the case.
+- **Voluntary cancellation and return.** If the tourist cancels before the tour ends after paying CNY 4,800 and verified necessary expenses are CNY 1,200, the balance is CNY 3,600. The agency must assist with return when cancellation occurs during the tour. It bears the return expense when it or its performance assistant caused the cancellation.
+- **Refusal to perform.** With a CNY 4,000 tour fee and all conditions established, Article 70(1) supports an additional request from CNY 4,000 to CNY 12,000. The actual award is determined separately. Article 70(2) addresses exclusion for the tourist's own cause in the particular matter.
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.

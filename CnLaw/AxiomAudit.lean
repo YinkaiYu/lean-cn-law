@@ -8,6 +8,44 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Tourism Law package-tour contract checks (2018 second amendment).
+#print axioms CnLaw.Semantics.PackageTourContract.arrangement_exception_iff
+#print axioms CnLaw.Semantics.PackageTourContract.affected_arrangement_prohibited
+#print axioms CnLaw.Semantics.PackageTourContract.arrangement_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_same_day_pending
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_before_last_day
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_last_day
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_after_last_day
+#print axioms CnLaw.Semantics.PackageTourContract.shopping_invalid_calendar
+#print axioms CnLaw.Semantics.PackageTourContract.notice_timely_iff
+#print axioms CnLaw.Semantics.PackageTourContract.notice_threshold
+#print axioms CnLaw.Semantics.PackageTourContract.notice_input_boundary
+#print axioms CnLaw.Semantics.PackageTourContract.notice_ground_and_departure
+#print axioms CnLaw.Semantics.PackageTourContract.delegation_allowed_iff
+#print axioms CnLaw.Semantics.PackageTourContract.shortfall_full_refund
+#print axioms CnLaw.Semantics.PackageTourContract.shortfall_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.refusal_bar_iff
+#print axioms CnLaw.Semantics.PackageTourContract.allocation_conserves
+#print axioms CnLaw.Semantics.PackageTourContract.transfer_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.voluntary_refund_iff
+#print axioms CnLaw.Semantics.PackageTourContract.voluntary_conservation
+#print axioms CnLaw.Semantics.PackageTourContract.voluntary_overdrawn
+#print axioms CnLaw.Semantics.PackageTourContract.voluntary_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.other_grounds_exclude_deduction
+#print axioms CnLaw.Semantics.PackageTourContract.return_assistance_iff
+#print axioms CnLaw.Semantics.PackageTourContract.agency_return_cause_iff
+#print axioms CnLaw.Semantics.PackageTourContract.return_cost_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.return_missing_evidence
+#print axioms CnLaw.Semantics.PackageTourContract.ordinary_ground_iff
+#print axioms CnLaw.Semantics.PackageTourContract.ordinary_pending_iff
+#print axioms CnLaw.Semantics.PackageTourContract.qualified_refusal_iff
+#print axioms CnLaw.Semantics.PackageTourContract.additional_range_iff
+#print axioms CnLaw.Semantics.PackageTourContract.additional_bounds
+#print axioms CnLaw.Semantics.PackageTourContract.additional_fee_boundary
+#print axioms CnLaw.Semantics.PackageTourContract.refusal_evidence_pending
+#print axioms CnLaw.Semantics.PackageTourContract.own_cause_excludes
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff
