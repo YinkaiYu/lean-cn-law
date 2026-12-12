@@ -8,6 +8,7 @@ import sys
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -37,20 +38,91 @@ class PureParserAndArtifactTests(unittest.TestCase):
             (z3s.extract_fixed_fines, "0.001元以上123元以下罚款", "五元以下罚款"),
             (z3s.extract_fixed_fines, "0.001元至 123元以下罚款", "1,200元以下罚款"),
             (z3s.extract_fixed_fines, "1,,234元以上2,500元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "1,,234元以上、2,500元以下罚款", "1,200元以下罚款"),
+            (z3s.extract_fixed_fines, "0.001元至、 123元以下罚款", "五元以下罚款"),
             (z3s.extract_fixed_fines, "十,000元以下罚款", "五元以下罚款"),
             (z3s.extract_fixed_fines, "1, 234元以下罚款", "五元以下罚款"),
             (z3s.extract_fixed_fines, "0.001元以上，123元以下罚款", "五元以下罚款"),
             (z3s.extract_prop_fines, "1,,200%以下罚款", "五倍以下罚款"),
             (z3s.extract_prop_fines, "1,,234%以上2,500%以下罚款", "五倍以下罚款"),
+            (z3s.extract_prop_fines, "1,,234%以上、2,500%以下罚款", "1,200%以下罚款"),
             (z3s.extract_fixed_fines, "12,34元以下罚款", "五元以下罚款"),
             (z3s.extract_fixed_fines, "1,00元以上123元以下罚款", "五元以下罚款"),
             (z3s.extract_prop_fines, "12,34倍以下罚款", "百分之十以下罚款"),
             (z3s.extract_prop_fines, "1,00%至 123%以下罚款", "五倍以下罚款"),
         ):
             with self.subTest(bad=bad):
-                prefix = "处" + bad + "，另处"
+                self.assertEqual(extract(bad), [])
                 lo, hi, *_ = extract(good)[0]
-                self.assertEqual(extract(prefix + good), [(lo, hi, len(prefix), len(prefix + good), good)])
+                for sep in ("，另处", "，", "、"):
+                    prefix = "处" + bad + sep
+                    self.assertEqual(extract(prefix + good), [(lo, hi, len(prefix), len(prefix + good), good)])
+
+    def test_class_a_inclusive_threshold_skips_unrepresentable_amounts(self) -> None:
+        prefix = "处违法所得一倍以下罚款；"
+        suffix = "处五元以下罚款。"
+        for bad in ("1,000.001", "0.001", "在0.001", "在1,000.001", "1, 200", "在1,,200"):
+            with self.subTest(bad=bad), patch.object(
+                z3s, "z3_solve_penalty_inversion", return_value={"has_inversion": False}
+            ) as solve:
+                self.assertEqual(z3s.scan_class_a_sentence(prefix + bad + "元以下，" + suffix), ([], 0, 0))
+                solve.assert_not_called()
+            for good in ("1,500", "在1,500"):
+                with self.subTest(bad=bad, good=good), patch.object(
+                    z3s, "z3_solve_penalty_inversion", return_value={"has_inversion": False}
+                ) as solve:
+                    sent = prefix + bad + "元以下，" + good + "元以下，" + suffix
+                    self.assertEqual(z3s.scan_class_a_sentence(sent), ([], 1, 0))
+                    solve.assert_called_once_with(
+                        mode="threshold_lt", threshold_fen=150100, fix_lo_fen=0, fix_hi_fen=500,
+                        prop_lo=Fraction(0), prop_hi=Fraction(1),
+                    )
+
+    def test_class_a_inclusive_threshold_valid_candidate_priority(self) -> None:
+        prefix = "处违法所得一倍以下罚款；"
+        suffix = "处五元以下罚款。"
+        for thresholds, expected in (
+            ("1,500元以下，在2,000.01元以下，在3,000元以下，", 200101),
+            ("在0元以下，在1,500元以下，", 100),
+            ("0.001元以下，0元以下，1,500元以下，", 100),
+            ("1,500.01元以下，2,000元以下，", 150101),
+            ("在0.001元以下，1,500元以下，在2,000元以下，", 200100),
+            ("不足800元的，在1,500元以下，", 80000),
+        ):
+            with self.subTest(thresholds=thresholds), patch.object(
+                z3s, "z3_solve_penalty_inversion", return_value={"has_inversion": False}
+            ) as solve:
+                self.assertEqual(z3s.scan_class_a_sentence(prefix + thresholds + suffix), ([], 1, 0))
+                solve.assert_called_once_with(
+                    mode="threshold_lt", threshold_fen=expected, fix_lo_fen=0, fix_hi_fen=500,
+                    prop_lo=Fraction(0), prop_hi=Fraction(1),
+                )
+
+    def test_class_a_inclusive_threshold_rejects_numeric_fragments(self) -> None:
+        prefix = "处违法所得一倍以下罚款；"
+        suffix = "处五元以下罚款。"
+        for bad in ("1, 200", "1,,200", "十,200", "1,,234元以上、2,500"):
+            with self.subTest(bad=bad), patch.object(
+                z3s, "z3_solve_penalty_inversion", return_value={"has_inversion": False}
+            ) as solve:
+                self.assertEqual(z3s.scan_class_a_sentence(prefix + bad + "元以下，" + suffix), ([], 0, 0))
+                solve.assert_not_called()
+                self.assertEqual(
+                    z3s.scan_class_a_sentence(prefix + bad + "元以下，1,500元以下，" + suffix), ([], 1, 0)
+                )
+                solve.assert_called_once_with(
+                    mode="threshold_lt", threshold_fen=150100, fix_lo_fen=0, fix_hi_fen=500,
+                    prop_lo=Fraction(0), prop_hi=Fraction(1),
+                )
+        for threshold in ("1,500", "在1,500"):
+            with self.subTest(threshold=threshold), patch.object(
+                z3s, "z3_solve_penalty_inversion", return_value={"has_inversion": False}
+            ) as solve:
+                self.assertEqual(z3s.scan_class_a_sentence(prefix + threshold + "元以下，" + suffix), ([], 1, 0))
+                solve.assert_called_once_with(
+                    mode="threshold_lt", threshold_fen=150100, fix_lo_fen=0, fix_hi_fen=500,
+                    prop_lo=Fraction(0), prop_hi=Fraction(1),
+                )
 
     def test_witness_amounts_never_round_through_binary_floats(self) -> None:
         self.assertEqual(z3s.format_yuan_zh(2**53 + 1), "90,071,992,547,409.93元")

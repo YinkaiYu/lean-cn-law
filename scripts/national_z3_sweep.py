@@ -654,7 +654,7 @@ def _is_fine_fragment(text: str, start: int) -> bool:
         previous = left.rstrip(", \t\r\n")[-1:]
         if previous.isdigit() or previous in CN_DIG or previous in CN_UNIT:
             return True
-    return left.rstrip("，, \t\r\n").endswith(("以上", "至"))
+    return left.rstrip("，,、 \t\r\n").endswith(("以上", "至"))
 
 
 def extract_prop_fines(text: str) -> list[tuple[Fraction, Fraction, int, int, str]]:
@@ -805,8 +805,18 @@ def scan_class_a_sentence(sent: str) -> tuple[list[dict[str, Any]], int, int]:
         pc = _clause_context(sent, ps, p_raw)
 
         m_lt = re.search(rf"(?:不足|不满|低于|未达到){AMT_RE}", fc)
-        m_le = re.search(rf"(?:在|额|得|值|入|款|价){AMT_RE}以下", fc) or re.search(
-            rf"{AMT_RE}以下(?:的)?[，,]", fc
+        m_le_candidates = [
+            m
+            for pattern in (
+                rf"(?:在|额|得|值|入|款|价){AMT_RE}以下",
+                rf"{AMT_RE}以下(?:的)?[，,]",
+            )
+            for m in re.finditer(pattern, fc)
+            if not _is_fine_fragment(fc, m.start(1))
+        ]
+        m_le_fen = next(
+            (v for m in m_le_candidates if (v := parse_yuan_fen(m.group(1), m.group(2))) is not None),
+            None,
         )
 
         mode: str | None = None
@@ -817,9 +827,10 @@ def scan_class_a_sentence(sent: str) -> tuple[list[dict[str, Any]], int, int]:
             thr_fen = parse_yuan_fen(m_lt.group(1), m_lt.group(2))
             mode = "threshold_lt"
             subkind = "threshold_ceiling_inversion"
-        elif m_le:
+        elif m_le_candidates:
             # Handle inclusive `<= X` separately: only check strictly above X (overlap handled in Class C)
-            thr_fen = parse_yuan_fen(m_le.group(1), m_le.group(2))
+            # If every candidate is invalid, do not infer a different penalty mode.
+            thr_fen = m_le_fen
             if thr_fen is not None:
                 res_le = z3_solve_penalty_inversion(
                     mode="threshold_lt",
