@@ -1,0 +1,42 @@
+[
+  {
+    "model": "vote",
+    "source": "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce",
+    "unit": "person",
+    "condition": "contested_two_thirds_attendance",
+    "domain": [
+      1,
+      100
+    ]
+  },
+  {
+    "model": "bonus",
+    "source": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+    "unit": "fen",
+    "condition": "separate",
+    "domain": [
+      3599999,
+      3600001
+    ]
+  },
+  {
+    "model": "bonus",
+    "source": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+    "unit": "fen",
+    "condition": "separate",
+    "domain": [
+      0,
+      3600000
+    ]
+  },
+  {
+    "model": "vote",
+    "source": "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce",
+    "unit": null,
+    "condition": "contested_two_thirds_attendance",
+    "domain": [
+      1,
+      100
+    ]
+  }
+]

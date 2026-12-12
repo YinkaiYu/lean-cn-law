@@ -1,6 +1,7 @@
 """Search integer rule models with Z3 and emit Lean witnesses against the library."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 
 import z3
@@ -21,12 +22,17 @@ def solve(query):
     raise RuntimeError(f"Z3 could not finish the query: {query.reason_unknown()}")
 
 
-def vote_witness():
+def vote_query(query):
     members, attending, yes = z3.Ints("members attending yes")
-    query = z3.Optimize()
     # Search contested votes with at least 2/3 attendance.
     query.add(members > 0, attending <= members, 3 * attending >= 2 * members,
               yes >= 0, yes < attending, 2 * yes > attending, 2 * yes <= members)
+    return members, attending, yes
+
+
+def vote_witness():
+    query = z3.Optimize()
+    members, attending, yes = vote_query(query)
     for count in (members, attending, yes):
         query.minimize(count)
     model = solve(query)
@@ -135,10 +141,100 @@ end CnLaw.Search
 """
 
 
+def bounded_query(rule):
+    """Build only registered predicates. Metadata is part of the input contract."""
+    if not isinstance(rule, dict) or set(rule) != {"model", "source", "unit", "condition", "domain"}:
+        raise ValueError("expected model, source, unit, condition and domain")
+    domain = rule["domain"]
+    if (not isinstance(domain, list) or len(domain) != 2 or
+            any(type(n) is not int for n in domain)):
+        raise ValueError("expected two integer endpoints")
+    lo, hi = domain
+    query = z3.Optimize()
+    if rule["model"] == "bonus":
+        expected = (POLICY_URL, "fen", "separate")
+        if not 0 <= lo < hi:
+            raise ValueError("need two adjacent nonnegative amounts")
+        gross = z3.Int("gross_fen")
+        query.add(lo <= gross, gross + 1 <= hi, bonus_net(gross + 1) < bonus_net(gross))
+        variables = (gross,)
+    elif rule["model"] == "vote":
+        expected = (VOTE_EDITION, "person", "contested_two_thirds_attendance")
+        if not 1 <= lo <= hi:
+            raise ValueError("expected a positive membership interval")
+        variables = vote_query(query)
+        query.add(lo <= variables[0], variables[0] <= hi)
+    else:
+        raise ValueError("unregistered model")
+    for field, value in zip(("source", "unit", "condition"), expected):
+        if rule[field] != value:
+            raise ValueError(f"unverified {field}")
+    for variable in variables:
+        query.minimize(variable)
+    return query, variables
+
+
+def search_batch(rules):
+    if not isinstance(rules, list) or not rules:
+        raise ValueError("expected a nonempty array")
+    vote_verified = None
+    rows = []
+    for index, rule in enumerate(rules):
+        row = {"index": index, "input": rule}
+        rows.append(row)
+        try:
+            query, variables = bounded_query(rule)
+        except ValueError as exc:
+            row.update(status="insufficient", reason=str(exc))
+            continue
+        if rule["model"] == "vote":
+            if vote_verified is None:
+                try:
+                    data = (ROOT / "corpus/legislation_law.md").read_bytes()
+                    vote_verified = hashlib.sha256(data).hexdigest() == VOTE_EDITION
+                except OSError:
+                    vote_verified = False
+            if not vote_verified:
+                row.update(status="insufficient", reason="missing or changed Legislation Law edition")
+                continue
+        try:
+            model = solve(query)
+        except RuntimeError as exc:
+            row.update(status="unknown", reason=str(exc))
+            continue
+        if model is None:
+            row.update(status="no_counterexample")
+        else:
+            row.update(status="counterexample",
+                       witness={str(v): model.eval(v).as_long() for v in variables})
+    return rows
+
+
+def unique_fields(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return result
+
+
+def reject_number(token):
+    raise ValueError(f"expected integer JSON numbers, got {token}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="compare with the committed Lean witnesses")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--batch", type=Path, help="search a JSON array and print ordered JSON results")
+    mode.add_argument("--check", action="store_true", help="compare with the committed Lean witnesses")
     args = parser.parse_args()
+    if args.batch is not None:
+        try:
+            rules = json.loads(args.batch.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
+                               parse_float=reject_number, parse_constant=reject_number)
+            print(json.dumps(search_batch(rules), sort_keys=True, indent=2))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return
     result = certificates()
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != result.encode("utf-8"):
