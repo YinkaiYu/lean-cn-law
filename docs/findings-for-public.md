@@ -816,6 +816,123 @@
 - **第 548 条抗辩延续**：债务人接到转让通知且对让与人有抗辩事由的，该抗辩可以向受让人主张，充要条件全称核验（[`art548_defense_continuation_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art548_defense_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 - **第 549 条债务人抵销权与金额守恒**：核验债务人的债权先于或同时于转让债权到期可抵销、晚于到期且非同一合同不可抵销、基于同一合同产生的即使晚于到期亦可抵销的三态悬崖，并全称证明抵销额为两笔债权额中较小者、抵销额与余额之和恒等于原债权额的金额守恒（40 万元对 25 万元算例：抵销 250,000 元、债务人对让与人的债权余 150,000 元）（[`art549_earlier_or_same_due_allows_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_later_due_without_same_contract_bars_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_same_contract_allows_later_due_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_gate_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_conserved`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_no_setoff_without_eligibility`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：第三人欺诈可撤销要件、相对人善意悬崖与撤销请求现实可提性（第 149 条）
+
+本专题在 `CnLaw/Semantics/ThirdPartyFraudVoidable.lean` 中对《民法典》第 149 条进行 Lean 4 正面核验（14 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean`（第 152 条除斥期间总伞、第 188/192/195/199 条时效）分工互补——该模块已把撤销权行使期间参数化建模，本模块仅核验撤销权的成立要件；与同批 `duress-revocable-window`（第 150 条胁迫，不同条、不同起算点）互相声明边界）。
+
+- **第 149 条四要件与相对人善意悬崖**：以第三人实施欺诈行为、使一方在违背真实意思的情况下实施、民事法律行为已实施、对方知道或者应当知道该欺诈行为四项要件建模，核验“相对人明知”（知道为真、应当知道为假）与“应知而不知”（知道为假、应当知道为真）两侧撤销权均成立，而“善意无过失”（既不知道且不应当知道）时撤销权不成立的布尔悬崖；全称证明四要件充要条件与“知道或者应当知道”择一充分性（[`art149_revocation_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_revocable_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_good_faith_bars`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_counterparty_bad_faith_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_knew_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_ought_to_know_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **要件缺失的全称边界**：核验第三人未实施欺诈、未使一方违背真实意思实施时撤销权均不成立（[`art149_third_party_fraud_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_against_true_intent_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **善意与非善意的互补守恒**：全称证明相对人善意当且仅当非善意不成立，且善意与非善意必居其一，二者既互斥又穷尽，无第三种状态；并在前三要件齐备时证明撤销权成立与非善意成立互为充要（[`art149_good_faith_iff_not_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_faith_exhaustive`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_given_elements_revocable_iff_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **撤销请求的现实可提性**：以 `Option Nat` 承载请求撤销之日，`none` 表示尚未请求；核验撤销权成立且已请求的方可提出，撤销权成立但未请求（`none`）的不可提出，撤销权不成立的无论是否请求均不可提出（[`art149_request_day_none_unavailable`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_available_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：意思表示生效时点——对话知道、非对话到达与数据电文进入指定系统（第 137 条）
+
+本专题在 `CnLaw/Semantics/ContractFormationTiming.lean` 中对《民法典》第 137 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料依据声明：第 137 条位于总则编而非合同编，原文逐字引自 `corpus/civil_code_general.md`（第 511、513 行）；合同编第 474 条（要约生效时间）与第 484 条（通知承诺生效时间）明文援引第 137 条，本模块构成合同成立时点核验的总则基座。与既有 `DebtAssignmentNotice.lean`（其模块头将转让通知的形式与到达时点认定即第 137 条列为未建模范围，本模块恰为该声明补洞）、`ContractPayment.lean`（第 560–561 条还款抵充）、`ContractTermination.lean`（第 563–566 条解除规则）条文不重叠、互为边界；同批 offer-withdrawal-priority 专题核验第 141 条撤回时序，其到达概念以本模块为基座，撤回不在本模块建模。
+
+- **第 137 条第 1 款对话规则**：以对话方式作出的意思表示，相对人知道其内容时生效。核验知道悬崖双向边界——知道前一日（第 9 日）未生效、知道当日（第 10 日）生效，知道之日顺延一日（耳背至第 11 日才知道）者第 10 日仍不生效，从未知道（`none`）永不生效、不静默归零；并全称证明生效状态的充要刻画（[`art137_conversational_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_conversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 1 句非对话到达规则**：信函第 15 日到达的，第 14 日未生效、第 15 日生效；未到达（`none`）永不生效；全称充要刻画随之（[`art137_nonconversational_arrival_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_nonconversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 2 句数据电文二分规则**：相对人指定特定系统接收数据电文的，进入该特定系统时生效（第 20 日进入者第 19 日未生效、第 20 日进入即生效，无需实际阅读；未进入永不生效）；未指定特定系统的，自相对人知道或者应当知道该数据电文进入其系统时生效——进入日（第 18 日）与知道日（第 21 日）分离时第 18 日、第 20 日均未生效、第 21 日才生效，单纯进入不产生生效效力；全称证明生效日恒为知道日而非进入日、凡早于知道日之日（含进入之日）均未生效（[`art137_designated_entry_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_designated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_day_is_knowledge_not_entry`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+
+
+---
+
+### 《民法典》要约撤回时序增补核验：撤回生效时点悬崖、撤回有效与要约存活的互斥穷尽（第 141、475 条）
+
+本专题在 `CnLaw/Semantics/OfferWithdrawalPriority.lean` 中对《民法典》第 141 条（意思表示撤回，语料见 `corpus/civil_code_general.md`）与第 475 条（要约撤回适用第 141 条，语料见 `corpus/civil_code_contracts.md`）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条合同权利义务终止）条文不重叠）。
+
+- **撤回生效的时点悬崖**（第 141 条、第 475 条）：以要约到达日 `D` 与撤回通知到达日 `W` 为输入，核验 `W ≤ D` 为撤回有效的充要条件——要约第 100 日到达时，撤回通知第 99 日（先于一日）与第 100 日（同时）到达均使撤回有效、要约失效，第 101 日（后于一日）到达则撤回无效、要约存活；另以第 200 日算例核验平移位置上的同一悬崖（[`art141_withdrawal_cliff_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_succeeds_iff_not_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_survives_iff_strictly_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **撤回有效与要约存活的互斥穷尽（守恒）**：全称证明对任意到达日 `(D, W)`，恰居其一——要么撤回有效且要约不存活，要么撤回无效且要约存活；二者不得同时成立（[`art141_priority_partition`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_mutual_exclusion`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **先于、同时、后于三态规则**：分别核验 `W < D`、`W = D`、`D < W` 三种先后关系下撤回效力与要约存活的法律效果，并将“同时到达”与“先于到达”并列同归撤回有效（[`art141_before_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_simultaneous_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_after_arrival_bars_withdrawal`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **`Option Nat` 缺失口径与分类**：任一到达日缺省为 `none` 时，撤回效力、要约失效、要约不失效均返回 `none` 而不静默归零，优先顺序归入“不能认定”；两到达日均已知时分别返回 `some (W ≤ D)` 与 `some (D < W)`（[`art141_option_branches_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_known_some_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_unknown_none`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_decide_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **一致性与不变量**：全称证明到达日整体平移同一日数不改变撤回效力与要约存活结论（[`art141_translation_invariant`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)），并给出先于、同时、后于三分类的充要刻画（[`art141_class_before_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_simultaneous_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_after_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：通谋虚伪表示表面行为无效与隐藏行为效力双分支（第 146 条）
+
+本专题在 `CnLaw/Semantics/ShamContractHiddenAct.lean` 中对《民法典》第 146 条进行 Lean 4 正面核验（22 条公开定理，不新增立法缺陷记录；与 `ContractTermination.lean`（第 563–566 条解除规则）、`contract-formation-timing`（第 137 条意思表示生效时点）、`conditions-fabricated`（第 159 条条件拟制）分工边界已在模块头声明；与 `CompanyLaw.lean`、`CompanyTransactions.lean` 中《公司法》第 146 条标识不同法不同条，不重叠）。
+
+- **第 146 条第 1 款表面行为无效**：行为人与相对人以虚假的意思表示实施的民事法律行为无效。以 `falseDeclaration` 承载通谋虚伪要件，核验表面行为在通谋虚伪时恒无效、非虚假意思表示时不因本条无效的双向边界，算例为表面合同 1,000,000 元、隐藏合同 1,500,000 元（[`art146_surface_void_iff_false_declaration`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_surface_void_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 146 条第 2 款隐藏行为效力单独判定**：以第 143 条有效要件、第 153 条无效情形与第 502 条批准生效建模隐藏行为效力，核验隐藏行为有效（算例一）、因违反强制性规定且但书不适用而无效（算例二）、因但书适用而有效（算例三）、因违背公序良俗而无效（算例四）、因未办理批准而不生效（算例五）、因已办理批准而生效（算例六）六类分支（[`art146_hidden_act_valid_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_branches_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 153 条强制性规定但书与第 502 条批准生效**：全称证明强制性规定要件的充要刻画与但书三向算例（违反且但书不适用无效、违反但但书适用有效、不违反有效），并核验未批准（`approvalDay = none`）不生效与已批准（`some d`）生效的双向悬崖（[`art146_mandatory_proviso_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_mandatory_proviso_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_public_order_void`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_none_not_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_some_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_cliff_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **隐藏价款 Option Nat 与双分支结构化判定**：隐藏价款以 `Option Nat` 承载，`none` 分支显式返回 `none`，不静默归零；以 `shamValidityBranch` 将交易判定为隐藏行为有效/不生效两分支（[`art146_hidden_price_divergence_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_none_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_divergence_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **单一评价守恒与合同编通则解释第 14 条规避分支**：证明通谋虚伪场景下有效评价计数恒等于隐藏行为分支计数且至多为一（同一事实不被表面行为与隐藏行为双重评价），并核验表面无效而隐藏可有效可无效的独立性；参照合同编通则解释第 14 条，核验规避强制性规定时隐藏行为效力取决于但书、规避批准手续时取决于是否已批准（[`art146_single_evaluation_invariant`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_effective_act_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_independent_of_surface`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_mandatory_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_approval_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：胁迫撤销权的除斥期间起算点悬崖与一年窗口（第 150 条、第 152 条第 1 款第（二）项）
+
+本专题在 `CnLaw/Semantics/DuressRevocableWindow.lean` 中对《民法典》第 150 条胁迫撤销权进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录；与 `CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条除斥总伞与 `Calendar` 参数化期间计算）互补——本模块仅建模第 150 条的起算点“自胁迫行为终止之日”，期间长度援引第 152 条一年口径；与同批 `third-party-fraud-voidable`（第 149 条第三人欺诈）条文不重叠）。
+
+- **第 150 条胁迫撤销权构成要件**：以“一方或者第三人”之一为胁迫行为人、且使对方违背真实意思实施民事法律行为为要件，核验“一方”与“第三人”在撤销权成立上的等价性，含未实施胁迫或未违背真意的双向边界（[`art150_duress_ground_cliffs_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_duress_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_third_party_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间的起算点悬崖**：证明届满日仅由胁迫行为终止日决定，与行为实施日、知道日、请求日无关，且不早于以行为日或知道日起算的届满日；以行为第 50 日、知道第 60 日、胁迫第 100 日终止的算例核验：第 420 日请求依行为日起算（届满第 415 日）即告消灭、第 465 日请求依知道日起算（届满第 425 日）即告消灭，而依终止日起算（届满第 465 日）均存续（[`art150_deadline_determined_by_termination`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_correct_anchor_not_earlier`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_act_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_knowledge_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间双向悬崖**：终止日第 100 日时，第 464 日、第 465 日请求存续而第 466 日请求消灭；终止日第 0 日时，第 365 日存续而第 366 日消灭（[`art150_one_year_cliff_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **撤销权状态三态守恒与一致性**：状态恰为存续、消灭、未起算三者之一且两两互斥，存续与消灭互补，状态判定与届满日判定一致，期间长度守恒（届满日减终止日恒为 365 日）（[`art150_status_trichotomy`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_mutex`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_alive_extinguished_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_consistency`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_window_length_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **`Option Nat` 终止日兜底**：胁迫尚未终止（`none`）时一年期间尚未起算，状态恒为未起算、撤销权恒存续且不消灭（[`art150_unterminated_alive_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_unterminated_not_extinguished`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+
+
+---
+
+### 《民法典》附条件法律行为双向拟制增补核验：不正当促成/阻止的拟制悬崖、反状态守恒与四象限行为矩阵（第 159 条）
+
+本专题在 `CnLaw/Semantics/ConditionsFabricated.lean` 中对《民法典》第 159 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_general.md` 第 158、159 条——第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条，已按语料实际位置引用并与聚法现行版交叉核对一致。与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）、`ShamContractHiddenAct`（第 146 条通谋虚伪）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条解除规则）不同制度）。
+
+- **双向拟制悬崖与四象限行为矩阵**（第 159 条）：以条件真实成就状态 `A`（成就日存在即已成就）与当事人行为 `prevent`/`promote`、为自己利益、不正当三项要件建模，核验四象限——正当促成（真实成就，维持成就）、不正当促成（真实成就，视为不成就）、正当阻止（真实未成就，维持不成就）、不正当阻止（真实未成就，视为已经成就），另核验非为自己利益不拟制（[`art159_four_quadrants_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_deems_achieved`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_promotion_deems_unachieved`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制结果与真实成就状态必然相反（守恒/不变量）**（第 159 条）：全称证明拟制适用（扭曲成立）时拟制结果恒为真实成就状态的否定，拟制不适用时恒维持真实成就状态，并给出异或不变量（[`art159_deemed_opposite_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_flips_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_no_distortion_preserves_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_deemed_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制适用要件**（第 159 条）：为自己利益、不正当、行为与真实成就状态相衔接（阻止对应未成就、促成对应已成就）三项齐备方发生拟制（[`art159_distortion_core_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **正当、非为自己利益、未影响成就状态不拟制**（第 159 条）：正当行为、非为自己利益、未实施阻止或促成行为、阻止未奏效、促成未奏效均不发生拟制（[`art159_proper_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_not_for_own_benefit_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_neither_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_prevention_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_promotion_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **`Option Nat` 视为成就日与利益数额**（第 159 条）：视为成就日存在性恒等于视为成就状态，不正当阻止以拟制适用日填充，视为不成就或未成就返回 `none`；已实现利益在数额未确定时返回 `none`，不静默归零（[`art159_deemed_day_some_iff_deemed`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_unachieved_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_actual_unfulfilled_iff_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_day`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_promotion_deemed_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_none_not_zero`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_realized_benefit_some_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_preserved_when_effective`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制对法律行为效力的效果切换**（第 159 条衔接第 158 条分类）：附生效条件自条件（视为）成就时生效、附解除条件自条件（视为）成就时失效，同一拟制状态在两种条件下效果相反（[`art159_efficacy_switch_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_efficacy_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
+
+本专题在 `CnLaw/Semantics/UnauthorizedAgencyTriple.lean` 中对《民法典》第一百七十一条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 629–635 行（第 171 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准）。与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的撤销权是效力待定代理行为中的形成权，并非合同解除权；与同批 `self-dealing-agency`（第 168 条自己代理与双方代理的效力规则）分工互补。
+
+- **第 171 条第 1 款三种无权形态同一规则**：没有代理权、超越代理权或者代理权终止后仍然实施代理行为，三种形态适用同一条款，均属无权代理；未经被代理人追认的，对被代理人不发生效力。证明三形态枚举锚与更换形态不改变终局效力的全称定理（[`art171_three_defects_all_unauthorized_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_three_defects_same_outcome`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 2 款三十日催告悬崖**：以收到催告日第 100 日为例，第 129 日与第 130 日（最后一日，含）表示追认均有效，第 131 日（第 31 日）表示无效；沉默自窗口届满之日（第 130 日，含）起视为拒绝追认，明确拒绝在任何时点均不生追认效力（[`art171_ratification_window_cliffs_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_within_window_iff`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_effective_iff_timely_ratification`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_silence_deemed_refusal_cliffs_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_explicit_refusal_never_effective`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_late_ratification_is_refusal`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 2 款追认前善意撤销的竞合**：第 120 日追认、第 119 日撤销的，撤销先到而确定不生效；第 121 日撤销的，追认先到而对被代理人有效；无撤销通知的，追认有效。全称证明非善意相对人无撤销权（其效果只能为有效或不生效）、三态互斥穷尽且追认与撤销不能并存（[`art171_revocation_before_ratification_wins_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_ratification_before_revocation_wins_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_no_revocation_means_effective_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_ratification_revocation_mutually_exclusive`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_effect_trichotomy`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_no_revocation`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 3 款赔偿上限**：以履行利益 1,000,000 分（10,000 元）为上限，请求 800,000 分全额支持、1,200,000 分仅支持 1,000,000 分；任一输入缺省返回缺省值而不静默归零，并全称证明可支持赔偿额不超过履行利益（[`art171_damages_cap_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_damages_capped`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_expected_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_claimed_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 4 款过错分担守恒**：相对人知道或者应当知道行为人无权代理的，相对人和行为人按各自过错承担责任；相对人过错份额与行为人份额之和恒等于 100%，且非善意相对人同时丧失第 3 款的履行/赔偿选择资格（[`art171_fault_shares_conserved`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_bars_good_faith_relief`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_fault_liability_iff`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
+
+本专题在 `CnLaw/Semantics/SelfDealingAgency.lean` 中对《民法典》第一百六十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 615–617 行（第 168 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准，已在模块头、PR 正文与本映射三处声明）。与同批 `unauthorized-agency-triple`（第 171 条无权代理的三十日催告期、追认前善意撤销与赔偿上限）分工互补——本模块处理第 168 条自己代理与双方代理的禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的效力判定是代理行为本身的生效要件，并非合同解除权。
+
+- **第 168 条第 1 款自己代理的禁止与例外**：代理人不得以被代理人的名义与自己实施民事法律行为，但是被代理人同意或者追认的除外。证明未经同意或追认的自己代理行为不生效（[`art168_self_prohibited_without_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)），且行为生效当且仅当被代理人事先同意或事后追认（[`art168_self_consent_exception_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **第 168 条第 2 款双方代理的禁止与例外**：代理人不得以被代理人的名义与自己同时代理的其他人实施民事法律行为，但是被代理的双方同意或者追认的除外。证明须双方均经同意或追认方生效（[`art168_dual_both_required_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)），仅一方同意或追认的仍不生效（[`art168_dual_one_sided_ineffective`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **同意与追认等值及 `Option Nat` 兜底**：事先同意与事后追认在取消禁止上完全等值，任一单独即足使行为生效，二者并存不产生额外效果（[`art168_consent_ratification_equivalent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consent_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)）；追认日以 `Option Nat` 承载，`none` 不构成批准而 `some d` 构成批准（[`art168_ratification_none_not_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_some_is_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力与对价的独立性**：同一 500,000 分（5,000 元）交易，效力仅由代理形态与批准状态决定，对价记载与否及数额均不改变结论，缺省（`none`）不静默归零（[`art168_consideration_independent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consideration_independence_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力二态穷尽、互斥与批准数守恒**：任一案件终局效力恰为生效或不生效二者之一且互斥（[`art168_effect_trichotomy`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_effect_mutex`](../CnLaw/Semantics/SelfDealingAgency.lean)）；行为生效当且仅当已获批准的当事方数恰好等于法定必需方数（自己代理 1 方、双方代理 2 方）（[`art168_effect_iff_approval_count_conserved`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **两维四象限悬崖锚**：以同意/未同意 × 自己代理/双方代理两维四象限核验，同一 500,000 分交易——自己代理经同意生效、未同意不生效；双方代理双方均同意生效，仅一方同意或双方均未同意均不生效；第 30 日追认亦使交易生效（[`art168_self_dealing_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_dual_agency_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_suffices_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：减损义务的损失切割与合理费用负担（第 591 条）
+
+本专题在 `CnLaw/Semantics/DamageMitigationSplit.lean` 中对《民法典》第 591 条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录；与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠）。
+
+- **第 591 条第 1 款减损义务与损失切割**：以「未采取适当措施」与「致使损失扩大」两项要件的合取建模不得请求额，核验违约直接损失 1,000,000 元、未减损致扩大 400,000 元时可赔 1,000,000 元、不得请求 400,000 元（损失总额 1,400,000 元），并全称证明可赔损失与不得请求额之和恒等于损失总额（[`art591_loss_split_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_eq_expanded_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_no_causation_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_loss_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 1 款采取适当措施不发生切割**：已采取适当措施的，扩大部分仍归因于违约，可赔损失恒等于损失总额；同等事实下采取与未采取减损措施的可赔差额恰等于扩大部分（[`art591_mitigated_full_compensation`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigated_expansion_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigation_taken_increases_compensable`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cut_equals_expanded_when_omission`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

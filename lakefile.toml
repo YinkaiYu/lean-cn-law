@@ -21,6 +21,9 @@ roots = ["CnLaw.Generated.IncomeTaxLaw"]
 [[lean_lib]]
 name = "CnLaw"
 
+[[lean_lib]]
+name = "CnLawNational"
+
 [[lean_exe]]
 name = "cnlaw-audit"
 root = "Main"
