@@ -2781,3 +2781,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- Extradition Law, Articles 25–26: referral and review dates.
+#print axioms CnLaw.Semantics.ExtraditionReview.report_before_opinion_end
+#print axioms CnLaw.Semantics.ExtraditionReview.later_opinion_iff
+#print axioms CnLaw.Semantics.ExtraditionReview.contrasting_schedules
+#print axioms CnLaw.Semantics.ExtraditionReview.deadline_boundaries
+#print axioms CnLaw.Semantics.ExtraditionReview.same_day
