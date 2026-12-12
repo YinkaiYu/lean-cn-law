@@ -1,14 +1,81 @@
 import Init.Omega
 
 /-!
-# 企业年金权益归属与换岗账户处理
+# 企业年金方案生效、权益归属、换岗账户处理与理事会席位
 
-人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第19—22条。
+人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第10条、第19—22条及第26条第1款。
+第10条核验本次报送的无异议生效路径。以下归属与换岗规则另行适用。
 输入是已核定的企业年金方案、本企业工龄、归属事由和账户事实。
 本模型计算归属及法定账户去向，不裁定解除原因，不执行转账或待遇领取。
 -/
 
 namespace CnLaw.Semantics.EnterpriseAnnuity
+
+/-- One submitted text under Articles 9–11. Times are assessed statutory day boundaries,
+not calendar dates. Receipt means receipt by the competent authority (offset zero).
+The first objection is relative to that receipt, including an immediate objection.
+Its absence means confirmed silence through the observation, not missing evidence. -/
+structure Filing where
+  submitted : Nat
+  received : Option Nat
+  firstObjectionOffset : Option Nat
+
+/-- End of the fifteenth day. Reject an absent receipt or an impossible chronology. -/
+def objectionDeadline (f : Filing) : Option Nat := do
+  let r ← f.received
+  if f.submitted ≤ r then some (r + 15) else none
+
+/-- Article 10 event as of a given observation. This records when the silence route
+took effect, without deciding subsequent validity or any other route. -/
+def effectiveBySilence (f : Filing) (asOf : Nat) : Option Nat := do
+  let due ← objectionDeadline f
+  if due ≤ asOf && f.firstObjectionOffset.all (· > 15) then some due else none
+
+theorem submission_alone (s t : Nat) (o : Option Nat) :
+    objectionDeadline ⟨s, none, o⟩ = none ∧
+    effectiveBySilence ⟨s, none, o⟩ t = none := by
+  exact ⟨rfl, rfl⟩
+
+theorem receipt_before_submission (s r t : Nat) (o : Option Nat) (h : r < s) :
+    objectionDeadline ⟨s, some r, o⟩ = none ∧
+    effectiveBySilence ⟨s, some r, o⟩ t = none := by
+  simp [effectiveBySilence, objectionDeadline, Nat.not_le.mpr h]
+
+theorem deadline_from_receipt (s r : Nat) (o : Option Nat) (h : s ≤ r) :
+    objectionDeadline ⟨s, some r, o⟩ = some (r + 15) := by
+  simp [objectionDeadline, h]
+
+theorem silence_event_iff (s r t event : Nat) (o : Option Nat) :
+    effectiveBySilence ⟨s, some r, o⟩ t = some event ↔
+      s ≤ r ∧ r + 15 ≤ t ∧ (∀ d, o = some d → 15 < d) ∧ r + 15 = event := by
+  cases o <;> by_cases h : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, h, Option.all, and_assoc]
+
+theorem before_deadline (s r t : Nat) (o : Option Nat) (h : t < r + 15) :
+    effectiveBySilence ⟨s, some r, o⟩ t = none := by
+  by_cases hs : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, hs, Nat.not_le.mpr h]
+
+theorem silence_at_expiry (s r : Nat) (h : s ≤ r) :
+    effectiveBySilence ⟨s, some r, none⟩ (r + 15) = some (r + 15) := by
+  simp [silence_event_iff, h]
+
+theorem timely_objection_blocks (s r t d : Nat) (h : d ≤ 15) :
+    effectiveBySilence ⟨s, some r, some d⟩ t = none := by
+  by_cases hs : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, hs, Option.all, Nat.not_lt.mpr h]
+
+theorem late_objection_preserves_event (s r t d : Nat) (h : 15 < d) :
+    effectiveBySilence ⟨s, some r, some d⟩ t =
+      effectiveBySilence ⟨s, some r, none⟩ t := by
+  simp [effectiveBySilence, objectionDeadline, Option.all, h]
+
+-- Submission at 2, receipt at 7. The window closes at 22, not at 17.
+example : effectiveBySilence ⟨2, some 7, none⟩ 17 = none := by decide
+example : effectiveBySilence ⟨2, some 7, none⟩ 22 = some 22 := by decide
+example : effectiveBySilence ⟨2, some 7, some 14⟩ 22 = none := by decide
+example : effectiveBySilence ⟨2, some 7, some 15⟩ 22 = none := by decide
+example : effectiveBySilence ⟨2, some 7, some 16⟩ 23 = some 22 := by decide
 
 /-- Article 19 plan schedule, indexed by assessed completed months with this enterprise.
     One positive denominator covers all rates. The proof fields exclude out-of-range,
@@ -253,5 +320,65 @@ theorem six_year_resignation_vs_employer_termination :
 theorem illustrative_vesting_deadline_boundary :
     employerRateNum VestingPlan.exampleEightYears 95 [] = 7 ∧
     employerRateNum VestingPlan.exampleEightYears 96 [] = 8 := by decide
+
+/-! ## 第 26 条第 1 款：企业成立理事会担任受托人时的席位核验 -/
+
+namespace Council
+
+/-- All members counted once by verified role. Outside professionals must hold seats. -/
+structure Seats where
+  employer : Nat
+  workers : Nat
+  outside : Nat
+
+def total (s : Seats) : Nat := s.employer + s.workers + s.outside
+
+/-- Arithmetic threshold for a fixed council size, independent of the two required roles. -/
+def minimumWorkers (size : Nat) : Nat := (size + 2) / 3
+
+def meetsComposition (s : Seats) : Bool :=
+  decide (0 < s.employer ∧ 0 < s.workers ∧ minimumWorkers (total s) ≤ s.workers)
+
+theorem minimum_iff (size workers : Nat) :
+    minimumWorkers size ≤ workers ↔ size ≤ 3 * workers := by
+  unfold minimumWorkers
+  omega
+
+theorem minimum_tight (size : Nat) (h : 0 < size) :
+    3 * (minimumWorkers size - 1) < size ∧ size ≤ 3 * minimumWorkers size := by
+  unfold minimumWorkers
+  omega
+
+theorem meets_iff (s : Seats) :
+    meetsComposition s = true ↔
+      0 < s.employer ∧ 0 < s.workers ∧ total s ≤ 3 * s.workers := by
+  simp [meetsComposition, minimum_iff]
+
+theorem fails_iff (s : Seats) :
+    meetsComposition s = false ↔
+      s.employer = 0 ∨ s.workers = 0 ∨ 3 * s.workers < total s := by
+  rw [← Bool.not_eq_true, meets_iff]
+  omega
+
+/-- At every feasible size the minimum can actually be attained without outside members. -/
+theorem minimum_attainable (size : Nat) (h : 2 ≤ size) :
+    let s : Seats := ⟨size - minimumWorkers size, minimumWorkers size, 0⟩
+    total s = size ∧ meetsComposition s = true := by
+  simp only [meets_iff, total, minimumWorkers]
+  omega
+
+theorem extra_outside_breaks_iff (s : Seats) (h : meetsComposition s = true) :
+    meetsComposition { s with outside := s.outside + 1 } = false ↔
+      total s = 3 * s.workers := by
+  rw [meets_iff] at h
+  simp only [fails_iff, total] at *
+  omega
+
+theorem nine_to_ten :
+    minimumWorkers 9 = 3 ∧ meetsComposition ⟨4, 3, 2⟩ = true ∧
+    minimumWorkers 10 = 4 ∧ meetsComposition ⟨4, 3, 3⟩ = false ∧
+    meetsComposition ⟨4, 4, 2⟩ = true := by decide
+
+end Council
 
 end CnLaw.Semantics.EnterpriseAnnuity
