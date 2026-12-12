@@ -1018,6 +1018,10 @@
 
 一名职员按职责撰写普通文稿，单位用它印发手册。交付后 23 个月，作者要许可第三人以相同方式使用，须经单位同意。经同意取得的许可报酬，由作者与单位按约定比例分配。两年已经届满（模型输入 24）及交付后 25 个月，第十八条第一款的这项限制已解除。著作权始终归作者，其他许可条件仍须另查。若属于第二款的特殊职务作品，作者仅享有署名权，届满也不会取得其余权利。[规则核验](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)
 
+## 直播间只说“我不是卖家”，出问题谁负责？
+
+消费者在直播间点击购买商品并因此受损。运营者只证明清楚标明了自己并非卖家，却未能证明标明了实际卖家，法院应支持消费者要求运营者承担销售者责任的请求。两项都证明了，法院还要综合认定。另看第三方直播平台，若它无法提供运营者的有效联系方式，消费者可向它请求赔偿，平台承担责任后可向运营者追偿。见网络消费纠纷规定（一）第12至14条及 [LivestreamDisclosure.lean](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/LivestreamDisclosure.lean) 的 `contact_example`。
+
 ## 平台没审核资质，就一定要和商家连带赔偿吗？
 
 看[电子商务法第38条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html)的两个例子。假设都是平台内第三方交易，适用本法且无特别责任规定。

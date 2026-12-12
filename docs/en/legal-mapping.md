@@ -1030,6 +1030,14 @@ The [Lean model](../../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementObje
 
 `suit_iff` checks the claim, ruling and deadline. `no_exchange` excludes substitution and `gap_iff` characterizes days 11–15. Alleged error in the original judgment or ruling points to trial supervision without deciding retrial eligibility or timing. Acceptance, unresolved grounds and mismatched claims yield no route.
 
+## Disclosure by livestream operators and recourse by platforms
+
+[LivestreamDisclosure.lean](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/LivestreamDisclosure.lean) checks Articles 12–14 of the [SPC provisions on online consumer disputes (I)](https://www.court.gov.cn/zixun/xiangqing/348031.html), effective 15 March 2022, with [Consumer Protection Law](https://www.samr.gov.cn/zt/ndzt/2019n/bjspjsqjxcjwljxyjsckpxc/zcfg/art/2023/art_5004b2b0f4154c76acfca499fe9c737a.html) Article 44(1), as amended in 2013 and effective 15 March 2014. The scope is livestream sales of goods. Harm, causation, proof and the ability to supply information are external findings.
+
+- Under Article 12, `operator_iff` and `weigh_iff` require harm from a purchase made by clicking in the livestream. The operator must prove clear disclosure of both its own status as a non-seller and the actual seller's identity. Failure on either supports a claim for seller liability. Proof of both calls for assessment of transaction appearance, agreements, collaboration, transaction process and consumer understanding. `proof_pending` keeps unresolved evidence separate.
+- Article 13 covers platforms selling their own goods (`self_operated`). Article 14 separately requires harm and an inability to supply the operator's details (`compensation_iff`). Details comprise the individual's real name or organization's true name, address and effective contact information. A confirmed inability on any item defeats completeness. Pending facts alone leave the issue open.
+- `hosted_recourse_iff` requires both the Article 14 grounds and discharge of that liability before recourse against the operator. Inconsistent payment records call for review. More favourable promises, qualification checks and other grounds of joint liability are outside scope.
+
 ## Two grounds of platform liability under Article 38 of the E-Commerce Law
 
 [PRC E-Commerce Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html), adopted 31 August 2018 and effective 1 January 2019 under Article 89, Articles 2, 9, 37 and 38. National corpus cn_05_052 records Article 38(1) and (2) as S052 items i_50 and i_51. The executable model is `CnLaw.Semantics.ECommercePlatform.assess`.

@@ -271,6 +271,23 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ECommercePlatform.second_only_iff
 #print axioms CnLaw.Semantics.ECommercePlatform.independent
 
+-- LivestreamDisclosure
+#print axioms CnLaw.Semantics.LivestreamDisclosure.source_paragraphs_live
+#print axioms CnLaw.Semantics.LivestreamDisclosure.failed_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.established_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.operator_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.weigh_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.proof_pending
+#print axioms CnLaw.Semantics.LivestreamDisclosure.unavailable_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.complete_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.self_operated
+#print axioms CnLaw.Semantics.LivestreamDisclosure.compensation_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.pending_info
+#print axioms CnLaw.Semantics.LivestreamDisclosure.recourse_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.hosted_recourse_iff
+#print axioms CnLaw.Semantics.LivestreamDisclosure.inconsistent_payment
+#print axioms CnLaw.Semantics.LivestreamDisclosure.contact_example
+
 -- Social Insurance Administration Regulations, Article 46
 #print axioms CnLaw.Semantics.PensionOverpaymentRecovery.source_article
 #print axioms CnLaw.Semantics.PensionOverpaymentRecovery.post_rejected_iff

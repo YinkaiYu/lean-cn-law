@@ -1013,6 +1013,10 @@ Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)
 
+## Can a livestream operator rely on saying “I am not the seller”?
+
+A consumer suffers harm from buying goods by clicking in a livestream. The operator proves it clearly disclosed its own non-seller status but fails to prove that it identified the seller. The court should support the claim for seller liability against the operator. Proof of both disclosures calls for further assessment. A third-party platform unable to provide effective contact information for the operator can face a compensation claim and seek recourse against the operator after paying. See Articles 12–14 of the SPC provisions on online consumer disputes (I) and `contact_example` in [LivestreamDisclosure.lean](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/LivestreamDisclosure.lean).
+
 ## Does a missed qualification check always mean joint and several liability?
 
 Consider two cases under [Article 38 of the E-Commerce Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html). Both involve covered third-party transactions on a platform with no special liability rule.
