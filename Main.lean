@@ -807,6 +807,9 @@ private def showCoreReport : IO Unit := do
   let taxSep := totalTaxSeparateFen 5_000_000 8_400_000 3_000_000
   let taxComb := totalTaxCombinedFen 5_000_000 8_400_000 3_000_000
   IO.println s!"    - 低薪“负税基陷阱”（年薪5万、扣除8.4万、年终奖3万）: 单独计税={formatFen taxSep} vs 合并计税={formatFen taxComb}"
+  let businessTax := CnLaw.Semantics.BusinessIncome.tax
+  let baseTax := businessTax 9_000_000
+  IO.println s!"    - 经营所得应纳税所得额 9 万元，表二税额 {formatFen (baseTax / 100)}，再增 1 分时增税 {businessTax 9_000_001 - baseTax} 个百分之一分。"
   let subsidy := CnLaw.Semantics.EarlyRetirementTax.assess .earlyRetirement 2025 24_000_000 3
   IO.println s!"    - 提前退休一次性补贴24万元、3年（百分之一分）: {repr subsidy}"
 

@@ -1340,6 +1340,10 @@ Under Article 36(2) of the Provisions on Collective Contracts, 60 just meets the
 
 A retiree’s self-service check fails and data matching cannot confirm eligibility either. Under [Article 26 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), the agency may ask the employer or a third-party institution to verify eligibility. Those two results alone do not require payment to stop. If the retiree continues to collect benefits after a suspected loss of eligibility, the agency must investigate. Payment stops under this provision once the investigation confirms ineligibility. [Lean example](../../CnLaw/Semantics/Social/Pension/Verification.lean)
 
+## Does one extra fen put all CNY 90,000 of taxable business income in the 20% bracket?
+
+Under Schedule II of the Individual Income Tax Law, the first CNY 30,000 is taxed at 5% and the next CNY 60,000 at 10%, for a total of CNY 7,500. Only the next fen enters the 20% bracket, increasing the exact tax by 0.2 fen. The [five-bracket proof](../../CnLaw/Semantics/Economic/Taxation/BusinessIncome.lean) covers all nonnegative whole-fen inputs. It starts with assessed annual taxable income and excludes relief, prepayments and administrative rounding.
+
 ## Tax on a quarterly annuity of CNY 9,000
 
 Under [Part IV, first paragraph of Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), effective 1 January 2019, a qualifying enterprise annuity taxable in full at statutory retirement age averages CNY 3,000 per month. At 3%, tax is CNY 90 per month or CNY 270 per quarter. Applying the monthly schedule once to the whole quarter would incorrectly yield CNY 900 less CNY 210, or CNY 690. The same calculation applies to occupational annuities. This verifies the calculation and makes no finding of legislative defect. [Model and scope](legal-mapping.md#individual-income-tax-on-quarterly-retirement-annuities)

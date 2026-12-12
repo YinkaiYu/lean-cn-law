@@ -927,6 +927,14 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.IncomeTax.combined_zero_when_total_le_deduction
 #print axioms CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap
 
+-- 个人所得税法税率表二，经营所得逐档累加及边际税额
+#print axioms CnLaw.Semantics.BusinessIncome.tax_eq_byBracket
+#print axioms CnLaw.Semantics.BusinessIncome.one_fen
+#print axioms CnLaw.Semantics.BusinessIncome.increase_bounds
+#print axioms CnLaw.Semantics.BusinessIncome.tax_bounds
+#print axioms CnLaw.Semantics.BusinessIncome.net_strict
+#print axioms CnLaw.Semantics.BusinessIncome.thresholds
+
 -- Civil Code Succession semantics & patch theorems
 #print axioms CnLaw.Semantics.LegacyAcceptance.late_notice_comparisons_outside_current
 #print axioms CnLaw.Semantics.LegacyAcceptance.disputed_readings_disagree

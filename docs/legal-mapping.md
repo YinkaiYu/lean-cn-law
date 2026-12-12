@@ -1103,6 +1103,13 @@
 - 第2款前句要求对涉嫌丧失资格后仍享受待遇的情形调查核实。继续领取指涉嫌丧失资格之后的领取，两个条件缺一不能推出该义务（`investigation_iff`）。本条未明定调查期间可暂停发放或可要求个人补交材料。
 - 第2款后句以经调查确认不符合资格为停止发放的条件。调查结论缺失或尚未作出时待核（`stop_iff`、`stop_pending_iff`）。本模型不判断其他停发依据，也不把待核解释为必须继续发放。
 
+## 经营所得的五级超额累进税额
+
+[《个人所得税法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_901ca8faba104739bbf54e22483e6079.html)（2018 年修正，2019 年 1 月 1 日起施行）第 3 条第（二）项、第 6 条第一款第（三）项及[税率表二](../corpus/income_tax_law.md)。[BusinessIncome](../CnLaw/Semantics/Economic/Taxation/BusinessIncome.lean)以已核定的非负全年应纳税所得额（分）为输入，不处理成本、费用、损失核定及亏损结转。精确结果按百分之一分表示，不推断减免、预缴或取整。
+
+- `scripts/tax_schedules.py` 从表二逐行重建分段和，交给 Lean 核对 `byBracket`。定理 `tax_eq_byBracket` 证明速算式 `tax` 与之全域相等，速算扣除数由级距和税率推得。
+- `one_fen` 与 `thresholds` 检验每一分的边际税额、零值及 3 万、9 万、30 万、50 万元各端点和紧邻的下一分。`increase_bounds`、`tax_bounds`、`net_strict` 证明任意增量的税额在增量的 5% 至 35% 之间，扣除此项税额后的余额严格递增。
+
 ## 退休年金按季领取的个税折算
 
 [财税〔2018〕164号](../corpus/iit_transition_notice.md)第四部分第一段、[第九部分及月度税率表附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html)，自2019年1月1日起执行。库内仅收录第四部分，第九部分及附件按官方原文另核。[第九部分第（四）项所涉财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第三条第1、3项同时废止。第2项既往已纳税缴费的减计须另核。
