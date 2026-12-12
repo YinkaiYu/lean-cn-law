@@ -1005,6 +1005,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can someone still oppose after two months?
+
+Suppose the verified two- and three-month deadlines are 10 March and 10 April. An interested party filing on 11 March falls inside the old period under Art. 15 and outside the revised period under Art. 22. An unrelated third party lacks standing under both provisions. Reusing the number 15 in the revision instead selects a different ground open to anyone. See `shorter_opposition`, `restricted` and `public_separation` in [TrademarkChallenges](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkChallenges.lean). The revision takes effect on 1 January 2027. Pending matters crossing that date need independent transition evidence.
+
+Both priority routes allow three months for proof, but a first filing copy cannot establish an exhibition date. After refusal, a missing entry in the file cannot establish finality without expiry and verified absence of timely relief. In a hypothetical renewal with an established expiry of 30 June 2030, approval after timely handling in either the ordinary window or granted grace yields a new term starting 1 July. Beyond five years from registration, bad faith alone cannot displace the limit without the requisite well-known mark status. These checks establish neither invalidity nor a legislative defect.
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
