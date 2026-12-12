@@ -5083,3 +5083,21 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1245–1247 条：100,000 元损失三层故意分化、重大过失对比与 `none` 算例 | `keeperPayableFen` | `art1245_to_1247_three_tiers_intent_concrete`, `art1245_to_1247_gross_and_none_concrete` |
 
 **建模边界：**本模块不建模“违反管理规定”“未对动物采取安全措施”“禁止饲养的烈性犬等危险动物”的地方或行政规范目录与事实认定，不建模“被侵权人故意”与“重大过失”的司法证明标准及减轻比例的具体自由裁量，亦不建模动物园动物致害（第 1248 条）、遗弃或逃逸动物致害（第 1249 条）及第三人过错追偿（第 1250 条）。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`TrafficCompensationOrder.lean` 以及同批 `HighAltitudeThrowingLayers`（第 1254 条）条文不重叠、分工互补。
+
+---
+
+## 《民法典》高空抛物与坠物三层责任分担、追偿权与金额守恒（`CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千二百五十四条，第 277–281 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1254 条：三层责任类型枚举与使用人免责举证、户数守恒 | `LiabilityLayer`, `layerNumber`, `allLiabilityLayers`, `BuildingUserRecord`, `mustCompensateUser`, `liableUserCount` | `art1254_three_layers_conserved`, `art1254_user_proved_non_involvement_exempt`, `art1254_user_count_partition_conserved` |
+| 第 1254 条第 1 款：已查明具体侵权人直接全额担责与未查明情形 | `HighAltitudeCase`, `directTortfeasorShareFen`, `possibleUsersTotalCompFen` | `art1254_identified_tortfeasor_bears_full_loss`, `art1254_unidentified_no_direct_collection` |
+| 第 1254 条第 2 款：建筑物管理人安全保障义务履职免责与未履职责任上限 | `managerEffectiveShareFen` | `art1254_manager_fulfilled_duty_no_liability`, `art1254_manager_failed_duty_bounded_by_loss` |
+| 第 1254 条第 1–2 款：三层金额精确守恒（分）、有须补偿户时零未填补与分户均摊守恒 | `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unidentified_fen_conserved`, `art1254_unidentified_with_liable_users_zero_uncovered`, `art1254_per_user_division_conserved` |
+| 第 1254 条第 1 款：可能加害建筑物使用人补偿后等额追偿权 | `canUsersRecourse`, `recourseAmountFen` | `art1254_recourse_after_compensation_equals_paid`, `art1254_no_recourse_when_initially_identified` |
+| 第 1254 条：未核定总损失与管理人份额（`Option Nat`）保留 `none` | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unspecified_loss_preserved_none`, `art1254_unspecified_manager_share_preserved_none` |
+| 第 1254 条：100,000 元损失、20 户（2 户免责）与物业 30% 责任具体算例 | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen`, `recourseAmountFen` | `art1254_identified_vs_unidentified_concrete`, `art1254_manager_safety_and_none_concrete` |
+
+**建模边界：**本模块不建模“可能加害的建筑物使用人”的物理范围划定与“能够证明自己不是侵权人”的个案证明标准，不建模物业服务企业等建筑物管理人“必要的安全保障措施”的行业标准及责任比例裁量，亦不建模公安等机关“依法及时调查”的行政程序期限与第 1253 条建筑物搁置物、悬挂物脱落坠落责任的竞合适用。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`TrafficCompensationOrder.lean` 以及同批 `AnimalLiabilityLadder`（第 1245–1247 条）条文不重叠、分工互补。

@@ -295,6 +295,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.AnimalLiabilityLadder
 import CnLaw.Semantics.CivilCommercial.Tort.EmployerLiabilityMatrix
 import CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.GuardianLiabilityStructure
+import CnLaw.Semantics.CivilCommercial.Tort.HighAltitudeThrowingLayers
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
 import CnLaw.Semantics.CivilCommercial.Tort.MedicalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors

@@ -5059,3 +5059,21 @@ Corpus source: `corpus/civil_code_tort.md` (Arts. 1245-1247, lines 255-259, quot
 | Arts. 1245-1247: concrete `decide` examples with 100,000 yuan loss across tiers, gross negligence, and `none` cases | `keeperPayableFen` | `art1245_to_1247_three_tiers_intent_concrete`, `art1245_to_1247_gross_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: local/administrative catalogs defining prohibited dangerous animals or safety-measure regulations; evidentiary standards for victim intent or gross negligence; discretionary mitigation ratios; zoo animal liability (Art. 1248); abandoned/escaped animals (Art. 1249); and third-party fault recourse (Art. 1250). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `HighAltitudeThrowingLayers` (Art. 1254).
+
+---
+
+## Civil Code High-Altitude Throwing Three-Layer Liability, Recourse, and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1254, lines 277-281, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1254: three-layer liability taxonomy, user non-involvement exemption, and user count partition conservation | `LiabilityLayer`, `layerNumber`, `allLiabilityLayers`, `BuildingUserRecord`, `mustCompensateUser`, `liableUserCount` | `art1254_three_layers_conserved`, `art1254_user_proved_non_involvement_exempt`, `art1254_user_count_partition_conserved` |
+| Art. 1254(1): identified tortfeasor bears full direct liability; unidentified case yields zero direct collection | `HighAltitudeCase`, `directTortfeasorShareFen`, `possibleUsersTotalCompFen` | `art1254_identified_tortfeasor_bears_full_loss`, `art1254_unidentified_no_direct_collection` |
+| Art. 1254(2): property manager safety-duty fulfillment exemption and loss-bounded liability on failure | `managerEffectiveShareFen` | `art1254_manager_fulfilled_duty_no_liability`, `art1254_manager_failed_duty_bounded_by_loss` |
+| Art. 1254(1)-(2): exact fen conservation across layers, zero uncovered loss with liable users, and per-user division conservation | `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unidentified_fen_conserved`, `art1254_unidentified_with_liable_users_zero_uncovered`, `art1254_per_user_division_conserved` |
+| Art. 1254(1): equal-amount recourse right after compensation once tortfeasor is later identified | `canUsersRecourse`, `recourseAmountFen` | `art1254_recourse_after_compensation_equals_paid`, `art1254_no_recourse_when_initially_identified` |
+| Art. 1254: `Option Nat` none-branch preservation for unspecified loss and unspecified manager share | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen` | `art1254_unspecified_loss_preserved_none`, `art1254_unspecified_manager_share_preserved_none` |
+| Art. 1254: concrete `decide` examples with 100,000 yuan loss, 20 possible users (2 exempt), 30% manager share, and `none` cases | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen`, `recourseAmountFen` | `art1254_identified_vs_unidentified_concrete`, `art1254_manager_safety_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: physical delimitation of possible building users and evidentiary standards for proving non-involvement; industry standards and discretionary liability ratios for property managers' necessary safety measures; administrative timelines for public-security investigation; and overlap with Art. 1253 falling fixtures/hangings. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `AnimalLiabilityLadder` (Arts. 1245-1247).
