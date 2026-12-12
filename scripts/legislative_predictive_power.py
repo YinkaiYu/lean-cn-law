@@ -293,6 +293,19 @@ def fisher_exact_one_sided(a: int, b: int, c: int, d: int) -> float:
     return min(1.0, pval)
 
 
+def ratio_estimate(numerator: float, denominator: float) -> tuple[float | None, str]:
+    """Keep non-finite ratios JSON-safe and distinguish positive/0 from 0/0."""
+    if denominator == 0:
+        return None, "infinite" if numerator > 0 else "not_estimable"
+    return round(numerator / denominator, 3), "finite"
+
+
+def format_ratio(value: float | None, status: str, suffix: str = "") -> str:
+    if value is None:
+        return "∞" if status == "infinite" else "不可估计"
+    return f"{value:.2f}{suffix}"
+
+
 def evaluate_anchor(
     mirror: Path,
     timeline: dict[str, list[tuple[str, str, str]]],
@@ -386,8 +399,12 @@ def evaluate_anchor(
         un = sum(1 for r in records if not r["flagged_any"] and not (r["first_later_date"] and r["first_later_date"] <= cutoff))
         f_rate = fa / (fa + fn) if (fa + fn) else 0.0
         u_rate = ua / (ua + un) if (ua + un) else 0.0
-        rr = (f_rate / u_rate) if u_rate > 0 else 0.0
-        odds = ((fa * un) / (fn * ua)) if (fn > 0 and ua > 0) else 0.0
+        if fa + fn == 0 or ua + un == 0:
+            rr = odds = None
+            rr_status = odds_status = "not_estimable"
+        else:
+            rr, rr_status = ratio_estimate(f_rate, u_rate)
+            odds, odds_status = ratio_estimate(fa * un, fn * ua)
         pval = fisher_exact_one_sided(fa, fn, ua, un)
         horizon_stats[hlabel] = {
             "cutoff": cutoff,
@@ -397,8 +414,10 @@ def evaluate_anchor(
             "unflagged_amended": ua,
             "unflagged_total": ua + un,
             "unflagged_rate": round(u_rate, 4),
-            "relative_risk": round(rr, 3),
-            "odds_ratio": round(odds, 3),
+            "relative_risk": rr,
+            "relative_risk_status": rr_status,
+            "odds_ratio": odds,
+            "odds_ratio_status": odds_status,
             "fisher_p_one_sided": round(pval, 6),
         }
 
@@ -468,10 +487,12 @@ def main() -> int:
         ])
         for hkey in ("1y", "3y", "5y", "all"):
             h = a["horizons"][hkey]
+            rr = format_ratio(h["relative_risk"], h["relative_risk_status"], "×")
+            odds = format_ratio(h["odds_ratio"], h["odds_ratio_status"])
             lines.append(
                 f"| `{hkey}` (至 `{h['cutoff']}`) | **{h['flagged_rate']*100:.1f}%** ({h['flagged_amended']}/{h['flagged_total']}) | "
                 f"{h['unflagged_rate']*100:.1f}% ({h['unflagged_amended']}/{h['unflagged_total']}) | "
-                f"**{h['relative_risk']:.2f}×** | {h['odds_ratio']:.2f} | `{h['fisher_p_one_sided']:.4f}` |"
+                f"**{rr}** | {odds} | `{h['fisher_p_one_sided']:.4f}` |"
             )
         lines.extend([
             "",
