@@ -125,6 +125,11 @@ import CnLaw
 #print axioms CnLaw.Loc.valid_has
 #print axioms CnLaw.Loc.inForce_live
 #print axioms CnLaw.Ref.ok_sound
+#print axioms CnLaw.Coverage.readComplete_iff
+#print axioms CnLaw.Coverage.complete_of_readComplete
+#print axioms CnLaw.Coverage.exists_read_of_readComplete
+#print axioms CnLaw.Coverage.readComplete_nil
+#print axioms CnLaw.Coverage.readComplete_examples
 #print axioms CnLaw.ArticleId.followedBy_before
 #print axioms CnLaw.allRefsOk_sound
 #print axioms CnLaw.allRefsOk_append
