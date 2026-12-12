@@ -150,7 +150,10 @@ def clean_str_list(val: Any) -> list[str]:
 def normalize_article_key(raw_art: Any) -> str | None:
     """Strictly normalize an article identifier to canonical Layer-1 art_key (e.g. '47', '120_6', '0')."""
     if type(raw_art) is int:
-        return str(raw_art) if raw_art >= 0 else None
+        try:
+            return str(raw_art) if raw_art >= 0 else None
+        except ValueError:
+            return None
     if not isinstance(raw_art, str):
         return None
     s = raw_art.strip()
@@ -160,8 +163,11 @@ def normalize_article_key(raw_art: Any) -> str | None:
         return "0"
     m_num = re.fullmatch(r"(\d+)(?:[_.\-](\d+))?", s)
     if m_num:
-        base = int(m_num.group(1))
-        suf = int(m_num.group(2)) if m_num.group(2) is not None else 0
+        try:
+            base = int(m_num.group(1))
+            suf = int(m_num.group(2)) if m_num.group(2) is not None else 0
+        except ValueError:
+            return None
         return f"{base}_{suf}" if suf else str(base)
     probe = s if s.startswith("第") else f"第{s}"
     if not re.search(r"条(?:之[一二三四五六七八九十0-9]+)?$", probe):
@@ -207,7 +213,10 @@ def validate_norm(
     if type(raw_para) is int:
         para_no = raw_para
     elif isinstance(raw_para, str) and raw_para.strip().isascii() and raw_para.strip().isdigit():
-        para_no = int(raw_para.strip())
+        try:
+            para_no = int(raw_para.strip())
+        except ValueError:
+            return None, "invalid_para"
     else:
         return None, "invalid_para"
     if para_no < 1:
@@ -215,7 +224,10 @@ def validate_norm(
 
     ptext = para_full_text(art, para_no)
     if ptext is None:
-        return None, f"unknown_para:{akey}#{para_no}"
+        try:
+            return None, f"unknown_para:{akey}#{para_no}"
+        except ValueError:
+            return None, "invalid_para"
 
     raw_kind = raw_norm.get("kind")
     if not isinstance(raw_kind, str):
