@@ -432,6 +432,7 @@ class SyntheticMirrorAndReconciliationTests(unittest.TestCase):
             {"serial": "11", "law_id": "11", "title": "待施行未核实条例", "promulgated": "2026-10-13", "effective": "2027-01-01", "history_count": "2", "history_dates": "2005-01-01;2026-10-13", "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=11"},
             {"serial": "12", "law_id": "12", "title": "镜像未生效条例", "promulgated": "2026-10-13", "effective": "2027-01-01", "history_count": "1", "history_dates": "2026-10-13", "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=12"},
             {"serial": "13", "law_id": "13", "title": "仅官方未生效条例", "promulgated": "2026-11-23", "effective": "2027-01-01", "history_count": "1", "history_dates": "2026-11-23", "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=13"},
+            {"serial": "14", "law_id": "14", "title": "空施行日未生效条例", "promulgated": "2026-12-01", "effective": "", "history_count": "1", "history_dates": "2026-12-01", "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=14"},
         ]
         mirror_items = [
             _item("现行条例"),
@@ -445,6 +446,7 @@ class SyntheticMirrorAndReconciliationTests(unittest.TestCase):
             _item("待施行修订条例", eff="2004-06-01", prom="2004-03-08"),
             _item("待施行未核实条例", eff="2004-06-01", prom="2004-03-08"),
             _item("镜像未生效条例", eff="2027-01-01", prom="2026-10-13"),
+            _item("空施行日未生效条例", eff="2027-01-01", prom="2026-12-01"),
             _item("空目录条例", mirror_state="no_text"),
             _item("确认废止条例", repealed=True, mirror_state="repeal_notice"),
             _item("待核未匹配条例", verified="pending (verify-queue.csv)"),
@@ -476,6 +478,7 @@ class SyntheticMirrorAndReconciliationTests(unittest.TestCase):
         self.assertNotIn("待施行修订条例", {e["title"] for e in lock["errata"] if e["kind"] == "stale_version_in_mirror"})
         self.assertEqual((by_name["待施行未核实条例"]["status"], by_name["待施行未核实条例"]["reconciliation_reason"]), ("undetermined", "pre_effective_amendment_unverified"))
         self.assertEqual((by_name["镜像未生效条例"]["status"], by_name["镜像未生效条例"]["reconciliation_reason"]), ("undetermined", "mirror_edition_not_yet_effective"))
+        self.assertEqual((by_name["空施行日未生效条例"]["status"], by_name["空施行日未生效条例"]["reconciliation_reason"]), ("undetermined", "mirror_edition_not_yet_effective"))
         self.assertEqual((by_name["空目录条例"]["status"], by_name["空目录条例"]["reconciliation_reason"]), ("undetermined", "no_text"))
         self.assertEqual((by_name["确认废止条例"]["status"], by_name["确认废止条例"]["reconciliation_reason"]), ("repealed", "mirror_repeal_confirmed"))
         self.assertEqual((by_name["待核未匹配条例"]["status"], by_name["待核未匹配条例"]["reconciliation_reason"]), ("undetermined", "absent_from_official_no_repeal_marker"))
@@ -500,7 +503,9 @@ class CommittedArtifactsOfflineTests(unittest.TestCase):
         self.assertEqual(c["official_total"], 603)
         self.assertEqual(c["official_effective_as_of"], 599)
         self.assertEqual(c["official_not_yet_effective_as_of"], 4)
-        self.assertEqual(c["by_status"], {"in_force": 584, "amended": 15, "repealed": 98, "undetermined": 19})
+        self.assertEqual(c["by_status"], {"in_force": 584, "amended": 15, "repealed": 99, "undetermined": 18})
+        self.assertEqual(c["without_readme"], c["without_readme_single_version"] + c["without_readme_multi_version"])
+        self.assertGreater(c["without_readme_multi_version"], 0)
         self.assertEqual(c["pending_amendments"], 2)
         self.assertEqual(c["archived_versions_total"], 1318)
         self.assertEqual(c["archived_text_versions"], 1301)
@@ -509,6 +514,11 @@ class CommittedArtifactsOfflineTests(unittest.TestCase):
             hashlib.sha256(arc.MOJ_CATALOG_PATH.read_bytes()).hexdigest(),
             lock["official_catalog"]["sha256"],
         )
+        by_path = {i["path"]: i for i in lock["instruments"]}
+        road = by_path["行政法规/道路交通管理条例"]
+        self.assertEqual(road["status"], "repealed")
+        self.assertEqual(road["reconciliation_reason"], "official_repeal_missing_in_mirror")
+        self.assertEqual(road["repealed_on"], "2004-05-01")
 
 
 if __name__ == "__main__":

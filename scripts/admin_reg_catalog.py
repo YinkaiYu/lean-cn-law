@@ -67,6 +67,11 @@ KNOWN_REPEALED_ADMIN_REGS: dict[str, dict[str, str]] = {
         "repealed_by": "《国务院关于废止〈中华人民共和国营业税暂行条例〉和修改〈中华人民共和国增值税暂行条例〉的决定》（国务院令第691号）",
         "source": "https://www.gov.cn/zhengce/content/2017-11/30/content_5243579.htm",
     },
+    "行政法规/道路交通管理条例": {
+        "repealed_on": "2004-05-01",
+        "repealed_by": "《中华人民共和国道路交通安全法实施条例》第一百一十五条",
+        "source": "https://www.samr.gov.cn/zljds/zcfg/art/2023/art_5c212e15369443b3b2bea4e17a1c565b.html",
+    },
 }
 
 _SUBJECT_DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\s*[:：]\s*")
@@ -467,8 +472,27 @@ def reconcile_instruments(
             elif (not o_eff) and o_prom and (
                 (m_prom and m_prom == o_prom) or ((not m_prom) and m_eff == o_prom)
             ):
-                status = "in_force"
-                reason = "official_match_promulgated_date"
+                if o_prom > as_of or (m_eff and m_eff > as_of):
+                    status = "undetermined"
+                    reason = "mirror_edition_not_yet_effective"
+                    errata.append({
+                        "kind": "upstream_date_discrepancy",
+                        "path": path,
+                        "title": title,
+                        "mirror_promulgated": m_prom,
+                        "mirror_effective": m_eff,
+                        "official_promulgated": o_prom,
+                        "official_effective": o_eff,
+                        "official_law_id": off["law_id"],
+                        "official_url": off["detail_url"],
+                        "detail": (
+                            f"官方未载施行日且公布日一致（{o_prom}），但公布日或镜像施行日（{m_eff or '空'}）晚于基准日（{as_of}），"
+                            f"按 Fail-Closed 标为待核。"
+                        ),
+                    })
+                else:
+                    status = "in_force"
+                    reason = "official_match_promulgated_date"
             else:
                 status = "undetermined"
                 reason = "missing_comparable_date"
@@ -661,6 +685,8 @@ def _compute_counts(
     versions_by_kind: dict[str, int] = collections.Counter()
 
     with_readme = 0
+    without_readme_single_version = 0
+    without_readme_multi_version = 0
     with_full_text = 0
     with_preface = 0
     with_statutory_basis = 0
@@ -676,6 +702,10 @@ def _compute_counts(
         by_reason[inst["reconciliation_reason"]] += 1
         if inst["has_readme"]:
             with_readme += 1
+        elif inst["version_count"] <= 1:
+            without_readme_single_version += 1
+        else:
+            without_readme_multi_version += 1
         if inst["has_full_text"]:
             with_full_text += 1
         if inst["has_preface"]:
@@ -708,6 +738,8 @@ def _compute_counts(
         "archived_versions_by_kind": dict(sorted(versions_by_kind.items())),
         "with_readme": with_readme,
         "without_readme": len(instruments) - with_readme,
+        "without_readme_single_version": without_readme_single_version,
+        "without_readme_multi_version": without_readme_multi_version,
         "with_full_text": with_full_text,
         "with_preface": with_preface,
         "with_statutory_basis": with_statutory_basis,
@@ -819,9 +851,9 @@ def render_errata_report(lock: dict[str, Any]) -> str:
             f"| 镜像可回溯实质版本事件 | **{c['archived_versions_total']}** 个（文本版本 **{c['archived_text_versions']}** 个 + "
             f"废止事件 **{c['archived_repeal_events']}** 个；不含纯元信息 `correction` 提交） |"
         ),
-        f"| 含 `README.md` / 缺 `README.md` 目录数 | **{c['with_readme']}** / **{c['without_readme']}**（缺 README 项已通过 Git commit trailer 补全元数据） |",
+        f"| 含 `README.md` / 缺 `README.md` 目录数 | **{c['with_readme']}** / **{c['without_readme']}**（单版本 {c['without_readme_single_version']} 部、多版本 {c['without_readme_multi_version']} 部，已通过 Git commit trailer 补全元数据） |",
         f"| 全文单文件（`全文.md`）/ 含序言（`序言.md`） | **{c['with_full_text']}** / **{c['with_preface']}** |",
-        f"| 已提取显式上位法制定依据（`statutory_basis`） | **{c['with_statutory_basis']}** / {c['mirror_directories']} 部 |",
+        f"| 已提取显式制定依据（`statutory_basis`） | **{c['with_statutory_basis']}** / {c['mirror_directories']} 部 |",
         f"| 上游标记 `Verified-against: pending` 目录数 | **{c['pending_verification']}** 部 |",
         "",
         "> **版本统计口径对照（`1,318` vs 上游 `858` / `1,190`）**：",
@@ -951,7 +983,7 @@ def render_errata_report(lock: dict[str, Any]) -> str:
         "",
         "## 十一、向上游 `lexifina/china-law` 反馈建议摘要",
         "",
-        f"1. **批量补齐单版本目录元数据**：共 {c['without_readme']} 部单版本目录无 `README.md`；当前阶段一已通过解析 Git commit trailers（`Promulgated`/`In-force`/`Issuer`/`Doc-No`/`Status`/`Verified-against`）实现无损对账。",
+        f"1. **批量补齐缺 `README.md` 目录元数据**：共 {c['without_readme']} 部目录无 `README.md`（其中单版本 {c['without_readme_single_version']} 部、多版本 {c['without_readme_multi_version']} 部）；当前阶段一已通过解析 Git commit trailers（`Promulgated`/`In-force`/`Issuer`/`Doc-No`/`Status`/`Verified-against`）实现无损对账。",
         f"2. **核销 `verify-queue.csv` 待核项**：共 {c['pending_verification']} 部来自第三方镜像的目录仍标示 `Verified-against: pending (verify-queue.csv)`，其中已确认废止项（见第二节）与未在现行库项（见第十节）建议优先向上游核验并补充废止提交。",
         f"3. **同步官方修订与日期口径**：对第三节（{len(by_kind.get('stale_version_in_mirror', []))} 项滞后版本）、第四节（{len(by_kind.get('upstream_date_discrepancy', []))} 项日期差异）及第六节（{len(by_kind.get('official_only_pre_pause', []))} 项冻结日前缺口），待对照国家行政法规库逐一核实后向上游回馈。",
         "",
