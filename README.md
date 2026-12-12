@@ -14,7 +14,7 @@
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
 目前已完成第一期试点（v0.1，6 部权威文本、284 条）与第二阶段（v0.2，《民法典》全 1,260 条及商刑支柱主干），正在推进第三阶段全量批量编译与全网体检。<!-- status-summary:start -->
-全库现有 **90 份现行语料（含 2 个历史版本）、4,294 条编号条文 + 7 处无条号正文节点、1,163 处库内有效互引 + 0 处历史定位、275 个 `.lean` 源文件、2,372 条全量通过公理审计的公开定理与 22 项登记发现（16 项沿用定性、6 项待复核）**，并已入选 [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law) 中国区首位。
+全库现有 **90 份现行语料（含 2 个历史版本）、4,294 条编号条文 + 7 处无条号正文节点、1,163 处库内有效互引 + 1 处历史定位、281 个 `.lean` 源文件、2,448 条全量通过公理审计的公开定理与 22 项登记发现（16 项沿用定性、6 项待复核）**，并已入选 [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law) 中国区首位。
 <!-- status-summary:end --> 最新实时仪表盘见 [项目状态页](docs/STATUS.md)，文档总览见 [文档导航](docs/README.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
 ---
