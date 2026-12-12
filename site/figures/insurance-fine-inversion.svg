@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" role="img" aria-label="保险法第一百五十九条违法所得与罚款上限倒挂曲线图">
+  <rect width="840" height="340" fill="#FFFFFF"/>
+
+  <!-- Minimal top-right legend -->
+  <line x1="452" y1="34" x2="478" y2="34" stroke="#B92844" stroke-width="2.8"/>
+  <text x="486" y="39" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#181830">现行法</text>
+
+  <line x1="552" y1="34" x2="578" y2="34" stroke="#1854C0" stroke-width="2.6"/>
+  <text x="586" y="39" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#181830">修法方案 A</text>
+
+  <line x1="680" y1="34" x2="706" y2="34" stroke="#1890B4" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="714" y="39" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#181830">修法方案 B</text>
+
+  <!-- Horizontal gridlines (y: 0->282, 10w->238, 20w->194, 25w->172, 30w->150, 40w->106, 50w->62; scale 4.4px/万) -->
+  <line x1="96" y1="282" x2="770" y2="282" stroke="#8C9AB5" stroke-width="1.3"/>
+  <line x1="96" y1="238" x2="770" y2="238" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="194" x2="770" y2="194" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="172" x2="770" y2="172" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="96" y1="150" x2="770" y2="150" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="106" x2="770" y2="106" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="62" x2="770" y2="62" stroke="#E5ECF5" stroke-width="1"/>
+
+  <!-- Y axis -->
+  <line x1="96" y1="54" x2="96" y2="282" stroke="#8C9AB5" stroke-width="1.3"/>
+  <text x="84" y="287" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">0</text>
+  <text x="84" y="199" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">20 万</text>
+  <text x="84" y="177" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#B92844">25 万</text>
+  <text x="84" y="155" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1854C0">30 万</text>
+  <text x="84" y="111" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">40 万</text>
+  <text x="84" y="67" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">50 万</text>
+  <text x="48" y="42" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">罚款上限</text>
+
+  <!-- X axis (0w->96, 5w->406, 6w->468, 8w->592, 10w->716; scale 62px/万) -->
+  <line x1="406" y1="58" x2="406" y2="282" stroke="#B49060" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="96" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">0</text>
+  <text x="251" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">2.5 万</text>
+  <text x="406" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" font-weight="600" fill="#181830">5 万</text>
+  <text x="468" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#1890B4">6 万</text>
+  <text x="592" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">8 万</text>
+  <text x="716" y="308" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">10 万（违法所得）</text>
+
+  <!-- Subtle inversion zone shading [5w, 6w] -->
+  <rect x="406" y="150" width="62" height="22" fill="#B92844" opacity="0.09"/>
+
+  <!-- Option B (threshold raised to 6w -> 30w flat then 5x) -->
+  <polyline points="96,150 468,150 716,62" fill="none" stroke="#1890B4" stroke-width="2.4" stroke-dasharray="6 4"/>
+
+  <!-- Option A (flat cap aligned to 25w then 5x) -->
+  <polyline points="96,172 406,172 716,62" fill="none" stroke="#1854C0" stroke-width="2.6"/>
+
+  <!-- Current law: 30w for [0,5w), drops to 25w at 5w, then 5x -->
+  <line x1="96" y1="150" x2="401" y2="150" stroke="#B92844" stroke-width="2.8"/>
+  <line x1="406" y1="155" x2="406" y2="167" stroke="#B92844" stroke-width="2.6"/>
+  <polyline points="406,172 716,62" fill="none" stroke="#B92844" stroke-width="2.8" opacity="0.9"/>
+
+  <!-- Discontinuity markers -->
+  <circle cx="406" cy="150" r="5" fill="#FFFFFF" stroke="#B92844" stroke-width="2.4"/>
+  <circle cx="406" cy="172" r="5" fill="#B92844"/>
+
+  <!-- Direct minimal numeric callout -->
+  <text x="424" y="206" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#B92844">-5 万元</text>
+  <text x="424" y="228" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">49,999 → 50,000 元</text>
+</svg>

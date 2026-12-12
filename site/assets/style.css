@@ -622,6 +622,81 @@ main, .site-footer {
   opacity: 1;
 }
 
+/* Minimalist Hairline Progress Ledger (Zero Cards, Book-Editorial Style) */
+.progress-ledger {
+  border-top: 1px solid var(--border);
+}
+
+.progress-ledger-row {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-ledger-label {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.progress-ledger-meter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.progress-ledger-track {
+  position: relative;
+  flex: 1;
+  max-width: 340px;
+  height: 5px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progress-ledger-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.progress-ledger-fill.is-teal {
+  background: var(--teal);
+}
+
+.progress-ledger-fill.is-crimson {
+  background: var(--crimson);
+}
+
+.progress-ledger-pct {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progress-ledger-detail {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 720px) {
+  .progress-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 0;
+  }
+}
+
 /* Two-Column Hairline Document Directory (No Cards) */
 .doc-directory {
   display: grid;

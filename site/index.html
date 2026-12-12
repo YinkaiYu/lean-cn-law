@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261210a">
+  <link rel="stylesheet" href="assets/style.css?v=20261212a">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -31,8 +31,8 @@
       <nav class="header-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">门户</a>
         <a href="docs/about-lean.html">认识 Lean</a>
-        <a href="public/phase-1.html">公众报告</a>
-        <a href="research/phase-1.html">研究报告</a>
+        <a href="public/index.html">公众报告</a>
+        <a href="research/index.html">研究报告</a>
         <a href="docs/roadmap.html">演进路线</a>
         <a href="docs/contributing.html">参与共建</a>
         <a class="lang-switch" href="en/index.html" aria-label="Switch to English">EN</a>
@@ -53,9 +53,9 @@
           LEAN-CHINA-LAW 是<strong>中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目</strong>。我们逐字对照国家法律法规数据库现行文本，借助交互式定理证明器检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前发现隐蔽的计算断崖与规则盲区，并对修法方案进行严密的前置验证。
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="docs/about-lean.html">从零认识 Lean 与原理 →</a>
-          <a class="action-secondary" href="public/phase-1.html">第一期公众报告</a>
-          <a class="action-secondary" href="research/phase-1.html">第一期研究报告</a>
+          <a class="action-primary" href="public/phase-2.html">阅读第二期公众报告 →</a>
+          <a class="action-secondary" href="docs/about-lean.html">从零认识 Lean</a>
+          <a class="action-secondary" href="research/index.html">研究报告归档</a>
         </div>
       </div>
 
@@ -68,33 +68,74 @@
       </figure>
     </section>
 
+    <!-- Live Progress Ledger -->
+    <section class="portal-section" id="progress">
+      <div class="section-header">
+        <h2 class="section-title">覆盖与复核进度</h2>
+      </div>
+<!-- portal-progress:start -->
+      <div class="progress-ledger">
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">全国 300 部法律基础形式化</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
+              <span class="progress-ledger-pct">100.0%</span>
+            </div>
+            <p class="progress-ledger-detail">全部 300 / 300 部现行全国性法律完成 100% 法条骨架梳理与体检，并完成 100.00% 规范编译（覆盖 23,256 / 23,257 条法条、48,546 条权责与罚则规则）</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">重点法规逐条精读验证</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+              <span class="progress-ledger-pct">5.3%</span>
+            </div>
+            <p class="progress-ledger-detail">已覆盖全部 8 大法律部门，深度验证 104 部法律法规、4,880 条法条，完成 7,623 项规则逻辑验证（含 16 / 300 部全国性法律、36 件司法解释、14 部行政法规、38 件部门规章与地方细则）</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">法律漏洞发现与专业核验</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:73%"></span></div>
+              <span class="progress-ledger-pct">73%</span>
+            </div>
+            <p class="progress-ledger-detail">重点法规精读已复核确认 16 / 22 项（6 项纠偏中）；全国 300 部法律静态与语义体检数学证成 34 项；Z3 数值边界求解检出 36 项（22 处条款完成数学证成，含 6 项独家新发现）；盲审后仍有 393 项候选等待法学专家复核（含高优 148 项），并已提前过滤 799 项误报与立法有意留白</p>
+          </div>
+        </div>
+      </div>
+<!-- portal-progress:end -->
+    </section>
+
     <!-- Series 1: Public Reports -->
     <section class="portal-section" id="public-reports">
       <div class="section-header">
         <h2 class="section-title">公众报告</h2>
       </div>
       <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        面向最广泛的普通读者，以直观的图表与日常生活算例讲解我们在现行法律中发现的边界断崖、常见误区与修法思路，无需具备法学或计算机背景。
+        面向最广泛的普通读者，以直观的图表与日常生活算例讲解我们在现行法律中发现的边界断崖、逻辑冲突与修法思路，无需具备法学或计算机背景。
       </p>
 
       <div class="entry-list">
+        <a class="entry-row" href="public/phase-2.html">
+          <div class="entry-meta">第二期 / 2026年12月</div>
+          <div>
+            <h3 class="entry-title">给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂</h3>
+            <p class="entry-summary">
+              精选全部经 Lean 4 证明器严格证成的典型发现：从破产表决分子分母错位（“150% 通过率”）与新破产法草案压力测试，到公司法持股 50% 股东“无解真空”、保险法多赚 1 元反少罚 5 万、国家赔偿法 4 处刑诉条号集体顺移、选举法单名额无自然数解。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
         <a class="entry-row" href="public/phase-1.html">
           <div class="entry-meta">第一期 / 2026年12月</div>
           <div>
             <h3 class="entry-title">当数学证明走进成文法：三部民生法律的边界检视</h3>
             <p class="entry-summary">
               从一个“月薪多赚 1 元、经济补偿反降 24 万元”的真实法条临界点切入，结合《劳动合同法》《个人所得税法》与《民法典》继承编中的日常算例、定制插画与对比图表，清晰呈现哪些规则在所有情形下都严密无误，哪些边界会让人无意间蒙受损失。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row is-upcoming" href="docs/roadmap.html">
-          <div class="entry-meta">第二期 / 规划中</div>
-          <div>
-            <h3 class="entry-title">民法典全编、公司法与刑法总则公众检视报告</h3>
-            <p class="entry-summary">
-              聚焦担保物权清偿顺序、股东五年实缴期限、破产清偿次序与刑法追诉时效等贴近企业与社会公众的重点条款。
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -167,7 +208,7 @@
             <span>演进路线图</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">第一、二阶段已完成（52 份语料、3,054 条）；第三阶段正式升级为自动化批量编译、全网互引体检与漏斗式精证流水线（M3.1–M3.5）。</p>
+          <p class="doc-item-desc">第一、二阶段已完成；第三阶段全面推进 300 部全国性法律批量体检、司法解释深度形式化、案例反演校准与地方规章专题对照（M3.1–M3.6）。</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
@@ -229,7 +270,7 @@
         <div class="footer-contributors" data-contributors-root="" aria-label="共建贡献者">
           <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
         </div>
-        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="" type="button" title="点击切换题记与彩蛋">
           <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -239,8 +280,8 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="public/phase-1.html">第一期公众报告</a>
-        <a href="research/phase-1.html">第一期研究报告</a>
+        <a href="public/index.html">公众报告</a>
+        <a href="research/index.html">研究报告</a>
         <a href="docs/contributing.html">参与共建</a>
         <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
