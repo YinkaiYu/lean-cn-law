@@ -162,6 +162,13 @@ import CnLaw.Semantics.Administrative.Enforcement.Suspension
 import CnLaw.Semantics.Administrative.Licensing.Intake
 import CnLaw.Semantics.Administrative.Licensing.LicenseRevocation
 import CnLaw.Semantics.Administrative.Licensing.LicenseWithdrawal
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyDefinitions
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyPenalties
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyScopeDefinitions
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyTimeline
+import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyWasteExemption
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Absence
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Assessment
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.CombinedDiscipline
