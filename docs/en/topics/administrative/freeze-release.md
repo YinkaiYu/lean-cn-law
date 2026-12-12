@@ -1,0 +1,3 @@
+## After a five-day extension, must the bank wait for notice?
+
+Count the freeze date as day zero. In a complex case, the agency head approves five extra days. The verified period expires on day 35. If the agency has made neither a disposition nor a release decision by the close of that day, the bank's duty starts on day 35 even if no notice has arrived by day 36. If the agency decides to release on day 35 and notice reaches the bank on day 37, the bank must act immediately upon receipt. If a disposition on day 33 ends the need to freeze the funds, the agency must promptly decide to release them then. [Administrative Compulsion Law, Arts. 32–33](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)
