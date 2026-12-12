@@ -105,8 +105,10 @@ YUAN_U = r"(?:亿元|万元|千元|百元|十元|元)"
 # Keep punctuation in source spans. Only normalize a fully matched grouped numeral.
 GROUPED_N = r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?"
 FINE_N = rf"(?:{GROUPED_N}|{CN_N})"
-AMT_RE = rf"({FINE_N})({YUAN_U})"
-RATE_TOK = rf"(?:百分之{FINE_N}|千分之{FINE_N}|万分之{FINE_N}|{FINE_N}倍|{FINE_N}%)"
+# A rejected range must not be reinterpreted from inside either numeric token.
+FINE_START = r"(?<![一二三四五六七八九十百千万亿两零〇0-9点.])(?<![0-9],)"
+AMT_RE = rf"{FINE_START}({FINE_N})({YUAN_U})"
+RATE_TOK = rf"{FINE_START}(?:百分之{FINE_N}|千分之{FINE_N}|万分之{FINE_N}|{FINE_N}倍|{FINE_N}%)"
 FRAC_RE = rf"(?:({CN_INT_N})分之({CN_INT_N})|({CN_INT_N})倍)"
 
 # Known benchmarks already Lean-proved in CnLaw/Findings/NationalSweepDiscoveries.lean
@@ -678,14 +680,28 @@ def z3_solve_deadline_order_clash(submit_days: int, objection_days: int) -> dict
 # ---------------------------------------------------------------------------
 
 
+def _is_fine_fragment(text: str, start: int) -> bool:
+    """Reject suffixes of malformed grouped numbers and orphaned upper bounds."""
+    left = text[:start].rstrip()
+    if left.endswith(","):
+        previous = left.rstrip(", \t\r\n")[-1:]
+        if previous.isdigit() or previous in CN_DIG or previous in CN_UNIT:
+            return True
+    return left.rstrip("，, \t\r\n").endswith(("以上", "至"))
+
+
 def extract_prop_fines(text: str) -> list[tuple[Fraction, Fraction, int, int, str]]:
     out: list[tuple[Fraction, Fraction, int, int, str]] = []
     for m in re.finditer(rf"({RATE_TOK})(?:以上|至)({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         lo = parse_rate_token(m.group(1))
         hi = parse_rate_token(m.group(2))
         if lo is not None and hi is not None:
             out.append((lo, hi, m.start(), m.end(), m.group(0)))
-    for m in re.finditer(rf"(?<!以上)(?<!至)({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+    for m in re.finditer(rf"({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         if any(a <= m.start() < b for _, _, a, b, _ in out):
             continue
         v = parse_rate_token(m.group(1))
@@ -698,11 +714,15 @@ def extract_prop_fines(text: str) -> list[tuple[Fraction, Fraction, int, int, st
 def extract_fixed_fines(text: str) -> list[tuple[int, int, int, int, str]]:
     out: list[tuple[int, int, int, int, str]] = []
     for m in re.finditer(rf"{AMT_RE}(?:以上|至){AMT_RE}(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         lo = parse_yuan_fen(m.group(1), m.group(2))
         hi = parse_yuan_fen(m.group(3), m.group(4))
         if lo is not None and hi is not None:
             out.append((lo, hi, m.start(), m.end(), m.group(0)))
-    for m in re.finditer(rf"(?<!以上)(?<!至){AMT_RE}以下(?:的)?(?:罚款|罚金)", text):
+    for m in re.finditer(rf"{AMT_RE}以下(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         if any(a <= m.start() < b for _, _, a, b, _ in out):
             continue
         hi = parse_yuan_fen(m.group(1), m.group(2))

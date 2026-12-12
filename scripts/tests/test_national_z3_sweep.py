@@ -32,6 +32,26 @@ class PureParserAndArtifactTests(unittest.TestCase):
         self.assertIsNone(z3s.parse_yuan_fen("1,000.001", "元"))
         self.assertIsNone(z3s.parse_rate_token("1,23%"))
 
+    def test_rejected_ranges_do_not_fabricate_suffix_fines(self) -> None:
+        for extract, bad, good in (
+            (z3s.extract_fixed_fines, "0.001元以上123元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "0.001元至 123元以下罚款", "1,200元以下罚款"),
+            (z3s.extract_fixed_fines, "1,,234元以上2,500元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "十,000元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "1, 234元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "0.001元以上，123元以下罚款", "五元以下罚款"),
+            (z3s.extract_prop_fines, "1,,200%以下罚款", "五倍以下罚款"),
+            (z3s.extract_prop_fines, "1,,234%以上2,500%以下罚款", "五倍以下罚款"),
+            (z3s.extract_fixed_fines, "12,34元以下罚款", "五元以下罚款"),
+            (z3s.extract_fixed_fines, "1,00元以上123元以下罚款", "五元以下罚款"),
+            (z3s.extract_prop_fines, "12,34倍以下罚款", "百分之十以下罚款"),
+            (z3s.extract_prop_fines, "1,00%至 123%以下罚款", "五倍以下罚款"),
+        ):
+            with self.subTest(bad=bad):
+                prefix = "处" + bad + "，另处"
+                lo, hi, *_ = extract(good)[0]
+                self.assertEqual(extract(prefix + good), [(lo, hi, len(prefix), len(prefix + good), good)])
+
     def test_chinese_numeral_and_yuan_parsing(self) -> None:
         self.assertEqual(z3s.parse_cn_number("五"), Fraction(5))
         self.assertEqual(z3s.parse_cn_number("十五"), Fraction(15))
