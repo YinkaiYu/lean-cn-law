@@ -340,6 +340,7 @@ import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 import CnLaw.Semantics.NuclearSafetyTimeline
+import CnLaw.Semantics.NuclearSafetyWasteExemption
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.AdminLitigationEvidence
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.AdministrativeJudgment
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.DirectAdminFiling

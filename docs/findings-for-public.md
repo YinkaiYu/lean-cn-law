@@ -1001,6 +1001,16 @@
 
 ---
 
+### 《核安全法》专题深核增补：放射性废物许可与营运单位豁免（第43条）
+
+本专题在 `CnLaw/Semantics/NuclearSafetyWasteExemption.lean` 中对《核安全法》第 43 条作正向边界核验（`cn_04_066`，文本源为仓内骨架 `CnLawNational/N/Administrative/S066/Part001.lean` i_83–i_85；营运单位认定沿用 PR-1 `NuclearSafetyCore` 对第 93 条第 4 款的处理，不重定义）——为 PR-1 之后的 follow-up stacked draft series，置于同一 meta claim [#1249](https://github.com/lean-cn-law/lean-cn-law/issues/1249) 之下，共 10 条公开定理。
+
+- **专门单位须持废物许可（第 43 条第 2 款）**：专门从事处理、贮存、处置者许可要求成立；该废物许可与第 22 条核设施安全只是两个不同制度，不混同（[`art43_specialized_needs_licence`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)）。
+- **配套设施豁免四条件合取（第 43 条第 3 款）**：营运单位 ∧ 利用配套处理/贮存设施 ∧ 本单位产生的废物 ∧ 活动为处理或贮存——处理、贮存下前三条件齐备即豁免，任一缺失（非营运单位、未用配套设施、非本单位废物）均不豁免（[`art43_exempt_processing_iff`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exempt_storage_iff`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exempt_requires_operator`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exempt_requires_auxiliary`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exempt_requires_own_waste`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)）。
+- **处置永不豁免与重叠假设标记**：第 3 款动词只有处理、贮存，处置永不获豁免（全称命题），同组事实改处理为处置时豁免翻转、净义务翻转为真——不对称是否构成体系缺口列 `interpretiveGap` 候选待法学复核，不作已确认缺陷主张；既专门又满足豁免四条件时的「豁免覆盖一般许可」是 flagged assumption（解释口径），其正当性待法学复核（[`art43_disposal_not_exempt`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exemption_narrower_than_licence_scope`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_needs_licence_after_exemption_iff`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)、[`art43_exempt_concrete`](../CnLaw/Semantics/NuclearSafetyWasteExemption.lean)）。第 44 条送交处置、第 48 条缴乏燃料费用等许可外义务不受豁免影响，仅作边界声明。
+
+---
+
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
 
 <!-- phase:v0.3 -->
