@@ -394,6 +394,7 @@ import CnLaw.Semantics.Social.HousingProvidentFund.HousingFundWithdrawal
 import CnLaw.Semantics.Social.HousingProvidentFund.HousingProvidentRelief
 import CnLaw.Semantics.Social.LaborContract.AffiliatePayment
 import CnLaw.Semantics.Social.LaborContract.AnnualLeave
+import CnLaw.Semantics.Social.LaborContract.AnnualLeaveExclusion
 import CnLaw.Semantics.Social.LaborContract.AnnualLeaveTransfer
 import CnLaw.Semantics.Social.LaborContract.Basic
 import CnLaw.Semantics.Social.LaborContract.BreastfeedingProtection

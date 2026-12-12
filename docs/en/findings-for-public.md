@@ -992,6 +992,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What can affect next year’s leave after annual leave has been taken?
+
+If personal leave rises from 19 to 20 days later that year and the employer makes no wage deduction in accordance with the rules, Article 8 of the enterprise annual leave measures applies. Statutory winter or summer breaks exceeding the full annual allowance alone do not trigger Article 8. Other exclusions may still apply.
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/WagePayday.lean) `sunday_payday` and `missing_day`.

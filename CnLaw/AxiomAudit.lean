@@ -2100,6 +2100,12 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AnnualLeave.five_day_band_exact_cuts
 #print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split_when_full_prorated_leave
 #print axioms CnLaw.Semantics.AnnualLeave.split_151_214
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.bands_exact
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.holiday_only
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.personal_exact
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.sickness_exact
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.not_enjoyed
+#print axioms CnLaw.Semantics.AnnualLeaveExclusion.next_implies_current_ground
 
 #print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
 #print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
