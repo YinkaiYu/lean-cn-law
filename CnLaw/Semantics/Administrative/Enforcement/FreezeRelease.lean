@@ -1,7 +1,9 @@
 import CnLawNational.S.Administrative.S057
+import CnLawNational.S.CivilCommercial.S008
 
 /-!
-行政强制法第 32、33、69 条。限依法冻结的存款、汇款，无特别期限。
+行政强制法第 29、30、32、33、69 条。期限核验限依法冻结的存款、汇款，无特别期限。
+商业银行存款另核商业银行法第 29、30 条的拒绝权例外，不将其推及所有汇款。
 冻结日为 0，各日期为已核定的期间日序。观察点在所标日期结束时，已含当日决定。
 模型区分解除义务的触发点与实际履行，不推定金融机构已经解冻。
 -/
@@ -169,6 +171,91 @@ theorem last_day_processing (t d need) :
 theorem no_decisions (ext g t d) (due : deadline ext = some d) (elapsed : d ≤ t) :
     assess ext g ⟨t,none,none⟩ = some (.releasePromptly,.fromExpiry d) := by
   simp [assess, History.valid, due, agency, bank, History.decidedBy, elapsed]
+
+/-- 《商业银行法》第 29 条第 2 款、第 30 条与《行政强制法》第 29、30 条。 -/
+theorem bank_sources_live :
+    ([⟨CnLawNational.S.CivilCommercial.S008.s_29, "2", some 1⟩,
+      ⟨CnLawNational.S.CivilCommercial.S008.s_30, "1", some 0⟩,
+      ⟨s_29, "1", some 0⟩, ⟨s_29, "2", some 1⟩, ⟨s_30, "1", some 0⟩,
+      ⟨s_30, "2", some 1⟩, ⟨s_30, "3", some 2⟩] : List Loc).all Loc.inForce = true := by decide
+
+inductive Deposit where
+  | personalSavings | organization
+  deriving DecidableEq
+
+inductive Operation where
+  | inquiry | freeze | debit
+  deriving DecidableEq
+
+/-- 仅指对特定主体和特定操作已核实的授权层级。待核不能填为无授权。 -/
+inductive Basis where
+  | statute | regulationOnly | absent | unresolved
+  deriving DecidableEq
+
+/-- 是否落入商业银行法的拒绝权例外。例外本身不等于必须执行。 -/
+def exceptionApplies (a : Deposit) (op : Operation) : Basis → Option Bool
+  | .statute => some true
+  | .regulationOnly => some (decide (a = .organization ∧ op = .inquiry))
+  | .absent => some false
+  | .unresolved => none
+
+theorem exception_iff (a op b) :
+    exceptionApplies a op b = some true ↔
+      b = .statute ∨ (b = .regulationOnly ∧ a = .organization ∧ op = .inquiry) := by
+  cases b <;> simp [exceptionApplies]
+
+theorem freeze_exception_iff (a b) :
+    exceptionApplies a .freeze b = some true ↔ b = .statute := by
+  simp [exception_iff]
+
+inductive Response where
+  | refuse | freezeImmediately | review
+  deriving DecidableEq
+
+/-- 仅限行政冻结。无权主体（含仅受委托者）应拒绝。法定职权、其他条件
+及依法作出的冻结通知书均核实后，收到通知即应冻结。其他情况交回核查。 -/
+def response (a : Deposit) (b : Basis) (lawfulNoticeReceived : Bool) : Response :=
+  match exceptionApplies a .freeze b with
+  | some false => .refuse
+  | some true => if lawfulNoticeReceived then .freezeImmediately else .review
+  | none => .review
+
+theorem refuse_iff (a b r) :
+    response a b r = .refuse ↔ b = .regulationOnly ∨ b = .absent := by
+  cases b <;> cases r <;> simp [response, exceptionApplies]
+
+theorem immediate_iff (a b r) :
+    response a b r = .freezeImmediately ↔ b = .statute ∧ r = true := by
+  cases b <;> cases r <;> simp [response, exceptionApplies]
+
+theorem review_iff (a b r) :
+    response a b r = .review ↔ b = .unresolved ∨ (b = .statute ∧ r = false) := by
+  cases b <;> cases r <;> simp [response, exceptionApplies]
+
+/-- 另须确认冻结已实际实施，方可从实际冻结日起核验期限。 -/
+def assessDeposit (a : Deposit) (b : Basis) (received frozen : Bool)
+    (ext : Extension) (g : Grounds) (h : History) : Option (Agency × Bank) :=
+  if response a b received = .freezeImmediately ∧ frozen = true then assess ext g h
+  else none
+
+theorem deposit_assessment_iff (a b received frozen ext g h result) :
+    assessDeposit a b received frozen ext g h = some result ↔
+      b = .statute ∧ received = true ∧ frozen = true ∧ assess ext g h = some result := by
+  unfold assessDeposit
+  split <;> simp_all [immediate_iff] <;> grind
+
+example :
+    exceptionApplies .organization .inquiry .regulationOnly = some true ∧
+    exceptionApplies .personalSavings .inquiry .regulationOnly = some false ∧
+    response .organization .regulationOnly true = .refuse ∧
+    response .personalSavings .unresolved true = .review ∧
+    response .organization .statute false = .review := by decide
+
+example (g : Grounds) :
+    assessDeposit .organization .statute true false .ordinary g ⟨30,none,none⟩ = none ∧
+    assessDeposit .personalSavings .statute true true .ordinary g ⟨30,none,none⟩ =
+      some (.releasePromptly, .fromExpiry 30) := by
+  exact ⟨rfl, no_decisions .ordinary g 30 30 rfl (Nat.le_refl _)⟩
 
 private def five := Extension.claimed true true 5 ⟨true,true,true⟩
 private def neutral : Grounds := ⟨false,false,false⟩
