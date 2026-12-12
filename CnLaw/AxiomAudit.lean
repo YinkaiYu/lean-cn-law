@@ -3648,6 +3648,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BreastfeedingProtection.applied_duties
 #print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance
 
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.reference_iff
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.further_iff
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.sum_bounds
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.split_amount
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.sum_iff
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.count_errors_iff
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.fixed_band
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.per_person_band
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.no_amount_without_count
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.amount_iff
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.positive_ordered
+#print axioms CnLaw.Semantics.WomenWorkerPenalty.exact_edges
+
 -- 《民法典》合同编买卖章所有权保留买卖取回权、75%边界与再出卖清算（第 641-643 条及买卖合同解释第 26 条）
 #print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_opposition_truth_table_concrete
 #print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_unregistered_good_faith_requires_registration

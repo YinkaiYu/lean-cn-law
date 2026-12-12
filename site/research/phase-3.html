@@ -499,6 +499,9 @@
 <p>按<a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693" target="_blank" rel="noopener">《社会保险经办条例》第13条第1、2款</a>（2023年12月1日起施行），居民医保参保人户籍未动，经常居住地从甲统筹区迁到乙区，医保关系可以按规定随同转移。仅短期出差、两项均未变则不触发。职工医保参保人跨统筹地区就业，职工医保关系随同转移。两种情形都还要区分条文效果与实际办理时间。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/MedicalInsurance/Transfer.lean" target="_blank" rel="noopener">规则核验</a></p>
 <h3>派遣劳动者申请职业病诊断或鉴定时，谁还缺材料？</h3>
 <p>《劳务派遣暂行规定》第十条第二款规则核验。假设四类材料都需要，用工单位已办理并如实提供职业史、职业危害接触史，劳务派遣单位也已交齐其他材料。此时仍须由用工单位提供工作场所职业病危害因素检测结果。<a href="#mapping">分工与适用范围</a></p>
+<h3>两名女职工受侵害，罚款区间都要乘二吗？</h3>
+<p>根据<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=343" target="_blank" rel="noopener">女职工劳动保护特别规定</a>第 13 条，若单位违反第 7 条关于产假的规定，侵害两名女职工，按每人 1,000 至 5,000 元计算，总额区间是 2,000 至 10,000 元。若另一个案件违反附录第三条关于孕期禁忌劳动的规定，即使也涉及两人，罚款仍是 5 万至 30 万元。</p>
+<p>还要看引用的是哪一款。第 9 条第 1 款限制延长劳动时间和夜班劳动，第 2 款规定哺乳时间。仅有哺乳时间不足，不能直接套用第 13 条第 1 款的按人罚款。其他维权途径仍可另行核查。</p>
 <h3>哺乳期排班与多胞胎哺乳时间</h3>
 <p>现行规则核验。女职工哺乳两名 10 个月大的双胞胎时，用人单位每天应在劳动时间内安排 2 小时，并且不得延长劳动时间或安排夜班。只哺乳一名未满周岁婴儿时为 1 小时。婴儿满周岁且无其他满足条件的婴儿时，本模型不再触发该条保护。 <a href="#mapping">法条、证明与适用范围</a></p>
 <h3>港澳台受雇人员的分险种参保选择</h3>
@@ -1888,6 +1891,11 @@
 <p>股指期货和国债期货交易均须独立查明是否仅以套期保值为目的、是否执行中国金融期货交易所套保管理有关规定。即使日终卖出持仓为零，仍核查这两项外部事实。每个交易日日终，以整数分输入仍持有的卖出合约价值与对应对冲标的账面价值。匹配、汇总及估值由外部核定。模型不跨日或跨无关标的轧差，也不引入第 37 条的被动超标调整期。</p>
 <p>两类期货的 <code>cap</code> 均允许等额，多 1 分即超限（<code>equality_and_one_fen</code>）。账面价值为零时仅允许卖出合约价值为零。金额缺失或对应关系未核实时，限额待核。<code>assess</code> 仅在三项均满足时通过，任一项确定违反即不通过，其余待核（<code>assess_pass_iff</code>、<code>assess_fail_iff</code>、<code>assess_pending_iff</code>）。</p>
 <p>对冲标的账面价值为 100 万元时，日终持有的卖出股指期货合约价值正好 100 万元，符合上限。再多 1 元就超限。纯投机交易即使只有 90 万元，金额虽在限内，用途仍不符合《基本养老保险基金投资管理办法》第 38 条。 (<code>stock_index_examples</code>)</p>
+<h3>女职工劳动保护的按人罚款与固定区间</h3>
+<p><a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=343" target="_blank" rel="noopener">女职工劳动保护特别规定</a>（国务院令第 619 号，2012 年 4 月 28 日施行）第 13 条对应 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/WomenWorkerPenalty.lean" target="_blank" rel="noopener">WomenWorkerPenalty</a>。每次核验一项已确认的用人单位违法行为，沿用条文所列县级以上人民政府部门名称。模型不判断现行机构分工或多个行为如何并罚。</p>
+<div class="table-scroll"><table><thead><tr><th>第 13 条引用的规定</th><th>主管部门与措施</th><th>罚款计算</th></tr></thead><tbody><tr><td>第 6 条第 2 款、第 7 条、第 9 条第 1 款</td><td>人力资源社会保障行政部门责令限期改正</td><td>每名受侵害女职工 1,000 至 5,000 元</td></tr><tr><td>附录第一、二条</td><td>安全生产监督管理部门责令限期改正</td><td>适用同一按人标准</td></tr><tr><td>附录第三、四条</td><td>安全生产监督管理部门责令限期治理</td><td>5 万至 30 万元，不乘人数</td></tr></tbody></table></div>
+<p>附录第三、四条涉及孕期和哺乳期禁忌劳动。情节严重时还应责令停止有关作业，或者提请有关人民政府按照国务院规定的权限责令关闭。<code>further</code> 保留两种途径和情节待查状态。第 6 条第 1、3 款和第 9 条第 2 款单独不在第 13 条列举范围内，其他救济另核。</p>
+<p><code>band</code> 以整数分输出闭区间，按人计额时区分人数缺失和人数为零。<code>sum_iff</code> 证明逐人相加的总额恰好覆盖人数乘以上下限之间的每一分。证明中的零人只作归纳起点，<code>amount_iff</code> 另要求人数为正。该算术结论不决定实际裁量取值。</p>
 <h3>哺乳期排班限制和多胞胎哺乳时间</h3>
 <p>《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=343" target="_blank" rel="noopener">司法部国家行政法规库</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/women_workers_protection.md" target="_blank" rel="noopener">锁定语料</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/BreastfeedingProtection.lean" target="_blank" rel="noopener">Lean 模型</a></p>
 <div class="table-scroll"><table><thead><tr><th>条款</th><th>核验规则</th><th>定理</th></tr></thead><tbody><tr><td>第 9 条第 1 款</td><td>女职工哺乳未满 1 周岁婴儿时，用人单位不得延长劳动时间，也不得安排夜班。</td><td><code>applied_duties</code>、<code>one_infant_under_one</code></td></tr><tr><td>第 9 条第 2 款</td><td>每天在劳动时间内安排 1 小时。同次生育多胞胎且所哺乳婴儿均未满周岁时，每多实际哺乳 1 名加 1 小时，不按出生人数直接给时。已确认没有多胞胎加时时，有未满周岁且仍在哺乳的婴儿即安排基础 1 小时。</td><td><code>one_infant_under_one</code>、<code>multiple_birth_hours</code>、<code>no_multiple_birth_base_hour</code></td></tr><tr><td>两款适用边界</td><td>单名婴儿恰满周岁即不再触发。身份、实际哺乳对象或年龄未核实，以及需核实的多胞胎事实，不能当作不适用。</td><td><code>one_infant_at_or_above_one</code>、<code>all_at_or_above_one</code>、<code>unknown_worker_needs_review</code>、<code>unknown_nursing_facts_need_review</code>、<code>unconfirmed_multiple_birth_needs_review</code>、<code>mixed_age_bands_need_review</code></td></tr></tbody></table></div>

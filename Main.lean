@@ -1309,6 +1309,7 @@ private def showCoreReport : IO Unit := do
 def main : IO Unit := do
   showCoreReport
   showMaternityLeave
+  CnLaw.Semantics.WomenWorkerPenalty.demoOutput
   showPersonalPensionRecontribution
   showSocialRegistration
   showWageSuccession

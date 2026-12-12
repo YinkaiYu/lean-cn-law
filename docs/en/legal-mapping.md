@@ -2950,6 +2950,20 @@ For stock index and Treasury bond futures, verify exclusive hedging purpose and 
 
 With a hedged item carried at RMB 1,000,000, short stock index futures worth RMB 1,000,000 at the close meet the cap. One more yuan exceeds it. A purely speculative trade worth RMB 900,000 passes the amount test but fails the purpose test under Article 38 of the Measures for Investment Management of Basic Pension Insurance Funds. (`stock_index_examples`)
 
+## Per-worker and fixed fines under special protection rules for female employees
+
+[WomenWorkerPenalty](../../CnLaw/Semantics/Social/LaborContract/WomenWorkerPenalty.lean) covers Article 13 of the [Special Provisions on Labor Protection of Female Employees](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) (State Council Order No. 619, effective April 28, 2012). Each run assumes one established employer violation. Department names follow the original text and refer to authorities at county level or above. Current institutional responsibilities and multiple violations require separate review.
+
+| Provision cited by Article 13 | Authority and order | Fine |
+| --- | --- | --- |
+| Articles 6(2), 7 and 9(1) | Human resources and social security department orders correction by a deadline | CNY 1,000–5,000 per affected female employee |
+| Appendix sections I and II | Work safety supervision department orders correction by a deadline | Same per-worker range |
+| Appendix sections III and IV | Work safety supervision department orders remediation by a deadline | CNY 50,000–300,000 regardless of headcount |
+
+Appendix sections III and IV cover prohibited work during pregnancy and breastfeeding. Serious cases also require an order to stop the relevant operations or a request to the relevant government to order closure within the authority prescribed by the State Council. `further` preserves these alternatives and flags unresolved severity. Articles 6(1), 6(3) and 9(2) alone fall outside the list in Article 13. Other remedies require separate checks.
+
+`band` reports inclusive ranges in integer fen. For per-worker fines it distinguishes a missing count from zero. `sum_iff` proves that individual amounts can sum to every fen between the scaled endpoints. The induction starts at zero workers, while `amount_iff` requires a positive count. The arithmetic leaves the actual exercise of discretion open.
+
 ## Breastfeeding work schedules and time for multiple births
 
 The *Special Provisions on Labor Protection of Female Employees* (State Council Order No. 619) were promulgated and took effect on 28 April 2012. The corpus preserves all 16 articles and the appendix. The semantic model covers only the two paragraphs of Article 9. [Ministry of Justice, National Database of Administrative Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [Pinned corpus](../../corpus/women_workers_protection.md) · [Lean model](../../CnLaw/Semantics/Social/LaborContract/BreastfeedingProtection.lean)

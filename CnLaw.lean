@@ -476,6 +476,7 @@ import CnLaw.Semantics.Social.LaborContract.TrainingServicePeriod
 import CnLaw.Semantics.Social.LaborContract.TransferService
 import CnLaw.Semantics.Social.LaborContract.UnionContractExtension
 import CnLaw.Semantics.Social.LaborContract.UnionNoticeCure
+import CnLaw.Semantics.Social.LaborContract.WomenWorkerPenalty
 import CnLaw.Semantics.Social.LaborDisputes.AddedClaim
 import CnLaw.Semantics.Social.LaborDisputes.Basic
 import CnLaw.Semantics.Social.LaborDisputes.DatedReference

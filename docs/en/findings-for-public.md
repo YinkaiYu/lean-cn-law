@@ -1889,6 +1889,12 @@ Under [Article 13(1)–(2) of the Regulations on Social Insurance Administration
 
 This checks Article 10(2) of the Interim Provisions on Labor Dispatch. Assume all four categories are required. The host handled the matter and truthfully supplied both occupational and exposure histories. The dispatch agency supplied all other materials. The host still owes the workplace hazard testing results. [Duties and scope](legal-mapping.md#occupational-disease-diagnosis-and-appraisal-for-dispatched-workers)
 
+## Does the fine range always double when two women are affected?
+
+Under Article 13 of the [Special Provisions on Labor Protection of Female Employees](https://xzfg.moj.gov.cn/front/law/detail?LawID=343), a violation of the maternity leave rules in Article 7 affecting two workers gives a total range of CNY 2,000–10,000 at CNY 1,000–5,000 each. A separate case involving work prohibited during pregnancy under appendix section III stays within CNY 50,000–300,000 even with two affected workers.
+
+The paragraph number also matters. Article 9(1) limits extended hours and night work. Article 9(2) provides breastfeeding time. A shortfall in breastfeeding time alone falls outside the per-worker fine in Article 13’s first paragraph. Other remedies may still be available.
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
