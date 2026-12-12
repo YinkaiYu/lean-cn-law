@@ -56,7 +56,7 @@ theorem current_editions_registered (statute : Statute) (h : statute ∈ Generat
       version.instrument = statute.id ∧ version.corpusId = statute.id := by
   have covered : Generated.allStatutes.all (fun s =>
       Generated.EditionHistory.versions.any (fun v =>
-        v.instrument == s.id && v.corpusId == s.id)) = true := by decide
+        v.instrument == s.id && v.corpusId == s.id)) = true := by decide +kernel
   have present := (List.all_eq_true.mp covered) statute h
   simpa only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] using present
 
