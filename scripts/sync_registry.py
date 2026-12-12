@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""Deterministic synchronization for CnLaw.lean module registry and bilingual STATUS snapshots.
+"""Deterministic synchronization for CnLaw registries, AxiomAudit, sharded legal mappings, and STATUS snapshots.
 
 Eliminates manual merge-conflict hotspots on:
   - CnLaw.lean (auto-generated sorted imports for all non-shard modules under CnLaw/)
+  - CnLaw/AxiomAudit.lean (auto-generated #print axioms manifest grouped by layer and department)
+  - docs/legal-mapping.md & docs/en/legal-mapping.md (auto-assembled from docs/{,en/}mapping/ shards)
   - docs/STATUS.md & docs/en/STATUS.md (auto-generated live metrics table)
-  - README.md & README_EN.md (auto-generated live metrics summary line)
+  - README.md & README_EN.md (auto-generated plain-language public progress ledger)
+  - site/index.html & site/en/index.html (auto-generated portal progress ledger)
 
 Usage:
-  python scripts/sync_registry.py --check-topic
+  python scripts/sync_registry.py --check-topic [--base <SHA>]
   python scripts/sync_registry.py --sync-imports
+  python scripts/sync_registry.py --sync-audit
+  python scripts/sync_registry.py --sync-mapping
   python scripts/sync_registry.py --sync-status
-  python scripts/sync_registry.py --all --check
+  python scripts/sync_registry.py --all [--check]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -32,16 +38,110 @@ SUMMARY_START = "<!-- status-summary:start -->"
 SUMMARY_END = "<!-- status-summary:end -->"
 PORTAL_PROGRESS_START = "<!-- portal-progress:start -->"
 PORTAL_PROGRESS_END = "<!-- portal-progress:end -->"
+MAPPING_SHARDS_START = "<!-- mapping-shards:start -->"
+MAPPING_SHARDS_END = "<!-- mapping-shards:end -->"
 SHARD_PART_RE = re.compile(r"^Part\d{3}\.lean$")
+
+SEMANTICS_DEPARTMENTS: tuple[str, ...] = (
+    "Administrative",
+    "CivilCommercial",
+    "Constitutional",
+    "Criminal",
+    "Economic",
+    "Procedural",
+    "Shared",
+    "Social",
+)
+
+MAPPING_DEPARTMENTS: tuple[tuple[str, str, str], ...] = (
+    ("constitutional", "宪法与宪法相关法", "Constitutional & Constitution-Related Law"),
+    ("civil-commercial", "民法商法", "Civil & Commercial Law"),
+    ("administrative", "行政法", "Administrative Law"),
+    ("economic", "经济法", "Economic Law"),
+    ("social", "社会法", "Social Law"),
+    ("ecology", "生态环境法", "Ecological & Environmental Law"),
+    ("criminal", "刑法", "Criminal Law"),
+    ("procedural", "诉讼与非诉讼程序法", "Procedural & Non-Litigation Procedural Law"),
+    ("cross-department", "跨部门与共享基础设施", "Cross-Department & Shared Infrastructure"),
+)
+
+_LEAN_KEYWORDS = frozenset(
+    {
+        "abbrev",
+        "attribute",
+        "axiom",
+        "by",
+        "catch",
+        "class",
+        "def",
+        "deriving",
+        "do",
+        "else",
+        "end",
+        "example",
+        "exists",
+        "finally",
+        "for",
+        "forall",
+        "fun",
+        "if",
+        "import",
+        "in",
+        "inductive",
+        "instance",
+        "let",
+        "match",
+        "mut",
+        "mutual",
+        "namespace",
+        "noncomputable",
+        "opaque",
+        "open",
+        "partial",
+        "private",
+        "protected",
+        "return",
+        "section",
+        "set_option",
+        "structure",
+        "then",
+        "theorem",
+        "try",
+        "universe",
+        "unsafe",
+        "variable",
+        "where",
+        "with",
+    }
+)
+
+_LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\s:({\[⦃.]+)"
+_LEAN_IDENT_PATH = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
+_LEAN_SCAN_RE = re.compile(
+    r"(?:^|\n)[ \t]*(?:"
+    r"(?P<ns>namespace)[ \t]+(?P<ns_name>[^\s\n]+)"
+    r"|(?P<sec>section)(?:[ \t]+(?P<sec_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
+    r"|(?P<end>end)(?:[ \t]+(?P<end_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
+    r"(?P<thm>(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
+    r")"
+)
+_MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 
 
 def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
-    """Return all non-shard Lean modules under CnLaw/ (excluding AxiomAudit) in canonical layer order."""
+    """Return all non-shard Lean modules under CnLaw/ (excluding AxiomAudit) in canonical post-#1248 layer order."""
     cnlaw_dir = root / "CnLaw"
+    if not cnlaw_dir.exists():
+        return []
     kernel: list[str] = []
     generated: list[str] = []
     top_level: list[str] = []
     semantics: list[str] = []
+    examples: list[str] = []
+    findings: list[str] = []
     other: list[str] = []
 
     for path in sorted(cnlaw_dir.rglob("*.lean")):
@@ -57,12 +157,24 @@ def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
             generated.append(mod)
         elif mod.startswith("CnLaw.Semantics."):
             semantics.append(mod)
+        elif mod.startswith("CnLaw.Examples."):
+            examples.append(mod)
+        elif mod.startswith("CnLaw.Findings."):
+            findings.append(mod)
         elif len(rel.parts) == 2:
             top_level.append(mod)
         else:
             other.append(mod)
 
-    return sorted(kernel) + sorted(generated) + sorted(top_level) + sorted(semantics) + sorted(other)
+    return (
+        sorted(kernel)
+        + sorted(generated)
+        + sorted(top_level)
+        + sorted(semantics)
+        + sorted(examples)
+        + sorted(findings)
+        + sorted(other)
+    )
 
 
 def render_cnlaw_root(root: Path = ROOT) -> str:
@@ -79,6 +191,361 @@ def render_cnlaw_root(root: Path = ROOT) -> str:
         "-/",
     ]
     return "\n".join(imports + footer) + "\n"
+
+
+def strip_lean_comments_and_strings(text: str) -> str:
+    """Remove nested Lean block comments `/- ... -/`, `--` line comments, and string literals."""
+    out: list[str] = []
+    n = len(text)
+    i = 0
+    block_depth = 0
+    in_line_comment = False
+    in_string = False
+
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+                out.append("\n")
+            i += 1
+            continue
+
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+            elif ch == '"':
+                in_string = False
+                out.append('"')
+                i += 1
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+
+        if ch == "-" and nxt == "-":
+            in_line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        if ch == '"':
+            in_string = True
+            out.append('"')
+            i += 1
+            continue
+
+        out.append(ch)
+        i += 1
+
+    return "".join(out)
+
+
+def _split_lean_name_parts(name: str) -> list[str]:
+    parts: list[str] = []
+    buf: list[str] = []
+    in_escape = False
+    for ch in name:
+        if ch == "«":
+            in_escape = True
+            buf.append(ch)
+        elif ch == "»":
+            in_escape = False
+            buf.append(ch)
+        elif ch == "." and not in_escape:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        parts.append("".join(buf))
+    return parts
+
+
+def _canonicalize_lean_part(part: str) -> str:
+    if len(part) >= 2 and part.startswith("«") and part.endswith("»"):
+        inner = part[1:-1]
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", inner) and inner not in _LEAN_KEYWORDS:
+            return inner
+    return part
+
+
+def _canonicalize_lean_name(parts: list[str]) -> str:
+    return ".".join(_canonicalize_lean_part(p) for p in parts if p)
+
+
+def scan_public_theorems_in_source(source: str) -> list[str]:
+    """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
+    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"))
+    stack: list[tuple[str, list[str]]] = []
+    ns_parts: list[str] = []
+    out: list[str] = []
+
+    for m in _LEAN_SCAN_RE.finditer(cleaned):
+        if m.group("ns"):
+            parts = _split_lean_name_parts(m.group("ns_name"))
+            stack.append(("ns", parts))
+            ns_parts.extend(parts)
+        elif m.group("sec"):
+            sec_name = m.group("sec_name")
+            parts = _split_lean_name_parts(sec_name) if sec_name else []
+            stack.append(("sec", parts))
+        elif m.group("mut"):
+            stack.append(("mut", []))
+        elif m.group("end"):
+            end_name = m.group("end_name")
+            if not end_name:
+                if stack:
+                    kind, parts = stack.pop()
+                    if kind == "ns":
+                        del ns_parts[-len(parts) :]
+            else:
+                rem = _split_lean_name_parts(end_name)
+                while rem and stack:
+                    kind, parts = stack[-1]
+                    if parts and parts == rem[-len(parts) :] and len(parts) <= len(rem):
+                        stack.pop()
+                        if kind == "ns":
+                            del ns_parts[-len(parts) :]
+                        rem = rem[: -len(parts)]
+                    elif parts and len(rem) < len(parts) and parts[-len(rem) :] == rem:
+                        stack[-1] = (kind, parts[: -len(rem)])
+                        if kind == "ns":
+                            del ns_parts[-len(rem) :]
+                        rem = []
+                    else:
+                        break
+        elif m.group("thm"):
+            prefix = m.group("thm")
+            if re.search(r"\bprivate\b", prefix):
+                continue
+            raw_parts = _split_lean_name_parts(m.group("thm_name"))
+            if raw_parts and raw_parts[0] == "_root_":
+                full_parts = raw_parts[1:]
+            else:
+                full_parts = ns_parts + raw_parts
+            out.append(_canonicalize_lean_name(full_parts))
+
+    return out
+
+
+def discover_public_theorems_by_module(root: Path = ROOT) -> dict[str, list[str]]:
+    """Map each source module under CnLaw/ (+ CnLaw.lean, Main.lean) to its explicit public theorems."""
+    cnlaw_dir = root / "CnLaw"
+    paths: list[Path] = []
+    if cnlaw_dir.exists():
+        paths.extend(sorted(cnlaw_dir.rglob("*.lean")))
+    for extra in (root / "CnLaw.lean", root / "Main.lean"):
+        if extra.exists():
+            paths.append(extra)
+
+    by_module: dict[str, list[str]] = {}
+    for path in paths:
+        if path == root / "CnLaw" / "AxiomAudit.lean":
+            continue
+        mod = ".".join(path.relative_to(root).with_suffix("").parts)
+        theorems = scan_public_theorems_in_source(path.read_text(encoding="utf-8"))
+        if theorems:
+            by_module[mod] = sorted(theorems)
+    return by_module
+
+
+def discover_public_theorems(root: Path = ROOT) -> list[str]:
+    """Return sorted unique explicit public theorem names across the repository."""
+    names: list[str] = []
+    for mod_theorems in discover_public_theorems_by_module(root).values():
+        names.extend(mod_theorems)
+    return sorted(names)
+
+
+def _audit_group_for_module(module: str) -> tuple[int, str]:
+    if module.startswith("CnLaw.Kernel."):
+        return (0, "CnLaw.Kernel")
+    if module.startswith("CnLaw.Generated."):
+        parts = module.split(".")
+        if len(parts) >= 4:
+            return (1, f"CnLaw.Generated.{parts[2]}")
+        return (1, "CnLaw.Generated")
+    if module.startswith("CnLaw.Semantics."):
+        parts = module.split(".")
+        dept = parts[2] if len(parts) >= 3 else "Other"
+        return (2, f"CnLaw.Semantics.{dept}")
+    if module.startswith("CnLaw.Examples."):
+        return (3, "CnLaw.Examples")
+    if module.startswith("CnLaw.Findings."):
+        return (4, "CnLaw.Findings")
+    return (5, "CnLaw.Other")
+
+
+def render_axiom_audit(root: Path = ROOT) -> str:
+    """Render deterministic CnLaw/AxiomAudit.lean grouped by layer and legal department."""
+    by_module = discover_public_theorems_by_module(root)
+    grouped: dict[tuple[int, str], list[tuple[str, list[str]]]] = {}
+    extra_imports: list[str] = []
+    for mod, theorems in sorted(by_module.items()):
+        if not mod.startswith("CnLaw.") and mod != "CnLaw":
+            extra_imports.append(mod)
+        key = _audit_group_for_module(mod)
+        grouped.setdefault(key, []).append((mod, theorems))
+
+    lines = ["import CnLaw"]
+    for mod in sorted(extra_imports):
+        lines.append(f"import {mod}")
+    lines.extend(
+        [
+            "",
+            "/-!",
+            "# CnLaw.AxiomAudit — 全量核心定理公理依赖审计（自动生成）",
+            "",
+            "DO NOT hand-edit; regenerate with:",
+            "  `python scripts/sync_registry.py --sync-audit`",
+            "",
+            "运行 `lake env lean CnLaw/AxiomAudit.lean` 以确认项目中全部公开定理仅依赖标准逻辑公理",
+            "（`propext`、`Classical.choice`、`Quot.sound`），绝对不包含 `sorryAx` 或自定义公理。",
+            "-/",
+        ]
+    )
+
+    for (_, group_name), mod_entries in sorted(grouped.items()):
+        lines.append("")
+        lines.append(f"-- === {group_name} ===")
+        for mod, theorems in sorted(mod_entries):
+            lines.append(f"-- {mod}")
+            for thm in theorems:
+                lines.append(f"#print axioms {thm}")
+
+    return "\n".join(lines) + "\n"
+
+
+def _rebase_relative_links(md: str, src_dir: Path, target_dir: Path) -> str:
+    """Rebase relative Markdown links when assembling shard files into docs/{,en/}legal-mapping.md."""
+    code_blocks: list[str] = []
+
+    def stash_fenced(m: re.Match[str]) -> str:
+        code_blocks.append(m.group(0))
+        return f"\x00FENCE{len(code_blocks) - 1}\x00"
+
+    def stash_inline(m: re.Match[str]) -> str:
+        code_blocks.append(m.group(0))
+        return f"\x00FENCE{len(code_blocks) - 1}\x00"
+
+    protected = re.sub(r"```[\s\S]*?```", stash_fenced, md)
+    protected = re.sub(r"`[^`\n]+`", stash_inline, protected)
+
+    src_resolved = src_dir.resolve()
+    target_resolved = target_dir.resolve()
+
+    def repl(m: re.Match[str]) -> str:
+        label, href = m.group(1), m.group(2).strip()
+        if href.startswith(("http://", "https://", "#", "mailto:")):
+            return m.group(0)
+        clean, sep, frag = href.partition("#")
+        if not clean:
+            return m.group(0)
+        resolved = (src_resolved / clean).resolve()
+        rel = os.path.relpath(resolved, target_resolved).replace("\\", "/")
+        return f"[{label}]({rel}{sep}{frag})"
+
+    rebased = _MD_LINK_RE.sub(repl, protected)
+    for idx, tok in enumerate(code_blocks):
+        rebased = rebased.replace(f"\x00FENCE{idx}\x00", tok)
+    return rebased
+
+
+def _extract_shard_body(md: str) -> str:
+    """Strip a shard file's leading H1 title, intro blockquotes, comments, and flanking rules."""
+    lines = md.replace("\r\n", "\n").splitlines()
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if (
+            not s
+            or s.startswith("# ")
+            or s.startswith(">")
+            or (s.startswith("<!--") and s.endswith("-->"))
+            or re.fullmatch(r"-{3,}", s)
+        ):
+            i += 1
+        else:
+            break
+    body = "\n".join(lines[i:]).strip()
+    body = re.sub(r"(?:\n---\s*)+$", "", body).strip()
+    return body
+
+
+def assemble_mapping_shards(root: Path = ROOT, *, lang: str) -> str:
+    """Collect and deterministically assemble department-sharded legal mappings."""
+    mapping_dir = root / ("docs/mapping" if lang == "zh" else "docs/en/mapping")
+    target_dir = root / ("docs" if lang == "zh" else "docs/en")
+    if not mapping_dir.is_dir():
+        return ""
+
+    known_slugs = [slug for slug, _, _ in MAPPING_DEPARTMENTS]
+    extra_slugs = sorted(
+        {
+            p.stem
+            for p in mapping_dir.iterdir()
+            if p.name != "README.md" and (p.is_dir() or p.suffix == ".md") and p.stem not in known_slugs
+        }
+    )
+
+    chunks: list[str] = []
+    for slug in known_slugs + extra_slugs:
+        shard_files: list[Path] = []
+        top_file = mapping_dir / f"{slug}.md"
+        if top_file.is_file():
+            shard_files.append(top_file)
+        sub_dir = mapping_dir / slug
+        if sub_dir.is_dir():
+            shard_files.extend(
+                sorted(p for p in sub_dir.glob("*.md") if p.is_file() and p.name != "README.md")
+            )
+
+        for shard_path in shard_files:
+            body = _extract_shard_body(shard_path.read_text(encoding="utf-8"))
+            if body:
+                chunks.append(_rebase_relative_links(body, shard_path.parent, target_dir))
+
+    return "\n\n---\n\n".join(chunks)
+
+
+def replace_mapping_shards_block(text: str, assembled: str, label: str) -> str:
+    """Replace the `<!-- mapping-shards:start --> .. <!-- mapping-shards:end -->` block deterministically."""
+    before, _, after = split_block(text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, label)
+    if assembled:
+        return f"{before}{MAPPING_SHARDS_START}\n\n---\n\n{assembled}\n{MAPPING_SHARDS_END}{after}"
+    return f"{before}{MAPPING_SHARDS_START}\n{MAPPING_SHARDS_END}{after}"
+
+
+def render_legal_mapping(root: Path = ROOT, *, lang: str) -> str:
+    """Render docs/{,en/}legal-mapping.md with assembled department shards (backward compatible)."""
+    rel = "docs/legal-mapping.md" if lang == "zh" else "docs/en/legal-mapping.md"
+    path = root / rel
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    assembled = assemble_mapping_shards(root, lang=lang)
+    if MAPPING_SHARDS_START in text or MAPPING_SHARDS_END in text:
+        return replace_mapping_shards_block(text, assembled, rel)
+    if assembled:
+        return text.rstrip("\n") + f"\n\n---\n\n{assembled}\n"
+    return text
 
 
 def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
@@ -112,8 +579,11 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     external_refs = int(totals.get("external_refs", 0))
 
     lean_files = sorted((root / "CnLaw").rglob("*.lean")) + [root / "CnLaw.lean", root / "Main.lean"]
-    axiom_audit_text = (root / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited_theorems = len(re.findall(r"^\s*#print\s+axioms\s+", axiom_audit_text, re.MULTILINE))
+    discovered_theorems = discover_public_theorems(root)
+    axiom_audit_path = root / "CnLaw" / "AxiomAudit.lean"
+    axiom_audit_text = axiom_audit_path.read_text(encoding="utf-8") if axiom_audit_path.exists() else ""
+    audited_in_file = len(re.findall(r"^\s*#print\s+axioms\s+", axiom_audit_text, re.MULTILINE))
+    audited_theorems = len(discovered_theorems) if discovered_theorems else audited_in_file
 
     total_findings = int(summary.get("total_registered", summary.get("total_faults", 0)))
     confirmed_findings = int(summary.get("total_faults", 0))
@@ -609,24 +1079,93 @@ def render_snapshots(root: Path, metrics: dict[str, Any], *, base: str | None = 
     return snapshots
 
 
+def _git_show_optional(root: Path, rev: str, rel: str) -> str | None:
+    try:
+        return subprocess.check_output(["git", "show", f"{rev}:{rel}"], cwd=root).decode("utf-8")
+    except subprocess.CalledProcessError:
+        return None
+
+
+def _check_isolated_generated_file(
+    root: Path, rel: str, expected: str, *, base: str | None, fix_flag: str
+) -> None:
+    path = root / rel
+    if not path.exists():
+        raise FileNotFoundError(f"Missing generated target: {rel}")
+    current = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if base:
+        previous = _git_show_optional(root, base, rel)
+        if previous is not None:
+            previous_norm = previous.replace("\r\n", "\n")
+            if current != previous_norm and current != expected:
+                raise ValueError(
+                    f"Restore base {rel} or regenerate the complete file with {fix_flag}"
+                )
+
+
 def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
-    """Require current imports, but test the dashboard refresh off the working tree."""
-    if run_sync(sync_imports=True, sync_status=False, check=True, root=root):
-        return 1
-    snapshots = render_snapshots(root, collect_live_metrics(root), base=base)
+    """Verify generated registries, AxiomAudit, sharded mappings, and dashboard snapshots in isolation.
+
+    Topic PRs never need to edit global conflict hotspots (`CnLaw.lean`, `CnLaw/AxiomAudit.lean`,
+    `docs/{,en/}legal-mapping.md`, or the six dashboard snapshot blocks). When `--base` is passed,
+    each global generated file/block must either stay unchanged from base or match a complete fresh
+    regeneration.
+    """
+    expected_imports = render_cnlaw_root(root)
+    if render_cnlaw_root(root) != expected_imports:
+        raise ValueError("Non-deterministic CnLaw.lean generation")
+    _check_isolated_generated_file(
+        root, "CnLaw.lean", expected_imports, base=base, fix_flag="--sync-imports"
+    )
+
+    expected_audit = render_axiom_audit(root)
+    if render_axiom_audit(root) != expected_audit:
+        raise ValueError("Non-deterministic CnLaw/AxiomAudit.lean generation")
+    if (root / "CnLaw" / "AxiomAudit.lean").exists():
+        _check_isolated_generated_file(
+            root, "CnLaw/AxiomAudit.lean", expected_audit, base=base, fix_flag="--sync-audit"
+        )
+
+    for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
+        mapping_path = root / rel
+        if not mapping_path.exists():
+            continue
+        cur_text = mapping_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if MAPPING_SHARDS_START not in cur_text and MAPPING_SHARDS_END not in cur_text:
+            continue
+        expected_mapping = render_legal_mapping(root, lang=lang)
+        # Verify idempotence on the rendered mapping text
+        if replace_mapping_shards_block(
+            expected_mapping, assemble_mapping_shards(root, lang=lang), rel
+        ) != expected_mapping:
+            raise ValueError(f"Non-deterministic mapping assembly for {rel}")
+        if base:
+            prev_text = _git_show_optional(root, base, rel)
+            if prev_text is not None and MAPPING_SHARDS_START in prev_text and MAPPING_SHARDS_END in prev_text:
+                prev_norm = prev_text.replace("\r\n", "\n")
+                prev_block = split_block(prev_norm, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
+                cur_block = split_block(cur_text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
+                exp_block = split_block(expected_mapping, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
+                if cur_block != prev_block and cur_block != exp_block:
+                    raise ValueError(
+                        f"Restore base mapping-shards block in {rel} or regenerate with --sync-mapping"
+                    )
+
+    metrics = collect_live_metrics(root)
+    snapshots = render_snapshots(root, metrics, base=base)
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
         for rel, text in snapshots.items():
             (stage / rel).parent.mkdir(parents=True, exist_ok=True)
             (stage / rel).write_text(text, encoding="utf-8", newline="\n")
-        if render_snapshots(stage, collect_live_metrics(root)) != snapshots:
+        if render_snapshots(stage, metrics) != snapshots:
             raise ValueError("Non-deterministic status snapshots")
-    print("Status snapshots regenerate cleanly in isolation.")
+    print("Registries, AxiomAudit, sharded mappings, and status snapshots regenerate cleanly in isolation.")
     return 0
 
 
 def sync_file(path: Path, expected: str, *, check: bool) -> bool:
-    current = path.read_text(encoding="utf-8") if path.exists() else ""
+    current = path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else ""
     if current == expected:
         return True
     if check:
@@ -637,10 +1176,26 @@ def sync_file(path: Path, expected: str, *, check: bool) -> bool:
     return True
 
 
-def run_sync(*, sync_imports: bool, sync_status: bool, check: bool, root: Path = ROOT) -> int:
+def run_sync(
+    *,
+    sync_imports: bool = False,
+    sync_audit: bool = False,
+    sync_mapping: bool = False,
+    sync_status: bool = False,
+    check: bool = False,
+    root: Path = ROOT,
+) -> int:
     ok = True
     if sync_imports:
         ok &= sync_file(root / "CnLaw.lean", render_cnlaw_root(root), check=check)
+
+    if sync_audit:
+        ok &= sync_file(root / "CnLaw" / "AxiomAudit.lean", render_axiom_audit(root), check=check)
+
+    if sync_mapping:
+        for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
+            if (root / rel).exists():
+                ok &= sync_file(root / rel, render_legal_mapping(root, lang=lang), check=check)
 
     if sync_status:
         for rel, text in render_snapshots(root, collect_live_metrics(root)).items():
@@ -657,21 +1212,36 @@ def run_sync(*, sync_imports: bool, sync_status: bool, check: bool, root: Path =
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sync-imports", action="store_true", help="Regenerate CnLaw.lean imports")
-    parser.add_argument("--sync-status", action="store_true", help="Regenerate STATUS.md and README metric blocks")
-    parser.add_argument("--all", action="store_true", help="Run both --sync-imports and --sync-status")
+    parser.add_argument("--sync-audit", action="store_true", help="Regenerate CnLaw/AxiomAudit.lean")
+    parser.add_argument("--sync-mapping", action="store_true", help="Assemble docs/{,en/}legal-mapping.md from shards")
+    parser.add_argument("--sync-status", action="store_true", help="Regenerate STATUS.md, README, and portal blocks")
+    parser.add_argument("--all", action="store_true", help="Run --sync-imports, --sync-audit, --sync-mapping, and --sync-status")
     parser.add_argument("--check", action="store_true", help="Fail without writing if any file is out of sync")
-    parser.add_argument("--check-topic", action="store_true", help="Check imports and regenerate snapshots in isolation")
-    parser.add_argument("--base", help="Base commit SHA for detecting edits to snapshot blocks in PRs")
+    parser.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Validate registries, AxiomAudit, mappings, and snapshots in isolation for topic PRs",
+    )
+    parser.add_argument("--base", help="Base commit SHA for detecting partial edits to global generated blocks in PRs")
     args = parser.parse_args()
     if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic:
-        if args.all or args.sync_status or args.sync_imports or args.check:
+        if args.all or args.sync_status or args.sync_imports or args.sync_audit or args.sync_mapping or args.check:
             parser.error("--check-topic must be used alone")
         return check_topic(base=args.base)
-    do_imports = args.all or args.sync_imports or (not args.sync_status)
-    do_status = args.all or args.sync_status or (not args.sync_imports)
-    return run_sync(sync_imports=do_imports, sync_status=do_status, check=args.check)
+    any_explicit = args.sync_imports or args.sync_audit or args.sync_mapping or args.sync_status
+    do_imports = args.all or args.sync_imports or (not any_explicit)
+    do_audit = args.all or args.sync_audit or (not any_explicit)
+    do_mapping = args.all or args.sync_mapping or (not any_explicit)
+    do_status = args.all or args.sync_status or (not any_explicit)
+    return run_sync(
+        sync_imports=do_imports,
+        sync_audit=do_audit,
+        sync_mapping=do_mapping,
+        sync_status=do_status,
+        check=args.check,
+    )
 
 
 if __name__ == "__main__":

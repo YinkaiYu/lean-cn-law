@@ -67,6 +67,18 @@ class RepoInfraTests(unittest.TestCase):
                     for name in ("findings-for-public.md", "amendment-proposals.md", "legal-mapping.md"):
                         self.assertIn(f"Stage III {name} ({lang})", rendered)
 
+                # Sharded docs/{,en/}mapping/<dept>/<topic>.md entries render automatically in phase-3.html
+                for lang, mdir in (("zh", sandbox / "docs/mapping/civil-commercial"), ("en", sandbox / "docs/en/mapping/civil-commercial")):
+                    mdir.mkdir(parents=True, exist_ok=True)
+                    (mdir / "demo.md").write_text(
+                        f"# Shard Header\n\n## Sharded Civil Entry ({lang})\n\nBody text.\n",
+                        encoding="utf-8",
+                    )
+                for lang in ("zh", "en"):
+                    rendered = build_site.render_phase3_research(lang)
+                    self.assertIn(f"Sharded Civil Entry ({lang})", rendered)
+                    self.assertNotIn("Shard Header", rendered)
+
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (
             "docs/developer-guide.md",
