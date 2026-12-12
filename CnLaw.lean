@@ -252,6 +252,7 @@ import CnLaw.Semantics.CivilCommercial.Insurance.LiabilityInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.EmploymentWork
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource
+import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PunitiveDamages
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
@@ -571,7 +572,6 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
-import CnLaw.Semantics.IPPunitiveDamages
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry
