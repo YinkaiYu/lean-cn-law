@@ -709,8 +709,7 @@ private def showSocialInsuranceArrears : IO Unit := do
   IO.println s!"    - 担保余额条件 {repr (CnLaw.Semantics.SocialInsuranceArrears.securityTest unpaid (some 999900))}"
   IO.println s!"    - 申请法院执行条件（未担保／已担保）{repr (court (some false))} / {repr (court (some true))}"
 
-open CnLaw.Semantics.MixedJointGuarantee in
-private def showCoreReport : IO Unit := do
+private def showOverviewAndLabor : IO Unit := do
   CnLaw.Semantics.MedicalAdvance.demoOutput
   IO.println ""
   IO.println "======================================================================"
@@ -787,6 +786,7 @@ private def showCoreReport : IO Unit := do
   IO.println ""
   showLaborOvertime
 
+private def showIncomeTaxReport : IO Unit := do
   IO.println ""
   IO.println "[3] 专题二：《个人所得税法》年终奖六大悬崖与补丁对比"
   let cliffs : List (Nat × Nat) :=
@@ -812,6 +812,11 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 经营所得应纳税所得额 9 万元，表二税额 {formatFen (baseTax / 100)}，再增 1 分时增税 {businessTax 9_000_001 - baseTax} 个百分之一分。"
   let subsidy := CnLaw.Semantics.EarlyRetirementTax.assess .earlyRetirement 2025 24_000_000 3
   IO.println s!"    - 提前退休一次性补贴24万元、3年（百分之一分）: {repr subsidy}"
+
+open CnLaw.Semantics.MixedJointGuarantee in
+private def showCoreReport : IO Unit := do
+  showOverviewAndLabor
+  showIncomeTaxReport
 
   IO.println ""
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"
