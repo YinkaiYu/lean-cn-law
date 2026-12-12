@@ -1735,6 +1735,10 @@ For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility c
 
 For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+### Why wages, taking compensation and deposit interest do not enter the VAT calculation
+
+For a single item with facts verified under the law in force, an employee's service to their employer for wages, collection of an administrative or institutional fee or a government fund, compensation for a statutory expropriation or requisition, and receipt of deposit interest are outside taxable transactions. Calling a contractor payment “wages” does not make it employee pay; if the relationship or nature of payment is unresolved, the checker gives no exclusion. A non-match under this article is not a taxable determination. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Lean](../../CnLaw/Semantics/Economic/Taxation/VatOutsideTaxable.lean)
+
 ## Specialized training service period penalty cap
 
 This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 36 months served, once uniform allocation and a qualifying trigger are established, an agreed RMB 20,000 yields a claim ceiling of RMB 12,000 and an agreed RMB 10,000 yields a ceiling of RMB 10,000. Termination by the worker under Article 38 is not a service-period breach. For employer termination the model separates Article 26 listed grounds, termination without worker fault and cases pending verification. [Provisions, assumptions and proofs](legal-mapping.md#remaining-share-cap-on-specialized-training-service-period-penalties)

@@ -2380,6 +2380,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+## 不属于应税交易：增值税法第 6 条四类情形
+
+依据[增值税法第 6 条及第 38 条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)，仅核验适用日期已确认且不早于 2026 年 1 月 1 日的一项事实。核验四项：员工为受雇单位或雇主提供取得工资、薪金的服务；收取行政事业性收费或政府性基金；依法被征收或征用而取得补偿；取得存款利息。雇佣关系、支付性质、收费或资金的法定类别、征收征用依据与因果、存款及利息性质均由外部核实，不从名称推定。不拆分混合款项，也不处理未核事实或旧制过渡。不命中不推出应税；本模块不判免税、零税率或进项能否抵扣。[实施条例第 15 条第 1 项](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)的代收销售额排除与代理方自己的服务费不在这里处理。[Lean](../CnLaw/Semantics/Economic/Taxation/VatOutsideTaxable.lean)
+
 ## 事业单位处分跨年的考核与参评
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/SingleDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
