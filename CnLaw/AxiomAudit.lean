@@ -6031,3 +6031,14 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapital.acceptance
 #print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapital.acceptance_partial
 #print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapital.priority_follows_claim_order
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.canClaimStrict_iff
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.canClaimStrict_before
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.canClaimStrict_withoutRuling
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.strict_implies_substantive
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.canClaimSubstantive_of_proven
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.canClaimSubstantive_of_ruling
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.solvent_company
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.acceptance_example1
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.acceptance_example2_proven
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.acceptance_example2_unproven
+#print axioms CnLaw.Semantics.CompanyLaw.AcceleratedCapitalTiming.acceptance_example3

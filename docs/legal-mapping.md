@@ -4680,3 +4680,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 先主张者优先，以及验收算例 | `art54Outcome` | `priority_follows_claim_order`, `acceptance`, `acceptance_partial` |
 
 **建模边界：**金额为以分计的整数。“公司不能清偿到期债务”由个案认定，模型只接收该事实是否已经认定，不处理认定时点及其与终结本次执行程序裁定的关系。股东直接向债权人清偿、各股东各自以未届期认缴额为限且互不连带、先主张者优先，这三项读法在条文中没有明文，属于有待解释填补的问题；本模块只实现这一种读法。“先向公司缴纳”“按债权额比例受偿”两种对照读法、单一债权人受偿时在各股东之间的分摊数额、未届期股权转让后的责任衔接、2024 年 7 月 1 日之前法律事实的时间效力，均不在本模块建模。
+
+## 公司法第54条不能清偿到期债务的认定时点
+
+语料依据：`corpus/company_law.md`（第 54 条），模型见 `CnLaw/Semantics/CompanyAcceleratedCapitalTiming.lean`。本专题为“公司不能清偿到期债务”认定时点在两种读法下的门控计算核验（11 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。两种读法均无明文，属解释空白，分别建模，待决事项见认领 Issue #1297。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 读法一（严格）：以生效的终结本次执行程序裁定为前提，主张日不早于裁定生效日；裁定生效之前的主张不能成立 | `canClaimStrict`, `rulingEffectiveBy` | `canClaimStrict_iff`, `canClaimStrict_before`, `canClaimStrict_withoutRuling` |
+| 读法二（实质）：以公司客观上缺乏清偿能力已经认定为前提，终本裁定只是认定依据之一 | `canClaimSubstantive`, `insolvencyEstablished` | `canClaimSubstantive_of_proven`, `canClaimSubstantive_of_ruling` |
+| 两读法的关系：有不晚于主张日生效的终本裁定即推定缺乏清偿能力已经认定，读法一下可以主张的情形读法二下均可主张 | `strict_implies_substantive` | `strict_implies_substantive` |
+| 公司有足够财产清偿、仅是拒绝支付（不能清偿不含不愿清偿）的，两种读法下均不能主张 | `solvent_company` | `solvent_company` |
+| 验收看例（裁定在先、主张时无裁定、公司有清偿能力） | `example1Gate`, `example2Gate` | `acceptance_example1`, `acceptance_example2_proven`, `acceptance_example2_unproven`, `acceptance_example3` |
+
+**建模边界：**日期按自然整日序数；终本裁定一般作出即生效，门控以生效日为准。执行程序中申请追加未届出资期限股东为被执行人的处理路径、终本裁定之后公司又有财产可供执行的情形、2024 年 7 月 1 日之前法律事实的时间效力，不在本模块建模。认定之后的受偿数额计算见 `CompanyAcceleratedCapital.lean`。

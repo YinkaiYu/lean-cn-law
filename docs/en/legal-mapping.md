@@ -4656,3 +4656,17 @@ Corpus source: `corpus/company_law.md` (Art. 54); the model is `CnLaw/Semantics/
 | First to claim prevails, and acceptance examples | `art54Outcome` | `priority_follows_claim_order`, `acceptance`, `acceptance_partial` |
 
 **Scope boundaries:** Amounts are integers in fen. The company's inability to pay due debts is a fact found case by case; the model only receives whether it has been established and does not address when it may be established, including its relation to a ruling terminating enforcement proceedings. Direct payment by shareholders to creditors, several (not joint) liability capped at each shareholder's unmatured subscribed capital, and first-come-first-served priority are not stated in the text and await interpretation; this module implements only this reading. The comparison readings (payment into the company; pro-rata recovery), the split of one creditor's recovery across shareholders, liability after transfer of unmatured equity, and the temporal effect for facts before 1 July 2024 are outside this module.
+
+## Company Law Art. 54 Timing of Establishing Inability to Pay Due Debts
+
+Corpus source: `corpus/company_law.md` (Art. 54); the model is `CnLaw/Semantics/CompanyAcceleratedCapitalTiming.lean`. Computational verification of the timing gate for establishing the company's inability to pay its due debts under two readings (11 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals. Neither reading is stated in the text; they are interpretive gaps modeled separately, with an open question to maintainers in claim Issue #1297.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Strict reading: an effective ruling terminating enforcement is required, and the claim day is not earlier than the ruling's effective day; claims made before the ruling takes effect fail | `canClaimStrict`, `rulingEffectiveBy` | `canClaimStrict_iff`, `canClaimStrict_before`, `canClaimStrict_withoutRuling` |
+| Substantive reading: the company's objective lack of capacity to pay must already be established, and the ruling is only one basis for that finding | `canClaimSubstantive`, `insolvencyEstablished` | `canClaimSubstantive_of_proven`, `canClaimSubstantive_of_ruling` |
+| Relation between the readings: a ruling terminating enforcement effective no later than the claim day is treated as establishing insolvency, so whatever the strict reading allows the substantive reading also allows | `strict_implies_substantive` | `strict_implies_substantive` |
+| A company with sufficient assets that merely refuses to pay (inability does not include unwillingness) may not be claimed against under either reading | `solvent_company` | `solvent_company` |
+| Acceptance examples (ruling first, no ruling at claim time, solvent company) | `example1Gate`, `example2Gate` | `acceptance_example1`, `acceptance_example2_proven`, `acceptance_example2_unproven`, `acceptance_example3` |
+
+**Scope boundaries:** Dates are integer day ordinals; a ruling terminating enforcement generally takes effect upon issuance, and the gate uses the effective day. The handling of applications to add an unmatured shareholder as an enforcement target, assets recovered after termination of enforcement, and the temporal effect for facts before 1 July 2024 are outside this module. Recovery amounts after the finding is established are computed in `CompanyAcceleratedCapital.lean`.
