@@ -4683,3 +4683,8 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 届满日与中止状态一致、状态三态互斥且穷尽 | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
 
 **建模边界：**本模块仅建模第 194 条的中止门槛（最后六个月内）与满六个月宽限；不建模第 188 条三年普通期间与二十年最长期间、第 189 条分期履行起算、第 190–191 条特殊起算、第 192 条抗辩、第 193 条法院不得主动适用、第 195 条中断、第 196–197 条不适用时效与约定无效、第 198 条仲裁时效、第 199 条除斥期间不适用中止（`CivilTimeLimits.lean` 已建模第 188、192、195(1)、199 条，两者互补）；不建模第 200–204 条末日（节假日顺延）日历规则（已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入）；不建模中止障碍的事实认定。六个月按 180 日（每月 30 日）近似。
+
+
+### 第 15 条：境外单位或个人在境内发生应税交易的扣缴主体和金额
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)。 境外单位或个人发生已核实的普通境内应税交易，按国务院规定委托境内代理人申报缴税时走代理路径；确认例外不成立才由购买方扣缴，代理事实不明不默认扣缴。购买方金额仅接受已核定的不含税人民币销售额和适用的 6%、9%、13%，正整分，不取整。无金额输出不等于零税额。条例第 35 条第 2 款仅是向自然人出租境内不动产的具体情形，不用于判定一般代理资格。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatCrossBorderWithholding.lean)

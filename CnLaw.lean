@@ -333,6 +333,7 @@ import CnLaw.Semantics.Economic.Taxation.TaxRecovery
 import CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
 import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
+import CnLaw.Semantics.Economic.Taxation.VatCrossBorderWithholding
 import CnLaw.Semantics.Economic.Taxation.VatCurrentSettlement
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
 import CnLaw.Semantics.Economic.Taxation.VatFilingBaseline

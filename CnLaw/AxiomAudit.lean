@@ -6019,3 +6019,9 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_trichotomy
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_mutex
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_consistency
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.purchaser_iff
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.agent_iff
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.no_route_iff
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.tax_iff
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.no_tax_result_iff
+#print axioms CnLaw.Semantics.VatCrossBorderWithholding.zero_or_one_fen
