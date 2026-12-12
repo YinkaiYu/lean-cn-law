@@ -19,6 +19,7 @@ import json
 import pathlib
 import re
 import sys
+from operator import itemgetter
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -403,7 +404,11 @@ def screen_tensions(
                             "shared_bigrams": sorted(overlap)[:10],
                             "overlap_score": len(overlap),
                         })
-    candidates.sort(key=lambda c: (-c["overlap_score"], c["law_id"], c["norm_a"]["article"]))
+    # Resolve ties before truncation, including distinct rules in the same paragraph.
+    rule_key = itemgetter("article", "para", "kind", "what", "quote")
+    candidates.sort(key=lambda c: (
+        -c["overlap_score"], c["law_id"], rule_key(c["norm_a"]), rule_key(c["norm_b"]), c["actor"],
+    ))
     return candidates[:2500]
 
 
