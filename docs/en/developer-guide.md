@@ -232,6 +232,20 @@ The `status` field records the parser outcome (`resolved`, `external`, or `unres
 
 Run `python scripts/build_skeleton.py` to generate `reports/citation_index.json`. Add `--check` to compare the generated output with the file on disk. The index groups records by target address and follows the parser's deduplication rules, retaining distinct diagnoses at the same endpoint.
 
+#### Compare judicial interpretations with registered parent laws and citations (M3.2)
+
+```sh
+python scripts/authority_evidence.py
+```
+
+The command verifies corpus SHA-256 digests offline, uses the citation index extractor and writes UTF-8 JSON to standard output. The `interpretations` array contains one entry per judicial interpretation in the manifest’s `corpora`, sorted by corpus ID. Compare the recorded `parent_law_id`, its `registration` status and the `parent` snapshot with ordinary references to national laws in `citations`.
+
+- Each `relation` identifies the registered edition (`registered_edition`), another corpus of the same law (`same_law_other_corpus`), another law (`other_law`) or the absence of a comparable registration (`no_comparable_parent`). For example, `civil_code_succession_interp1` lists the Succession Book as its parent. Its citation to the General Provisions Book shares only the law ID. The citations in `public_institution_service_reply` leave its registration empty.
+- `source` and `target` retain the edition, digest, article, suffix, path, file and one-based starting line. Article 0 denotes an unnumbered text. An empty path denotes a whole article. `words` gives the literal excerpt and `citation_line` the first qualifying line in the paragraph. Distinct excerpts at the same endpoints appear separately.
+- A citation qualifies only if the records uniquely identify the indexed target edition when the interpretation took effect. Archived editions and other norm levels fall outside the comparison. The `excluded` array records repealed provisions, unresolved targets, item or subitem references that resolve only to a broader provision, adjacent markers of earlier versions and uncertain editions. For example, `traffic_accident_interp1` predates the indexed Road Traffic Safety Law edition, so those references require further checks.
+
+`review_reasons` lists registration and citation issues. Empty citations mean only that none qualified within this scope. Even an exact match leaves `review` at `pending`. The `unverified` list covers the legal basis, issuer and subject matter, procedure and document number, publication, filing and other evidence. The command does not run the authorization rules in `CnLaw.Kernel.InterpretiveAuthority` or determine whether the issuer acted within or beyond its powers.
+
 ---
 
 ### Building individual parts of the Contracts Book and Company Law
