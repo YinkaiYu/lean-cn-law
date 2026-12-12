@@ -213,28 +213,6 @@ class TestNationalLayer12(unittest.TestCase):
         self.assertIsNone(bad)
         self.assertEqual(err, "quote_mismatch")
 
-    def test_step_default_base_url_uses_official_endpoint(self) -> None:
-        with mock.patch.dict(os.environ, {"STEP_API_KEY": "dummy"}, clear=True):
-            keys = load_keys(None)
-            self.assertEqual(keys["step"]["base_url"], "https://api.stepfun.com/v1")
-
-    def test_pass2_repair_resume_tracks_item_ids(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            rp = pathlib.Path(td) / "repair.jsonl"
-            rp.write_text(
-                json.dumps({
-                    "repair_id": "cn_01_001_r000",
-                    "item_ids": ["cn_01_001__1", "cn_01_001__2"],
-                    "status": "ok",
-                    "accepted": [{"law_id": "cn_01_001", "article": "1", "para": 1}],
-                }) + "\n",
-                encoding="utf-8",
-            )
-            done_ids, covered = load_done_repair_items(rp)
-            self.assertIn("cn_01_001__1", done_ids)
-            self.assertIn("cn_01_001__2", done_ids)
-            self.assertIn(("cn_01_001", "1", 1), covered)
-
     def test_extraction_limits_results_to_requested_paragraphs(self) -> None:
         articles = {
             a: Article(
@@ -301,6 +279,28 @@ class TestNationalLayer12(unittest.TestCase):
                 [("1", 1, "duty"), ("1", 1, "procedure"), ("3", 17, "duty"),
                  ("1", 2, "duty"), ("3", 16, "duty")],
             )
+
+    def test_step_default_base_url_uses_official_endpoint(self) -> None:
+        with mock.patch.dict(os.environ, {"STEP_API_KEY": "dummy"}, clear=True):
+            keys = load_keys(None)
+            self.assertEqual(keys["step"]["base_url"], "https://api.stepfun.com/v1")
+
+    def test_pass2_repair_resume_tracks_item_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            rp = pathlib.Path(td) / "repair.jsonl"
+            rp.write_text(
+                json.dumps({
+                    "repair_id": "cn_01_001_r000",
+                    "item_ids": ["cn_01_001__1", "cn_01_001__2"],
+                    "status": "ok",
+                    "accepted": [{"law_id": "cn_01_001", "article": "1", "para": 1}],
+                }) + "\n",
+                encoding="utf-8",
+            )
+            done_ids, covered = load_done_repair_items(rp)
+            self.assertIn("cn_01_001__1", done_ids)
+            self.assertIn("cn_01_001__2", done_ids)
+            self.assertIn(("cn_01_001", "1", 1), covered)
 
     def test_extract_json_object_handles_fences(self) -> None:
         raw = '```json\n{"norms": [{"article": "1"}]}\n```'

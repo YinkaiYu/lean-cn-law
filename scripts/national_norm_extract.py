@@ -499,21 +499,6 @@ def run_extraction(args: argparse.Namespace) -> int:
         rec = live_by_path[m["mirror_path"]]
         art_maps[m["law_id"]] = {art_key(a.article_no): a for a in rec.articles.values()}
 
-    dept_filter = set(args.depts) if args.depts else None
-    batches = build_batches(
-        index_data,
-        live_by_path,
-        max_articles=args.max_articles,
-        max_chars=args.max_chars,
-        dept_filter=dept_filter,
-        limit_statutes=args.limit_statutes,
-    )
-
-    out_dir: pathlib.Path = args.out_dir
-    out_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = out_dir / "batches.jsonl"
-    repair_path = out_dir / "repair.jsonl"
-
     def validate_response(job: dict[str, Any], parsed: dict[str, Any], model: str) -> dict[str, Any]:
         lid = job["law_id"]
         # First-pass articles can be slices. Repair jobs send only their missing paragraphs.
@@ -543,6 +528,21 @@ def run_extraction(args: argparse.Namespace) -> int:
             "rejected_reasons": dict(rejected),
             "outside_request": outside,
         }
+
+    dept_filter = set(args.depts) if args.depts else None
+    batches = build_batches(
+        index_data,
+        live_by_path,
+        max_articles=args.max_articles,
+        max_chars=args.max_chars,
+        dept_filter=dept_filter,
+        limit_statutes=args.limit_statutes,
+    )
+
+    out_dir: pathlib.Path = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = out_dir / "batches.jsonl"
+    repair_path = out_dir / "repair.jsonl"
 
     done_batches: dict[str, dict[str, Any]] = {}
     if ckpt_path.is_file():
