@@ -81,6 +81,31 @@ class CorpusSpec:
     department: str | None = None
 
 
+# 人社部公布的 2021 修正文本第 20 条第 2 款漏「、社会组织」，页面写作「企业、事业单位应当
+# 依法办理」。全国人大公报 2022 年第 2 号第 26 页作「企业、事业单位、社会组织应当依法办理」，
+# 修改决定第十一条第（三）项亦将旧第十九条（即现第二十条）的「企业、事业单位」统一改为
+# 「企业、事业单位、社会组织」，两处均应替换。此处按公报勘误；expected_text_sha256 仍然
+# 校验源页面原文，勘误不改变该 pin。
+TRADE_UNION_CORRECTIONS = (
+    ("企业、事业单位应当依法办理。", "企业、事业单位、社会组织应当依法办理。"),
+)
+
+
+def apply_trade_union_corrections(text: str) -> str:
+    for old, new in TRADE_UNION_CORRECTIONS:
+        if text.count(old) != 1:
+            raise ValueError(f"Trade union correction target not unique: {old!r}")
+        text = text.replace(old, new)
+    return text
+
+
+def revert_trade_union_corrections(text: str) -> str:
+    """把已勘误的语料还原成源页面文本，供 pin 校验使用。幂等。"""
+    for old, new in TRADE_UNION_CORRECTIONS:
+        text = text.replace(new, old)
+    return text
+
+
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
         id="work_injury_regulation_article_25",
@@ -1232,6 +1257,28 @@ SPECS: List[CorpusSpec] = [
         ),
     ),
     CorpusSpec(
+        id="trade_union_law",
+        local_file="trade_union_law.md",
+        lawrefbook_path="",
+        china_law_path="法律/工会法",
+        title_zh="中华人民共和国工会法",
+        title_en="Trade Union Law of the People's Republic of China",
+        norm_level="nationalLaw",
+        enacted_date="1992-04-03",
+        amended_date="2021-12-24",
+        effective_date="2022-01-01",
+        expected_start_article=1,
+        department="Social",
+        document_number="中华人民共和国主席令第107号（2021年修正决定）",
+        official_source=OfficialSource(
+            url="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394624.html",
+            body_selector="class:art_det",
+            start_marker="（1992年4月3日第七届全国人民代表大会第五次会议通过",
+            end_marker="第五十八条",
+            expected_text_sha256="763141d9cbfdf25500556d41a57fae3ecd16171cd6b8d2701e8d36fb7f3f439b",
+        ),
+    ),
+    CorpusSpec(
         id="work_time_wage_conversion_2025",
         local_file="work_time_wage_conversion_2025.md",
         lawrefbook_path="",
@@ -2365,6 +2412,8 @@ def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None,
         text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
     else:
         text, source_url = fetch_raw_text(spec.lawrefbook_path)
+    if spec.id == "trade_union_law":
+        text = apply_trade_union_corrections(text)
     if spec.id == "income_tax_law":
         if html_dir:
             snapshot = html_dir / "income_tax_schedules.html"

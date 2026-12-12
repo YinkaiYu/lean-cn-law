@@ -1997,18 +1997,35 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "trade_union_law",
+      "title_zh": "中华人民共和国工会法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/工会法",
+      "articles": 58,
+      "paragraphs": 97,
+      "items": 16,
+      "open_texture_articles": 17,
+      "open_texture_breakdown": {
+        "publicOrderGoodMorals": 1,
+        "discretionaryMay": 10,
+        "reasonableScope": 6,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4880,
+    "corpora_count": 131,
+    "articles": 4938,
     "unnumbered_sections": 10,
-    "paragraphs": 7379,
-    "items": 2594,
-    "open_texture_articles": 1671,
+    "paragraphs": 7476,
+    "items": 2610,
+    "open_texture_articles": 1688,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1204,
-    "in_scope_resolved_refs": 1204,
+    "resolved_refs": 1211,
+    "in_scope_resolved_refs": 1211,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

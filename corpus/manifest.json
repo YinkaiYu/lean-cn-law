@@ -2787,6 +2787,26 @@
       "lines": 249,
       "department": "Procedural",
       "document_number": "法释〔2016〕18号"
+    },
+    {
+      "id": "trade_union_law",
+      "local_file": "corpus/trade_union_law.md",
+      "lawrefbook_path": "",
+      "china_law_path": "法律/工会法",
+      "source_url": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394624.html",
+      "title_zh": "中华人民共和国工会法",
+      "title_en": "Trade Union Law of the People's Republic of China",
+      "norm_level": "nationalLaw",
+      "enacted_date": "1992-04-03",
+      "amended_date": "2021-12-24",
+      "effective_date": "2022-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "6bf06e90a6ba463071f376743f6d9dfddc259aadd5c11a0ec8e2061fa1474410",
+      "bytes": 20238,
+      "lines": 265,
+      "department": "Social",
+      "document_number": "中华人民共和国主席令第107号（2021年修正决定）"
     }
   ],
   "historical_editions": [

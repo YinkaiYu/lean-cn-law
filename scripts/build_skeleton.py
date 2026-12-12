@@ -103,6 +103,7 @@ MODULE_NAMES: Dict[str, str] = {
     "legislation_law": "LegislationLaw",
     "legislation_law_2015": "LegislationLaw2015",
     "labor_law": "LaborLaw",
+    "trade_union_law": "TradeUnionLaw",
     "work_time_wage_conversion_2025": "WorkTimeWageConversion2025",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
