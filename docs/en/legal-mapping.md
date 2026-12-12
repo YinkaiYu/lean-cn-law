@@ -4891,6 +4891,16 @@ Corpus source: `corpus/civil_code_general.md` (Art. 194, lines 757–769, Chapte
 
 ---
 
+## Ecological environmental punitive damages: base, two-times cap and liability order (v0.3 increment)
+
+This topic additionally verifies Articles 8, 9, 10 and 11 of the Fa Shi [2026] No. 16 amendment and adds no `SEMANTIC_FAULTS`. Article 8 uses the sum of personal injury and property loss as the base; Article 9 sets a default cap of two times; Article 9(2) provides that an administrative fine or criminal penalty already imposed does not excuse punitive damages but may be considered; Article 10 places civil liability (first non-punitive civil liability, then punitive damages) ahead of public-law liability; Article 11 sets the public-interest base and two-times cap.
+
+The module contains 35 public theorems, all registered in `CnLaw/AxiomAudit.lean`. **Ordering**: Article 10 does not rank administrative fines against criminal penalties. The model therefore reports only the combined public-law recovery and does not split it between fines and penalties; separate amounts require an externally verified allocation, which the model does not presume. `allocateArt10_totalFen`, `allocateArt10_no_overpayment`, `allocateArt10_punitive_before_public` and `allocateArt10_public_order_irrelevant` prove conservation, no overpayment and the ordering boundaries.
+
+**Scope**: whether liability exists, base evidence, intent and seriousness, fine/penalty offset, allocation within public-law liability, enforcement and insolvency distribution remain external; the model verifies only the allocation structure among established amounts.
+
+---
+
 ## Civil Code Exemption Claim Lists and Invalidity of Limitation-Period Agreements (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean`)
 
 Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197, lines 791-793; both articles quoted verbatim). **Article-number correction (third of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the invalidity of agreements and of advance waiver is laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat. Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.

@@ -2484,6 +2484,14 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
+### Ecological environmental punitive damages: base, two-times cap and liability order (positive verification, not listed as a defect)
+
+This topic additionally verifies Articles 8, 9, 10 and 11 of the Fa Shi [2026] No. 16 amendment and adds no `SEMANTIC_FAULTS`. Article 8 uses the sum of personal injury and property loss as the base; Article 9 sets a default two-times cap; Article 9(2) provides that an administrative fine or criminal penalty already imposed does not excuse punitive damages but may be considered; Article 10 places civil liability (first non-punitive, then punitive) ahead of public-law liability; Article 11 sets the public-interest base and two-times cap.
+
+Article 10 does not rank administrative fines against criminal penalties. The model reports only the combined public-law recovery and does not split it between fines and penalties; separate amounts require an externally verified allocation. The model and its 35 public theorems are in [`EcologicalPunitiveDamages.lean`](../../CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean), all registered in `CnLaw/AxiomAudit.lean`. Liability, base evidence, intent/seriousness, offset, public-law allocation and enforcement/insolvency remain external.
+
+---
+
 ### Civil Code General Part Verification: Exemption Claim Lists and Invalidity of Limitation-Period Agreements (Arts. 196-197)
 
 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean` provides a positive Lean 4 verification of Civil Code Arts. 196 and 197 (20 public theorems, no new defect entries). Corpus source: `corpus/civil_code_general.md` lines 781-789 (Art. 196, all four items) and 791-793 (Art. 197, both paragraphs), quoted verbatim. **Article-number correction (first of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the rules "the period, calculation method, and causes of suspension/interruption of limitation are governed by law, and party agreements are void" and "an advance waiver of limitation benefits is void" are laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat — it only connects Art. 197's invalidity of agreements. Non-overlapping and complementary to `CivilTimeLimits.lean` (Arts. 188, 192, 195(1), 199); complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement) — this module handles the Art. 196 lists and Art. 197 invalidity of agreements, not suspension, commencement, or expiry.
