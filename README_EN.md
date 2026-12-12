@@ -2,10 +2,10 @@
 
 # Formal Verification and Legislative Analysis of PRC Law
 
-[**Online Portal (EN)**](https://lean-cn-law.github.io/en/) | [**About Lean (Primer)**](https://lean-cn-law.github.io/en/docs/about-lean.html) | [**Phase-2 Public Report**](https://lean-cn-law.github.io/en/public/phase-2.html) | [**Phase-1 Public Report**](https://lean-cn-law.github.io/en/public/phase-1.html) | [**Research Reports**](https://lean-cn-law.github.io/en/research/index.html) | [**Roadmap**](https://lean-cn-law.github.io/en/docs/roadmap.html) | [**简体中文**](README.md)
+[**Online Portal (EN)**](https://lean-cn-law.com/en/) | [**About Lean (Primer)**](https://lean-cn-law.com/en/docs/about-lean.html) | [**Phase-2 Public Report**](https://lean-cn-law.com/en/public/phase-2.html) | [**Phase-1 Public Report**](https://lean-cn-law.com/en/public/phase-1.html) | [**Research Reports**](https://lean-cn-law.com/en/research/index.html) | [**Roadmap**](https://lean-cn-law.com/en/docs/roadmap.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/en/)
+[![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.com/en/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
 [![Awesome Formal Law: #1 CN](https://img.shields.io/badge/awesome--formal--law-Listed_%231_CN-2e7d32.svg)](https://github.com/lexifina/awesome-formal-law)
@@ -23,7 +23,7 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 | **Legal Issues Found & Expert Verification** | `███████░░░` **73%** (core reviewed) | **16 / 22** deep-audit items reviewed (6 under review); **34** issues mathematically proved across the 300-law static & semantic audits; **36** numeric/boundary issues found by the Z3 solver (**22** provisions mathematically proved, including **6** exclusive discoveries); **393** blind-screened candidates await legal-expert review (**148** high-priority), with **799** false alarms and intentional legislative discretion already filtered out |
 <!-- status-summary:end -->
 
-Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.github.io/en/).
+Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.com/en/).
 
 ---
 
@@ -32,7 +32,7 @@ Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](d
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
 - **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references, scaled to deterministic diagnostics across all 300 live national statutes; (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and interpretive authority in `CnLaw/Kernel/Interpretation.lean` and `CnLaw/Kernel/InterpretiveAuthority.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across every public theorem in the repository.
-- **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://lean-cn-law.github.io/en/docs/about-lean.html).
+- **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://lean-cn-law.com/en/docs/about-lean.html).
 
 ---
 
@@ -65,25 +65,25 @@ Using Lean 4, we not only proved this divergence under the active 2006 Act, but 
 - **Draft fix verified with zero regression**: Draft Article 81 aligns the denominator with total claims eligible to vote on that motion; Lean 4 proves the ratio can never exceed 100% (`art64_patched_ratio_le_one`) and agrees identically with both readings of the 2006 Act whenever no secured creditors vote (`art64_patched_agrees_when_no_secured`).
 - **New draft boundary uncovered in advance**: Lean 4 also surfaces a sharp boundary in the 2026 draft—adding one absent creditor holding RMB 10 million flips the outcome depending on whether that absent creditor is eligible to vote on the motion (`art81_absent_eligible_amount_boundary`).
 
-For more machine-verified findings and draft proposals, see the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html).
+For more machine-verified findings and draft proposals, see the [Phase-2 Research Report](https://lean-cn-law.com/en/research/phase-2.html).
 
 ---
 
 ## 3. Reading Guide (From Foundations to Full Proofs)
 
-- **Online Portal (Bilingual EN / ZH)**: [**https://lean-cn-law.github.io/en/**](https://lean-cn-law.github.io/en/)
-- **Start Here (Zero-Prerequisite Primer)**: [What Is Lean: Principles, Architecture & Vision](https://lean-cn-law.github.io/en/docs/about-lean.html)
-- **Public Reports Series** (accessible, illustrated, example-driven essays for general readers, [browse all Public Reports](https://lean-cn-law.github.io/en/public/index.html)):
-  - [Phase-2 Public Report: *A Mathematical Health Check Across All 300 Active PRC National Statutes*](https://lean-cn-law.github.io/en/public/phase-2.html)
-  - [Phase-1 Public Report: *When Mathematical Proof Enters Statutory Law*](https://lean-cn-law.github.io/en/public/phase-1.html)
-- **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping, [browse all Research Reports](https://lean-cn-law.github.io/en/research/index.html)):
-  - [Phase-3 Research Report (Live): *Nationwide 300-Statute Audit & Departmental Extensions*](https://lean-cn-law.github.io/en/research/phase-3.html)
-  - [Phase 2 Research Report (v0.2): *The Civil Code, Commercial and Criminal Law, and Judicial Interpretations*](https://lean-cn-law.github.io/en/research/phase-2.html) (the seven Civil Code books and supplementary provisions, company capital, reorganization, Criminal Law General Provisions, labor and civil judicial interpretations, and reproducible boundary searches)
-  - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://lean-cn-law.github.io/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
+- **Online Portal (Bilingual EN / ZH)**: [**https://lean-cn-law.com/en/**](https://lean-cn-law.com/en/)
+- **Start Here (Zero-Prerequisite Primer)**: [What Is Lean: Principles, Architecture & Vision](https://lean-cn-law.com/en/docs/about-lean.html)
+- **Public Reports Series** (accessible, illustrated, example-driven essays for general readers, [browse all Public Reports](https://lean-cn-law.com/en/public/index.html)):
+  - [Phase-2 Public Report: *A Mathematical Health Check Across All 300 Active PRC National Statutes*](https://lean-cn-law.com/en/public/phase-2.html)
+  - [Phase-1 Public Report: *When Mathematical Proof Enters Statutory Law*](https://lean-cn-law.com/en/public/phase-1.html)
+- **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping, [browse all Research Reports](https://lean-cn-law.com/en/research/index.html)):
+  - [Phase-3 Research Report (Live): *Nationwide 300-Statute Audit & Departmental Extensions*](https://lean-cn-law.com/en/research/phase-3.html)
+  - [Phase 2 Research Report (v0.2): *The Civil Code, Commercial and Criminal Law, and Judicial Interpretations*](https://lean-cn-law.com/en/research/phase-2.html) (the seven Civil Code books and supplementary provisions, company capital, reorganization, Criminal Law General Provisions, labor and civil judicial interpretations, and reproducible boundary searches)
+  - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://lean-cn-law.com/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
 - **Roadmap & Collaboration**:
-  - [Evolution Roadmap & Claimable Queue](https://lean-cn-law.github.io/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
-  - [Multi-Round Independent Audit Log](https://lean-cn-law.github.io/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
-  - [Contributing Guide](https://lean-cn-law.github.io/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
+  - [Evolution Roadmap & Claimable Queue](https://lean-cn-law.com/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
+  - [Multi-Round Independent Audit Log](https://lean-cn-law.com/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
+  - [Contributing Guide](https://lean-cn-law.com/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
 
 ---
 
