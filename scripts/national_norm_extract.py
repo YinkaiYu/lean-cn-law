@@ -175,13 +175,13 @@ def normalize_article_key(raw_art: Any) -> str | None:
     return None
 
 
-def _optional_str(raw_norm: dict[str, Any], key: str, max_len: int) -> tuple[str | None, bool]:
+def _optional_str(raw_norm: dict[str, Any], key: str) -> tuple[str | None, bool]:
     if key not in raw_norm or raw_norm[key] is None:
         return "", True
     val = raw_norm[key]
     if not isinstance(val, str):
         return None, False
-    return val.strip()[:max_len], True
+    return val.strip(), True
 
 
 def validate_norm(
@@ -240,9 +240,9 @@ def validate_norm(
     if not quote:
         return None, "empty_quote"
 
-    when_s, ok_w = _optional_str(raw_norm, "when", 120)
-    amt_s, ok_a = _optional_str(raw_norm, "amt", 180)
-    scope_s, ok_s = _optional_str(raw_norm, "scope", 120)
+    when_s, ok_w = _optional_str(raw_norm, "when")
+    amt_s, ok_a = _optional_str(raw_norm, "amt")
+    scope_s, ok_s = _optional_str(raw_norm, "scope")
     if not (ok_w and ok_a and ok_s):
         return None, "invalid_qualifier"
 
@@ -265,14 +265,14 @@ def validate_norm(
         "article": akey,
         "para": para_no,
         "kind": kind,
-        "who": who[:160],
-        "what": what[:300],
-        "cond": [c[:180] for c in clean_str_list(raw_norm.get("cond"))[:6]],
-        "exc": [e[:180] for e in clean_str_list(raw_norm.get("exc"))[:6]],
+        "who": who,
+        "what": what,
+        "cond": clean_str_list(raw_norm.get("cond")),
+        "exc": clean_str_list(raw_norm.get("exc")),
         "when": when_s or "",
         "amt": amt_s or "",
         "scope": scope_s or "",
-        "quote": quote[:220],
+        "quote": quote,
     }
     return clean, None
 
