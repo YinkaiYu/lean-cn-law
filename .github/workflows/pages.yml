@@ -35,7 +35,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 2
@@ -75,7 +75,7 @@ jobs:
 
       - name: Configure GitHub Pages
         if: steps.check_deploy.outputs.should_deploy == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
         if: steps.check_deploy.outputs.should_deploy == 'true'
@@ -90,4 +90,4 @@ jobs:
       - name: Deploy to GitHub Pages
         if: steps.check_deploy.outputs.should_deploy == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
           fetch-depth: 2
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -52,7 +52,7 @@ jobs:
       - name: Upload generated files patch
         if: steps.regenerate.outputs.changed == 'true'
         id: upload-generated-patch
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: generated-files-patch
           path: ${{ runner.temp }}/generated-files.patch
@@ -90,7 +90,7 @@ jobs:
 
       - name: Cache elan & pinned Lean toolchain
         id: cache-elan
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
@@ -107,7 +107,7 @@ jobs:
         run: python3 scripts/check_department_builds.py
 
       - name: Cache Lake build artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .lake/build
           key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
@@ -121,17 +121,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Cache elan & pinned Lean toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
@@ -145,7 +145,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Cache National Lake build artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .lake/build
           key: lake-national-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/Kernel/**/*.lean', 'CnLawNational/**/*.lean', 'CnLawNational.lean') }}
