@@ -31,6 +31,8 @@
     },
     "with_readme": 131,
     "without_readme": 585,
+    "without_readme_single_version": 387,
+    "without_readme_multi_version": 198,
     "with_full_text": 26,
     "with_preface": 8,
     "with_statutory_basis": 285,
@@ -39,8 +41,8 @@
     "by_status": {
       "in_force": 584,
       "amended": 15,
-      "repealed": 98,
-      "undetermined": 19
+      "repealed": 99,
+      "undetermined": 18
     },
     "by_mirror_state": {
       "text": 699,
@@ -49,14 +51,14 @@
       "no_text": 0
     },
     "by_reconciliation_reason": {
-      "absent_from_official_no_repeal_marker": 18,
+      "absent_from_official_no_repeal_marker": 17,
       "date_discrepancy_single_edition": 1,
       "mirror_repeal_confirmed": 97,
       "mirror_superseded_by_official": 15,
       "official_match_exact_effective": 573,
       "official_match_pre_effective_amendment": 2,
       "official_match_promulgated_date": 9,
-      "official_repeal_missing_in_mirror": 1
+      "official_repeal_missing_in_mirror": 2
     },
     "official_total": 603,
     "official_effective_as_of": 599,
@@ -64,7 +66,7 @@
     "official_matched": 600,
     "official_only": 3,
     "errata_by_kind": {
-      "missing_repeal_marker_in_mirror": 1,
+      "missing_repeal_marker_in_mirror": 2,
       "official_only_not_yet_effective": 2,
       "official_only_pre_pause": 1,
       "stale_version_in_mirror": 15,
@@ -45272,8 +45274,8 @@
       "path": "行政法规/道路交通管理条例",
       "title": "中华人民共和国道路交通管理条例",
       "short_title": "道路交通管理条例",
-      "status": "undetermined",
-      "reconciliation_reason": "absent_from_official_no_repeal_marker",
+      "status": "repealed",
+      "reconciliation_reason": "official_repeal_missing_in_mirror",
       "mirror_state": "text",
       "has_readme": false,
       "has_toc": true,
@@ -45289,8 +45291,8 @@
       "promulgated": "",
       "effective": "1988-08-01",
       "last_amended": "",
-      "repealed_on": "",
-      "repealed_by": "",
+      "repealed_on": "2004-05-01",
+      "repealed_by": "《中华人民共和国道路交通安全法实施条例》第一百一十五条",
       "repealed_by_path": "",
       "date_source": "git_trailer",
       "verified_against": "pending (verify-queue.csv)",
@@ -45309,7 +45311,7 @@
           "promulgated": "",
           "in_force": "1988-08-01",
           "mirror_status": "",
-          "version_status": "undetermined"
+          "version_status": "repealed"
         }
       ]
     },
@@ -48839,6 +48841,15 @@
       "repealed_by": "《国务院关于废止〈中华人民共和国营业税暂行条例〉和修改〈中华人民共和国增值税暂行条例〉的决定》（国务院令第691号）",
       "source": "https://www.gov.cn/zhengce/content/2017-11/30/content_5243579.htm",
       "detail": "已于 2017-11-19 由《国务院关于废止〈中华人民共和国营业税暂行条例〉和修改〈中华人民共和国增值税暂行条例〉的决定》（国务院令第691号）废止，但固定镜像未标注已废止（Verified-against=pending (verify-queue.csv)）。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "行政法规/道路交通管理条例",
+      "title": "中华人民共和国道路交通管理条例",
+      "repealed_on": "2004-05-01",
+      "repealed_by": "《中华人民共和国道路交通安全法实施条例》第一百一十五条",
+      "source": "https://www.samr.gov.cn/zljds/zcfg/art/2023/art_5c212e15369443b3b2bea4e17a1c565b.html",
+      "detail": "已于 2004-05-01 由《中华人民共和国道路交通安全法实施条例》第一百一十五条废止，但固定镜像未标注已废止（Verified-against=pending (verify-queue.csv)）。"
     },
     {
       "kind": "official_only_not_yet_effective",

@@ -13,9 +13,9 @@
 | 固定文本镜像基线 | [`lexifina/china-law@8cfb75cfc5f3`](https://github.com/lexifina/china-law/tree/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84)（冻结参考日 `2026-11-21`） |
 | 镜像 `行政法规/` 目录总数 | **716** 部 |
 | 镜像可回溯实质版本事件 | **1318** 个（文本版本 **1301** 个 + 废止事件 **17** 个；不含纯元信息 `correction` 提交） |
-| 含 `README.md` / 缺 `README.md` 目录数 | **131** / **585**（缺 README 项已通过 Git commit trailer 补全元数据） |
+| 含 `README.md` / 缺 `README.md` 目录数 | **131** / **585**（单版本 387 部、多版本 198 部，已通过 Git commit trailer 补全元数据） |
 | 全文单文件（`全文.md`）/ 含序言（`序言.md`） | **26** / **8** |
-| 已提取显式上位法制定依据（`statutory_basis`） | **285** / 716 部 |
+| 已提取显式制定依据（`statutory_basis`） | **285** / 716 部 |
 | 上游标记 `Verified-against: pending` 目录数 | **13** 部 |
 
 > **版本统计口径对照（`1,318` vs 上游 `858` / `1,190`）**：
@@ -28,29 +28,30 @@
 | --- | ---: | --- |
 | `in_force` | 584 | 唯一匹配官方目录且在基准日 `2026-12-12` 现行有效：施行日精确一致 573 部、官方未载施行日按公布日一致 9 部、官方已公布待施行新版而旧版在基准日仍有效 2 部 |
 | `amended` | 15 | 匹配官方目录且官方已施行更新修订版（镜像滞后） |
-| `repealed` | 98 | 镜像已明确标废，或有权威废止文号确认（缺镜像废止标记项见下表） |
-| `undetermined` | 19 | Fail-Closed 兜底：无官方现行匹配且无镜像废止标记、或存在日期/废止状态冲突 |
+| `repealed` | 99 | 镜像已明确标废，或有权威废止文号确认（缺镜像废止标记项见下表） |
+| `undetermined` | 18 | Fail-Closed 兜底：无官方现行匹配且无镜像废止标记、或存在日期/废止状态冲突 |
 
 ### 对账原因细分（`reconciliation_reason`）
 
 | 对账原因 | 目录数 |
 | --- | ---: |
-| `absent_from_official_no_repeal_marker` | 18 |
+| `absent_from_official_no_repeal_marker` | 17 |
 | `date_discrepancy_single_edition` | 1 |
 | `mirror_repeal_confirmed` | 97 |
 | `mirror_superseded_by_official` | 15 |
 | `official_match_exact_effective` | 573 |
 | `official_match_pre_effective_amendment` | 2 |
 | `official_match_promulgated_date` | 9 |
-| `official_repeal_missing_in_mirror` | 1 |
+| `official_repeal_missing_in_mirror` | 2 |
 
-## 二、镜像缺废止标记（`missing_repeal_marker_in_mirror`）（1 项）
+## 二、镜像缺废止标记（`missing_repeal_marker_in_mirror`）（2 项）
 
 以下行政法规已由国务院令或全国人大法律明文废止，但固定镜像未标注废止（可向上游 `lexifina/china-law` 提勘误）：
 
 | 法规名称 | 镜像路径 / 官方 LawID | 详情说明 |
 | --- | --- | --- |
 | 中华人民共和国营业税暂行条例 | `行政法规/营业税暂行条例` | 已于 2017-11-19 由《国务院关于废止〈中华人民共和国营业税暂行条例〉和修改〈中华人民共和国增值税暂行条例〉的决定》（国务院令第691号）废止，但固定镜像未标注已废止（Verified-against=pending (verify-queue.csv)）。 |
+| 中华人民共和国道路交通管理条例 | `行政法规/道路交通管理条例` | 已于 2004-05-01 由《中华人民共和国道路交通安全法实施条例》第一百一十五条废止，但固定镜像未标注已废止（Verified-against=pending (verify-queue.csv)）。 |
 
 ## 三、镜像版本滞后于官方修订（`stale_version_in_mirror`）（15 项）
 
@@ -120,7 +121,7 @@
 | `行政法规/基金会管理条例` | 基金会管理条例 | `2004-03-08` / `2004-06-01` | `2026-10-13` / `2027-01-01` (LawID `1848`) |
 | `行政法规/电力安全事故应急处置和调查处理条例` | 电力安全事故应急处置和调查处理条例 | `2011-07-07` / `2011-09-01` | `2026-08-30` / `2027-01-01` (LawID `1841`) |
 
-## 十、镜像未在现行库且无废止标记的待核项（18 项）
+## 十、镜像未在现行库且无废止标记的待核项（17 项）
 
 以下目录不在国家行政法规库现行 603 部清单中，且镜像自身未标注 `已废止` / `Kind: repeal`；按 Fail-Closed 原则统一标为 `undetermined`（不臆测其现行或废止状态）：
 
@@ -142,11 +143,10 @@
 | `行政法规/种畜禽管理条例` | 种畜禽管理条例 | `1994-07-01` | `pending (verify-queue.csv)` |
 | `行政法规/行政复议条例` | 行政复议条例 | `1991-01-01` | `pending (verify-queue.csv)` |
 | `行政法规/行政监察法实施条例` | 行政监察法实施条例 | `2004-10-01` | `pending (verify-queue.csv)` |
-| `行政法规/道路交通管理条例` | 中华人民共和国道路交通管理条例 | `1988-08-01` | `pending (verify-queue.csv)` |
 | `行政法规/长江干线航道养护费征收办法` | 长江干线航道养护费征收办法 | `1987-03-01` | `pending (verify-queue.csv)` |
 
 ## 十一、向上游 `lexifina/china-law` 反馈建议摘要
 
-1. **批量补齐单版本目录元数据**：共 585 部单版本目录无 `README.md`；当前阶段一已通过解析 Git commit trailers（`Promulgated`/`In-force`/`Issuer`/`Doc-No`/`Status`/`Verified-against`）实现无损对账。
+1. **批量补齐缺 `README.md` 目录元数据**：共 585 部目录无 `README.md`（其中单版本 387 部、多版本 198 部）；当前阶段一已通过解析 Git commit trailers（`Promulgated`/`In-force`/`Issuer`/`Doc-No`/`Status`/`Verified-against`）实现无损对账。
 2. **核销 `verify-queue.csv` 待核项**：共 13 部来自第三方镜像的目录仍标示 `Verified-against: pending (verify-queue.csv)`，其中已确认废止项（见第二节）与未在现行库项（见第十节）建议优先向上游核验并补充废止提交。
 3. **同步官方修订与日期口径**：对第三节（15 项滞后版本）、第四节（1 项日期差异）及第六节（1 项冻结日前缺口），待对照国家行政法规库逐一核实后向上游回馈。

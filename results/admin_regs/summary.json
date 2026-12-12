@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-12",
+  "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "mirror_directories_total": 716,
+  "lock_status_counts": {
+    "in_force": 584,
+    "amended": 15,
+    "repealed": 99,
+    "undetermined": 18
+  },
+  "live_admin_regs_scanned": 584,
+  "unnumbered_admin_regs_scanned": 22,
+  "unnumbered_text_lines_scanned": 2379,
+  "pending_amendment_regs_scanned": 2,
+  "upper_live_statutes_loaded": 300,
+  "upper_statutes_indexed": 292,
+  "upper_decision_files_excluded": 8,
+  "repealed_registry_size": 48,
+  "total_articles_scanned": 22155,
+  "total_paragraphs_scanned": 33156,
+  "total_references_checked": 2756,
+  "total_definitions_extracted": 745,
+  "cross_tier_divergent_terms": 39,
+  "enactment_repealed_hits": 12,
+  "filter_stats": {
+    "repeal_declaration_filtered": 12,
+    "transitional_ref_filtered": 3
+  },
+  "fault_counts_by_family": {
+    "logic": 39,
+    "outdated": 437,
+    "reference": 58
+  },
+  "fault_counts_by_kind": {
+    "conflictingDefinition": 39,
+    "danglingRef": 1,
+    "refToInactive": 57,
+    "staleName": 437
+  },
+  "fault_counts_by_basis": {
+    "mechanical": 476,
+    "proved": 58
+  },
+  "total_faults": 534,
+  "seeded_mutation_recall": {
+    "matching_mode": "exact_expected_id_intersection",
+    "total_seeded": 250,
+    "total_caught": 250,
+    "overall_recall": 1.0,
+    "by_kind": {
+      "refToInactive": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "danglingRef": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "designationGap": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "punctuation": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "staleName": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      }
+    }
+  }
+}
