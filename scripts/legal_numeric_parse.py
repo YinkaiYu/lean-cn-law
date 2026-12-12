@@ -90,6 +90,10 @@ def parse_at(text: str, start: int, end: int) -> Token | None:
     if not 0 <= start < end <= len(text):
         return None
     quote = text[start:end]
+    # A selected span must not drop a negation from its comparison word.
+    # Leave wider syntactic scope to human review, not this token parser.
+    if text[:start].rstrip().endswith(("不", "未", "不得", "不能", "无须", "无需")):
+        return None
     forms = [(pattern, {"<": "lt", "<=": "le", ">": "gt", ">=": "ge"}[op])
              for pattern, op in comparison_patterns(QUANTITY)]
     for form, op in forms:
