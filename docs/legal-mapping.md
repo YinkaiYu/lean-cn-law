@@ -1716,3 +1716,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 574 条第 2 款：领取权五年悬崖（1826/1827 日）、提存物扣除费用后归国家所有与债务人取回权 | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
 
 **建模边界：**第 574 条第 2 款五年按 `1826` 日平年整日加一闰日近似建模（与 `CompanyForfeitureLifecycle.lean` 第 47 条口径一致，`CreditorRevocation.lean` 第 541 条的 `1825` 日近似系其自身条文独立口径），不替代具体个案的闰年与自然年日历核算；第 572 条无法通知时的公告分支其规范文本（提存公证规则等）未收录于 `corpus/`，如实声明为建模扩展；第 574 条第 1 款拒绝领取的债务人要求程序前提、怠于通知的损害赔偿数额、提存费用数额与扣缴、归国家所有后的移交程序及拍卖变卖的依法程序均属外部范围。
+---
+
+## 《民法典》法定抵销与约定抵销（`CnLaw/Semantics/StatutoryOffset.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 568、569 条）。本专题为现行规则正面实现核验（13 条公开定理，与 `AssignedClaimSetoff.lean`、`InsolvencySetoff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 568 条第 1 款：互负债务 × 标的物种类品质相同 × 双方债务均届期（届期日均不晚于抵销通知到达日，任一未届期即不成立）× 不属于依债务性质、按照当事人约定或者依照法律规定不得抵销的债务 | `OffsetElements`, `bothDebtsDue`, `statutoryOffsetAvailable` | `art568_availability_cliffs_concrete`, `art568_availability_iff`, `art568_any_undue_debt_bars`, `art568_proviso_bars` |
+| 第 568 条第 2 款：抵销通知自到达对方时生效；到达前双方债务独立存在；到达当日等额（较小者）同时消灭与金额守恒；抵销不得附条件或者附期限 | `DebtState`, `setoffEffect` | `art568_equal_extinction_concrete`, `art568_notice_before_arrival_no_effect`, `art568_conditional_notice_invalid`, `art568_notice_effect_at_arrival`, `art568_extinction_conserved`, `art568_surplus_unaffected` |
+| 第 569 条：标的物种类品质不相同的，经协商一致也可以抵销，不受种类品质相同要件约束；未经协商一致不得抵销 | `consensualOffsetAvailable` | `art569_consensual_offset_iff`, `art569_no_consensus_no_offset`, `art569_different_kind_consensus_enables` |
+
+**建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；抵销通知应采取的形式、通知效力争议的举证、超过诉讼时效债务或自然债务的抵销限制、约定抵销中协商一致的个案认定及法定与约定抵销竞合的选择属外部范围；`AssignedClaimSetoff.lean` 第 549 条转让场景中由外部核定的一般抵销要件由本模块第 568、569 条的核验补足。

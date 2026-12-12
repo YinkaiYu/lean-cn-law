@@ -793,6 +793,17 @@
 - **第 572 条通知义务与第 573 条风险、孳息、费用负担**：核验通知义务八种真值组合全分支及怠于通知判定，并全称证明毁损、灭失风险、孳息与提存费用三项负担恰在提存成立时切换至债权人（[`art572_notice_duty_all_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_switch_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_bearer_flips_exactly_at_establishment`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_fruits_fees_risk_burden_switch_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
 - **第 574 条拒绝领取规则、五年悬崖与债务人取回权**：核验到期债务未履行且未提供担保时提存部门的拒绝领取义务四象限，全称刻画领取权自提存日起第 1826 日（含）前存续、自第 1827 日起消灭的五年悬崖（平年整日加一闰日近似已声明），提存物扣除提存费用后归国家所有，以及债权人未履行到期债务或者书面放弃领取权利时债务人负担费用后的取回权四象限（[`art574_refusal_rule_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_refusal_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_five_year_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_claim_window_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_state_ownership_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_withdraw_window_refusal_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
 
+
+---
+
+### 《民法典》合同编通则增补核验：法定抵销四要件、通知到达生效与约定抵销（第 568、569 条）
+
+本专题在 `CnLaw/Semantics/StatutoryOffset.lean` 中对《民法典》第 568、569 条进行 Lean 4 正面核验（13 条公开定理，不新增立法缺陷记录；与既有 `AssignedClaimSetoff.lean`（第 549 条债权转让场景下的抵销依据判断，明示一般抵销要件由外部核定）、`InsolvencySetoff.lean`（《企业破产法》第 40 条破产程序中的抵销特别限制）条文不重叠、功能互补）。
+
+- **第 568 条第 1 款法定抵销四要件**：以双方互负债务、标的物种类品质相同、双方债务届期日均不晚于抵销通知到达日（任一债务未届期即不成立）及不属于依债务性质、按照当事人约定或者依照法律规定不得抵销的债务四项要件建模，核验届期日第 100 日与抵销通知第 99 日/第 100 日到达的成立悬崖、一方债务第 101 日才届期的非对称边界，并全称证明四要件的充要条件（[`art568_availability_cliffs_concrete`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_availability_iff`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_any_undue_debt_bars`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_proviso_bars`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+- **第 568 条第 2 款通知到达生效与等额消灭守恒**：核验通知到达前双方债务独立存在、到达当日（含当日及其后）双方债务在等额范围内（双方债务中的较小者）同时消灭、超出部分的余额归属，以及附条件或者附期限的通知不发生抵销效力；全称证明任一方剩余债务加消灭额恒等于其原债务额，并以 50 万元/30 万元互负债务及其对调的算例核验（[`art568_equal_extinction_concrete`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_before_arrival_no_effect`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_conditional_notice_invalid`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_effect_at_arrival`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_extinction_conserved`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_surplus_unaffected`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+- **第 569 条约定抵销**：标的物种类品质不相同时，经协商一致可以抵销且不受第 568 条种类品质相同要件的约束；未经协商一致的不得抵销（[`art569_consensual_offset_iff`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_no_consensus_no_offset`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_different_kind_consensus_enables`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

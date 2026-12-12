@@ -2716,3 +2716,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.PerformanceDeposit.art574_withdraw_window_refusal_concrete
 #print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_iff
 #print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_concrete
+
+-- 《民法典》合同编通则法定抵销与约定抵销（第 568、569 条）
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_availability_cliffs_concrete
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_availability_iff
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_any_undue_debt_bars
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_proviso_bars
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_equal_extinction_concrete
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_notice_before_arrival_no_effect
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_conditional_notice_invalid
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_notice_effect_at_arrival
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_extinction_conserved
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_surplus_unaffected
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_consensual_offset_iff
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables

@@ -1716,3 +1716,16 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 570-574). Positive rule v
 | Art. 574(2): five-year claim cliff (day 1826/1827), state ownership net of fees, and debtor retrieval | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
 
 **Scope boundaries:** The five-year period of Art. 574(2) is modeled as a flat-year approximation of 1826 days (consistent with `CompanyForfeitureLifecycle.lean` Art. 47; `CreditorRevocation.lean` uses its own 1825-day approximation for Art. 541), not a substitute for per-case calendar computation; the announcement branch of Art. 572 is a declared modeling extension whose regulatory text (deposit notarization rules) is not in `corpus/`; the debtor-request procedural prerequisite of Art. 574(1), damages for negligent non-notice, fee amounts and deductions, state-transfer procedures, and auction/sale compliance procedures remain external determinations.
+---
+
+## Civil Code Statutory and Consensual Offset (`CnLaw/Semantics/StatutoryOffset.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 568, 569). Positive rule verification (13 public theorems, complementary to `AssignedClaimSetoff.lean` and `InsolvencySetoff.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 568(1): mutual debts × identical kind and quality × both debts due (due days no later than notice arrival day; any undue debt bars offset) × proviso for debts not offsettable by nature, agreement, or law | `OffsetElements`, `bothDebtsDue`, `statutoryOffsetAvailable` | `art568_availability_cliffs_concrete`, `art568_availability_iff`, `art568_any_undue_debt_bars`, `art568_proviso_bars` |
+| Art. 568(2): notice effective upon arrival; independence before arrival; equal-amount (smaller-debt) simultaneous extinction with monetary conservation; no condition or time attached | `DebtState`, `setoffEffect` | `art568_equal_extinction_concrete`, `art568_notice_before_arrival_no_effect`, `art568_conditional_notice_invalid`, `art568_notice_effect_at_arrival`, `art568_extinction_conserved`, `art568_surplus_unaffected` |
+| Art. 569: differing kind/quality offsettable upon consensus, unconstrained by the same-kind element; no offset without consensus | `consensualOffsetAvailable` | `art569_consensual_offset_iff`, `art569_no_consensus_no_offset`, `art569_different_kind_consensus_enables` |
+
+**Scope boundaries:** Dates are compared as absolute whole days on a single timeline; period commencement (Arts. 200–201) and holiday extension (Art. 203) remain externally determined. The required form of the offset notice, allocation of proof in notice-effect disputes, offset restrictions for time-barred or natural obligations, case-by-case determination of consensus, and the choice between statutory and consensual offset remain external. The general offset elements left externally determined in `AssignedClaimSetoff.lean` (Art. 549 assignment scenario) are supplied by this module's Arts. 568/569 verification.
