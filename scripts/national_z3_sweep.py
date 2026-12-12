@@ -40,6 +40,7 @@ import json
 import pathlib
 import re
 import sys
+from collections import Counter
 from fractions import Fraction
 from typing import Any
 
@@ -53,6 +54,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 AS_OF_DATE = "2026-12-12"
+SCHEMA_VERSION = "cnlaw.national_z3_sweep.v1"
 GITHUB_MIRROR_BLOB_BASE = f"https://github.com/lexifina/china-law/blob/{PINNED_COMMIT}"
 
 SKELETON_INDEX_PATH = ROOT / "reports" / "national_300_skeleton_index.json"
@@ -64,6 +66,13 @@ OUT_DIR = ROOT / "results" / "national_300_z3"
 OUT_JSON = OUT_DIR / "z3_findings.json"
 OUT_CSV = OUT_DIR / "z3_findings.csv"
 OUT_REPORT = ROOT / "reports" / "national_300_z3_audit.md"
+
+FINDING_DISTRIBUTIONS = {
+    "by_defect_class": "defect_class",
+    "by_novelty_status": "novelty_status",
+    "by_taxonomy": "taxonomy",
+    "by_department": "department",
+}
 
 CSV_COLUMNS = [
     "id",
@@ -106,27 +115,32 @@ AMT_RE = rf"({CN_N})({YUAN_U})"
 RATE_TOK = rf"(?:百分之{CN_N}|千分之{CN_N}|万分之{CN_N}|{CN_N}倍|{CN_N}%)"
 FRAC_RE = rf"(?:({CN_INT_N})分之({CN_INT_N})|({CN_INT_N})倍)"
 
-# Known benchmarks already Lean-proved in CnLaw/Findings/NationalSweepDiscoveries.lean
-KNOWN_REPRODUCED_LEAN: dict[tuple[str, str, str], tuple[str, str]] = {
+# Known benchmarks map to their Lean declaration, file, and paragraph (None for a whole article).
+KNOWN_REPRODUCED_LEAN: dict[tuple[str, str, str], tuple[str, str, int | None]] = {
     ("保险法", "159", "class_a_penalty_inversion"): (
         "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_ceiling_inversion_witness",
         "CnLaw/Findings/NationalSweepDiscoveries.lean",
+        1,
     ),
     ("矿产资源法", "64", "class_a_penalty_inversion"): (
         "CnLaw.Semantics.NationalSweepDiscoveries.mineral_art64_ceiling_inversion_witness",
         "CnLaw/Findings/NationalSweepDiscoveries.lean",
+        1,
     ),
     ("消费者权益保护法", "56", "class_a_penalty_inversion"): (
         "CnLaw.Semantics.NationalSweepDiscoveries.consumer_art56_one_yuan_inversion_witness",
         "CnLaw/Findings/NationalSweepDiscoveries.lean",
+        1,
     ),
     ("全国人民代表大会和地方各级人民代表大会选举法", "31", "class_b_integer_ratio_unsat"): (
         "CnLaw.Semantics.NationalSweepDiscoveries.election_art31_indirect_one_seat_no_solution",
         "CnLaw/Findings/NationalSweepDiscoveries.lean",
+        2,
     ),
     ("证券投资基金法", "58", "class_c_boundary_gap_overlap"): (
         "CnLaw.Semantics.NationalSweepDiscoveries.fundLaw_art58_exact_minimum_excluded_by_strict_gt",
         "CnLaw/Findings/NationalSweepDiscoveries.lean",
+        None,
     ),
 }
 
@@ -1022,7 +1036,7 @@ def _attach_provenance(
     )
     key = (short_title, art_str, defect_class)
     if key in KNOWN_REPRODUCED_LEAN:
-        decl, lfile = KNOWN_REPRODUCED_LEAN[key]
+        decl, lfile, _paragraph = KNOWN_REPRODUCED_LEAN[key]
         return {
             "novelty_status": "known_reproduced",
             "basis": "proved",
@@ -1052,6 +1066,14 @@ def _attach_provenance(
         "lean_file": "",
         "in_semantic_audit": in_sem,
     }
+
+
+def _finding_statistics(findings: list[dict[str, Any]]) -> tuple[dict[str, dict[str, int]], int]:
+    distributions = {
+        name: dict(sorted(Counter(f[field] for f in findings).items()))
+        for name, field in FINDING_DISTRIBUTIONS.items()
+    }
+    return distributions, sum(not f["in_semantic_audit"] for f in findings)
 
 
 def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
@@ -1975,24 +1997,12 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
         )
     )
 
-    by_class: dict[str, int] = {}
-    by_novelty: dict[str, int] = {}
-    by_dept: dict[str, int] = {}
-    by_taxonomy: dict[str, int] = {}
-    z3_only_count = 0
-    for f in findings:
-        by_class[f["defect_class"]] = by_class.get(f["defect_class"], 0) + 1
-        by_novelty[f["novelty_status"]] = by_novelty.get(f["novelty_status"], 0) + 1
-        by_dept[f["department"]] = by_dept.get(f["department"], 0) + 1
-        by_taxonomy[f["taxonomy"]] = by_taxonomy.get(f["taxonomy"], 0) + 1
-        if not f["in_semantic_audit"]:
-            z3_only_count += 1
-
-    reproduced_count = by_novelty.get("known_reproduced", 0)
+    distributions, z3_only_count = _finding_statistics(findings)
+    reproduced_count = distributions["by_novelty_status"].get("known_reproduced", 0)
     expected_benchmarks = len(KNOWN_REPRODUCED_LEAN)
 
     summary = {
-        "schema_version": "cnlaw.national_z3_sweep.v1",
+        "schema_version": SCHEMA_VERSION,
         "as_of": AS_OF_DATE,
         "pinned_mirror_commit": PINNED_COMMIT,
         "z3_version": z3.get_version_string() if z3 is not None else "",
@@ -2015,10 +2025,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
         },
         "z3_only_missed_by_dual_llm": z3_only_count,
         "catalog_article_grounded_findings": catalog_grounded_findings,
-        "by_defect_class": dict(sorted(by_class.items())),
-        "by_novelty_status": dict(sorted(by_novelty.items())),
-        "by_taxonomy": dict(sorted(by_taxonomy.items())),
-        "by_department": dict(sorted(by_dept.items())),
+        **distributions,
     }
 
     return {"summary": summary, "findings": findings}
@@ -2208,6 +2215,130 @@ def render_report_md(payload: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _check_benchmark_recall(
+    summary: dict[str, Any], findings: list[dict[str, Any]], errors: list[str]
+) -> None:
+    try:
+        index = load_index_map()
+        benchmarks = {
+            (index[title]["law_id"], article, defect_class): (
+                f"《{title}》（{index[title]['effective_date']}）第{article}条",
+                mirror_article_url(index[title]["mirror_path"], article),
+                declaration,
+                lean_file,
+                paragraph,
+            )
+            for (title, article, defect_class), (declaration, lean_file, paragraph) in KNOWN_REPRODUCED_LEAN.items()
+        }
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        errors.append(f"summary.benchmark_recall could not resolve benchmark identities: {exc}")
+        return
+
+    seen = set()
+    reproduced = set()
+    for finding in findings:
+        fid = finding.get("id")
+        known = finding["novelty_status"] == "known_reproduced"
+        provision_id = finding.get("provision_id")
+        provision = re.fullmatch(r"/cn/law/([^/]+)/art([0-9]+)(?:/p[0-9]+)?", str(provision_id))
+        key = (provision[1], provision[2], finding["defect_class"]) if provision else None
+        benchmark = benchmarks.get(key) if key else None
+        if benchmark is None:
+            if known:
+                errors.append(
+                    f"summary.benchmark_recall: unknown benchmark law_id/provision_id/defect_class for {fid}"
+                )
+            continue
+        if key in seen:
+            errors.append(f"summary.benchmark_recall: duplicate benchmark provision_id {provision_id} for {fid}")
+        seen.add(key)
+
+        citation, official_url, declaration, lean_file, paragraph = benchmark
+        law_id, article, _defect_class = key
+        expected_provision_id = f"/cn/law/{law_id}/art{article}"
+        if paragraph is not None:
+            expected_provision_id += f"/p{paragraph}"
+            citation += f"第{paragraph}款"
+        expected_fields = {
+            "law_id": law_id,
+            "provision_id": expected_provision_id,
+            "citation_zh": citation,
+            "official_url": official_url,
+            "novelty_status": "known_reproduced",
+            "basis": "proved",
+            "reviewStatus": "confirmed",
+            "lean_decl": declaration,
+            "lean_file": lean_file,
+        }
+        mismatched = [
+            field for field, expected in expected_fields.items() if finding.get(field) != expected
+        ]
+        if mismatched:
+            errors.append(f"summary.benchmark_recall: mismatched {', '.join(mismatched)} for {fid}")
+        else:
+            reproduced.add(key)
+
+    for law_id, article, defect_class in sorted(benchmarks.keys() - reproduced):
+        errors.append(f"summary.benchmark_recall: missing {law_id}/art{article} ({defect_class})")
+
+    recall = summary.get("benchmark_recall")
+    if not isinstance(recall, dict):
+        errors.append("summary.benchmark_recall must be an object")
+        return
+    expected_count = len(KNOWN_REPRODUCED_LEAN)
+    reproduced_count = len(reproduced)
+    for field, expected in (("expected", expected_count), ("reproduced", reproduced_count)):
+        if type(recall.get(field)) is not int or recall[field] != expected:
+            errors.append(f"summary.benchmark_recall.{field} must equal {expected}")
+    expected_pct = round(100.0 * reproduced_count / expected_count, 2) if expected_count else 100.0
+    pct = recall.get("recall_pct")
+    if type(pct) not in (int, float) or pct != expected_pct:
+        errors.append(f"summary.benchmark_recall.recall_pct must equal {expected_pct}")
+
+
+def _check_finding_integrity(summary: dict[str, Any], findings: list[dict[str, Any]]) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+        return ["z3_findings.json findings must be an array of objects"]
+
+    for field, expected in (
+        ("schema_version", SCHEMA_VERSION),
+        ("as_of", AS_OF_DATE),
+        ("pinned_mirror_commit", PINNED_COMMIT),
+    ):
+        if summary.get(field) != expected:
+            errors.append(f"summary.{field} must equal {expected!r}")
+    # Validate the fields used as distribution keys and the CSV boolean projection.
+    finding_errors: list[str] = []
+    for i, finding in enumerate(findings):
+        for field in FINDING_DISTRIBUTIONS.values():
+            if not isinstance(finding.get(field), str):
+                finding_errors.append(f"findings[{i}].{field} must be a string")
+        if type(finding.get("in_semantic_audit")) is not bool:
+            finding_errors.append(f"findings[{i}].in_semantic_audit must be a boolean")
+    if finding_errors:
+        return errors + finding_errors
+
+    distributions, z3_only_count = _finding_statistics(findings)
+    for field, expected_count in (
+        ("total_findings", len(findings)),
+        ("z3_only_missed_by_dual_llm", z3_only_count),
+    ):
+        if type(summary.get(field)) is not int or summary[field] != expected_count:
+            errors.append(f"summary.{field} must equal {expected_count} from findings")
+    for field, expected_counts in distributions.items():
+        counts = summary.get(field)
+        if (
+            not isinstance(counts, dict)
+            or any(type(count) is not int for count in counts.values())
+            or counts != expected_counts
+        ):
+            errors.append(f"summary.{field} does not match the integer counts from findings")
+
+    _check_benchmark_recall(summary, findings, errors)
+    return errors
+
+
 def check_committed_outputs() -> list[str]:
     """Validate committed JSON, CSV, and Markdown outputs without requiring the external mirror."""
     errors: list[str] = []
@@ -2226,8 +2357,9 @@ def check_committed_outputs() -> list[str]:
 
     if summary.get("live_statutes_scanned") != 300:
         errors.append(f"Expected 300 live statutes scanned, got {summary.get('live_statutes_scanned')}")
-    if summary.get("total_findings") != len(findings):
-        errors.append("summary.total_findings does not match len(findings)")
+    integrity_errors = _check_finding_integrity(summary, findings)
+    if integrity_errors:
+        return errors + integrity_errors
 
     # Verify CSV matches JSON row-for-row
     expected_csv = render_csv_text(findings)
