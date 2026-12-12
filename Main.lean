@@ -35,6 +35,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionPrice
+import CnLaw.Semantics.Economic.MarketRegulation.AuctionCommission
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -1538,6 +1539,7 @@ def main : IO Unit := do
   CnLaw.Semantics.CriminalProbation.demoOutput
   CnLaw.Semantics.ReconsiderationHearing.demoOutput
   CnLaw.Semantics.PenaltyHearing.demoOutput
+  CnLaw.Semantics.AuctionCommission.demoOutput
   CnLaw.Semantics.ECommercePlatform.demoOutput
   CnLaw.Semantics.EmploymentWork.demoOutput
   CnLaw.Semantics.AutomatedDecision.demoOutput
