@@ -235,6 +235,41 @@ def _build_mirror_instrument(
     }
 
 
+def _version_status(kind: str, *, is_last: bool, status: str) -> str:
+    if kind == "repeal":
+        return "repealed"
+    return status if is_last else "amended"
+
+
+def _verify_version_history(inst: dict[str, Any]) -> None:
+    path = inst["path"]
+    versions = inst.get("versions")
+    if not isinstance(versions, list):
+        raise ValueError(f"{path} versions: expected list")
+    count = inst.get("version_count")
+    if type(count) is not int or count != len(versions):
+        raise ValueError(f"{path} version_count: expected integer {len(versions)}, got {count!r}")
+    seen: set[str] = set()
+    for idx, v in enumerate(versions):
+        where = f"{path} versions[{idx}]"
+        if not isinstance(v, dict):
+            raise ValueError(f"{where}: expected object")
+        kind = v.get("kind")
+        if not isinstance(kind, str):
+            raise ValueError(f"{where}: kind must be a string")
+        if kind == "correction":
+            raise ValueError(f"{where}: correction is not a substantive version kind")
+        commit = v.get("commit")
+        if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+            raise ValueError(f"{where}: invalid commit {commit!r}")
+        if commit in seen:
+            raise ValueError(f"{where}: duplicate commit {commit}")
+        seen.add(commit)
+        expected = _version_status(kind, is_last=idx + 1 == count, status=inst["status"])
+        if v.get("version_status") != expected:
+            raise ValueError(f"{where}: version_status expected {expected!r}, got {v.get('version_status')!r}")
+
+
 def reconcile_instruments(
     official_rows: list[dict[str, str]],
     mirror_items: list[dict[str, Any]],
@@ -519,12 +554,7 @@ def reconcile_instruments(
         versions_final: list[dict[str, Any]] = []
         n_vers = len(item["versions"])
         for idx, v in enumerate(item["versions"]):
-            if v["kind"] == "repeal":
-                v_status = "repealed"
-            elif idx + 1 < n_vers:
-                v_status = "amended"
-            else:
-                v_status = status
+            v_status = _version_status(v["kind"], is_last=idx + 1 == n_vers, status=status)
             versions_final.append({
                 **v,
                 "version_status": v_status,
@@ -1010,6 +1040,7 @@ def verify_committed_artifacts(
     for inst in instruments:
         st = inst["status"]
         reason = inst["reconciliation_reason"]
+        _verify_version_history(inst)
         if _SUBJECT_DATE_PREFIX_RE.match(inst["title"]):
             raise ValueError(f"Unstripped commit date prefix in title for {inst['path']}: {inst['title']!r}")
         if st not in VALID_STATUSES:
@@ -1034,8 +1065,6 @@ def verify_committed_artifacts(
             st != "in_force" or inst.get("pending_amendment") is None
         ):
             raise ValueError(f"Invalid pre-effective amendment record for {inst['path']}")
-        if inst["version_count"] != len(inst["versions"]):
-            raise ValueError(f"version_count mismatch for {inst['path']}")
         for v in inst["versions"]:
             if v["version_status"] not in VALID_STATUSES:
                 raise ValueError(f"Invalid version_status {v['version_status']!r} in {inst['path']}")
