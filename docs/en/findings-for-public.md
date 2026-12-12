@@ -2344,3 +2344,8 @@ Each request needs its own check. An applicable administrative regulation suppor
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
+
+
+### Article 10(4)–(5): export and cross-border zero-rating
+
+For ordinary actual exports and listed cross-border services and technology transfers, check statutory and effective-period policy evidence separately. Zero-rating is not exemption or a refund decision. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatStatutoryZeroRate.lean)

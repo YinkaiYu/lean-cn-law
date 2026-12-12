@@ -4659,3 +4659,8 @@ Corpus source: `corpus/civil_code_general.md` (Art. 194, lines 757–769, Chapte
 | Expiry-status consistency; three states mutually exclusive and exhaustive | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
 
 **Scope boundaries:** This module models only the Art. 194 suspension threshold (last six months) and the six-month grace. Not modeled: Art. 188 three-year ordinary and twenty-year maximum periods, Art. 189 instalment commencement, Arts. 190–191 special commencement, Art. 192 defence, Art. 193 court not applying limitation of its own motion, Art. 195 interruption, Arts. 196–197 claims outside limitation and void agreements, Art. 198 arbitration limitation, and Art. 199 extinction periods excluding suspension (`CivilTimeLimits.lean` already models Arts. 188, 192, 195(1), 199; the two are complementary). Not modeled: the Arts. 200–204 end-day (holiday extension) calendar rules (parameterized as `Calendar` input by `CivilTimeLimits.lean`), nor the factual finding of suspension obstacles. Six months is approximated as 180 days (30 days per month).
+
+
+### Article 10(4)–(5): export and cross-border zero-rating
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html). For ordinary actual exports and listed cross-border services and technology transfers, check statutory and effective-period policy evidence separately. Zero-rating is not exemption or a refund decision. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatStatutoryZeroRate.lean)
