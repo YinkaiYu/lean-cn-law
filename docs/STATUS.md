@@ -32,11 +32,11 @@
 | 刑法总则 | 核验刑责年龄、从旧兼从轻、追诉时效的起算与中断、不受追诉期限限制的条件、同种与异种刑并罚，以及减刑、假释专题。[刑法总则专题](https://github.com/lean-cn-law/lean-cn-law/pull/71) |
 | 边界搜索与跨条文例外 | Z3 搜索表决门槛和奖金税后倒挂的候选，Lean 复核具体输入。第三阶段首组用例复现劳动合同保护性续延、受控误译及一期继承模型的双向先死，并验证修订模型排除了后者。[开发指南](developer-guide.md) · [两组冲突检验](rule-pairs.md) |
 | 税务与备案 | 个税法两张税率附表已收录，可逐档核对综合所得模型。受益所有人信息管理办法第 3 条已核验全部免报条件，包括资本恰为 1,000 万元与高出 1 分的边界。[税率表](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [承诺免报](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
-| 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。2023 年修正的《立法法》已逐条核对 120 条。可按条查阅法源、规则和需要有权机关认定的事实。[逐条核验表](legislation-law.md)。[版本沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
+| 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。2023 年修正的《立法法》已逐条核对 120 条。可按条查阅法源、规则和需要有权机关认定的事实。[逐条核验表](topics/constitutional/legislation-law.md)。[版本沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
 可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。**第三阶段优先招募认领**：① **300 部现行法律语义扫雷分部门法学复核（[`reports/national_300_semantic_audit/`](../reports/national_300_semantic_audit/README.md)）与静态定义评审包（[`reports/expert_review_packets/`](../reports/expert_review_packets/)）**；② **M3.5 两高司法解释深度形式化与指导性案例/裁判文书反演校准（[`scripts/judgments/`](../scripts/judgments/)）**；③ **M3.6 高频部门规章与跨省市地方性法规专题对照**及 **M3.3–M3.4 全量 `Norm` IR / Z3 数值断崖扩展**。
 
-第三阶段财税专题：[税款追征期限与十万元边界](tax-recovery.md)。
+第三阶段财税专题：[税款追征期限与十万元边界](topics/economic/tax-recovery.md)。
 
 ## 三、仓库文档体系分工
 

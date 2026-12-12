@@ -466,7 +466,7 @@ Article 392 assumes valid security. The Article 13 examples assume no double rec
 
 ## Legislation Law (2023 amendment)
 
-[Source texts, rule conditions and verification records for all 120 articles](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legislation-law.md)
+[Source texts, rule conditions and verification records for all 120 articles](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/constitutional/legislation-law.md)
 
 Articles 10–12 distinguish national legislative power, matters reserved to statute and delegation to the State Council. Articles 13–16 address the terms and termination of a grant, the prohibition on redelegation and temporary adjustment or suspension. A tax delegation example tests the acting body, territorial scope, the last day and an expressly different term. The open exclusion in Article 12 requires affirmative clearance of other excluded matters. An unknown finding or a confirmed additional exclusion cannot establish authority. The caller establishes whether the measure concerns the judicial system, computes calendar deadlines, and supplies the pilot's actual scope. The checks for Articles 61, 63 and 65 cover the stated effective date, publication after amendment, the exception for repeal by another law and the numbering of structural units. [2023 text](../../corpus/legislation_law.md) · [Authority and structure](../../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
@@ -474,13 +474,13 @@ Articles 98–104 are modeled through separate checks for statutory rank, lawful
 
 For joint submissions, Arts. 18 and 30 require at least 30 NPC deputies or 10 Standing Committee members respectively. Agenda inclusion requires a separate decision. Under Arts. 27, 44 and 52 the voting denominator is the entire relevant body. The proofs characterize passage and invalid counts and exhibit an attending majority falling short of a whole-body majority. [Procedure model](../../CnLaw/Semantics/Constitutional/Legislation/Procedure.lean)
 
-[Articles 1–16 by provision](legislation-foundations.md)
+[Articles 1–16 by provision](topics/constitutional/legislation-foundations.md)
 
-See the [article concordance for NPC and Standing Committee proceedings](legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
+See the [article concordance for NPC and Standing Committee proceedings](topics/constitutional/legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
 
-[Articles 55–97 by paragraph](legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
+[Articles 55–97 by paragraph](topics/constitutional/legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
 
-[Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](legislation-review.md)
+[Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](topics/constitutional/legislation-review.md)
 
 ## Civil Code Book I and the date succession opens
 
@@ -1240,11 +1240,11 @@ The worked example has 180 credited months and a 180-month minimum. For an appli
 
 ## VAT rate treatment under Articles 12 and 13
 
-[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), Arts. 10, 12 and 13, and [implementing regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), Art. 10. Covers two distinct verified ordinary positive rates. Separate accounting concerns sales amounts by applicable rate, not separate invoicing. The principal activity is established externally. [模型边界 / Scope](../vat-rate-edges.md)
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), Arts. 10, 12 and 13, and [implementing regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), Art. 10. Covers two distinct verified ordinary positive rates. Separate accounting concerns sales amounts by applicable rate, not separate invoicing. The principal activity is established externally. [模型边界 / Scope](../topics/economic/vat-rate-edges.md)
 
 ## Exact output-tax calculation at ordinary positive rates
 
-Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../topics/economic/vat-domestic-output.md)
 
 ## VAT Law arts. 16 and 22: verified special invoices and main form 0B02
 
@@ -1629,7 +1629,7 @@ Article 67(1) requires a finding of voluntary surrender and a comparatively mino
 
 ## Additional VAT credit: detail-to-main return
 
-[SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annexes 1 and 2: general-item cell 2D01 column 7 maps to main-return row 0B09. The validated 0B07, deduction magnitudes and computed available credit must be nonnegative; opening balances are signed. Eligibility is not determined. [模型边界 / Scope](../vat-additional-credit.md)
+[SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annexes 1 and 2: general-item cell 2D01 column 7 maps to main-return row 0B09. The validated 0B07, deduction magnitudes and computed available credit must be nonnegative; opening balances are signed. Eligibility is not determined. [模型边界 / Scope](../topics/economic/vat-additional-credit.md)
 
 ## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
 
@@ -1637,7 +1637,7 @@ Under the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5
 
 ## Current VAT due for the general-items column
 
-Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../topics/economic/vat-current-settlement.md)
 
 ### VAT general method and credit rollover across return forms
 
@@ -1646,7 +1646,7 @@ Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 thr
 | VAT Law Arts. 14, 16, 21, 22 and legacy return | General-items rows 17, 18, 20; nonnegative available credit and zero in rows 15 and 16. Pre-credit tax equals row 19 only when the actual additional credit is zero | `VatCreditTransition.split_conserves`, `split_branches` |
 | STA Announcement No. 24 of 2026, para. 4, and official explanation §7 | General-items legacy row 20 to first new-form row 0B03, without inferring refund eligibility | `VatCreditTransition.migrate_preserves_ending` |
 
-See the [source table and scope](../vat-credit-transition.md).
+See the [source table and scope](../topics/economic/vat-credit-transition.md).
 
 ## Ordinary benchmarks and exceptions for mental-distress awards
 
@@ -1947,11 +1947,11 @@ Articles 52 and 69 of the Regulations cite specific items in Articles 51 and 68,
 
 ## Credit carryforward between consecutive official VAT returns
 
-SAT Announcement No. 24 of 2026, Annex 1 and Annex 2 main-return instructions (7)–(12): later row 0B03 uses the preceding row 0B08. The signed 0B05 and 0B06 formulas are retained. The model checks general-item arithmetic for the same taxpayer and consecutive official new-form periods with nonnegative source rows 0B01, 0B02, 0B04 and initial 0B03, not eligibility or final liability. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+SAT Announcement No. 24 of 2026, Annex 1 and Annex 2 main-return instructions (7)–(12): later row 0B03 uses the preceding row 0B08. The signed 0B05 and 0B06 formulas are retained. The model checks general-item arithmetic for the same taxpayer and consecutive official new-form periods with nonnegative source rows 0B01, 0B02, 0B04 and initial 0B03, not eligibility or final liability. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](../topics/economic/vat-credit-carryforward.md)
 
 ## Cost recovery for nonresident equity-transfer installments
 
-SAT Announcement No. 37 of 2017, Arts. 3, 7(3) and 17. The model covers taxable gain for an already-qualified direct equity transfer subject to withholding, when the cost-first option is confirmed. It does not determine whether withholding applies or what rate is due. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+SAT Announcement No. 37 of 2017, Arts. 3, 7(3) and 17. The model covers taxable gain for an already-qualified direct equity transfer subject to withholding, when the cost-first option is confirmed. It does not determine whether withholding applies or what rate is due. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html) · [模型边界 / Model scope](../topics/economic/nonresident-equity-installments.md)
 
 ## Scope of remedies in the Langzhong collective rental income case
 
@@ -2449,7 +2449,7 @@ The model assumes that the general requirements in Civil Code Article 985 are es
 `exhausted_benefit_boundary` holds fixed that the benefit is gone. Changing only the finding on knowledge distinguishes exemption from the grounds for restitution and damages under Article 987. `existing_benefit_pending_knowledge` shows that an existing benefit can support restitution while the Article 987 damages ground remains under review. Theorems characterize the supported, excluded and unresolved outcomes of both inquiries. [Lean model](../../CnLaw/Semantics/CivilCommercial/Contracts/UnjustEnrichment.lean) · [Issue #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
 ### Annual domestic corporate income tax reconciliation
 
-The model uses the A100000 lines and schedules in [STA Announcement No. 1 of 2025](https://12366.chinatax.gov.cn/bzds/common/common01.html). See the [annual reconciliation acceptance notes](../domestic-annual-tax-acceptance.md) for the policy basis, form version, and scope. The declarations below are in `CnLaw.Semantics.DomesticAnnualTaxPipeline`.
+The model uses the A100000 lines and schedules in [STA Announcement No. 1 of 2025](https://12366.chinatax.gov.cn/bzds/common/common01.html). See the [annual reconciliation acceptance notes](../topics/economic/domestic-annual-tax-acceptance.md) for the policy basis, form version, and scope. The declarations below are in `CnLaw.Semantics.DomesticAnnualTaxPipeline`.
 
 | Filing location | Model coverage | Lean declaration |
 | --- | --- | --- |
@@ -3978,7 +3978,7 @@ The input lists every other shareholder once. Output follows qualifying buyers i
 
 ## Single judges and transfer to a panel on civil appeal
 
-[Civil Procedure Law (2023 amendment, effective 1 January 2024)](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [Scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/civil-appeal-panel.md) · `CnLaw/Semantics/Procedural/CivilProcedure/AppealPanel.lean`
+[Civil Procedure Law (2023 amendment, effective 1 January 2024)](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [Scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/procedural/civil-appeal-panel.md) · `CnLaw/Semantics/Procedural/CivilProcedure/AppealPanel.lean`
 
 | Provision | Scope | Proofs |
 | --- | --- | --- |
@@ -4630,7 +4630,7 @@ The verified lead time excludes statutory holidays. Supplementary time and servi
 
 ## Automated marketing choices and the scope of refusal
 
-[Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), adopted 20 August 2021, effective 1 November 2021, Article 24(2)–(3). In `CnLaw.Semantics.AutomatedDecision`, `source_locations` checks the paragraph positions and in-force status of national entries `Economic.S064` (`i_34`, `i_35`).
+[Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), adopted 20 August 2021, effective 1 November 2021, Article 24(2)–(3). In `CnLaw.Semantics.AutomatedDecision`, `source_locations` uses position-independent lookup on `items` in national library `Economic.S064` to verify the paragraph positions and in-force status of Article 24(2)–(3).
 
 Applicability under Articles 3 and 72 is assumed. Personal or family affairs of natural persons are excluded and special rules for government statistics and archives are handled separately. Whether the activity meets Article 73(1)(2)'s definition of automated decision-making, how convenient refusal is and whether the impact on individual rights and interests is significant are external findings. Each `Outreach` represents one activity. Assess independent channels separately.
 
@@ -6016,7 +6016,7 @@ The [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.h
 
 ## Operating loans after acceptance of a bankruptcy petition
 
-[Article 2(1) of Bankruptcy Interpretation III (2020 revision)](https://www.court.gov.cn/fabu/xiangqing/282631.html) refers to [Enterprise Bankruptcy Law Article 42(4)](../../corpus/enterprise_bankruptcy_law.md). `ContinuationLoan.eligible_iff` checks the borrower, purpose and prior authorization by resolution or by court permission before the first creditors' meeting. `relative_priority` distinguishes ordinary claims from claims already secured on specific property. Article 2(2) addresses a separate mortgage. See the [model boundaries](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/continuation-loan.md).
+[Article 2(1) of Bankruptcy Interpretation III (2020 revision)](https://www.court.gov.cn/fabu/xiangqing/282631.html) refers to [Enterprise Bankruptcy Law Article 42(4)](../../corpus/enterprise_bankruptcy_law.md). `ContinuationLoan.eligible_iff` checks the borrower, purpose and prior authorization by resolution or by court permission before the first creditors' meeting. `relative_priority` distinguishes ordinary claims from claims already secured on specific property. Article 2(2) addresses a separate mortgage. See the [model boundaries](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/civil-commercial/continuation-loan.md).
 
 ---
 
@@ -6039,7 +6039,7 @@ For paragraphs 1 and 3, assess the terms on form separately under Article 25 of 
 
 ## Consent to death cover and written notice to both parties
 
-[DeathInsuranceConsent](../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [Sources, editions and exceptions](death-insurance-consent.md)
+[DeathInsuranceConsent](../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [Sources, editions and exceptions](topics/civil-commercial/death-insurance-consent.md)
 
 | Provision | Scope | Theorems |
 |---|---|---|
@@ -6187,7 +6187,7 @@ A passenger entitled to travel free is injured en route and drops and damages a 
 
 ## Personal safety protection orders — filing for another person and issuance
 
-[Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/protection-order.md) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
+[Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/civil-commercial/protection-order.md) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
 
 | Source | Verified scope | Theorems |
 |---|---|---|
@@ -6258,7 +6258,7 @@ For example, after divorce, with no adoption and no continued shared residence, 
 
 ## Two effects of subdelegation under Civil Code Article 923
 
-[Text and scope](submandate.md) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
+[Text and scope](topics/civil-commercial/submandate.md) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
 
 | Article 923 | Outputs of `Submandate.evaluate` | Universal theorems |
 |---|---|---|
@@ -6617,7 +6617,7 @@ In `CnLaw.Semantics.NssfConcentration`, `before_iff`, `invalid_iff` and `assesse
 
 ## Fine instalments and hardship relief
 
-[Model](../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [Sources and input boundaries](criminal-fine.md)
+[Model](../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [Sources and input boundaries](topics/criminal/criminal-fine.md)
 
 | Provisions | Scope | Theorems |
 |---|---|---|
@@ -6657,7 +6657,7 @@ By `prevention_changes_iff`, changing that causal finding changes the output exa
 
 ## Administrative Litigation Law, Articles 86 and 87 on appeal proceedings
 
-[AdminAppealHearing](../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) uses three-valued facts for lawfully accepted administrative appeals. [Sources and scope](admin-appeal-hearing.md)
+[AdminAppealHearing](../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) uses three-valued facts for lawfully accepted administrative appeals. [Sources and scope](topics/procedural/admin-appeal-hearing.md)
 
 | Provision and question | Function | Theorems |
 |---|---|---|
