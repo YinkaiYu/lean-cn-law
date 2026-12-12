@@ -4155,6 +4155,52 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PatentLawfulSource.use_vs_resale
 
 -- Insurance Law art. 65 and SPC Interpretation IV art. 15
+-- Commercial insurance, issues #1306–#1310.
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_receipt
+#print axioms CnLaw.Semantics.CommercialInsurance.initial_receipt_starts
+#print axioms CnLaw.Semantics.CommercialInsurance.unclaimed_deduction
+#print axioms CnLaw.Semantics.CommercialInsurance.single_supplement_deduction
+#print axioms CnLaw.Semantics.CommercialInsurance.repeated_supplement
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_delivery
+#print axioms CnLaw.Semantics.CommercialInsurance.determination_keeps_initial_start
+#print axioms CnLaw.Semantics.CommercialInsurance.ordinary_prompt
+#print axioms CnLaw.Semantics.CommercialInsurance.payment_uses_agreement
+#print axioms CnLaw.Semantics.CommercialInsurance.no_agreement_no_default_deadline
+#print axioms CnLaw.Semantics.CommercialInsurance.refusal_uses_determination
+#print axioms CnLaw.Semantics.CommercialInsurance.refusal_requires_reasons
+#print axioms CnLaw.Semantics.CommercialInsurance.premature_refusal_pending
+#print axioms CnLaw.Semantics.CommercialInsurance.notification_separate
+#print axioms CnLaw.Semantics.CommercialInsurance.advance_before_cutoff
+#print axioms CnLaw.Semantics.CommercialInsurance.unpaid_advance_at_and_after_cutoff
+#print axioms CnLaw.Semantics.CommercialInsurance.final_balance_conserves
+#print axioms CnLaw.Semantics.CommercialInsurance.advance_above_final
+#print axioms CnLaw.Semantics.CommercialInsurance.age_zero_owed
+#print axioms CnLaw.Semantics.CommercialInsurance.age_shortfall_and_proration
+#print axioms CnLaw.Semantics.CommercialInsurance.prorated_benefit_bounded
+#print axioms CnLaw.Semantics.CommercialInsurance.age_excess_refund
+#print axioms CnLaw.Semantics.CommercialInsurance.either_grace_route_expires
+#print axioms CnLaw.Semantics.CommercialInsurance.unresolved_demand_leaves_due_route
+#print axioms CnLaw.Semantics.CommercialInsurance.arrears_reduction_requires_lower_sum
+#print axioms CnLaw.Semantics.CommercialInsurance.grace_deduction_optional
+#print axioms CnLaw.Semantics.CommercialInsurance.excessive_grace_deduction
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_calendar_leaves_period_open
+#print axioms CnLaw.Semantics.CommercialInsurance.same_cutoff_is_in_time
+#print axioms CnLaw.Semantics.CommercialInsurance.advance_satisfied_at_close
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_age_election
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_demand_when_due_route_open
+#print axioms CnLaw.Semantics.CommercialInsurance.suspension_after_expiry
+#print axioms CnLaw.Semantics.CommercialInsurance.cutoff_too_early
+#print axioms CnLaw.Semantics.CommercialInsurance.excessive_supplement_credit
+#print axioms CnLaw.Semantics.CommercialInsurance.both_grace_routes_open
+#print axioms CnLaw.Semantics.CommercialInsurance.event_before_period_start
+#print axioms CnLaw.Semantics.CommercialInsurance.inconsistent_supplement_chronology
+#print axioms CnLaw.Semantics.CommercialInsurance.premature_statutory_payment
+#print axioms CnLaw.Semantics.CommercialInsurance.missing_advance_at_cutoff
+#print axioms CnLaw.Semantics.CommercialInsurance.equal_premiums_unchanged
+#print axioms CnLaw.Semantics.CommercialInsurance.zero_paid_zero_prorated_benefit
+#print axioms CnLaw.Semantics.CommercialInsurance.grace_missing_scope
+#print axioms CnLaw.Semantics.CommercialInsurance.grace_full_arrears_deduction
+
 #print axioms CnLaw.Semantics.LiabilityInsurance.unpaid_bar
 #print axioms CnLaw.Semantics.LiabilityInsurance.mayFindDelay_iff
 #print axioms CnLaw.Semantics.LiabilityInsurance.outside_iff

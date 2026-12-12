@@ -596,3 +596,7 @@ An independent review used exact fractions to check all 29,791 combinations with
 ## Security and applications for court enforcement of social insurance arrears
 
 [Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.
+
+## Commercial insurance claims and premiums · #1306–#1310
+
+Two independent read-only reviews checked the 2015 third amendment to the Insurance Law and Article 15 of Insurance Interpretation II as revised in 2020. The first review identified issues with the determination trigger, receipt of supplementation notices, same-day ordering of determination and dispatch of refusal, and invalid calendar inputs. The second called for general proofs for reversed chronology, missing evidence and zero amounts. Follow-up review passed after revision. All 44 public theorems are included in the axiom audit. The checks apply the current rules to the stated facts. [Lean model](../../CnLaw/Semantics/CivilCommercial/Insurance/CommercialInsurance.lean)

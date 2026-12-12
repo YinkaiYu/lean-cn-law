@@ -265,6 +265,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ShamContractHiddenAct
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ThirdPartyFraudVoidable
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnauthorizedAgencyTriple
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.VictimChoiceElection
+import CnLaw.Semantics.CivilCommercial.Insurance.CommercialInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.Disclosure
 import CnLaw.Semantics.CivilCommercial.Insurance.DoubleInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.LiabilityInsurance

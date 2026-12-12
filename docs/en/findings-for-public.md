@@ -1005,6 +1005,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Five rule checks for commercial insurance claims and premiums
+
+With a verified five-day deduction for a complex claim, days 35 and 36 after initial receipt correspond to 30 and 31 net days. Payment, refusal notices and advance payment each have their own trigger. A CNY 30,000 advance and a final amount of CNY 80,000 leave CNY 50,000 due. The model checks the premium shortfall and proportional payment alternatives for age misstatement. For installment arrears, expiry of either statutory period can trigger the applicable consequence. A covered event during the grace period still calls for the contractual benefit, with an optional deduction of unpaid premiums. The 44 public theorems cover established facts, conservation of amounts, deadline boundaries and missing evidence. These checks record how the existing rules operate. [Lean model](../../CnLaw/Semantics/CivilCommercial/Insurance/CommercialInsurance.lean)
+
 ## If payday falls on Sunday, does a working Saturday change the due date?
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
