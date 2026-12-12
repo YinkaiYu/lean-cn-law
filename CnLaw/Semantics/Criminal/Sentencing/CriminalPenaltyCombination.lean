@@ -186,4 +186,76 @@ theorem principal_months_six_against_ten :
       .finite (some (.fixed ⟨6, 6⟩)) none ∧
     6 ≤ (10 : Nat) ∧ 10 ≤ (11 : Nat) := by decide
 
+/-! ### 第69条第2款：有期徒刑吸收拘役的“增加一罪反减刑”边界
+
+对应全国性法律语义扫雷刑法分册留存线索（#448 条目3，跨模型交叉复核）：
+“数罪中有判处有期徒刑和拘役的，执行有期徒刑。” 拘役并罚依本条前段最高一年，
+而有期徒刑法定下限为六个月；当数条拘役并罚上限高于所判处有期徒刑时，
+在同一判决中额外认定一条较轻的有期徒刑罪，会使吸收规则抹去拘役并罚区间，
+导致决定执行刑期的上限下降。以下只刻画法律允许区间的上限，区间内的具体
+刑期仍由法院酌定（见 `finite_range_spec`），本模型不替法院选点。-/
+
+/-- 从有限自由刑计划中取出决定执行刑期的上限（月）。无期徒刑、死刑及
+无自由刑计划没有有限月数上限，返回 `none`。 -/
+def custodyUpperMonths : PrincipalPlan → Option Nat
+  | .finite (some c) _ => some (match c with
+      | .fixed r => r.upperMonths
+      | .detention r => r.upperMonths)
+  | _ => none
+
+/-- 两条同刑期拘役（每条 `m` 个月，`1 ≤ m ≤ 6`）依第69条前段并罚，
+执行上限为 `2 * m` 个月（不超过拘役并罚的十二个月封顶）。 -/
+theorem detention_pair_upper (m : Nat) (positive : 0 < m) (statutory : m ≤ 6) :
+    custodyUpperMonths (principalPlan [.detention m, .detention m]) = some (2 * m) := by
+  have hle : m + m ≤ 12 := by omega
+  simp [custodyUpperMonths, principalPlan, boundedRange, hle, Nat.min_eq_left]
+  omega
+
+/-- 在上述两条拘役之外再认定一条有期徒刑 `f`（`6 ≤ f ≤ 180`）：
+第69条第2款使有期徒刑吸收全部拘役，执行上限只剩下 `f`。 -/
+theorem added_fixed_absorbs_pair_detention (m f : Nat)
+    (_positive : 0 < m) (_statutory : m ≤ 6) (fmin : 6 ≤ f) (fmax : f ≤ 180) :
+    custodyUpperMonths (principalPlan [.fixed f, .detention m, .detention m]) = some f := by
+  have hcap : art69CapMonths f = 240 := by
+    simp [art69CapMonths]
+    omega
+  simp [custodyUpperMonths, principalPlan, boundedRange, hcap,
+    Nat.min_eq_left (show f ≤ 240 by omega)]
+
+/-- **责任倒挂（#448 条目3）**：当有期徒刑 `f` 短于两条拘役的并罚上限 `2 * m` 时，
+增加这一条有期徒刑罪反而使决定执行刑期的上限从 `2 * m` 降为 `f`。
+这是吸收规则与拘役并罚上限、有期徒刑下限三档区间交叉的必然结果，
+不是法院酌定造成的：法院在各自区间内取点也无法消除上限的反向移动。 -/
+theorem art69_absorption_inverts_ceiling (m f : Nat)
+    (positive : 0 < m) (statutory : m ≤ 6) (fmin : 6 ≤ f) (fmax : f ≤ 180)
+    (inversion : f < 2 * m) :
+    custodyUpperMonths (principalPlan [.detention m, .detention m]) = some (2 * m) ∧
+    custodyUpperMonths (principalPlan [.fixed f, .detention m, .detention m]) = some f ∧
+    f < 2 * m := by
+  exact ⟨detention_pair_upper m positive statutory,
+    added_fixed_absorbs_pair_detention m f positive statutory fmin fmax, inversion⟩
+
+/-- 扫雷线索的原始算例：两条六个月拘役并罚上限十二个月，另加一条六个月
+有期徒刑后上限降为六个月，减少六个月。 -/
+theorem art69_absorption_twelve_to_six :
+    custodyUpperMonths (principalPlan [.detention 6, .detention 6]) = some 12 ∧
+    custodyUpperMonths (principalPlan [.fixed 6, .detention 6, .detention 6]) = some 6 ∧
+    (6 : Nat) < 12 := by
+  exact ⟨detention_pair_upper 6 (by omega) (by omega),
+    added_fixed_absorbs_pair_detention 6 6 (by omega) (by omega) (by omega) (by omega),
+    by omega⟩
+
+/-- 裁量留白与制度选择：吸收规则本身是第69条第2款的明文，区间端点由法律给定；
+是否通过“限制吸收 / 并科下限”修法消除倒挂属于立法与司法解释判断。模型只证成
+在现行文义下上限反向移动这一可复算事实，不代替机关决定采取何种补丁。 -/
+theorem art69_absorption_constructive_leave :
+    -- 同一组罪，两种执行口径：现行吸收口径上限为 6；
+    -- 若改为“并科取较长者”口径，则上限至少为两拘役的并罚上限 12，倒挂消失。
+    let absorbed := custodyUpperMonths
+      (principalPlan [.fixed 6, .detention 6, .detention 6])
+    let cumulative := max 6 (2 * 6)
+    absorbed = some 6 ∧ cumulative = 12 ∧ 6 < cumulative := by
+  exact ⟨added_fixed_absorbs_pair_detention 6 6 (by omega) (by omega) (by omega) (by omega),
+    by decide, by decide⟩
+
 end CnLaw.Semantics.CriminalPenaltyCombination
