@@ -1,0 +1,7 @@
+## Joint copyright and the use of a separable contribution
+
+[JointWork.lean](../../../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean) follows all three paragraphs of [Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) Article 14 (2020 amendment, effective 1 June 2021, national index `S004.s_14`) and compares [Implementing Regulations](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999) Article 9 (2013 revision, effective 1 March 2013). It assumes established facts of collaboration and no other change in ownership.
+
+- `coauthor_iff` requires creative participation by the claimant and at least one other collaborator. `agreement` covers consensus on the whole work. `cannot_block_iff` distinguishes an unresolved justification from a finding of no justification after deadlock. `share_iff` requires reasonable distribution of positive proceeds in fen among all coauthors on that route, leaving individual shares open.
+- For indivisible works, `text_difference` compares the deadlock clauses. The regulation lists assignment alone. The current statute also lists exclusive licensing and pledging. The comparison does not feed the decision, and none of the exclusions resolves validity.
+- `separate_iff` checks paragraph 3 independently. The work must be divisible, the contribution must be the claimant's own and its use must preserve copyright in the whole work. Infringement is assessed externally.
