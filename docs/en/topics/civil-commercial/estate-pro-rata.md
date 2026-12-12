@@ -1,0 +1,3 @@
+## Do unpaid common benefit debts trigger a petition to end bankruptcy?
+
+Suppose expenses of 1 and 2 fen and common benefit debts of 1 and 3 fen are due together. With only 2 fen available, the expenses receive shares of 2/3 and 4/3 fen. Expenses remain unpaid in part, so the administrator must petition for termination. With 4 fen available, expenses are paid in full. The remaining fen is split into shares of 1/4 and 3/4 for the common benefit debts. Article 43(4) no longer triggers a petition. Actual rounding is a separate question. [Enterprise Bankruptcy Law](../../../../CnLaw/Semantics/CivilCommercial/Bankruptcy/EstateProRata.lean)
