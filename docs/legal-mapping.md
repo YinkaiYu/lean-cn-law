@@ -5465,3 +5465,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 33、34、128 条：受理日前 1,000 日转移财产追回、财产回填与责任人员赔偿具体算例 | `isVoidAct`, `recoverableAmountFen`, `applyRecovery`, `responsiblePersonnelLiable` | `art33_34_evasion_and_no_lookback_concrete`, `art34_128_restoration_and_liability_concrete` |
 
 **建模边界：**与既有 `Bankruptcy/Basic.lean`（第 31、32 条可撤销行为）条文正交、分工互补；不建模“为逃避债务”主观恶意的举证责任与事实认定、虚构债务的会计审计事实、第 123 条破产程序终结后二年内追加分配及执行回转程序。
+
+---
+
+## 《企业破产法》涉外破产域外效力与承认执行要件（`CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第五条，第 19–21 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5 条第 1 款：我国破产程序域外效力、未开始/境外财产 `none` 保留与总财产守恒 | `DomesticBankruptcyEstate`, `extraterritorialEffectApplies`, `totalEffectiveEstateFen` | `art5_para1_extraterritorial_iff`, `art5_para1_uncommenced_no_estate`, `art5_para1_unknown_foreign_preserves_none`, `art5_para1_total_estate_conserved` |
+| 第 5 条第 2 款：程序前提、国际条约或互惠依据及四项否决事由计数守恒与充要条件 | `ReviewBasis`, `VetoAssessment`, `ForeignRulingCase`, `RecognitionOutcome`, `triggeredVetoCount`, `clearVetoCount`, `evalForeignRuling` | `art5_para2_veto_partition_conserved`, `art5_para2_no_veto_iff_count_zero`, `art5_para2_procedural_missing_unrecognized`, `art5_para2_no_treaty_no_reciprocity_refused`, `art5_para2_treaty_satisfies_basis`, `art5_para2_reciprocity_satisfies_basis`, `art5_para2_each_veto_refuses`, `art5_para2_recognized_iff` |
+| 第 5 条第 2 款：涉及境内财产纳入执行与留存守恒及 `none` 保留 | `enforcedDomesticPropertyFen`, `retainedDomesticPropertyFen` | `art5_para2_unknown_domestic_property_preserves_none`, `art5_para2_domestic_property_conserved` |
+| 第 5 条：域外效力与外国破产裁判承认执行具体算例 | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
+
+**建模边界：**本模块不建模外国破产程序事实审查细则、互惠关系认定的司法政策演变与具体司法协助文书送达程序。与既有 `Bankruptcy/Basic.lean`、`Procedure.lean`、`ReorganizationPlan.lean`、`Compromise.lean` 等国内破产模块条文不重叠、分工互补。

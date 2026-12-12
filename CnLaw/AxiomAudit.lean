@@ -6944,3 +6944,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art128_no_harm_no_personal_liability
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_34_evasion_and_no_lookback_concrete
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_128_restoration_and_liability_concrete
+
+-- 《企业破产法》涉外破产域外效力与外国破产裁判承认执行要件（第 5 条）
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_extraterritorial_iff
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_uncommenced_no_estate
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_unknown_foreign_preserves_none
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_total_estate_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_veto_partition_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_no_veto_iff_count_zero
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_procedural_missing_unrecognized
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_no_treaty_no_reciprocity_refused
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_treaty_satisfies_basis
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_reciprocity_satisfies_basis
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_each_veto_refuses
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_recognized_iff
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_unknown_domestic_property_preserves_none
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_domestic_property_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_concrete
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_concrete

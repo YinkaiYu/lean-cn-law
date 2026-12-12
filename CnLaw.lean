@@ -167,6 +167,7 @@ import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Compromise
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Contracts
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.CrossBorder
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Deposit
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.DischargeRemainder
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Draft20260828
