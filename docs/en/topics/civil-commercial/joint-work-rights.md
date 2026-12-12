@@ -1,0 +1,3 @@
+## Can one coauthor block a nonexclusive licence after a deadlock?
+
+Two coauthors fail to agree. One has no justified reason to block the other from granting a nonexclusive licence for the whole work. The licence falls under the rule against obstruction and any proceeds must be distributed reasonably among all coauthors. Exclusive licensing, pledging and assignment fall outside this rule. Even a coauthor using their own separable contribution must respect copyright in the work as a whole. See Copyright Law Article 14 and `licensing_example` and `whole_protected` in [JointWork.lean](../../../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean).
