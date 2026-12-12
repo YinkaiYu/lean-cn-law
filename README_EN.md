@@ -161,7 +161,7 @@ Last century's legal expert systems ran into three structural walls: hand-coding
 
 Plain Python scripts only run finite test samples: even ten thousand test cases can miss a cliff hiding at an unexpected salary, shareholding, or voting threshold. Lean 4 provides three guarantees that ordinary scripts cannot:
 
-- **Universal proofs over infinitely many inputs**: Lean 4 proves that an amendment patch eliminates severance or tax cliffs for *every* possible wage, tenure, equity split, or vote count—and proves discrete integer-ratio impossibility results (such as *Election Law* Article 31 quorum/allocation boundaries) across all natural numbers.
+- **Universal proofs over infinitely many inputs**: Lean 4 proves that an amendment patch eliminates severance or tax cliffs for *every* possible wage, tenure, equity split, or vote count—and proves discrete integer-ratio impossibility results (such as *Election Law* Article 31 differential candidate-ratio boundaries) across all natural numbers.
 - **Static cross-statute citation closure**: Every internal and cross-statute reference across the corpus is verified at compile time rather than relying on whichever execution path a test suite happens to visit.
 - **Type-level separation of binding vs. non-binding authority**: Statutes, administrative regulations, judicial interpretations, and non-binding commentary carry distinct authority types in the kernel, preventing lower rules or scholarly notes from silently overriding binding statutory law.
 

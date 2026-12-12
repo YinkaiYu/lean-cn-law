@@ -1,6 +1,6 @@
 # Legislation Law by article
 
-The 120 articles of the 2023 revision took effect in their revised wording on 15 March 2023. Article 120 records the original Law's commencement on 1 July 2000. Each row of the four tables links to the Chinese provision and identifies the actors, factual premises, legal consequences or matters reserved for institutional judgment. [Official Chinese text](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [中文](../../../topics/constitutional/legislation-law.md)
+The 120 articles of the 2023 revision took effect in their revised wording on 15 March 2023. Article 120 records the original Law's commencement on 1 July 2000. Each row of the four tables links to the Chinese provision and identifies the actors, factual premises, legal consequences or matters reserved for institutional judgment. [Official Chinese text](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [中文](../legislation-law.md)
 
 | Articles | Coverage |
 |---|---|

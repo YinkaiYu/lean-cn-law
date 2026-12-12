@@ -106,7 +106,7 @@
 ### 第三阶段演进子里程碑（M3.1 → M3.6，批量底座与四轨纵深并行）
 
 #### M3.1（v0.3，已完成）：批量语料对接与可扩展分片构建底座
-- [x] **历史版本与立法权限基石**：《劳动合同法》2007/2012 两版按日期定位与修法映射已跑通；2023 年修正《立法法》120 条已逐条核验法源与权限边界。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) · [逐条核验表](topics/constitutional/legislation-law.md)
+- [x] **历史版本与立法权限基石**：《劳动合同法》2007/2012 两版按日期定位与修法映射已跑通；2023 年修正《立法法》120 条已逐条核验法源与权限边界。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) · [逐条核验表](legislation-law.md)
 - [x] **跨法条冲突与跨库标识样例**：已跑通两组 Z3 + Lean 跨条文冲突见证（《劳动合同法》第 42/44/45 条及《民法典》第 1121 条），并公开跨库定位与发现表字段样例。[冲突检验](rule-pairs.md) · [跨库标识样例](external-identifiers.md)
 - [x] **批量语料导入适配器（对接 `lexifina/china-law`）**：已落地 `scripts/national_batch_audit.py`，以固定提交 `lexifina/china-law@8cfb75cfc5` 对账全国人大 310 部现行有效法律目录（通过 Git 历史日期回溯清零全部 138 处单版本目录缺失元数据，精确匹配 292 部、识别 10 部随 2026《生态环境法典》第 1242 条废止并产出 10 条上游勘误/对账清单）。[全网静态体检报告](../reports/national_310_static_audit.md) · [上游勘误清单](../reports/china_law_upstream_errata.md)
 - [x] **大规模分片与自动化注册底座**：已完成 `lakefile.toml` 部门分包构建、`CnLaw/Generated/CivilCommercial/CompanyLaw/Part*.lean` 266 条分片、AST 级 `maxRecDepth` 检查、以及 `scripts/sync_registry.py` 全自动模块注册、分片映射组装与零冲突专题 PR 校验。[部门构建检查](../scripts/check_department_builds.py)

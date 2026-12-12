@@ -466,7 +466,7 @@
 
 ## 立法法（2023 年修正）
 
-[查看全部 120 条的法源、规则前提与逐条核验记录](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/constitutional/legislation-law.md)
+[查看全部 120 条的法源、规则前提与逐条核验记录](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legislation-law.md)
 
 国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。对第 12 条“等事项”的开放式排除须有法学复核依据。未查明其他除外事项或已查明存在除外事项的，均不能据此确认授权。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
@@ -474,13 +474,13 @@
 
 第 18、30 条的联名提案路径分别要求至少 30 名全国人大代表、10 名常委会组成人员。人数达标后仍须决定是否列入议程。第 27、44、52 条的表决以相应机关的全体成员为分母。模型验证过半数的充要条件、无效票数输入和出席者过半但全体未过半的情形。[程序模型](../CnLaw/Semantics/Constitutional/Legislation/Procedure.lean)
 
-[第一至十六条逐条核验](topics/constitutional/legislation-foundations.md)
+[第一至十六条逐条核验](legislation-foundations.md)
 
-第 17–54 条的提案资格、程序先后、审议例外、听取意见、表决公布及法律解释详见[全国人大及其常委会立法程序逐条核验](topics/constitutional/legislation-npc.md)。
+第 17–54 条的提案资格、程序先后、审议例外、听取意见、表决公布及法律解释详见[全国人大及其常委会立法程序逐条核验](legislation-npc.md)。
 
-法律配套期限、国务院与地方立法、第 81 条批准和第 93 条规章实施满两年等条件见[第 55–97 条逐款核验](topics/constitutional/legislation-local.md)。
+法律配套期限、国务院与地方立法、第 81 条批准和第 93 条规章实施满两年等条件见[第 55–97 条逐款核验](legislation-local.md)。
 
-[第 98–120 条逐条核验：规范适用、备案审查与附则](topics/constitutional/legislation-review.md)
+[第 98–120 条逐条核验：规范适用、备案审查与附则](legislation-review.md)
 
 ## 《民法典》第一编总则与继承开始日期
 
@@ -1025,7 +1025,7 @@
 
 ## 刑法第65、66、99条与假释禁止
 
-`CnLaw.Semantics.CriminalRecidivism` 的 `general_iff` 核对一般累犯要件，`parole_window` 与 `five_year_boundary` 证明假释期满起算及五年含本数。`listed_pair` 覆盖成年故意犯罪三类之间的任意组合，`unresolved_iff` 标明保留待核的范围，`parole_bar` 接入第81条。时间尺度和法源见 `docs/criminal-recidivism.md`。
+`CnLaw.Semantics.CriminalRecidivism` 的 `general_iff` 核对一般累犯要件，`parole_window` 与 `five_year_boundary` 证明假释期满起算及五年含本数。`listed_pair` 覆盖成年故意犯罪三类之间的任意组合，`unresolved_iff` 标明保留待核的范围，`parole_bar` 接入第81条。时间尺度和法源见 `docs/topics/criminal/criminal-recidivism.md`。
 
 ## 破产清算中的补充申报与已完成分配
 

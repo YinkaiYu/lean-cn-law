@@ -41,10 +41,7 @@ class LegislationCoverageTests(unittest.TestCase):
 
         row_link = re.compile(r"^\|\s*\[(\d+)\]\(([^)#]+)#L(\d+)\)")
         parts = [("foundations", 1, 16), ("npc", 17, 54), ("local", 55, 97), ("review", 98, 120)]
-        for directory in (
-            ROOT / "docs/topics/constitutional",
-            ROOT / "docs/en/topics/constitutional",
-        ):
+        for directory in (ROOT / "docs", ROOT / "docs/en"):
             index = (directory / "legislation-law.md").read_text(encoding="utf-8")
             index_rows = re.findall(
                 r"^\| \[(?:第 )?(\d+)[–-](\d+)(?: 条)?\]\(([^)]+)\) \|",

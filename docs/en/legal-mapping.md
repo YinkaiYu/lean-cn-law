@@ -466,7 +466,7 @@ Article 392 assumes valid security. The Article 13 examples assume no double rec
 
 ## Legislation Law (2023 amendment)
 
-[Source texts, rule conditions and verification records for all 120 articles](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/constitutional/legislation-law.md)
+[Source texts, rule conditions and verification records for all 120 articles](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legislation-law.md)
 
 Articles 10–12 distinguish national legislative power, matters reserved to statute and delegation to the State Council. Articles 13–16 address the terms and termination of a grant, the prohibition on redelegation and temporary adjustment or suspension. A tax delegation example tests the acting body, territorial scope, the last day and an expressly different term. The open exclusion in Article 12 requires affirmative clearance of other excluded matters. An unknown finding or a confirmed additional exclusion cannot establish authority. The caller establishes whether the measure concerns the judicial system, computes calendar deadlines, and supplies the pilot's actual scope. The checks for Articles 61, 63 and 65 cover the stated effective date, publication after amendment, the exception for repeal by another law and the numbering of structural units. [2023 text](../../corpus/legislation_law.md) · [Authority and structure](../../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
@@ -474,13 +474,13 @@ Articles 98–104 are modeled through separate checks for statutory rank, lawful
 
 For joint submissions, Arts. 18 and 30 require at least 30 NPC deputies or 10 Standing Committee members respectively. Agenda inclusion requires a separate decision. Under Arts. 27, 44 and 52 the voting denominator is the entire relevant body. The proofs characterize passage and invalid counts and exhibit an attending majority falling short of a whole-body majority. [Procedure model](../../CnLaw/Semantics/Constitutional/Legislation/Procedure.lean)
 
-[Articles 1–16 by provision](topics/constitutional/legislation-foundations.md)
+[Articles 1–16 by provision](legislation-foundations.md)
 
-See the [article concordance for NPC and Standing Committee proceedings](topics/constitutional/legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
+See the [article concordance for NPC and Standing Committee proceedings](legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
 
-[Articles 55–97 by paragraph](topics/constitutional/legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
+[Articles 55–97 by paragraph](legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
 
-[Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](topics/constitutional/legislation-review.md)
+[Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](legislation-review.md)
 
 ## Civil Code Book I and the date succession opens
 
@@ -1025,7 +1025,7 @@ Provincial standards and procedures under Articles 9 and 24 require separate rev
 
 ## Criminal Law Articles 65, 66 and 99 and the parole bar
 
-In `CnLaw.Semantics.CriminalRecidivism`, `general_iff` characterizes general recidivism. `parole_window` and `five_year_boundary` establish the start at parole expiry and the inclusive five-year limit. `listed_pair` covers all combinations of the three categories for intentional adult offenses. `unresolved_iff` identifies cases reserved for review and `parole_bar` connects the result to Article 81. See `docs/en/criminal-recidivism.md` for time units and sources.
+In `CnLaw.Semantics.CriminalRecidivism`, `general_iff` characterizes general recidivism. `parole_window` and `five_year_boundary` establish the start at parole expiry and the inclusive five-year limit. `listed_pair` covers all combinations of the three categories for intentional adult offenses. `unresolved_iff` identifies cases reserved for review and `parole_bar` connects the result to Article 81. See `docs/en/topics/criminal/criminal-recidivism.md` for time units and sources.
 
 ## Supplementary filing and completed distributions in liquidation
 
