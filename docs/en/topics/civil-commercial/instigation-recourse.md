@@ -1,0 +1,5 @@
+## How much can the victim still recover after the guardian pays CNY 40?
+
+Someone induces a person with limited civil capacity to commit a tort. The victim claims against both the instigator and the guardian. The compensable loss is CNY 100. The guardian’s established responsibility for inadequate supervision amounts to CNY 30. If the guardian pays CNY 40 first, the victim can still claim CNY 60 from the instigator. The guardian may separately recover the excess CNY 10 from the instigator. If the guardian pays exactly CNY 30 first, the victim has CNY 70 outstanding and the guardian has no excess to recover.
+
+[The model of Civil Code Article 1169(2) and Articles 11 and 12 of the SPC Tort Interpretation (I)](../../../../CnLaw/Semantics/CivilCommercial/Tort/Instigation.lean) also covers an aider. An instigator or aider who neither knew nor should have known of the actor’s lack of or limitation on civil capacity cannot rely on that ground alone to claim exemption or joint and several liability with the guardian.
