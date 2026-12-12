@@ -6084,6 +6084,146 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_some_business
 #print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_within_day
 
+-- WarehousePickup
+#print axioms CnLaw.Semantics.WarehousePickup.open_term_parties
+#print axioms CnLaw.Semantics.WarehousePickup.unknown_timing
+#print axioms CnLaw.Semantics.WarehousePickup.sufficient_voucher
+#print axioms CnLaw.Semantics.WarehousePickup.no_early_reduction
+#print axioms CnLaw.Semantics.WarehousePickup.late_unpriced
+#print axioms CnLaw.Semantics.WarehousePickup.positive_increment
+#print axioms CnLaw.Semantics.WarehousePickup.deposit_iff
+#print axioms CnLaw.Semantics.WarehousePickup.picked_ends_notice
+#print axioms CnLaw.Semantics.WarehousePickup.fee_ignores_notice
+#print axioms CnLaw.Semantics.WarehousePickup.notice_ignores_fees
+#print axioms CnLaw.Semantics.WarehousePickup.collection_examples
+
+-- GiftDefect
+#print axioms CnLaw.Semantics.GiftDefect.ordinary_no_seller
+#print axioms CnLaw.Semantics.GiftDefect.burden_limit
+#print axioms CnLaw.Semantics.GiftDefect.unknown_burden
+#print axioms CnLaw.Semantics.GiftDefect.damages_independent
+#print axioms CnLaw.Semantics.GiftDefect.ground_suffices
+#print axioms CnLaw.Semantics.GiftDefect.missing_link
+#print axioms CnLaw.Semantics.GiftDefect.cause_excluded
+#print axioms CnLaw.Semantics.GiftDefect.unknown_overlap
+#print axioms CnLaw.Semantics.GiftDefect.invalid_overlap
+#print axioms CnLaw.Semantics.GiftDefect.net_conservation
+#print axioms CnLaw.Semantics.GiftDefect.full_overlap
+#print axioms CnLaw.Semantics.GiftDefect.defect_examples
+
+-- LeaseRepair
+#print axioms CnLaw.Semantics.LeaseRepair.repair_duty_iff
+#print axioms CnLaw.Semantics.LeaseRepair.other_agreement_controls
+#print axioms CnLaw.Semantics.LeaseRepair.fault_never_creates_default_duty
+#print axioms CnLaw.Semantics.LeaseRepair.missing_duty_evidence
+#print axioms CnLaw.Semantics.LeaseRepair.unfulfilled_after_period
+#print axioms CnLaw.Semantics.LeaseRepair.within_period
+#print axioms CnLaw.Semantics.LeaseRepair.cutoff_is_still_in_period
+#print axioms CnLaw.Semantics.LeaseRepair.first_instant_after_cutoff
+#print axioms CnLaw.Semantics.LeaseRepair.timely_fulfillment
+#print axioms CnLaw.Semantics.LeaseRepair.late_fulfillment
+#print axioms CnLaw.Semantics.LeaseRepair.later_completion_preserves_history
+#print axioms CnLaw.Semantics.LeaseRepair.missing_reasonable_deadline
+#print axioms CnLaw.Semantics.LeaseRepair.invalid_deadline
+#print axioms CnLaw.Semantics.LeaseRepair.observation_horizon
+#print axioms CnLaw.Semantics.LeaseRepair.future_request
+#print axioms CnLaw.Semantics.LeaseRepair.before_request
+#print axioms CnLaw.Semantics.LeaseRepair.absent_request
+#print axioms CnLaw.Semantics.LeaseRepair.unknown_request
+#print axioms CnLaw.Semantics.LeaseRepair.unknown_performance_after_period
+#print axioms CnLaw.Semantics.LeaseRepair.future_completion
+#print axioms CnLaw.Semantics.LeaseRepair.completion_before_request
+#print axioms CnLaw.Semantics.LeaseRepair.expense_requires_duty
+#print axioms CnLaw.Semantics.LeaseRepair.notice_cannot_override_fault
+#print axioms CnLaw.Semantics.LeaseRepair.other_agreement_does_not_identify_payer
+#print axioms CnLaw.Semantics.LeaseRepair.no_actual_self_repair
+#print axioms CnLaw.Semantics.LeaseRepair.procedure_blocks_expense
+#print axioms CnLaw.Semantics.LeaseRepair.expense_exact
+#print axioms CnLaw.Semantics.LeaseRepair.lessor_expense_iff
+#print axioms CnLaw.Semantics.LeaseRepair.missing_amount_is_not_zero
+#print axioms CnLaw.Semantics.LeaseRepair.negative_amount_rejected
+#print axioms CnLaw.Semantics.LeaseRepair.zero_and_one_fen
+#print axioms CnLaw.Semantics.LeaseRepair.one_fen_sensitivity
+#print axioms CnLaw.Semantics.LeaseRepair.premature_repair_not_cured_by_later_delay
+#print axioms CnLaw.Semantics.LeaseRepair.relief_iff
+#print axioms CnLaw.Semantics.LeaseRepair.fault_relief_requires_review
+#print axioms CnLaw.Semantics.LeaseRepair.impact_unknown_is_not_no_impact
+#print axioms CnLaw.Semantics.LeaseRepair.relief_independent_of_notice_and_expense
+#print axioms CnLaw.Semantics.LeaseRepair.repair_allocation_does_not_set_adjustment_terms
+#print axioms CnLaw.Semantics.LeaseRepair.expense_independent_of_use_impact
+#print axioms CnLaw.Semantics.LeaseRepair.ordinary_family
+#print axioms CnLaw.Semantics.LeaseRepair.nonempty_reimbursement
+#print axioms CnLaw.Semantics.LeaseRepair.acceptance_800_yuan
+#print axioms CnLaw.Semantics.LeaseRepair.eligible_amount_missing_with_relief
+
+-- RouteFreight
+#print axioms CnLaw.Semantics.RouteFreight.compliant_route
+#print axioms CnLaw.Semantics.RouteFreight.no_extra
+#print axioms CnLaw.Semantics.RouteFreight.missing_route
+#print axioms CnLaw.Semantics.RouteFreight.missing_compliance
+#print axioms CnLaw.Semantics.RouteFreight.missing_causation
+#print axioms CnLaw.Semantics.RouteFreight.causal_split
+#print axioms CnLaw.Semantics.RouteFreight.inconsistent_increment
+#print axioms CnLaw.Semantics.RouteFreight.cap_and_conservation
+#print axioms CnLaw.Semantics.RouteFreight.bill_examples
+
+-- ConsignorInstructions
+#print axioms CnLaw.Semantics.ConsignorInstructions.before_all_instructions
+#print axioms CnLaw.Semantics.ConsignorInstructions.permission_iff
+#print axioms CnLaw.Semantics.ConsignorInstructions.delivery_cutoff
+#print axioms CnLaw.Semantics.ConsignorInstructions.missing_ledger
+#print axioms CnLaw.Semantics.ConsignorInstructions.unrelated_excluded
+#print axioms CnLaw.Semantics.ConsignorInstructions.causal_addition
+#print axioms CnLaw.Semantics.ConsignorInstructions.unknown_positive_loss
+#print axioms CnLaw.Semantics.ConsignorInstructions.zero_neutral
+#print axioms CnLaw.Semantics.ConsignorInstructions.redirect_example
+
+-- JointPatent
+#print axioms CnLaw.Semantics.JointPatent.bad_roster
+#print axioms CnLaw.Semantics.JointPatent.objection_blocks
+#print axioms CnLaw.Semantics.JointPatent.conflict_separate
+#print axioms CnLaw.Semantics.JointPatent.missing_position
+#print axioms CnLaw.Semantics.JointPatent.single_waiver
+#print axioms CnLaw.Semantics.JointPatent.free_use_iff
+#print axioms CnLaw.Semantics.JointPatent.grant_missing
+#print axioms CnLaw.Semantics.JointPatent.priority_iff
+#print axioms CnLaw.Semantics.JointPatent.three_party_example
+
+-- DevelopmentSecret
+#print axioms CnLaw.Semantics.DevelopmentSecret.default_iff
+#print axioms CnLaw.Semantics.DevelopmentSecret.prior_delivery_bar
+#print axioms CnLaw.Semantics.DevelopmentSecret.delivery_pending
+#print axioms CnLaw.Semantics.DevelopmentSecret.use_independent
+#print axioms CnLaw.Semantics.DevelopmentSecret.other_actors
+#print axioms CnLaw.Semantics.DevelopmentSecret.terms_priority
+#print axioms CnLaw.Semantics.DevelopmentSecret.patent_boundary
+#print axioms CnLaw.Semantics.DevelopmentSecret.transfer_example
+
+-- ConsultingOutcome
+#print axioms CnLaw.Semantics.ConsultingOutcome.terms_priority
+#print axioms CnLaw.Semantics.ConsultingOutcome.provider_iff
+#print axioms CnLaw.Semantics.ConsultingOutcome.client_iff
+#print axioms CnLaw.Semantics.ConsultingOutcome.joint_separate
+#print axioms CnLaw.Semantics.ConsultingOutcome.missing_evidence
+#print axioms CnLaw.Semantics.ConsultingOutcome.cost_terms_independent
+#print axioms CnLaw.Semantics.ConsultingOutcome.creator_independent
+#print axioms CnLaw.Semantics.ConsultingOutcome.normal_costs
+#print axioms CnLaw.Semantics.ConsultingOutcome.normality_boundary
+#print axioms CnLaw.Semantics.ConsultingOutcome.consulting_example
+
+-- CustodyCollection
+#print axioms CnLaw.Semantics.CustodyCollection.depositor_anytime
+#print axioms CnLaw.Semantics.CustodyCollection.unbounded_request
+#print axioms CnLaw.Semantics.CustodyCollection.asymmetry_iff
+#print axioms CnLaw.Semantics.CustodyCollection.missing_term
+#print axioms CnLaw.Semantics.CustodyCollection.fixed_exceptions
+#print axioms CnLaw.Semantics.CustodyCollection.due_iff
+#print axioms CnLaw.Semantics.CustodyCollection.incomplete_trigger
+#print axioms CnLaw.Semantics.CustodyCollection.separate_accounts
+#print axioms CnLaw.Semantics.CustodyCollection.item_conservation
+#print axioms CnLaw.Semantics.CustodyCollection.invalid_count
+#print axioms CnLaw.Semantics.CustodyCollection.return_examples
+
 -- 《民法典》合同编房屋承租人优先购买权、拍卖五日前通知与侵害赔偿（第 726–728 条）
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_coowner_excludes_preemption
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_close_relative_excludes_preemption

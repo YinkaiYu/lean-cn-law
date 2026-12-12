@@ -1415,6 +1415,15 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
+  CnLaw.Semantics.WarehousePickup.demoOutput
+  CnLaw.Semantics.GiftDefect.demoOutput
+  CnLaw.Semantics.LeaseRepair.demoOutput
+  CnLaw.Semantics.RouteFreight.demoOutput
+  CnLaw.Semantics.ConsignorInstructions.demoOutput
+  CnLaw.Semantics.JointPatent.demoOutput
+  CnLaw.Semantics.DevelopmentSecret.demoOutput
+  CnLaw.Semantics.ConsultingOutcome.demoOutput
+  CnLaw.Semantics.CustodyCollection.demoOutput
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
