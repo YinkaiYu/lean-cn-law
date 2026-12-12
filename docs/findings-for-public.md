@@ -816,11 +816,330 @@
 - **第 548 条抗辩延续**：债务人接到转让通知且对让与人有抗辩事由的，该抗辩可以向受让人主张，充要条件全称核验（[`art548_defense_continuation_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art548_defense_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 - **第 549 条债务人抵销权与金额守恒**：核验债务人的债权先于或同时于转让债权到期可抵销、晚于到期且非同一合同不可抵销、基于同一合同产生的即使晚于到期亦可抵销的三态悬崖，并全称证明抵销额为两笔债权额中较小者、抵销额与余额之和恒等于原债权额的金额守恒（40 万元对 25 万元算例：抵销 250,000 元、债务人对让与人的债权余 150,000 元）（[`art549_earlier_or_same_due_allows_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_later_due_without_same_contract_bars_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_same_contract_allows_later_due_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_gate_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_conserved`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_no_setoff_without_eligibility`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：第三人欺诈可撤销要件、相对人善意悬崖与撤销请求现实可提性（第 149 条）
+
+本专题在 `CnLaw/Semantics/ThirdPartyFraudVoidable.lean` 中对《民法典》第 149 条进行 Lean 4 正面核验（14 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean`（第 152 条除斥期间总伞、第 188/192/195/199 条时效）分工互补——该模块已把撤销权行使期间参数化建模，本模块仅核验撤销权的成立要件；与同批 `duress-revocable-window`（第 150 条胁迫，不同条、不同起算点）互相声明边界）。
+
+- **第 149 条四要件与相对人善意悬崖**：以第三人实施欺诈行为、使一方在违背真实意思的情况下实施、民事法律行为已实施、对方知道或者应当知道该欺诈行为四项要件建模，核验“相对人明知”（知道为真、应当知道为假）与“应知而不知”（知道为假、应当知道为真）两侧撤销权均成立，而“善意无过失”（既不知道且不应当知道）时撤销权不成立的布尔悬崖；全称证明四要件充要条件与“知道或者应当知道”择一充分性（[`art149_revocation_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_revocable_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_good_faith_bars`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_counterparty_bad_faith_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_knew_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_ought_to_know_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **要件缺失的全称边界**：核验第三人未实施欺诈、未使一方违背真实意思实施时撤销权均不成立（[`art149_third_party_fraud_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_against_true_intent_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **善意与非善意的互补守恒**：全称证明相对人善意当且仅当非善意不成立，且善意与非善意必居其一，二者既互斥又穷尽，无第三种状态；并在前三要件齐备时证明撤销权成立与非善意成立互为充要（[`art149_good_faith_iff_not_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_faith_exhaustive`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_given_elements_revocable_iff_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **撤销请求的现实可提性**：以 `Option Nat` 承载请求撤销之日，`none` 表示尚未请求；核验撤销权成立且已请求的方可提出，撤销权成立但未请求（`none`）的不可提出，撤销权不成立的无论是否请求均不可提出（[`art149_request_day_none_unavailable`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_available_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：意思表示生效时点——对话知道、非对话到达与数据电文进入指定系统（第 137 条）
+
+本专题在 `CnLaw/Semantics/ContractFormationTiming.lean` 中对《民法典》第 137 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料依据声明：第 137 条位于总则编而非合同编，原文逐字引自 `corpus/civil_code_general.md`（第 511、513 行）；合同编第 474 条（要约生效时间）与第 484 条（通知承诺生效时间）明文援引第 137 条，本模块构成合同成立时点核验的总则基座。与既有 `DebtAssignmentNotice.lean`（其模块头将转让通知的形式与到达时点认定即第 137 条列为未建模范围，本模块恰为该声明补洞）、`ContractPayment.lean`（第 560–561 条还款抵充）、`ContractTermination.lean`（第 563–566 条解除规则）条文不重叠、互为边界；同批 offer-withdrawal-priority 专题核验第 141 条撤回时序，其到达概念以本模块为基座，撤回不在本模块建模。
+
+- **第 137 条第 1 款对话规则**：以对话方式作出的意思表示，相对人知道其内容时生效。核验知道悬崖双向边界——知道前一日（第 9 日）未生效、知道当日（第 10 日）生效，知道之日顺延一日（耳背至第 11 日才知道）者第 10 日仍不生效，从未知道（`none`）永不生效、不静默归零；并全称证明生效状态的充要刻画（[`art137_conversational_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_conversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 1 句非对话到达规则**：信函第 15 日到达的，第 14 日未生效、第 15 日生效；未到达（`none`）永不生效；全称充要刻画随之（[`art137_nonconversational_arrival_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_nonconversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 2 句数据电文二分规则**：相对人指定特定系统接收数据电文的，进入该特定系统时生效（第 20 日进入者第 19 日未生效、第 20 日进入即生效，无需实际阅读；未进入永不生效）；未指定特定系统的，自相对人知道或者应当知道该数据电文进入其系统时生效——进入日（第 18 日）与知道日（第 21 日）分离时第 18 日、第 20 日均未生效、第 21 日才生效，单纯进入不产生生效效力；全称证明生效日恒为知道日而非进入日、凡早于知道日之日（含进入之日）均未生效（[`art137_designated_entry_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_designated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_day_is_knowledge_not_entry`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+
+
+---
+
+### 《民法典》要约撤回时序增补核验：撤回生效时点悬崖、撤回有效与要约存活的互斥穷尽（第 141、475 条）
+
+本专题在 `CnLaw/Semantics/OfferWithdrawalPriority.lean` 中对《民法典》第 141 条（意思表示撤回，语料见 `corpus/civil_code_general.md`）与第 475 条（要约撤回适用第 141 条，语料见 `corpus/civil_code_contracts.md`）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条合同权利义务终止）条文不重叠）。
+
+- **撤回生效的时点悬崖**（第 141 条、第 475 条）：以要约到达日 `D` 与撤回通知到达日 `W` 为输入，核验 `W ≤ D` 为撤回有效的充要条件——要约第 100 日到达时，撤回通知第 99 日（先于一日）与第 100 日（同时）到达均使撤回有效、要约失效，第 101 日（后于一日）到达则撤回无效、要约存活；另以第 200 日算例核验平移位置上的同一悬崖（[`art141_withdrawal_cliff_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_succeeds_iff_not_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_survives_iff_strictly_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **撤回有效与要约存活的互斥穷尽（守恒）**：全称证明对任意到达日 `(D, W)`，恰居其一——要么撤回有效且要约不存活，要么撤回无效且要约存活；二者不得同时成立（[`art141_priority_partition`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_mutual_exclusion`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **先于、同时、后于三态规则**：分别核验 `W < D`、`W = D`、`D < W` 三种先后关系下撤回效力与要约存活的法律效果，并将“同时到达”与“先于到达”并列同归撤回有效（[`art141_before_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_simultaneous_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_after_arrival_bars_withdrawal`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **`Option Nat` 缺失口径与分类**：任一到达日缺省为 `none` 时，撤回效力、要约失效、要约不失效均返回 `none` 而不静默归零，优先顺序归入“不能认定”；两到达日均已知时分别返回 `some (W ≤ D)` 与 `some (D < W)`（[`art141_option_branches_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_known_some_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_unknown_none`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_decide_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **一致性与不变量**：全称证明到达日整体平移同一日数不改变撤回效力与要约存活结论（[`art141_translation_invariant`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)），并给出先于、同时、后于三分类的充要刻画（[`art141_class_before_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_simultaneous_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_after_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：通谋虚伪表示表面行为无效与隐藏行为效力双分支（第 146 条）
+
+本专题在 `CnLaw/Semantics/ShamContractHiddenAct.lean` 中对《民法典》第 146 条进行 Lean 4 正面核验（22 条公开定理，不新增立法缺陷记录；与 `ContractTermination.lean`（第 563–566 条解除规则）、`contract-formation-timing`（第 137 条意思表示生效时点）、`conditions-fabricated`（第 159 条条件拟制）分工边界已在模块头声明；与 `CompanyLaw.lean`、`CompanyTransactions.lean` 中《公司法》第 146 条标识不同法不同条，不重叠）。
+
+- **第 146 条第 1 款表面行为无效**：行为人与相对人以虚假的意思表示实施的民事法律行为无效。以 `falseDeclaration` 承载通谋虚伪要件，核验表面行为在通谋虚伪时恒无效、非虚假意思表示时不因本条无效的双向边界，算例为表面合同 1,000,000 元、隐藏合同 1,500,000 元（[`art146_surface_void_iff_false_declaration`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_surface_void_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 146 条第 2 款隐藏行为效力单独判定**：以第 143 条有效要件、第 153 条无效情形与第 502 条批准生效建模隐藏行为效力，核验隐藏行为有效（算例一）、因违反强制性规定且但书不适用而无效（算例二）、因但书适用而有效（算例三）、因违背公序良俗而无效（算例四）、因未办理批准而不生效（算例五）、因已办理批准而生效（算例六）六类分支（[`art146_hidden_act_valid_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_branches_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 153 条强制性规定但书与第 502 条批准生效**：全称证明强制性规定要件的充要刻画与但书三向算例（违反且但书不适用无效、违反但但书适用有效、不违反有效），并核验未批准（`approvalDay = none`）不生效与已批准（`some d`）生效的双向悬崖（[`art146_mandatory_proviso_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_mandatory_proviso_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_public_order_void`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_none_not_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_some_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_cliff_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **隐藏价款 Option Nat 与双分支结构化判定**：隐藏价款以 `Option Nat` 承载，`none` 分支显式返回 `none`，不静默归零；以 `shamValidityBranch` 将交易判定为隐藏行为有效/不生效两分支（[`art146_hidden_price_divergence_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_none_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_divergence_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **单一评价守恒与合同编通则解释第 14 条规避分支**：证明通谋虚伪场景下有效评价计数恒等于隐藏行为分支计数且至多为一（同一事实不被表面行为与隐藏行为双重评价），并核验表面无效而隐藏可有效可无效的独立性；参照合同编通则解释第 14 条，核验规避强制性规定时隐藏行为效力取决于但书、规避批准手续时取决于是否已批准（[`art146_single_evaluation_invariant`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_effective_act_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_independent_of_surface`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_mandatory_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_approval_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：胁迫撤销权的除斥期间起算点悬崖与一年窗口（第 150 条、第 152 条第 1 款第（二）项）
+
+本专题在 `CnLaw/Semantics/DuressRevocableWindow.lean` 中对《民法典》第 150 条胁迫撤销权进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录；与 `CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条除斥总伞与 `Calendar` 参数化期间计算）互补——本模块仅建模第 150 条的起算点“自胁迫行为终止之日”，期间长度援引第 152 条一年口径；与同批 `third-party-fraud-voidable`（第 149 条第三人欺诈）条文不重叠）。
+
+- **第 150 条胁迫撤销权构成要件**：以“一方或者第三人”之一为胁迫行为人、且使对方违背真实意思实施民事法律行为为要件，核验“一方”与“第三人”在撤销权成立上的等价性，含未实施胁迫或未违背真意的双向边界（[`art150_duress_ground_cliffs_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_duress_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_third_party_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间的起算点悬崖**：证明届满日仅由胁迫行为终止日决定，与行为实施日、知道日、请求日无关，且不早于以行为日或知道日起算的届满日；以行为第 50 日、知道第 60 日、胁迫第 100 日终止的算例核验：第 420 日请求依行为日起算（届满第 415 日）即告消灭、第 465 日请求依知道日起算（届满第 425 日）即告消灭，而依终止日起算（届满第 465 日）均存续（[`art150_deadline_determined_by_termination`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_correct_anchor_not_earlier`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_act_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_knowledge_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间双向悬崖**：终止日第 100 日时，第 464 日、第 465 日请求存续而第 466 日请求消灭；终止日第 0 日时，第 365 日存续而第 366 日消灭（[`art150_one_year_cliff_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **撤销权状态三态守恒与一致性**：状态恰为存续、消灭、未起算三者之一且两两互斥，存续与消灭互补，状态判定与届满日判定一致，期间长度守恒（届满日减终止日恒为 365 日）（[`art150_status_trichotomy`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_mutex`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_alive_extinguished_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_consistency`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_window_length_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **`Option Nat` 终止日兜底**：胁迫尚未终止（`none`）时一年期间尚未起算，状态恒为未起算、撤销权恒存续且不消灭（[`art150_unterminated_alive_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_unterminated_not_extinguished`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+
+
+---
+
+### 《民法典》附条件法律行为双向拟制增补核验：不正当促成/阻止的拟制悬崖、反状态守恒与四象限行为矩阵（第 159 条）
+
+本专题在 `CnLaw/Semantics/ConditionsFabricated.lean` 中对《民法典》第 159 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_general.md` 第 158、159 条——第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条，已按语料实际位置引用并与聚法现行版交叉核对一致。与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）、`ShamContractHiddenAct`（第 146 条通谋虚伪）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条解除规则）不同制度）。
+
+- **双向拟制悬崖与四象限行为矩阵**（第 159 条）：以条件真实成就状态 `A`（成就日存在即已成就）与当事人行为 `prevent`/`promote`、为自己利益、不正当三项要件建模，核验四象限——正当促成（真实成就，维持成就）、不正当促成（真实成就，视为不成就）、正当阻止（真实未成就，维持不成就）、不正当阻止（真实未成就，视为已经成就），另核验非为自己利益不拟制（[`art159_four_quadrants_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_deems_achieved`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_promotion_deems_unachieved`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制结果与真实成就状态必然相反（守恒/不变量）**（第 159 条）：全称证明拟制适用（扭曲成立）时拟制结果恒为真实成就状态的否定，拟制不适用时恒维持真实成就状态，并给出异或不变量（[`art159_deemed_opposite_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_flips_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_no_distortion_preserves_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_deemed_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制适用要件**（第 159 条）：为自己利益、不正当、行为与真实成就状态相衔接（阻止对应未成就、促成对应已成就）三项齐备方发生拟制（[`art159_distortion_core_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **正当、非为自己利益、未影响成就状态不拟制**（第 159 条）：正当行为、非为自己利益、未实施阻止或促成行为、阻止未奏效、促成未奏效均不发生拟制（[`art159_proper_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_not_for_own_benefit_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_neither_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_prevention_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_promotion_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **`Option Nat` 视为成就日与利益数额**（第 159 条）：视为成就日存在性恒等于视为成就状态，不正当阻止以拟制适用日填充，视为不成就或未成就返回 `none`；已实现利益在数额未确定时返回 `none`，不静默归零（[`art159_deemed_day_some_iff_deemed`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_unachieved_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_actual_unfulfilled_iff_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_day`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_promotion_deemed_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_none_not_zero`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_realized_benefit_some_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_preserved_when_effective`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制对法律行为效力的效果切换**（第 159 条衔接第 158 条分类）：附生效条件自条件（视为）成就时生效、附解除条件自条件（视为）成就时失效，同一拟制状态在两种条件下效果相反（[`art159_efficacy_switch_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_efficacy_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
+
+本专题在 `CnLaw/Semantics/UnauthorizedAgencyTriple.lean` 中对《民法典》第一百七十一条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 629–635 行（第 171 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准）。与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的撤销权是效力待定代理行为中的形成权，并非合同解除权；与同批 `self-dealing-agency`（第 168 条自己代理与双方代理的效力规则）分工互补。
+
+- **第 171 条第 1 款三种无权形态同一规则**：没有代理权、超越代理权或者代理权终止后仍然实施代理行为，三种形态适用同一条款，均属无权代理；未经被代理人追认的，对被代理人不发生效力。证明三形态枚举锚与更换形态不改变终局效力的全称定理（[`art171_three_defects_all_unauthorized_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_three_defects_same_outcome`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 2 款三十日催告悬崖**：以收到催告日第 100 日为例，第 129 日与第 130 日（最后一日，含）表示追认均有效，第 131 日（第 31 日）表示无效；沉默自窗口届满之日（第 130 日，含）起视为拒绝追认，明确拒绝在任何时点均不生追认效力（[`art171_ratification_window_cliffs_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_within_window_iff`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_effective_iff_timely_ratification`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_silence_deemed_refusal_cliffs_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_explicit_refusal_never_effective`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_late_ratification_is_refusal`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 2 款追认前善意撤销的竞合**：第 120 日追认、第 119 日撤销的，撤销先到而确定不生效；第 121 日撤销的，追认先到而对被代理人有效；无撤销通知的，追认有效。全称证明非善意相对人无撤销权（其效果只能为有效或不生效）、三态互斥穷尽且追认与撤销不能并存（[`art171_revocation_before_ratification_wins_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_ratification_before_revocation_wins_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_no_revocation_means_effective_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_ratification_revocation_mutually_exclusive`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_effect_trichotomy`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_no_revocation`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 3 款赔偿上限**：以履行利益 1,000,000 分（10,000 元）为上限，请求 800,000 分全额支持、1,200,000 分仅支持 1,000,000 分；任一输入缺省返回缺省值而不静默归零，并全称证明可支持赔偿额不超过履行利益（[`art171_damages_cap_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_damages_capped`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_expected_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_claimed_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 4 款过错分担守恒**：相对人知道或者应当知道行为人无权代理的，相对人和行为人按各自过错承担责任；相对人过错份额与行为人份额之和恒等于 100%，且非善意相对人同时丧失第 3 款的履行/赔偿选择资格（[`art171_fault_shares_conserved`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_bars_good_faith_relief`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_fault_liability_iff`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
+
+本专题在 `CnLaw/Semantics/SelfDealingAgency.lean` 中对《民法典》第一百六十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 615–617 行（第 168 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准，已在模块头、PR 正文与本映射三处声明）。与同批 `unauthorized-agency-triple`（第 171 条无权代理的三十日催告期、追认前善意撤销与赔偿上限）分工互补——本模块处理第 168 条自己代理与双方代理的禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的效力判定是代理行为本身的生效要件，并非合同解除权。
+
+- **第 168 条第 1 款自己代理的禁止与例外**：代理人不得以被代理人的名义与自己实施民事法律行为，但是被代理人同意或者追认的除外。证明未经同意或追认的自己代理行为不生效（[`art168_self_prohibited_without_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)），且行为生效当且仅当被代理人事先同意或事后追认（[`art168_self_consent_exception_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **第 168 条第 2 款双方代理的禁止与例外**：代理人不得以被代理人的名义与自己同时代理的其他人实施民事法律行为，但是被代理的双方同意或者追认的除外。证明须双方均经同意或追认方生效（[`art168_dual_both_required_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)），仅一方同意或追认的仍不生效（[`art168_dual_one_sided_ineffective`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **同意与追认等值及 `Option Nat` 兜底**：事先同意与事后追认在取消禁止上完全等值，任一单独即足使行为生效，二者并存不产生额外效果（[`art168_consent_ratification_equivalent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consent_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)）；追认日以 `Option Nat` 承载，`none` 不构成批准而 `some d` 构成批准（[`art168_ratification_none_not_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_some_is_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力与对价的独立性**：同一 500,000 分（5,000 元）交易，效力仅由代理形态与批准状态决定，对价记载与否及数额均不改变结论，缺省（`none`）不静默归零（[`art168_consideration_independent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consideration_independence_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力二态穷尽、互斥与批准数守恒**：任一案件终局效力恰为生效或不生效二者之一且互斥（[`art168_effect_trichotomy`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_effect_mutex`](../CnLaw/Semantics/SelfDealingAgency.lean)）；行为生效当且仅当已获批准的当事方数恰好等于法定必需方数（自己代理 1 方、双方代理 2 方）（[`art168_effect_iff_approval_count_conserved`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **两维四象限悬崖锚**：以同意/未同意 × 自己代理/双方代理两维四象限核验，同一 500,000 分交易——自己代理经同意生效、未同意不生效；双方代理双方均同意生效，仅一方同意或双方均未同意均不生效；第 30 日追认亦使交易生效（[`art168_self_dealing_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_dual_agency_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_suffices_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：减损义务的损失切割与合理费用负担（第 591 条）
+
+本专题在 `CnLaw/Semantics/DamageMitigationSplit.lean` 中对《民法典》第 591 条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录；与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠）。
+
+- **第 591 条第 1 款减损义务与损失切割**：以「未采取适当措施」与「致使损失扩大」两项要件的合取建模不得请求额，核验违约直接损失 1,000,000 元、未减损致扩大 400,000 元时可赔 1,000,000 元、不得请求 400,000 元（损失总额 1,400,000 元），并全称证明可赔损失与不得请求额之和恒等于损失总额（[`art591_loss_split_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_eq_expanded_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_no_causation_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_loss_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 1 款采取适当措施不发生切割**：已采取适当措施的，扩大部分仍归因于违约，可赔损失恒等于损失总额；同等事实下采取与未采取减损措施的可赔差额恰等于扩大部分（[`art591_mitigated_full_compensation`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigated_expansion_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigation_taken_increases_compensable`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cut_equals_expanded_when_omission`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
 
 <!-- phase:v0.3 -->
+
+## 法定留存还剩一天，可以继续营销吗？
+
+假设营销仅以个人同意为依据。个人撤回同意后，同一记录依法还须保存一天。按《个人信息保护法》第47条，处理者当天就须停止营销，只能存储和采取必要的安全保护措施。次日留存期届满，若技术上可以删除，处理者应主动删除，无需等待个人提出请求。未删时个人有权请求删除。若技术上仍难以删除，处理限制继续。这里的一天是假设的剩余时间，具体留存要求须另查法律、行政法规。
+
+## 两名董事能要求召开临时股东会，也能直接主持吗？
+
+按[《公司法》第 61–63 条](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日施行），以设董事会、监事会的多股东有限公司非首次会议为例。6 名董事中 2 名提议就应召开临时会议。董事会召集时，即使董事长和副董事长都不能履职，3 名董事共同推举同一名董事仍只占一半，4 名才够。
+
+若董事会不能履行或不履行召集职责，先由监事会召集和主持。只有监事会也不召集和主持，代表 10% 表决权的股东才可自行召集和主持，9% 不够。这里核验的是权限顺位，未认定立法缺陷。
+
+## 认缴一样多，增资时能优先认缴的金额也一样吗？
+
+甲乙各认缴 100 万元，分别实缴 30 万元和 70 万元。有限公司增资 20 万元，同等条件下，若无特别发行限制且全体股东未约定偏离比例规则，甲可优先认缴 6 万元，乙可优先认缴 14 万元。只改变未缴部分，额度不变。若换成股份有限公司为增资发行新股，同样的数字不会自动给两人优先认购权，还要看章程或股东会决议是否赋权。[公司法第 227 条规则核验](../CnLaw/Semantics/CompanyCapitalIncrease.lean)
+
+## 债权人提议金额达标，能否少留一天通知时间？
+
+债权总额 400 万元，债权人向会议主席提议召开后续会议，合计 100 万元恰好达标。同一群体把这笔金额拆成 40 万和 60 万元，资格不变。普通程序下，管理人即使只对一名已知债权人提前 14 日通知，也未满足提前 15 日的要求。增加提议金额无法补足这一天。快速审理中全体已知债权人同意缩期的情况另计。这里只核验召开与通知条件，不判断决议效力。[Lean](../CnLaw/Semantics/BankruptcyMeeting.lean)
+
+## 责任保险中，第三者能向保险人要多少？
+
+普通责任保险下，被保险人对一名第三者的赔偿责任已确定为 8 万元，全部属于承保风险，合同限额 5 万元，无免赔或其他调整。被保险人一分钱也没赔，保险人就不得先把保险金付给被保险人。若被保险人请求直付，保险人应直接向第三者支付 5 万元。
+
+如果被保险人不履行赔偿责任，第三者起诉保险人或将保险人与被保险人列为共同被告时，被保险人仍未请求直付，法院可以认定其怠于请求。法院作出这一认定后，第三者可向保险人直索 5 万元。起诉本身不会自动触发认定，超出限额的 3 万元也不会因此转由保险人承担。
+
+## 首期已过三年，还能申请执行吗？
+
+同一生效文书规定分期给付，首期届满三年、最后一期届满一年时，民事诉讼法第 250 条的两年期间只走过一年。即使最后一期已届满两年零一天，在无中止、中断、顺延且其他受理条件齐备时，法院仍应受理首次申请。根据民诉法解释第 481 条，只有被执行人提出时效异议且法院审查成立，才依此裁定不予执行。受理本身不能预告执行结果。
+
+## 依法不负刑事责任，就一定要强制医疗吗？
+
+不能单凭这项认定决定。假设一名精神病人经法定程序鉴定依法不负刑事责任，其暴力行为严重危害公民人身安全，社会危害性已达到犯罪程度。如果没有继续危害社会的可能，就不符合条件。如果这一点还没查明，结论仍待定。如果确认有这种可能，法院经审理认定全部条件成立，就应在一个月以内作出强制医疗决定。
+
+执行期间，机构定期评估后确认当事人已不具有人身危险性，也不需要继续强制医疗，应及时提出解除意见，报原决定法院批准。本人和近亲属也可以直接申请。机构须在收到该院解除决定书的当天解除强制医疗。见[刑事诉讼法第 302–306 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)和[最高法解释第 630、645–647 条](https://www.court.gov.cn/zixun/xiangqing/286491.html)。
+
+## 有限责任公司设立时的出资缺口
+
+甲按章程在公司设立时应缴100万元，实际缴了60万元。乙、丙与甲共同设立公司，丁后来才入股。依《公司法》第五十条，甲、乙、丙对同一笔40万元缺口承担连带责任。乙补了15万元后，公司再向三人中的任何人请求补缴，合计最多还能收回25万元。丁不会仅因后来入股而承担本条责任。 [Lean](../CnLaw/Semantics/CompanyFormation.lean)
+
+## 货到了管理人手中，出卖人还能取回吗？
+
+法院受理买受人的破产申请时，货已发出，买受人尚未收货，10 万元价款已付 9 万元。出卖人在途中通知承运人返还货物，拦截失败。货到后，出卖人再向管理人主张取回，管理人应予准许。若此前从未及时主张，货到后才首次提出，管理人不应准许。
+
+按本模型，若管理人在处理取回请求前补足 1 万元并请求交付，出卖人应交付，货已到达时即由管理人保有。若仍差一分，即使请求交付，也不能据此排除及时主张的取回。这里只检验在途取回规则，不认定法律漏洞。
+
+## 全国社保基金选定新管理人后，原任何时退任？
+
+按[第117号令](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm)第28、29、35、36、59条，自2027年1月1日起，在境内委托投资中，若只有托管人有充分理由认为更换管理人符合基金利益，社保基金会尚未同意时，这一事由尚未成立。同意后，即便新人已经确定、备案齐全，仍须等新人履职。反过来，新人确定并履职后，原任退任，漏报的备案仍待办理。托管人更换也遵循这一交接顺序。[规则核验](../CnLaw/Semantics/NssfHandover.lean)
+
+## 可能判七年，双方能否和解？
+
+非渎职过失犯罪可能判七年有期徒刑，仍在刑诉法第 288 条第一款第二项界限内。若真诚悔罪、通过赔偿等获谅解、被害人自愿和解且无前史，事实清楚、证据充分时法院应告知可以自行和解。若四年前曾故意犯罪，两条路径都被排除。和解仍须审查，即使协议有效，也不自动产生不起诉的结果。[规则核验](../CnLaw/Semantics/CriminalReconciliation.lean)（`seven_year_case`、`agreement_insufficient`）
+
+## 离到期还有十天，破产申请受理后还计息吗？
+
+一笔受理前成立且仍存续的无担保普通金钱债权，本金 10 万元，每天利息 10 元，已计 20 天，原定再过 10 天到期。按[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2007 年 6 月 1 日施行）第 44、46 条，法院受理破产申请时即视为到期并停息。本例按整日计算，以受理日为不计息的第一天，不处理日内时点。本息为 **100,200 元**，受理当天不再加 10 元。
+
+固定受理日，晚些申报、宣告破产或分配都不会增加这笔债权的本息。实际受偿仍取决于程序和财产状况。依第 56 条，最后分配前补充申报的债权人不能补领此前已进行的分配，还须承担补充申报债权的审查确认费用。
+
+## 保理人收回90万元，谁有权取得超出的10万元？
+
+假设保理融资款本息78万元，相关费用2万元。保理人向应收账款债务人主张债权，实收80万元时，两种约定下都没有余额可返还。实收90万元时，有追索权保理人应向应收账款债权人返还10万元，无追索权保理人无需返还这10万元。两者在超过80万元一分钱时就有区别。这是《民法典》第766、767条明定的差异。 [FactoringSurplus](../CnLaw/Semantics/FactoringSurplus.lean)
+
+## 遗属可以选择金额较低的丧葬补助金吗？
+
+可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。
+
+## 调动前的八年工龄还计入经济补偿吗？
+
+在[两条规定共同适用的情形](legal-mapping.md)下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。
+
+## 口头调岗恰满一个月，能否仅凭没有书面协议否定变更？
+
+双方协商一致口头调岗，内容不违反法律、行政法规且不违背公序良俗。《劳动合同法》第 35 条第 1 款要求书面变更。按新岗位实际履行恰满一个月时，《劳动争议解释（一）》第 43 条尚未触发，不能据此认定变更无效。满一个月零一天后，法院对仅因未采用书面形式而主张变更无效的请求不予支持。履行时间等关键事实不明时，模型返回待核。
+
+## 解除前漏通知工会，起诉前补正有什么影响？
+
+单位已建工会，解除符合《劳动合同法》第 39 条，但未按第 43 条事先通知工会。劳动者仅据此请求违法解除赔偿金，6 月 10 日起诉。依劳动争议司法解释（一）第 47 条，若单位 6 月 9 日已有效补正，该项理由不能支持请求。若到 6 月 11 日才有效补正，或确认未补正，则应支持。若只知道两件事都发生在 6 月 10 日，先后仍待核实。
+
+## 公司在北京注册，只在上海工作，双方各向一地申请仲裁怎么办？
+
+同一劳动争议中，北京和上海原本都有地域管辖权。双方分别向两地申请后，由唯一履行地上海的仲裁委管辖。若实际工作地涉及多个辖区，模型比较各履行地仲裁委何时受理。依法受理后，单纯搬迁不改变管辖。[京沪验收例](../CnLaw/Semantics/LaborArbitrationJurisdiction.lean)
+
+## 错过再次鉴定期限，还能申请复查吗？
+
+假设工伤职工申请了鉴定，在设区的市级劳动能力鉴定委员会作出结论当天收到结论，既不服原结论，也认为伤残情况有变化。按《工伤保险条例》（国务院令第586号修订，2011年1月1日起施行）第26、28条，满11个月时，收到后15日的再次鉴定期限已过，复查尚早。满13个月时，可以申请复查。复查从结论作出时起算，不会重开针对原结论的再次鉴定期限。
+
+## 甲乙说好由甲发工资，劳动者还能要求两家一起付吗？
+
+甲乙两家关联公司交替用工，未签书面劳动合同。经综合审查，两家符合[劳动争议解释（二）第3条](../corpus/labor_dispute_interp2.md#L15-L21)第一款第二项的情形。即使两家依法约定由甲付薪，只要查明劳动者没有同意，法院就应支持劳动者要求两家共同付薪的请求。
+
+如果是否同意还没查清，[模型](../CnLaw/Semantics/LaborAffiliatePayment.lean)保留未决。若劳动者同意了这项合法约定，则适用第二款但书。工资约定不能直接用来判断另一项福利待遇。
+
+## 劳动诉讼中加了一项请求，还要再申请仲裁吗？
+
+法院受理劳动争议案件后，甲和乙在各自案件中增加了诉讼请求。甲的新请求与原争议不可分，法院应当合并审理。乙的新请求本身构成独立的劳动争议，法院应当告知乙就这一项向劳动争议仲裁机构申请仲裁。劳动争议司法解释（一）第十四条没有要求乙把原争议也重新提交仲裁。
+
+两例都以请求之间的关系已经查明为前提。仅凭“尚未查明是否不可分”，不能认定新请求独立。
+
+## 企业年金个人缴费 1,600 元，为什么只能暂扣除 1,200 元？
+
+假设上一年度职工工作地所在设区城市的职工月平均工资为 10,000 元，本人按规定统计的月平均工资为 40,000 元。依[财税〔2013〕103号第一条第 2–4 项](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)，先把计税基数封顶到 30,000 元，再乘 4%。符合政策的当期个人缴费中，1,200 元可暂从应纳税所得额扣除，余下 400 元并入当期工资、薪金所得。400 元是计入收入的金额，并非应缴税款。[Lean](../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean)
+
+## 派遣出境工作时，国内工伤保险关系是否中止
+
+职工被派遣出境工作18个月，依法不能参加当地工伤保险。依[《工伤保险条例》第44条](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（2010年修订，2011年1月1日起施行），其国内工伤保险关系**不中止**。单凭出境时长无法判断是否中止。仅缺少参保记录，也不能认定职工无法参保。 [Lean](../CnLaw/Semantics/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+
+## 借调单位答应负担费用，谁承担工伤保险责任？
+
+甲单位的职工借调到乙单位，期间受到工伤事故伤害。即使双方约定乙负担费用，依[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)，仍由甲承担工伤保险责任。没有约定，结论相同。两单位可以商定补偿办法。[模型](../CnLaw/Semantics/WorkInjurySecondment.lean)不判断约定效力，也不计算各项待遇由谁实际支付多少。
+
+## 深圳离职时，月薪和季度工资要一起结清吗？
+
+劳动关系依法解除或终止时，已核定的月薪 8000 元须自解除或终止之日起三个工作日内一次付清。另有按季支付的非加班工资余额 3000 元，可以在合法约定的支付日期支付。两笔钱按各自的支付周期判断，金额大小不影响期限。按季考核仍须每月按不低于最低工资的标准预付部分工资。 [Lean](../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
+## 非工伤第三人侵权医疗费的医保先行支付与追偿
+
+境内非工伤事故中，第三人对依法应负担的 3,000 元合规医疗费全部拒付。无其他排除事由，手续齐备，当地核定应先付 3,000 元，即使患者已自行垫付，基金也应先付。实付后，第三人全部责任已确定且患者尚未获赔，经办机构应要求第三人偿还 3,000 元。若第三人事先已付清，基金无须先付。[Lean](../CnLaw/Semantics/MedicalAdvance.lean)
+
+## 当场罚款 101 元，可以当场收钱吗？
+
+依[《行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年修订，2021 年 7 月 15 日施行）第五十一、五十三、六十七至七十条，假设违法事实确凿、有法定依据、法律无另行规定，且已依法当场决定。若无事后执行困难，也不满足第六十九条的地区缴款例外，公民罚款超过 100 元至 200 元、法人或其他组织超过 100 元至 3000 元，均可当场决定，决定机关及其执法人员均不得自行收缴。两个上限都包含在内（`separation_iff`）。
+
+例如公民被当场罚款 101 元，通常应自收到决定书之日起十五日内到指定银行或通过电子支付系统缴纳。若不当场收缴事后难以执行，执法人员可以当场收缴（`citizen_101`），且必须出具规定的统一专用票据。未出具的，当事人有权拒缴，这不免除罚款。两项权限的差别体现罚缴分离。
+
+## 催告答复期满，还能等到受理后二个月吗？
+
+普通合同在破产申请受理前成立，双方均未履行完毕。假设管理人一直沉默，答复期限无顺延，催告送达后第 30 日截止时，受理起算的二个月还剩 20 天。第 29 日结束时两期都未满，到了第 30 日截止仍未答复，就视为解除。反过来，较晚的催告也不能延长通知期。若已及时决定并通知继续履行，对方当事人应当履行，有权要求担保。经要求已确定不提供担保的，也视为解除。[企业破产法第十八条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../CnLaw/Semantics/BankruptcyContracts.lean)
+
+## 先行羁押 61 日，能折抵多少天？
+
+假设刑期已核定为 120 日，判决执行前可折抵的羁押日期去重后共 61 日。若判管制，前 60 日已经抵满，再多一日就换算到 122 日，余刑为零，另列 2 个刑期日供核验。若判拘役，折抵 61 日，还剩 59 日。这是对[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)的算术核验，不能单凭超额认定法律漏洞或违法羁押。[Lean 模型](../CnLaw/Semantics/CriminalCustodyCredit.lean)
+
+## 漏报社保缴费额后，补办申报时怎么算差额？
+
+按《社会保险法》第 62 条，用人单位上月缴费 10,000 元，本月未按规定申报应缴额，暂按 11,000 元确定。若已缴足这笔钱，补报后核定应缴 10,500 元，则多缴 500 元。若只实缴 10,000 元，则还需补 500 元。征收机构按规定结算，具体退还或抵扣方式另核。[模型与证明](../CnLaw/Semantics/SocialInsuranceAssessment.lean)
+
+## 同一发行人的另一只债券算在哪里？
+
+按[《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)第40、47条，假设上季末保险资金和养老基金总资产分别为6000万元和4000万元，本季末合计增至1.2亿元。两类资金在本季末分别持有同一债券200万元和300万元，保险资金另持同一发行人的另一只债券300万元。假定该发行人已确认为同一法人交易对手，且本例账面余额与交易对手口径余额相同。
+
+两项指标都以上季末的1亿元为分母。第一只债券占500万元 ÷ 1亿元 = **5%**，该法人占800万元 ÷ 1亿元 = **8%**。季末后第10个工作日向两方报齐仍在期限内，任一方到第11个工作日才报就已逾期。[Lean 算例](../CnLaw/Semantics/PensionConcentration.lean)
+
+## 九人董事会何时要从三名独立董事增至五名？
+
+按[《养老保险公司监督管理暂行办法》第15条](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，2023年11月25日施行），唯一控股股东不属例外时，出资和持股均为 50% 只需 3 席。两项均升至 51% 或仅一项升至 51%，都至少要 5 席。若该控股股东为保险集团（控股）公司或保险公司，养老保险公司适用例外时仍需 3 席。加严比例未必增加整数席位。四人董事会两档都需 2 席，只有人数为 3 或至少为 5 时下限才会上升。[席位证明](../CnLaw/Semantics/PensionInsurerBoard.lean)
+
+## 单位分立前已有劳动争议，起诉时列谁？
+
+原单位分立为甲、乙。承受关系明确，甲是分立后的实际用人单位，按[劳动争议解释（一）第26条](https://www.court.gov.cn/zixun/xiangqing/282121.html)列甲。若已认定具体承受劳动权利义务的单位不明确，甲、乙都列。仅凭手头资料不齐，模型不会直接列两家。若原单位与另一单位合并为丙，合并前的争议列丙。
+
+[这项核验](../CnLaw/Semantics/LaborDisputeParties.lean)只回答本条指定哪些单位参加诉讼。甲、乙都参加诉讼，不能据此推断两家如何分担欠薪或是否承担连带责任。
+
+## 新设单位登记后第 21 日仍没办开户，能直接罚款吗？
+
+单凭这一天仍未办理，不能直接适用罚款。按[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)（2026 年第三次修订）第 13 条第 2 款、第 14 条第 1 款和第 39 条，若单位在设立后第 30 日登记，给无账户职工办理开户手续的第 20 日就是设立后第 50 日。第 51 日仍未办且尚无责令，住房公积金管理中心应责令限期办理。假设责令于第 51 日生效，末日为第 60 日，第 60 日仍在期限内，第 61 日仍未办才达到该条的罚款条件，通常幅度为 5 万至 30 万元。例中的责令期限由个案给定。
+
+## 广东参保人转到乙市后，生育医疗费用向哪里申请报销？
+
+假设参保人2024年8月15日分娩时在甲市参保，2026年转到乙市，6月1日申请。若这笔费用确认不能直接结算，仍在分娩次日起三年内，应向甲市经办机构申请。医院开通服务不代表这笔费用已结算。已直结的同笔费用不走第16条，跨省直结另依国家规定。[条文与证明](legal-mapping.md#广东生育医疗费用零星报销的申请地)
+
+## 申请复议后，罚款能从 1000 元升到 1200 元吗？
+
+假设适用 2026 年 7 月 1 日施行的修订条例，只有罚款金额有争议，复议机关查明依法应从 1000 元改为 1200 元，其他条件齐备。没有第三人提出相反请求，即使只需增加一分钱，也应驳回申请人的行政复议请求。这不等于认定原金额正确。若第三人明确提出增至 1200 元的相反请求，可以按依法核定的金额变更。第三人仅参加复议不够，请求本身也不能创设变更事由。若依法应减至 800 元，则应变更为 800 元。 [Lean](../CnLaw/Semantics/ReconsiderationFine.lean)
+
+## 社保基金举报第5个工作日才审查，告知期限会顺延吗？
+
+不会。假设个人丧失资格后，相关受益人涉嫌未按规定告知、隐瞒事实继续违规领取基本养老金。首次举报，对象明确、线索有效，举报人实名且要求告知。有管辖权的人社部门在第5个工作日审查，受理日仍是接收日。从接收起算，第10个工作日告知决定仍在期限内，第11个工作日已逾期。若仅缺管辖权，部门应移送有管辖权的人社部门，实名举报人即使未提出告知要求也应获知去向。[第49号令第7条第（四）项、第21、22条](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html) · [规则核验](../CnLaw/Semantics/FundReportIntake.lean)
+
+## 股东代表诉讼要等满三十日吗？
+
+股份有限公司的股东连续持有恰好 1% 股份满 180 日时，监事会收到其针对董事履职违法致公司损失的适格书面请求。股东维持持股，监事会既未拒绝也未起诉，且没有紧急情形。收件后满 29 日，股东还不能据此为公司利益以自己名义起诉。满 30 日仍未诉，就可以。若已拒诉，无须等满 30 日。情况紧急且不立即起诉将使公司利益受到难以弥补的损害时，适格股东可跳过请求。紧急不能补足持股资格。[Lean 证明](../CnLaw/Semantics/CompanyDerivativeSuit.lean)
+
+## 债权人一直沉默，谁来还这十万元？
+
+欠款10万元，第三人愿承担4万元。假定意思明确，无特殊约定或交易习惯。按民法典第551条，催告后合理期限内债权人始终沉默，原债务人仍独自负担10万元。按第552条，若双方约定加入并已通知债权人，或第三人直接向债权人表示加入，同样的沉默使债权人可以就其中4万元向任一人请求清偿，其余6万元仍只向原债务人主张。期限内明确拒绝则阻断本次加入。第三人付清这4万元后，只剩6万元。两条规则各有适用条件，未据此认定漏洞。[Lean](../CnLaw/Semantics/DebtAssumption.lean)
+
+## 甲已还清全部债务，为什么还要分担丙的缺口？
+
+甲、乙、丙的内部份额为2∶3∶5。甲独自清偿100万元后，若乙、丙均能履行，甲向乙、丙分别追回30万、50万元，自己负担20万元。若丙完全不能履行，按甲乙原份额之比2∶3分担50万元缺口，甲多负担20万元，乙多负担30万元。本轮甲净负担40万元，乙向甲支付60万元。这里假定无抗辩且不损害债权人利益。该算例核验《民法典》第519条、第520条第1款的限定场景。[Lean 算例](../CnLaw/Semantics/JointDebtRecourse.lean)
+
+## 一人反对量刑建议，全案还能速裁吗？
+
+两名共同犯罪被告同案受审，其他条件均满足，可能判处的有期徒刑分别为 12 和 36 个月。法院可以选择速裁，受理后十日内审结，可延至十五日。若两人均为 12 个月，则不能据此延长。若一人为 37 个月，或其中一人对量刑建议有异议，全案不能速裁。已经适用速裁后，有人否认指控的犯罪事实，法院须转程序重新审理。这是程序保障的规则核验。[Lean](../CnLaw/Semantics/CriminalExpeditedTrial.lean)
+
+## 申请复议后才知道行政行为依据的文件，还能申请审查吗？
+
+申请人起初不知道行政行为依据的是一份县政府规范性文件，后来认为该文件不合法，可以在复议决定作出前向复议机关补提。假设复议机关无权处理，就应自复议中止之日起七个工作日内转送有权处理的行政机关。有权处理时，即使当天转送也不能替代自行处理。若依据换成部门规章，则应按法律、行政法规规定的规章审查程序办理。
+
+## 已告知拟罚 500 元，能拒绝听取申辩吗？
+
+不能。当事人要求申辩，执法人员拒绝听取，即使告知完整，也不得作出处罚决定。反过来，若漏告拟处罚款金额，当事人只是沉默，也不能视为明确放弃。
+
+另看同一笔拟罚 500 元的情形。机关充分听取申辩，逐项复核并采纳成立的证据后，仍不能仅因当事人申辩改罚 600 元。单看增加的 100 元，无法判断加重原因。
+
+[《行政处罚法》第 44、45、62 条规则核验](../CnLaw/Semantics/AdministrativePenaltyDefence.lean)仅检查这些程序义务与禁令，不判断决定整体效力。
+
+## 持股满 179 日，能复制财务会计报告吗？
+
+能。某非上市股份有限公司的章程把查账持股比例降到 2%。现股东连续持有 2% 满 179 日，可以查阅、复制财务会计报告，仍未达到查阅会计账簿、会计凭证的资格。持股不变，到第 180 日届满，股东就具备查账资格，仍须向公司提出书面请求并说明目的。对该公司全资子公司的相应材料，结论相同。
+
+[公司法第 57、110 条](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)对材料作了区分。有限责任公司现股东查账也要履行请求手续，但没有上述持股比例和期限门槛。这两条没有赋予账簿、凭证与报告相同的复制权。这里核验的是法定条件，不据此认定漏洞。
 
 ## 已经抵扣的进项，什么时候要转出？
 
@@ -834,9 +1153,43 @@
 
 现行规则核验。实际工作 8 年、本单位工作 2 年，医疗期额度 3 个月，观察窗口 6 个月。窗口内两次经核定的病休 1 个月和 2 个月相加恰好用满，中途返岗不清零。 [法条、证明与适用范围](legal-mapping.md#非因工病休的医疗期额度与累计窗口)
 
+## 入职后，公司能查到以前的缴费吗？
+
+甲单位已参保，持有效证明为 7 月入职、8 月仍在职的职工查询三项记录。按[《社会保险个人权益记录管理办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html)（人社部令第 14 号，2011 年 7 月 1 日起施行）第 2、15、22 条，6 月原单位缴费不在任职期间，8 月待遇领取不在可查项目内，只有 8 月本单位缴费通过筛选。
+
+[核验算例](../CnLaw/Semantics/EmployerInsuranceQuery.lean)只讨论第 15 条第 3 款。职工本人查询另有规定。即使各字段都符合条件，经办机构也不得提供全库交换。
+
+## 企业年金合计缴费相同，核验结果为何不同？
+
+职工工资总额为 100 万元时，企业缴 8 万元、职工共缴 4 万元，两项恰好达标。若企业改缴 8.1 万元、职工共缴 3.9 万元，合计仍为 12 万元，但企业超限 1,000 元。若企业缴 8 万元、职工共缴 4.1 万元，则仅合计超限。三例仅核验第 15 条两项上限。[Lean 算例](../CnLaw/Semantics/EnterpriseAnnuityCaps.lean)
+
+## 企业年金个人分配额的五倍上限算例
+
+企业当期向 10 名参加职工的个人账户合计分配 10,000 元，平均每人 1,000 元。最高额 5,000 元恰好符合第 18 条五倍上限。若从另一人的分配额中调出一分给最高额领取人，总额不变，最高额 5,000.01 元即超限。调至 5,001 元也超限。本例仅核验数值上限。 [Lean](../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean)
+
+## 企业年金基金的托管人能否兼任投资管理人
+
+同一计划中，受托人、账户管理人和托管人的编号分别为 1、2、3，投资管理人为 4 和 3。前三类各一家，数量通过，但机构 3 同时托管和管理投资，触发第 6 条第 1 款的禁止。[核验范围与证明](legal-mapping.md#企业年金基金管理机构数量与角色冲突)
+
+## 企业年金账户管理费能按平均数核验吗？
+
+《企业年金基金管理办法》第 56 条按每户每月核验。100 个普通账户各计费 12 个月，建计划企业另缴的费用合计最多 6000 元。两户同月分别收 5.01 元和 4.99 元，平均正好 5 元，第一户仍超限。保留账户和退休人员账户即使依约从受益人本人账户扣费，也受同一上限约束。
+
+## 企业年金方案的 15 日异议期从何时算起
+
+按《企业年金办法》第 10 条，企业报送与主管部门收到文本可能相隔数日。假设企业报送 5 日后，主管部门才收到方案文本。报送满 15 日时，收件后只过了 10 日。再过 5 日，收件后的 15 日期满，期间无异议的方案即行生效。若主管部门在期间第 14 日或第 15 日提出异议，本次报送便不能通过这条路径生效。
+
+## 企业年金补缴两年，金额也要单独核对
+
+企业和职工恢复缴费后，可以选择补缴。假设实际中止 2 年，按中止时的方案核定这两年对应 24,000 元。拟补缴 2 年、25,000 元，年限刚好到上限，金额仍超出 1,000 元。《企业年金办法》第 16 条的两项上限须同时满足。[规则核验与证明](legal-mapping.md#企业年金补缴的两项上限)
+
 ## 换岗企业年金的权益归属算例
 
 同一示例方案约定每满一年归属八分之一。满六年普通主动离职且无其他完全归属事由时，已计入个人账户的 4,000 元企业缴费及收益归属 3,000 元。仅将离职原因改为非因职工过错由企业解除，按第 20 条第（三）项全额归属 4,000 元。两案个人缴费及收益均全额归属，第 22 条的转移或保留不改变归属额。此为规则核验。 [Lean](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
+## 退休年龄前能否分次领取企业年金
+
+距国家规定的退休年龄还有 2 年（24 个月），无其他领取事由。部分丧失劳动能力时不得提前提取，核定为完全丧失劳动能力后即可分次领取。恰好达到规定退休年龄时，即使只部分丧失劳动能力，也可凭年龄条件分次领取。这是对《企业年金办法》第 24 条第（一）项及第 25 条的规则核验。[Lean](../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
 
 ## 增值税法第12、13条的税率边界
 
@@ -878,9 +1231,19 @@
 
 ## 第三阶段（v0.3）规则核验
 
+### 同样是起诉前发生变化，法院不支持谁的主张？
+
+甲于2025年3月1日登记后婚时构成重婚，次日与前婚配偶离婚，9月1日被诉。依婚姻家庭编解释（二）第1条，甲若称后婚从3月2日起转为有效，法院不支持这一抗辩。若前婚因配偶死亡而结束，结论相同。
+
+换成登记时仅欠婚龄的双方，一人4月1日达龄，另一人9月1日达龄。8月31日起诉，婚龄事由仍在。9月1日起诉，依解释（一）第10条，法院不支持确认婚姻无效的请求。[规则核验](../CnLaw/Semantics/MarriageInvalidity.lean)只判断上述争点，不预测全案判决。
+
 ### 经济性裁员人数门槛
 
 《劳动合同法》第 41 条第 1 款规则核验。法定事由已确认时，180 人企业拟裁 17 人不达门槛，18 人恰达 10% 并触发程序核验。201 人企业拟裁 20 人独立达到绝对人数门槛。未达门槛不意味着可以直接单方解除劳动合同。[条文与适用范围](legal-mapping.md#经济性裁员的人数门槛与程序) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
+
+### 同时为甲乙工作，工伤保险责任归谁？
+
+职工同时与甲、乙建立劳动关系，在执行乙的任务时发生工伤事故。依[最高法法释〔2014〕9号](https://www.court.gov.cn/fabu/xiangqing/6775.html)（2014 年 9 月 1 日起施行）第 3 条第 1 款第（一）项，社会保险行政部门认定乙承担工伤保险责任的，法院应予支持。模型只选乙。若只知道有两份劳动关系，尚不清楚当时在为谁工作，或当时没有执行任何一方的任务，模型留待核查。
 
 ### 第三人直接向医院支付医疗费，会影响哪些工伤待遇？
 
@@ -898,6 +1261,10 @@
 
 规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/PensionBenefitLocation.lean)
 
+### 港澳台居民在三省分别缴费8年、8年、3年，由谁支付？
+
+符合[暂行办法第八条、第十二条](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)适用范围的港澳台居民跨省就业，依次在甲、乙、丙参加职工基本养老保险，现关系在丙。无适用的具体安排，首次达到待遇领取条件时，甲乙各96个月，并列最长。乙参保更晚，由乙归集关系和相应资金、办理并支付。丙虽最近，只有36个月。已领取养老保险待遇后不再转移接续。此为规则核验。[Lean 证明](../CnLaw/Semantics/HmtPensionLocation.lean)
+
 ## 债权人分次收款如何扣减两层债务
 
 法院认定代位权成立，相对人向债权人付款。两层债权分别为 8 万和 5 万元时，累计收到 3 万元，各剩 5 万和 2 万元。随后再收款，仍按同一裁判累计，不能重复使用已收取的额度。 [法条依据](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
@@ -905,6 +1272,10 @@
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 返聘时已领养老金，职工医保还能个人续缴吗？
+
+可以，前提是尚未享受职工医保退休人员待遇并选择继续参保。以2026年7月1日起适用[《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号）并继续工作的返聘人员为例，即使双方未就单位缴纳医保费达成一致，个人仍可续缴职工医保，原有基本养老保险待遇继续享受。工伤保险由单位参保缴费，个人缴费为零。第15至17条分别规定这三项规则，适用范围和施行时间见第2、23、24条。本例不核定工伤待遇。
 
 ## 弹性延迟退休期间，仅到龄不终止劳动合同
 
@@ -933,6 +1304,10 @@
 能用于清偿的钱取决于遗产范围。应先析出配偶及其他家庭成员自己的财产。夫妻共有财产无其他约定时各半，遇到奇数分也可精确表示。若同一继承人既缺乏劳动能力又没有生活来源，还要为其保留依法核定的必要遗产。举例说，100万元现金中已核定应保留25万元，另欠税债65万元，即使承诺现金遗赠25万元，本例可执行的遗赠上限也只有10万元。[民法典第1153、1159、1162条](../corpus/civil_code_succession.md)
 
 某继承人实际取得20万元遗产，其中没有受保护份额，归其清偿的税债为30万元时，其继承责任上限是20万元，超出的10万元可自愿偿还。若该人收到的全部财产都是第1159条所保留的必要遗产，其强制清偿额为零。有效放弃继承者可以免负这项责任。最高法公布的遗产管理人案例二中，继承人书面表示放弃后仍领取或处分遗产，法院据此驳回了指定有关部门担任遗产管理人的申请。模型要求先核实放弃的效力，纸面声明本身不足以确定清偿结果。[民法典第1161条](../corpus/civil_code_succession.md) · [继承编解释（一）](../corpus/civil_code_succession_interp1.md) · [最高人民法院案例二](https://www.court.gov.cn/zixun/xiangqing/500671.html)
+
+## 跨地区招用的残疾职工算几人
+
+一家单位跨地区直接招用一名就业年龄内的非在编职工，全年在岗，依法签订恰满一年的劳动合同。按当地口径计算的每月实际支付工资（罗定含社保个人缴费）都恰好达到当地最低工资，社保足额缴纳。按财税〔2015〕72号第4、7条，持有效二级残疾人证的每月计2人，换成三级证计1人。若单份合同只签11个月，就不满足这条合同路径。这里核验人员计数，申报审核和应缴金额另算。[认领与验收例](https://github.com/lean-cn-law/lean-cn-law/issues/796)
 
 ## 上海残保金的三十人免征边界
 
@@ -970,6 +1345,10 @@
 
 河南高院决定给付吴春红精神损害抚慰金 68 万元。经最高法赔偿委员会审理，原人身自由赔偿金维持，抚慰金提高到 120 万元。最高法适用 2021 年 4 月 1 日施行的解释，结合错判、羁押时间和精神损害等事实酌定。Lean 回放把在审案件适用的新规则、超过 50% 通常比例的依据、裁判已确定的金额各自核验。[最高法典型案例一](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [讨论 #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [条文与模型](legal-mapping.md#国家赔偿精神损害抚慰金的通常比例与例外)
 
+## 电冰箱出现瑕疵，六个月内必须起诉吗？
+
+《消费者权益保护法》第二十三条第三款以发现瑕疵的时间判断是否在六个月内。假设消费者为生活需要于 2025 年 1 月 10 日收取经营者提供的电冰箱，双方就瑕疵发生争议，末日无需顺延。5 月 20 日发现、8 月 20 日起诉，经营者仍承担有关瑕疵的举证责任。若改为 7 月 20 日才发现，就已超过 7 月 10 日的期限。本款此时不分配举证责任，不能据此推定冰箱没有瑕疵。诉讼时效另行判断。
+
 ## 消费欺诈增加赔偿边界（第三阶段）
 
 第55条第1款在已确定适用时，增加赔偿为价款或服务费用的三倍与500元两者取大。166.66元、166.67元分别对应500元、500.01元；该金额随价款增加不下降。条例第49条的材料瑕疵例外限于本次请求仅以该瑕疵为依据，且须同时不影响质量且不误导，另排除已认定的骗赔或敲诈行为；其他法律另有规定时另循相应制度。欺诈、请求和基数由外部认定，缺证时待核，金额不含退款。此为规则验证，不登记漏洞或修法建议。[范围、版本与全部证明](legal-mapping.md#消费欺诈三倍增加赔偿与500元下限第三阶段)。
@@ -979,6 +1358,10 @@
 职工监事月薪 4,000 元、欠薪六个月，实际欠薪 24,000 元。如果用企业平均月工资 6,000 元直接替换，Lean 算得 36,000 元。对普通欠薪，实际债权如何核定仍待法院案例或权威解释支持。这条线索已转为法学复核中。
 
 最高法解释另有一条可以核验的规则。董监高在企业普遍欠薪时取得工资性收入，实际返还后形成的债权，可以按职工平均工资确定优先顺位部分，超出部分可按普通破产债权清偿。模型按债权形成事实选择结果，并保留普通欠薪的 24,000 元与 36,000 元对照。[法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [法源与模型](legal-mapping.md#破产普通欠薪与返还工资的法学复核)
+
+## 上海工伤人员收到辅助器具配置确认书后，还有多久可以申请复核？
+
+按[上海实施办法第8、9条](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)计算，以下假设不涉及节假日顺延。劳鉴委在受理后第60日完成专家确认、作出并出具确认书，第70日工伤人员和单位都收到。工伤人员有异议，第85日向原劳鉴委申请复核，恰好是本人收件后第15日，仍在期内。第86日就超出这个窗口。即便单位更早收到，也不提前起算本人的期限。
 
 ## 同一次生育，为什么第一次申领被退回，后来领到了津贴？
 
@@ -1002,6 +1385,10 @@
 
 个人缴费基数为 10,000 元，两类单位的个人缴费 400 元都进入实账。单位计入本人账户的 800 元，在财政全额供款单位先记账、待退休前按规定记实；在非财政全额供款单位直接进入实账。记账与实账是两种入账路径，不是缺陷。[法条与核验范围](legal-mapping.md)
 
+## 退休时选定的职业年金领取方式还能改吗？
+
+机关事业单位退休人员已选按退休时对应的计发月数领取，领了 3 个月后想改为一次性购买商业养老保险产品。《机关事业单位职业年金办法》第 9 条第（一）项不允许这样改选。即使还没领第一笔，本人选定后也不能更改。此前是否已选尚不清楚时，模型返回待核。[法条与核验范围](legal-mapping.md)
+
 ## 非居民企业股权转让分期收款的成本回收
 
 同一笔转让成本为 100，先收 40：尚余成本 60，应税所得为零。下一笔收 60 仍为零；若改为收 61，则只有超出的 1 计入。选择成本先回收且同一笔交易总实收不变时，Lean 证明累计基数不随拆期改变；外部核验交易身份后，入口拒绝编号不一致的回款。 [Lean](../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](nonresident-equity-installments.md)
@@ -1010,9 +1397,24 @@
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
 
+## 派遣任务只有半年，劳动合同要签多久？
+
+按《劳务派遣暂行规定》第 5 条，派遣任务为 6 个月时，派遣单位与被派遣劳动者订立的书面固定期限劳动合同约定 24 个月，恰好满足两年下限。改为 23 个月就少了 1 个月。延长任务也补不上这 1 个月。这里只核验订约形式、类型和期限。
+
 ## 劳务派遣 10% 上限
 
 现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 [法条、证明与适用范围](legal-mapping.md#劳务派遣-10-上限与第-25-条豁免)
+
+## 派遣退回后，两个月平均达标够吗？
+
+劳动者退回后，劳动合同存续，连续两个整月无工作。假设当地月最低工资标准均为 2500 元，派遣单位支付的报酬分别归属首月 2400 元、次月 2600 元。平均每月恰好 2500 元，但《劳务派遣暂行规定》第 12 条第 2 款要求按月支付。逐月核算，首月仍差 100 元，次月差额为零。若查明有补发首月的款项，应计入首月重算。本例核验现行规则。
+
+---
+
+## 拒绝重新派遣是否等于提出解除？
+
+两者须分别核实。按[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)第 12 条合法退回后，劳动者拒绝重新派遣且未提出解除，其他条件不变，原月薪 6000 元降至 5999 元，派遣单位依第 15 条第二款不得据此解除。维持 6000 元或提高至 6000.01 元，第一款允许解除。若降至 5999 元且劳动者拒绝并提出解除，适用第二款但书，不能仅凭该例外认定派遣单位享有单方解除权。多项条件同时变化时须先核定整体条件。[模型与证明](../CnLaw/Semantics/LaborRedispatch.lean)
+
 
 ## 建工解释（二）第10条：典型案例三的工程价款复算
 
@@ -1068,17 +1470,85 @@
 
 同一笔已核定并持续领取的待遇，在距法定退休年龄 61 月时适用基础养老金办法，60 月当月改按基本养老金办法重新核算，59 月才按新标准发放。申请时缴费未满最低年限的，不触发这一切换。这里只核验计发办法及切换时点，不判断待遇增减。[法条映射](legal-mapping.md#病残津贴距法定退休年龄恰满五年的重新核算)
 
+## 个人养老金现金转完后还有产品怎么办
+
+参加人身故后，账户里的现金和产品权益均可继承。社保卡因身故注销后，银行经审查将2万元现金转至已确定的继承人指定的账户。还有3万元产品未转移，即使现金余额为零，也不能按全部转移完成销户。剩余资产依法转移完毕、其他适用条件已核实后，银行注销资金账户。[条文与规则核验](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#个人养老金身故继承与资金账户注销)
+
+## 个人养老金换行后还能缴多少
+
+同一自然年已缴9,000元，依法换行后还剩3,000元。以同一余额分别试算，新户缴3,000元恰好用尽额度，缴3,001元则应提示并拒收。当日已缴存的，银行不应当天办理换户。办理期间原户不能缴存、投资或支取。[规则核验与适用范围](legal-mapping.md#个人养老金跨行换户的额度守恒)
+
+## 失业保险金分两段领取，能否提前领取个人养老金？
+
+可以。根据[人社部发〔2025〕39号第一条第（五）项及第三、七条](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html)，自2025年9月1日起，参加人在申请日前两年内分两段领取失业保险金，7个月加5个月就满足本项。7个月加4个月还差1个月，两年窗口外的领金月份不能补足。其他领取条件可单独判断，申请仍须经办核实。[机检算例](../CnLaw/Semantics/PersonalPensionUnemployment.lean)
+
 ## 医保自付触发个人养老金提前领取的边界
 
 适用省级基准为40,000元时，申请日前12个月内合规的医保目录内个人自付恰为4,000,000分不触发该项，增至4,000,001分才触发。目录内3,999,999分加目录外2分仍不触发。关键事实未核实则待核。这是规则核验，不是立法缺陷，也不判断其他领取事由。 [法条、模型与验收](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#个人养老金医保费用领取事由)
+
+## 三名代表能自行放弃劳动者的仲裁请求吗？
+
+十名劳动者有共同请求，推举三名代表参加适用集体争议处理规定的普通仲裁，人数符合要求。九人未达到共同请求推举门槛，十人推举两名或六名代表均超出仲裁人数范围。即使人数合规，代表也不能未经某位被代表劳动者同意就放弃其仲裁请求。同意情况不明时待核。 [Lean](../CnLaw/Semantics/LaborDisputeRepresentatives.lean)
+
+## 追加第三人后的劳动仲裁审限
+
+现行规则核验。受理后已计入 30 日，普通审限还剩 15 日。若仲裁庭此时决定追加第三人，自决定之日起重新计算，新期间有完整的 45 日。单期即使依法延期也至多计入 60 日，多次重算的案件不能据此推算总历时。[法条与验收定理](legal-mapping.md#劳动仲裁审限与重新起算)
+
+## 劳动支付令督促程序终结后的直接起诉
+
+同为欠薪 20,000 元，法院已裁定终结督促程序。若劳动者依据劳动合同法申请支付令，之后就劳动争议直接起诉，法院应告知先申请仲裁。若用人单位到期未履行调解协议，劳动者持该协议书申请支付令，随后依据同一协议直接起诉，法院应予受理。关键事实未核实则待核。[法条与证明](legal-mapping.md#劳动支付令督促程序终结后的直接起诉)
+
+## 追索 8000 元工资，能否申请先予执行？
+
+劳动者可以向仲裁庭申请先予执行，可以不提供担保。如果双方权利义务关系明确，且不先予执行将严重影响劳动者的生活，仲裁庭可以裁决先予执行，也可以不予准许。裁决先予执行后，移送人民法院执行。8000 元只是算例，单凭欠薪金额无法判断生活受影响的程度。[第 44 条算例](../CnLaw/Semantics/LaborAdvanceExecution.lean)
+
+## 持工资欠条直接起诉，还要看诉请
+
+劳动者以用人单位出具的 2 万元工资欠条为证据，只起诉追索这笔欠薪，可以不经劳动仲裁，由法院按普通民事纠纷受理。若同时请求确认劳动关系，或仅讨薪却没有以该工资欠条为证据，就不能援引[劳动争议解释（一）第十五条](../corpus/labor_dispute_interp1.md#L101)走这条路径。其他受理依据另行判断。
+
+## 劳动仲裁中谁没有到庭
+
+双方都收到通常方式送达的书面开庭通知，一方正常到庭。若只有申请人无正当理由拒不到庭，仲裁庭可以视为撤回仲裁申请。若只有被申请人无正当理由拒不到庭，仲裁庭可以缺席裁决。未经仲裁庭同意中途退庭也按身份作同样区分，经同意退庭则不触发这两款。法律保留了仲裁庭的选择权。[简便送达限制与证明](legal-mapping.md#劳动仲裁不到庭与中途退庭)
 
 ## 劳动仲裁终局裁决按单项金额判断
 
 现行规则核验。当地月最低工资为 2,000 元时，工资裁决 24,000 元和经济补偿裁决 18,000 元均满足终局金额条件，合计 42,000 元不改变结果。某一项超出 24,000 元一分，该项即不满足金额条件。 [法条、证明与适用范围](legal-mapping.md#劳动仲裁终局裁决的单项金额门槛)
 
+## 同一仲裁裁决中仅部分劳动者起诉
+
+甲、乙、丙收到同一份仲裁裁决，仅甲在法定期限内依法起诉。其他相关起诉期限均已届满，用人单位也未起诉。裁决对甲不发生法律效力，对乙、丙发生法律效力。乙、丙申请执行时，人民法院应当受理。受理申请不保证执行到位。 [劳动争议司法解释（一）第 17 条](../CnLaw/Semantics/LaborAwardEffect.lean)
+
+## 甲项目的工资专户能否划款清偿乙项目欠薪
+
+甲项目农民工工资专户余额20万元，拟划拨其中5万元支付农民工在乙项目劳动的欠薪。若这5万元属于甲项目受保护资金，且无法律另有规定，第33条禁止该划拨。余额本身不能证明资金受保护的范围。工资保证金也受同一限制。[适用边界与证明](legal-mapping.md#项目工资资金的执行限制)
+
 ## 工程项目欠薪的先行垫付与清偿
 
 现行规则核验。欠薪 100,000 元且已查明由建设单位未按约及时拨款导致时，未结清工程款为 60,000 元，则建设单位应垫付 60,000 元，足额垫付后仍欠 40,000 元。未结清工程款为 120,000 元，则应垫付 100,000 元。分包单位欠薪触发的总包先行清偿不受该限额约束。 [法条、证明与适用范围](legal-mapping.md#工程项目欠薪的先行垫付与清偿)
+
+## 上海高空与井下作业合计满十年的边界
+
+现行地方规则核验。高空作业 60 个月，随后井下作业 59 个月，合计 119 个月。选择合并时适用高空作业的 120 个月门槛，尚差 1 个月。井下再满 1 个月即满足特殊工种工作年限条件，其他申领条件仍须另核。[条文、证明与范围](legal-mapping.md#上海特殊工种提前退休的工作年限合并)
+
+## 领取失业保险金期间，谁缴职工医保费？
+
+按[《社会保险法》第 48 条（2018 年修正）](legal-mapping.md#领取失业保险金期间的职工医保)，失业人员领金期间参加职工基本医疗保险，享受基本医疗保险待遇。当月核定应缴医保费 400 元，失业保险基金支付 400 元，个人缴纳 0 元。个人零缴费不代表看病时无需自付费用。
+
+## 上海城乡居保服刑期满后从哪个月恢复发放？
+
+按沪人社规〔2024〕4号第五部分第（五）项，领取养老金期间服刑应停发养老金，社区矫正对象除外。假设 3 月服刑期满，4 月本人携相关材料到经办机构办理申请，当月经审核可恢复，养老金从 5 月起发放。起算依据是办理申请手续的月份。[条文与证明](legal-mapping.md#上海城乡居保服刑停发与期满恢复)
+
+## 上海原镇保转入城乡居保，年限和基金分别怎么算？
+
+参保人到达养老金领取年龄后可以申请转入。假设已经依申请办妥，原镇保缴了 8 年，城乡居保缴了 7 年，期间不重叠。城乡居保合并计算 15 年，原镇保养老统筹基金转移 0 元。仅凭合计年限还不能确定能否领取养老金。[沪人社规〔2024〕4号十（二）与模型](legal-mapping.md#上海原镇保缴费年限转入城乡居保)
+
+## 在外省市配置工伤辅助器具，按哪里的标准核付？
+
+上海认定工伤、已确认需要普通辅助器具的职工常驻外省工作，获市社保经办机构同意后在当地协议机构按规定配置，适用上海目录标准。假设该项标准为 3000 元，模型返回 300000 分这一标准，实际能拿到多少钱仍要另核。若自行改去非协议机构配置，费用由本人承担。仅缺经办机构同意，不能据此推定本人承担。
+
+[《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)第十五、二十条（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。假牙按第十四条另核。
+
+[Lean](../CnLaw/Semantics/ShanghaiAwayDevice.lean)
 
 ## 上海企业职工过渡性养老金
 
@@ -1088,9 +1558,51 @@
 
 规则复算。若已确认适用附表且储存额同为 139,000 元，已核定 60 周岁按 139 个月计发，月标准为 1,000 元。已核定 62 周岁按 125 个月计发，月标准为 1,112 元。计发月数是除数，不是发放期限。 [法条、证明与适用范围](legal-mapping.md#职工个人账户养老金的计发月数)
 
+## 户籍没迁，居民医保能否随迁？
+
+按[《社会保险经办条例》第13条第1、2款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（2023年12月1日起施行），居民医保参保人户籍未动，经常居住地从甲统筹区迁到乙区，医保关系可以按规定随同转移。仅短期出差、两项均未变则不触发。职工医保参保人跨统筹地区就业，职工医保关系随同转移。两种情形都还要区分条文效果与实际办理时间。[规则核验](../CnLaw/Semantics/MedicalInsuranceTransfer.lean)
+
+## 派遣劳动者申请职业病诊断或鉴定时，谁还缺材料？
+
+《劳务派遣暂行规定》第十条第二款规则核验。假设四类材料都需要，用工单位已办理并如实提供职业史、职业危害接触史，劳务派遣单位也已交齐其他材料。此时仍须由用工单位提供工作场所职业病危害因素检测结果。[分工与适用范围](legal-mapping.md#派遣劳动者职业病诊断与鉴定)
+
 ## 哺乳期排班与多胞胎哺乳时间
 
 现行规则核验。女职工哺乳两名 10 个月大的双胞胎时，用人单位每天应在劳动时间内安排 2 小时，并且不得延长劳动时间或安排夜班。只哺乳一名未满周岁婴儿时为 1 小时。婴儿满周岁且无其他满足条件的婴儿时，本模型不再触发该条保护。 [法条、证明与适用范围](legal-mapping.md#哺乳期排班限制和多胞胎哺乳时间)
+
+## 港澳台受雇人员的分险种参保选择
+
+一名具有中国国籍的香港居民受内地依法登记的用人单位依法聘用。假设没有适用的具体安排，他已在香港参保并保留关系，持相关授权机构出具的证明，且本人选择适用例外，可以不参加内地职工基本养老保险和失业保险。职工基本医疗保险、工伤保险和生育保险仍应参加。如果只有已终止的参保记录，五险均应参加。[两部门令第41号第一条、第二条第一款、第十一条、第十二条](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) · [Lean 算例](../CnLaw/Semantics/HmtEmployeeInsurance.lean)
+
+## 招聘信息发布满三年就够了吗？
+
+某平台在2022年1月发布招聘信息，7月1日完成服务。即使服务信息一直保存，2025年1月删除招聘信息仍然过早。[《网络招聘服务管理规定》](https://rsj.pds.gov.cn/contents/44485/690203.html)（人社部令第44号，2021年3月1日起施行）第26条从服务完成起算。按本例的周年日口径，两类信息都要连续保存至2025年7月1日届满。达到最低时长不意味着可以立即删除。
+
+## 非定点就医的费用能否请定点医院代结算？
+
+参保人在非定点医疗机构看普通门诊花了 800 元，没有急诊或抢救情形，基金不支付。若认定为急诊或抢救，不能仅因医院非定点就排除这笔费用。能否报销、报销多少，还要看其他支付条件。
+
+即使符合上述例外，定点医院也不得为这家非定点机构提供医保结算。若定点医院违规申报费用，经审查核实，经办机构不予支付。两项判断分别针对参保人的就医费用和定点医院的申报。依据为[《医疗机构医疗保障定点管理暂行办法》](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html)（国家医保局令第 2 号，2021 年 2 月 1 日起施行）第 14 条第 1 款、第 32、33 条。
+
+## 突发事件后，残保金可以申请减免多少、缓缴多久？
+
+假设已确认某用人单位因突发事件遭受重大直接经济损失，一年应缴残保金8万元，按财税〔2015〕72号第17条，申请减免8万元恰好到顶，80001元超限。若申请缓缴，6个月恰好到顶，7个月超限。不可抗力自然灾害造成同类损失也适用这两条上限。未超限不代表一定获批，还要看省级具体办法和审批结果。
+
+## 同在三月入职，住房公积金何时起缴？
+
+按[《住房公积金管理条例》第16至18条](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)（2026年9月20日起施行的第三次修订文本），一般职工用本人上一年度月平均工资。假设施行后某年两人同在3月入职，3月、4月分别当月领到8000元、9000元，个人比例已核定为8%，无需调整基数，也无获批降比或缓缴。
+
+新参加工作者从4月起缴，个人缴9000 × 8% = 720元。调入者从调入单位3月发薪之日起缴，个人缴8000 × 8% = 640元。若调入单位到4月才首次发薪，起缴也随之推至4月。[规则核验](legal-mapping.md)中的 `march_example` 以12%为假设上限。
+
+## 广东领失业金期间生育津贴的参保时点与工资年度
+
+假设失业保险基金 2025 年 12 月开始缴费，2026 年 1 月生育时仍领失业保险金，待遇已生效。参保地全口径城镇单位就业人员月平均工资假设为 2024 年 9000 元、2025 年 9600 元。按已核定的 30 天测试，取 2024 年，9000 ÷ 30 × 30 = 9000 元。改变 2025 年工资或离职前单位的记录均不影响结果。30 天仅为测试输入，不认定法定产假长度。
+
+## 破产分配中两笔未领款的去向
+
+最后分配公告已满三个月，破产程序终结才满一个月。管理人提存的两笔钱各为 1 万元。第一笔已确定可领取，债权人仍不领取。公告满两个月的期限已过，管理人或人民法院应将这笔钱分给其他债权人。第二笔在分配时涉及未决诉讼，债权人仍不能受领。自程序终结起尚未满两年，这 1 万元继续提存。
+
+这是《企业破产法》第 118、119 条的适用区别，不据此认定漏洞。[法条与证明](legal-mapping.md#破产分配额提存后的再分配)
 
 ## 全国 300 部现行法律语义扫雷：10 项经 Lean 4 证成的新发现
 
@@ -1108,6 +1620,153 @@
 10. **《特种设备安全法》第 72 条 × 第 90 条、第 91 条**：第 72 条明定一般、较大、重大、特别重大四级事故，但本法第 90 条（单位罚款）与第 91 条（主要负责人年收入比例罚款）均只列至重大事故，最严重的“特别重大事故”本法罚则档位双双缺位（实务须跨法援引《安全生产法》补救）。
 
 [条文对照、全部 27 条定理与修法补丁证明](legal-mapping.md#全国-300-部现行法律语义扫雷的-10-项新发现) · [全量 300 部法律语义扫雷分部门核查清单](../reports/national_300_semantic_audit/README.md)
+
+## 管理人接管财产后，哪些程序继续？
+
+法院受理破产申请时，债务人的账户已有一项民事保全冻结，另有一项针对债务人财产的执行和一项涉及债务人的普通未决仲裁。依《企业破产法》第十九、二十条，原冻结应解除，执行和仲裁均应中止。次日管理人接管债务人财产，仲裁继续，执行仍中止，接管本身也不恢复原冻结。次日只是举例，关键在于实际接管，单有指定管理人的裁定还不够。
+
+同一规则适用于有关债务人、已经开始而尚未终结且无特别规则的民事诉讼。这里只核验法定处理要求，实际解冻时间和其他恢复事由须另查。
+
+## 行政强制执行中止满三年会怎样
+
+按《行政强制法》第 39、40 条，假设没有终结事由，也没有明显社会危害，当事人确无能力履行。连续中止满 35 个月仍中止，满 36 个月未恢复则不再执行。若第 35 个月履行能力恢复且其他中止事由也已消失，应恢复执行。若只能认定暂无能力，满 36 个月仍不足以适用不再执行。若据以执行的行政决定已被撤销，本次执行终结，后来能力恢复也不能重启。这是[规则边界核验](legal-mapping.md#行政强制执行的中止与终结)，未认定立法缺陷。
+
+## 买入侵权设备后，自用和转售有何区别？
+
+假设企业为生产经营正规采购设备，实际不知道且不应当知道设备是未经专利权人许可而制造并售出的专利侵权产品，并已证明合法来源和支付合理对价。按专利法第七十七条，使用、许诺销售和销售均免赔。权利人请求停止相应行为时，按专利侵权解释（二）第二十五条，法院不支持停止使用的请求，仍应支持停止许诺销售或销售的请求。若只能证明来源，不能证明已付合理对价，其他条件不变，停止使用的请求也应获支持。这里仅核验两条规则，另有公益裁量等情形须分别审查。
+
+## 未就业配偶的生育医疗费用与生育津贴
+
+男职工所在单位已缴纳生育保险费，其未就业配偶生育后，同时申请生育医疗费用待遇和 98 天生育津贴。按《社会保险法》（2018 年修正）第 54–56 条，生育医疗费用进入国家规定的待遇核验流程。仅凭未就业配偶身份，申请人不取得生育津贴资格。98 天是申请人主张的天数，本例不核定给付天数或金额。
+
+## 深圳延期发薪，十五日从何时算起？
+
+按[《深圳市员工工资支付条例》第十二条（2025 年第四次修正本）](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)，十五日包括最初五日。以普通约定发薪日为基准，因故不能按约支付，延期五日无需书面同意。因生产经营困难确需延期六日，只有口头同意就不符合本条。在确因生产经营困难需要相应延期的前提下，无论延期六日还是十五日，取得本单位工会或员工本人任一方的书面同意即可。即使双方都书面同意，延期十六日仍超限。这是对延期条件的核验。
+
+## 提前退休补贴24万元，分摊3年要缴多少税？
+
+居民个人正式办理提前退休手续，取得符合条件的一次性补贴24万元，距法定退休年龄恰好3年。年均8万元减去6万元，余下2万元适用3%税率，速算扣除数为零，合计税额为600 × 3 = 1,800元。若补贴为288,000.01元，多出的一分钱分摊后跨入10%档，扣除每年2,520元后，舍入前合计税额为3,240.001元。[公式核验](../CnLaw/Semantics/EarlyRetirementTax.lean)
+
+## 委托招聘时，交齐材料就算审查完了吗？
+
+按[《人力资源市场暂行条例》第26条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html)（国务院令第700号，2018年10月1日起施行），用人单位交了招聘简章、经办人的身份证件和本单位的委托证明，再交有关部门批准设立的文件，即使没有营业执照，材料种类也齐了。反过来，即便两种设立凭据都有，缺委托证明仍不齐。
+
+在第2条适用范围内，接受委托的人力资源服务机构应要求用人单位提供规定材料，还要对所提供材料的真实性、合法性进行审查。只审了真实性，清单再齐也还有合法性待审。这是规则核验，不能据此认定材料真伪或处罚责任。
+
+## 上海工伤辅助器具用满期限就要换吗？
+
+[沪人社规〔2024〕23号第十一至十三条](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（2024-11-30 至 2029-11-29）要求同时看期限和更换需要。假设本市普通合规配置的器具最低使用期为 36 个月。已用 35 个月，因质量问题需维修，协议机构负责维修并承担 600 元（60,000 分）。若核定是本人使用不当，同一笔费用由本人承担。
+
+用满 36 个月且需要更换，先到市社保经办机构办理手续，再持确认书自选协议机构。若原器具无法继续使用且需要重新配置，还要按第七、八条办理确认。单凭到期不能判定维修费由谁支付。
+
+## 未交答辩书，劳动仲裁还能继续吗？
+
+仲裁委受理后第 5 个工作日把申请书副本送达被申请人，送达及时。被申请人收件后第 11 个工作日仍未交答辩书，已超过通常的 10 个工作日答辩期。依《劳动争议调解仲裁法》第 30 条，未答辩本身不妨碍程序继续。仲裁委尚未收到答辩书，向申请人送达答辩书副本的 5 个工作日也就还没有起算。[规则核验](../CnLaw/Semantics/LaborArbitrationReply.lean)
+
+## 取得港澳台居民身份后，原缴费的84个月还算吗？
+
+按[两部门令第41号《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)第七条第二款、第十二条（2020年1月1日起施行），先核对有无适用的具体安排。若有，按相关规定办理。
+
+假设没有适用安排，符合该款身份条件的原内地居民返内地就业并继续参保，同一险种又缴了36个月。离开时选择保留关系，合计120个月；选择终止关系，只计后来的36个月。仅凭新身份无法确定当时的选择。对任意前后两段月数，只有原缴费为零，两种选择才会得出相同的合计数（`ReturnInsurance.equal_totals_iff_zero_prior`）。合计月数本身不能确定能否领取待遇。
+
+## 就业见习单位留用一半人，补贴一定提高吗？
+
+按[财社〔2026〕1号](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)第五条第（一）项、第九、十条，假定没有重复享受或向机关事业单位在编人员发放的情形，单位吸纳的非高校毕业生登记失业青年在24岁符合对象条件，满25岁即超出年龄范围。离校2年内未就业高校毕业生另有独立路径。单位核定的20名期满见习人员中，留用9人未达标，留用10人恰好达到50%。达标后可以适当提高标准，是否提高、提高多少须看省级具体规定。
+
+## 欠薪名单满一年，能申请就能移出吗？
+
+假设用人单位自列入决定作出之日起刚满一年，已经改正并书面承诺不再拖欠农民工工资，按规定渠道提交的材料也符合要求。人社部门应在三个工作日内受理。如果列入期间又发生过拖欠农民工工资违法行为，即使后来改正，也不得准予信用修复。即便通过全部门槛，仍须等主管机关作出决定。
+
+普通列入期限为三年。准予修复或列入决定依法撤销，都可在期满前触发强制移出。作为列入依据的责令限期支付工资文书被依法撤销时，原机关应先撤销列入决定。这是对[2026 年修订办法第 11 至 14、16、17 条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184)的规则核验。[适用范围与证明](legal-mapping.md#欠薪名单的信用修复与移出)
+
+## 外国人持有工作许可，能否据此确认劳动关系？
+
+自2025年9月1日起，在适用[劳动争议解释（二）第4、21条](https://www.court.gov.cn/fabu/xiangqing/472691.html)的案件中，外国人已与境内用人单位建立用工关系并请求确认双方存在劳动关系。若第（一）、（三）项均不成立，只有工作许可仍不足以触发第（二）项，同时在中国境内合法停留居留才应依法支持。已取得永久居留资格，或已按照国家有关规定办理相关手续，各自都能独立满足资格条件。三项均未满足时，[模型](../CnLaw/Semantics/ForeignWorkerRecognition.lean)不推断法院必须驳回。
+
+## 单位因合并解散，劳动合同就不能继续履行吗？
+
+假设法院已认定单位违法解除劳动合同，且适用[劳动争议解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（2025年9月1日起施行）第16条。单位因合并需要解散，合同又在仲裁中期满，但依法应当续延。仅凭这两件事，法院没有该条所列的认定依据。若劳动者还已开始依法享受基本养老保险待遇，法院便可以据此认定劳动合同已经不能继续履行。是否作出这一认定，仍由法院判断。
+
+## 单位在一审辩论终结前安排了补检，是否足够？
+
+劳动者从事接触职业病危害的作业，单位未按规定组织离岗前职业健康检查，双方解除劳动合同后劳动者请求继续履行。在[劳动争议解释（二）第17条](https://www.court.gov.cn/fabu/xiangqing/472691.html)适用且没有其他例外时，若单位组织的补检在一审法庭辩论终结前已确认未患职业病，进入第一项例外。若只是提前预约，终结后才接受检查，即使结果相同，法院仍应依法支持请求。
+
+若劳动者此前在终结前已无正当理由拒绝单位组织的检查，第二项例外仍成立。例外只排除本条的支持规则，不能据此直接推导驳回。[边界证明](../CnLaw/Semantics/ExitHealthCheck.lean)
+
+## 事业单位处分期何时可以选择，何时必须相加？
+
+对适用[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)实体规则的在职非管理人员，第8条两款都规定了 48 个月的上限，但计算方式不同。三种行为同时分别应受降低岗位等级处分，每项 24 个月，执行期限可在 24 至 48 个月之间确定，两个端点都包括在内。若原处分尚余 30 个月，此时又受 24 个月处分，合计 54 个月，按上限执行 48 个月。前一种情形保留裁量，后一种情形在两段期限确定后只有一个计算结果。
+
+## 购物券抵薪后，超龄劳动者的两项报酬差额怎么算？
+
+依[五部门令第56号《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)第10至12、24条，假设2026年8月适用本规定，全月正常劳动，无扣款。月薪约定3000元，当地月最低工资假设为2500元。本人收到现金2400元，另有600元购物券抵薪。只计货币，距最低工资差100元，距约定报酬差600元。补付600元就同时达到两个标准。即使金额最终补齐，每季度只付一次仍不满足每月至少一次的要求。这是现行规则核验，未认定立法缺陷。
+
+## 超龄用工中，欠酬和协议终止一起争议怎么办？
+
+以适用[五部门令第56号《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（2026年7月1日起施行）的两项请求为例。单位无故拖欠两个月报酬，已确认违反第12条。依第19条第1款，报酬争议按劳动争议调解仲裁法处理，第20条还允许劳动者向人社行政部门投诉。两个月只是例情，投诉无需等满两个月。
+
+另一项协议终止争议已认定在四类权益之外，依第19条第2款可依法向人民法院起诉。仅凭终止争议不能援引第20条，同案欠酬也不会把投诉依据带到这一项。第21条另规定用人单位在安全生产、职业病防治等方面的违法行为由相应监管部门依法处理。
+
+## 广东工伤待遇中，搬家和迁户有什么区别？
+
+四级伤残职工搬回老家，户籍还在单位所在地，仅凭搬家不能按[《广东省工伤保险条例》2019 年修正本](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第 29 条要求安家补助。假定该版本适用、经办机构已确认伤残津贴可以继续领取，若户籍也从单位所在地迁回原籍，一级至四级伤残职工均适用这项规定。
+
+例如，全省上年度职工月平均工资为 9,000 元，单位所在地地级以上市同期标准不高于此数，单位应付六个月的安家补助费，共 54,000 元。按第 64 条第 2 款，市标准更高时改用市标准。必要的交通、住宿、行李搬运和伙食补助等费用由单位按因公出差标准另报。经办机构可以按标准每半年发一次伤残津贴。即使沿用通常发放方式，单位仍须给付和报销。
+
+## 广东停工留薪期满后，哪些死亡待遇仍可领取？
+
+按[《广东省工伤保险条例》2019年修正文本](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第35条，伤残职工在期内因工伤死亡，近亲属可享受三项待遇。假设适用月均工资9000元、全国城镇居民人均可支配收入50000元，丧葬补助金为54000元，一次性工亡补助金为100万元，符合条件的供养亲属还可领抚恤金。若三级伤残职工在期满后死亡，仅凭第3款可享受丧葬补助金和供养亲属抚恤金。其他依据须另核。[规则与边界](legal-mapping.md#广东停工留薪期内外死亡的待遇项目)
+
+## 北京社保基金举报分开查处，奖金如何合计？
+
+按[暂行办法第十二条](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html)，符合条件且由单位致损时，49 万元按全额 2% 算得 9800 元，51 万元按全额 4% 算得 20400 元。同一举报事项若此前已奖 9 万元，后一笔最多再奖 1 万元。恰好 50 万元保留两档文义重合提示。尚未造成损失的，由主管部门酌定。
+
+## 同样欠 40 万元，谁承担（公司法第八十八条）
+
+限 2024 年 7 月 1 日起有限责任公司单次转让，无加速到期或失权。
+
+2025 年 1 月 1 日转让，认缴 100 万元。按转让时的事实选择一行，金额均指同一笔出资本金。
+
+| 转让时状态 | 已查明事实 | 第八十八条的结果 |
+| --- | --- | --- |
+| 未届期，尚未缴款 | 转让时观察 | 第一款，受让人承担缴纳 100 万元的义务 |
+| 同上 | 受让人到期仅缴 60 万元 | 第一款，受让人仍欠 40 万元，转让人对这 40 万元承担补充责任 |
+| 已逾章程规定的出资日期，已缴 60 万元 | 受让人知道，或虽不知道但应当知道 | 第二款，双方在 40 万元内承担连带责任 |
+| 非货币财产实际价额 60 万元，已认定显著不足 | 受让人不知道且不应当知道 | 第二款，仅转让人承担 40 万元 |
+
+第二款两种瑕疵适用同一知情例外。期限状态、显著不足、知道与应知由外部核定，未知不能填作否。示例不设显著性比例。混合出资须先分清各笔，同一缺口只输入一次。模型不处理后续追偿、执行顺序或赔偿，也不作漏洞认定。
+
+## 行政机关轻微逾期，法院就一定不撤销吗？
+
+在原行为仍有可撤销内容、仅违反法定程序、无重大且明显违法、撤销不会严重损害国家或社会公共利益且无变更等特别路径时，原告请求撤销。处理期限轻微逾期且对原告权利没有实际影响，法院确认违法但不撤销。即使逾期轻微，只要对权利有实际影响，程序例外就不成立。改为剥夺依法享有的听证权并实质损害该权利，法院判决撤销或部分撤销。这是对行政诉讼法第 70、74、75 条的[规则核验](legal-mapping.md#行政行为的撤销确认违法与确认无效)，不预设逾期多少天算轻微。
+
+## 公证赠与已经交付，继承人还能撤销吗？
+
+假设赠与已公证，财产已经交付，权利也已转移。受赠人的违法行为致赠与人死亡。继承人于 2025 年 1 月 15 日首次知道撤销事由，此前也不应当知道。假设末日无需顺延，六个月期间到 7 月 15 日截止。6 月 15 日（五个月后）可以撤销，8 月 15 日（七个月后）才行使则已逾期。若继承人在 6 月有效撤销，可以向受赠人请求返还赠与财产。仅有撤销权还不够。
+
+《民法典》第 658 条限制任意撤销。第 663、664 条另行规定法定事由和期间，公证、交付和权利转移均不排除符合条件的法定撤销。第 665 条规定撤销后的返还请求。本例核验规则边界，未认定立法缺陷。
+
+## 规则核验：诉前财产保全后，哪一天算第30日？
+
+按[《民事诉讼法》第85、104条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年修正，2024 年 1 月 1 日起施行），普通紧急诉前财产保全中，申请人不提供担保，法院应裁定驳回。假设有管辖权的法院接受申请后次日才采取措施，且无需顺延。以接受日为第0日，采取日为第1日，从第2日开始计数。到第31日依法申请仲裁仍来得及。若该日日终仍未依法起诉或申请仲裁，法院应当解除保全。这里只检验这一项解除事由，排除海事特别程序。证明见 `PreActionPreservation.next_day_boundary`。
+
+## 双方同意，二审就能独任吗？
+
+中院审理民事上诉，事实清楚、权利义务关系明确、双方同意且没有禁止情形时，一审普通程序判决上诉仍须合议。只把上诉对象改为可上诉裁定，就可以独任。一审适用简易程序审结的可上诉判决也满足来源要求。独任审理中发现不宜独任，法院须裁定转合议庭。参见[民事诉讼法（2023 年修正）第四十一至四十三条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)。
+
+## 六个月考验期内一次违规会怎样？
+
+未成年人涉嫌刑法分则第四章犯罪，可能判处一年有期徒刑，符合起诉条件且有悔罪表现。听取意见并记录在卷，本人和法定代理人均无异议。检察院决定附条件不起诉，考验期从决定日起六个月。第三个月仅有一次未造成严重后果的监督管理违规，经认定情节不严重，无其他事由，期满应不起诉。把这次违规换成实施新罪，就应撤销决定并提起公诉，无须等到期满。[刑事诉讼法第 282–284 条规则核验](../CnLaw/Semantics/JuvenileConditionalNonprosecution.lean)
+
+## 犯罪时 17 岁，判决时 19 岁，求职要报告前科吗？
+
+假设单罪有期徒刑判决已生效。刑期正好 60 个月，记录应当封存，入伍、就业时免除本人报告义务。普通招聘单位没有国家规定的查询依据，不能取得已封存的记录。即使司法机关为办案需要或有关单位依国家规定获准查询，也必须保密。
+
+若刑期为 61 个月，或者将犯罪年龄改为 18 周岁，这两项保护均不适用，本人应如实报告。招聘单位能否查询仍须另查依据。这里比较的是不同案件的宣告刑，不涉及再审。判决时是否已成年不改变结论。这是法定门槛的正面核验。
+
+## 同样是辨认能力部分受损，17 岁和 18 岁有什么不同？
+
+按《行政处罚法》（2021 年修订）第 30、31 条，设一名智力残疾人违法时辨认能力部分受损、控制能力完好，其他处罚要件具备且无特别规定或其他独立事由。17 周岁时，应当从轻或者减轻，不能因第 31 条允许裁量就放弃第 30 条的要求。18 周岁时，依第 31 条可以从轻或者减轻，但这两条并不要求必须这样做。如果当时完全不能控制自己行为，两个年龄都不罚。未满 14 周岁也不罚。这是对两条交叉适用口径的核验。
 
 ## 船舶检验和估价的主体资格
 

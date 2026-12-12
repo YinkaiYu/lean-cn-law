@@ -276,6 +276,156 @@ Rule verification for the second paragraph of Section VI and the appendix of Sta
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
 
+## Territorial jurisdiction in labor arbitration
+
+The independent read-only review for [issue #508](https://github.com/lean-cn-law/lean-cn-law/issues/508) checked Article 21 of the Labor Dispute Mediation and Arbitration Law and Article 8 of the Labor and Personnel Dispute Arbitration Case Handling Rules. It covered the separate Beijing and Shanghai filings, earliest acceptance, relocation, missing evidence, audit registration of all 13 theorems and bilingual mapping. The review found no substantive issues. The model compares acceptance times among workplace commissions and assumes lawful acceptance before relocation.
+
+## Enterprise annuity fund managers and conflicting roles
+
+The institutional checks under Articles 5–6 of the 2015 revision distinguish entity counts, prohibited overlaps and corporate trustee qualifications within one plan. Staff appointments, the appropriate number of investment managers and collective plan requirements need separate review.
+
+## Enterprise annuity fund account fees (Article 56)
+
+Independent initial review checked the version, both paragraphs, adjustment authority and scope exceptions against pages 1, 22, 23 and 32 of the ministry text. It covered seven theorems, their axiom audit entries, bilingual mappings and examples. The total ceiling assumes consolidated monthly charges per account and cannot replace individual checks. This is a rule verification.
+
+## Employee enterprise annuity deduction (#596)
+
+Checked Article 1 items 2–4 of [Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html) for employee contributions to enterprise annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) covers the triple-wage cap, the 4% limit, whole-fen boundaries, zero payment, zero personal average and conservation of the contribution. This is a rule check.
+
+## The 15-day objection period for enterprise annuity plans
+
+[Issue #586](https://github.com/lean-cn-law/lean-cn-law/issues/586) checks Article 10 of the Enterprise Annuity Measures. Independent initial review covered the current text, competent recipients, resubmission after amendment and the bilingual examples. An additional universal theorem derives expiry from receipt. Objections on either day 14 or day 15 block effectiveness by silence for that filing. This rule check adds no defect classification.
+
+## Enterprise annuity make-up contributions under Article 16
+
+The independent review of [#592](https://github.com/lean-cn-law/lean-cn-law/issues/592) identified ambiguity about who may make up contributions. The revised mapping names both employer and employees and identifies cumulative totals and counting covered periods once as input conventions. The two caps are checked separately. Item 3 of [MOHRSS et al. Document No. 77 of 2025](https://rbj.jiyuan.gov.cn/14194/14380/20895/20898/t996022.html) refers make-up payments to the applicable rules.
+
+## Domestic work injury insurance during an overseas posting
+
+Checked the full text of Article 44 against the Ministry of Justice database. The proofs cover both domestic outcomes, exclusions, cases requiring review and the 18-month example. This is rule verification without a defect finding. [Issue #584](https://github.com/lean-cn-law/lean-cn-law/issues/584)
+
+## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
+
+All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Basic medical insurance advances after a third-party tort
+
+Article 30 rule check covering third-party payment, self-payment, actual disbursement and the alternative refund and recovery routes. No new defect classification. [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+
+## Monthly pay after return to a dispatch agency
+
+[Issue #674](https://github.com/lean-cn-law/lean-cn-law/issues/674) checks Article 12(2) of the Interim Provisions on Labor Dispatch. `DispatchMonthlyPay.equal_totals_still_short` proves that matching totals can conceal a monthly shortfall even when the minimum changes. No change to registered findings.
+
+## On-the-spot administrative decisions and fine collection
+
+An independent read-only review compared Articles 51, 53, 57 and 67–70 of the Administrative Penalty Law (2021 revision) with the official text and repository corpus. It checked the bilingual documentation, generated pages and axiom dependencies of all 13 theorems. Nine additional checks per party type covered the RMB 100 threshold, each decision ceiling and one fen above it, the actual procedure, the collector and the regional exception. All passed. The review confirmed that the model distinguishes authority to decide from authority to collect.
+
+## Bankruptcy acceptance and takeover of property
+
+[Issue #861](https://github.com/lean-cn-law/lean-cn-law/issues/861) checks Articles 19–20 of the Enterprise Bankruptcy Law against Articles 5–8 and 21–23 of SPC Bankruptcy Interpretation II. The same freeze, enforcement proceeding and arbitration are evaluated at both stages. The check distinguishes existing and new preservation measures and excludes special suits and independent grounds for reinstatement. It makes no defect finding.
+
+## Domestic mandates of the National Social Security Fund (Order No. 117)
+
+[Issue #916](https://github.com/lean-cn-law/lean-cn-law/issues/916) covers Arts. 28, 29, 35, 36 and 59. Following independent review, the mapping distinguishes the date on the order from its online publication date and clarifies that item 3 of each of Arts. 28 and 35 supplies an independent ground. The model separates grounds for departure, assumption of duties and filing. No new defect is classified.
+
+## Changes after registration in bigamy and marriageable age cases
+
+[Issue #949](https://github.com/lean-cn-law/lean-cn-law/issues/949) checks Civil Code Article 1051, Article 10 of Marriage and Family Interpretation I and Article 1 of Interpretation II. The model separates the defense of subsequent validity from the invalidity claim and checks single grounds, attainment of age on filing and the timing of termination of the prior marriage. No new defect is asserted.
+
+## LLC contribution shortfalls at formation
+
+Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+
+## Phase 3 · Suspension, resumption and termination of administrative enforcement
+
+An independent review checked Arts. 39–40 of the Administrative Compulsion Law against 11 public theorems and their audit entries, the 35- and 36-month boundary, the effect of any number of reviews after termination and the bilingual pages. The revised wording makes suspension mandatory on any qualifying ground and distinguishes the end of a legal person’s or other organization’s existence under Art. 40(2) from dissolution.
+
+## Lawful source of patent-infringing products
+
+Independent review covered Article 77 of the Patent Law, Articles 25 and 26 of Patent Infringement Interpretation II and Article 4 of the provisions on evidence in civil IP litigation. All seven universal theorems have matching axiom audits. The review confirmed that a business’s own use and resale require separate assessments. Proof of payment of reasonable consideration affects only the request to stop use. No correction to the conclusions was needed.
+
+## Compulsory medical treatment and release
+
+[#980](https://github.com/lean-cn-law/lean-cn-law/issues/980) checks Criminal Procedure Law arts. 302–306 against Fa Shi [2021] No. 1, arts. 630, 637–639 and 645–647. The model checks the criminal threshold and future risk separately and distinguishes institutional recommendations and applications by the person or close relatives from release orders issued by the original court. No defect is claimed.
+
+## Burden of proof for disputed defects in durable goods and covered services
+
+The independent read-only review for [issue #1010](https://github.com/lean-cn-law/lean-cn-law/issues/1010) checked Arts. 2, 23 and 62 of the Consumer Rights Protection Law, the Civil Code period rules, eight theorems and their audit entries, bilingual notes and rendered pages. Review prompted clearer identification of the statutory basis in the example and the assumption for same-day discovery after acceptance. Late discovery only excludes this allocation. No legislative defect is claimed.
+
+## Direct claims under liability insurance
+
+The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Lump-sum early retirement subsidy (#608)
+
+[Formula checks](../../CnLaw/Semantics/EarlyRetirementTax.lean) cover Caishui [2018] No. 164, V(2). They compare quick deductions with marginal rates and check allocation remainders, zero tax and zero years. No new defect is claimed.
+
+## Assignment and employment terms (Article 5)
+
+[Issue 675](https://github.com/lean-cn-law/lean-cn-law/issues/675) checks Article 5 of Ministry Order No. 22. For a six-month assignment, shortening the written fixed-term employment contract from 24 to 23 months changes the result from meeting the minimum to falling short. Varying the assignment duration never changes the result. Unresolved facts, excluded cases and zero-month inputs are handled explicitly.
+
+## Social insurance for cross-regional labor dispatch (Articles 18–19) ([#672](https://github.com/lean-cn-law/lean-cn-law/issues/672))
+
+Checked the enrollment location, contribution rules and handler under Article 18 and both paragraphs of Article 19. Six universally quantified theorems distinguish unresolved scope from uncertain local branch status.
+
+## Suits and applications to set aside labour arbitration awards
+
+Review of Articles 48–50 distinguished the award, a ruling on dismissal or withdrawal of the worker’s suit, and a ruling setting the award aside. Independent review clarified that a party who originally accepted the award may also sue after annulment. The revised mapping distinguishes denial of a procedural challenge under paragraph 17 of Coordination Opinion I from refusal to accept an application under Article 21 of Interpretation I.
+
+## Employee insurance for residents of Hong Kong, Macao and Taiwan
+
+Checked the employee route under Order No. 41, Articles 1, 2(1), 11 and 12. The proofs distinguish a terminated relationship from missing information and restrict the election to two schemes. This is a rule check with no defect claim. [#741](https://github.com/lean-cn-law/lean-cn-law/issues/741)
+
+## Employment traineeship subsidy (#739)
+
+Independent review covered Articles 5(i), 9 and 10 of Cai She (2026) No. 1 and eight theorems. Following review, the bilingual mapping lists the three uses in Article 5 and limits the exception for subsequent use of funds to Article 10. Meeting the retention threshold permits a discretionary increase.
+
+## Concurrent enforcement and set-aside applications for a final labor award
+
+Checked all three paragraphs of Article 25 of Labor Dispute Interpretation (I) against `LaborAwardEnforcement`. After suspension, withdrawal and rejection of the employer's application both require resumption. Only rejection satisfies the prior rejection condition in paragraph 3. The check also covers termination when the award is set aside and leaves different grounds undecided under paragraph 3. This is a procedural rule check only.
+
+## Impossibility of continued performance after unlawful dismissal or termination
+
+The independent read-only review for [issue #767](https://github.com/lean-cn-law/lean-cn-law/issues/767) checked Articles 16 and 21 of [SPC Interpretation No. 12 of 2025](https://www.court.gov.cn/fabu/xiangqing/472691.html), ten public theorems and the bilingual pages. Mandatory renewal or extension and dissolution required for a merger or division each affect only their respective ground. Lawful commencement of basic pension benefits remains an independent ground for a discretionary finding. This check adds no defect finding.
+
+## Occupational health checks on departure (Art. 17)
+
+Against [Labor Disputes Interpretation (II), Arts. 17 and 21](https://www.court.gov.cn/fabu/xiangqing/472691.html), the [model](../../CnLaw/Semantics/ExitHealthCheck.lean) separates commencement from the close of first-instance oral argument. Holding the arrangement fixed, the proofs place the result before, at and after the close and compare justified and unjustified refusals followed by a late check. This review concerns the rule alone.
+
+## Disability employment fund relief and deferral limits
+
+[Issue #795](https://github.com/lean-cn-law/lean-cn-law/issues/795) checks Article 17 of Cai Shui [2015] No. 72. The model tests the event, resulting major direct economic loss and separate application limits, including an annual assessment of CNY 80,000 and a six-month deferral. It makes no prediction of local approval and records no new defect.
+
+## Monthly pay for workers past retirement age
+
+Independent review of [issue #805](https://github.com/lean-cn-law/lean-cn-law/issues/805) found that checking only the final month could include earlier months before commencement in the frequency test. The complete series must now fall within the applicable period starting in July 2026. The model also distinguishes unpriced goods used in lieu of pay from the absence of substitution. Follow-up review confirmed both corrections.
+
+## Counting direct hires with disabilities across regions
+
+Independent review against Articles 4, 7 and 12 of Cai Shui [2015] No. 72 distinguished contractual eligibility, double credit and filing review. The pay field and bilingual notes now clarify that Luoding includes employee social insurance contributions under section IV(1) of its 2026 notice. Using take-home pay alone could change the result at the minimum wage threshold.
+
+## Disputes involving workers past retirement age
+
+[Issue #806](https://github.com/lean-cn-law/lean-cn-law/issues/806) checks Arts. 19–21 of joint Order No. 56 within the scope of Arts. 2, 23 and 24. A combined pay and termination example tests claim independence. The rule check distinguishes worker complaints from regulators' duties.
+
+Following independent review, the model documentation specifies that flags concern breaches by the employer relevant to each claim and clarifies the scope of supervision under Art. 21.
+
+## Reference years for Guangdong work injury death benefits
+
+Initial review of [Article 35, #823](https://github.com/lean-cn-law/lean-cn-law/issues/823) identified an equal-wage assumption. Following checks against [粤人社规〔2025〕21号](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html), Articles 147 and 149, the theorem now takes separate wages for the years preceding injury and death. The mapping also explains the monthly disability allowance condition and the choice between overlapping schemes.
+
+## Phase 3 · Debt transfer and accession
+
+The independent initial review for [Issue #853](https://github.com/lean-cn-law/lean-cn-law/issues/853) checked Civil Code Arts. 140, 518, 520, 551, 552 and 697, two related judicial interpretations, the audit entries for ten theorems and both language versions. The review concerns the creditor’s claims and discharge of the joint portion. It makes no defect finding.
+
+## Incidental review in administrative reconsideration
+
+Checked both paragraphs of Regulations Art. 53 for lack of knowledge at filing, the strict pre-decision cutoff and periods running from suspension. Checked Law Arts. 13, 56, 58, 59 and 88 for rule exclusions, competence and the separate triggers for notice and reply. This procedural verification records no defect.
+
+## Juvenile record sealing and reporting
+
+Checked Criminal Procedure Law Art. 286, Criminal Law Arts. 99–100 and the joint sealing measures. Review points include the inclusive 60-month limit, age at offence versus judgment, and confidentiality after query approval. Absence of a sealing duty does not authorize disclosure to recruiters.
+
 ## Who may inspect or value a vessel
 
 [The initial Article 86 screening (issue #449, item 1)](https://github.com/lean-cn-law/lean-cn-law/issues/449) inferred admissibility from provider eligibility. Phase 3 tests eligibility and exclusion separately, retaining the two single-qualification rows as conditional counterexamples. Article 60 of Fa Shi [2003] No. 3 extends the scope. Feasibility and the reading of the exclusion remain open. No confirmed defect was registered.
