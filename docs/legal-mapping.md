@@ -5101,3 +5101,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1254 条：100,000 元损失、20 户（2 户免责）与物业 30% 责任具体算例 | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen`, `recourseAmountFen` | `art1254_identified_vs_unidentified_concrete`, `art1254_manager_safety_and_none_concrete` |
 
 **建模边界：**本模块不建模“可能加害的建筑物使用人”的物理范围划定与“能够证明自己不是侵权人”的个案证明标准，不建模物业服务企业等建筑物管理人“必要的安全保障措施”的行业标准及责任比例裁量，亦不建模公安等机关“依法及时调查”的行政程序期限与第 1253 条建筑物搁置物、悬挂物脱落坠落责任的竞合适用。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`TrafficCompensationOrder.lean` 以及同批 `AnimalLiabilityLadder`（第 1245–1247 条）条文不重叠、分工互补。
+
+---
+
+## 《劳动法》延长工作时间法定上限（`CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean`）
+
+语料依据：`corpus/labor_law.md`（第四十一条，第 213 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 41 条：一般每日 1 小时（60 分钟）、特殊原因每日 3 小时（180 分钟）与每月 36 小时（2160 分钟）法定上限精确换算 | `minutesPerHour`, `normalDailyCapMinutes`, `specialDailyCapMinutes`, `monthlyCapMinutes`, `OvertimeReason`, `applicableDailyCapMinutes` | `art41_statutory_caps_exact` |
+| 第 41 条：日上限与月上限余量守恒、超限分钟数守恒 | `remainingDailyAllowanceMinutes`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_daily_allowance_conserved`, `art41_daily_excess_conserved`, `art41_monthly_allowance_conserved`, `art41_monthly_excess_conserved` |
+| 第 41 条：协商程序、身体健康保障、三项超限违法、`Option Nat` 未核定分支与合法性全称充要条件 | `OvertimeSchedule`, `OvertimeLegality`, `proceduralPrerequisitesMet`, `healthConditionMet`, `dailyWithinCap`, `monthlyWithinCap`, `assessOvertimeLegality` | `art41_missing_daily_pending`, `art41_missing_monthly_pending`, `art41_consultation_required`, `art41_special_reason_requires_health`, `art41_general_daily_over_one_hour_unlawful`, `art41_special_daily_over_three_hours_unlawful`, `art41_monthly_over_36_hours_unlawful`, `art41_lawful_iff` |
+| 第 41 条：1 小时、3 小时、36 小时法定上限两侧及 `none` 分支具体算例 | `assessOvertimeLegality`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_general_daily_boundary_concrete`, `art41_special_daily_boundary_concrete`, `art41_monthly_and_none_concrete` |
+
+**建模边界：**本模块不建模《劳动法》第 42 条紧急情形下不受第 41 条限制的例外情形，不建模经批准实行的综合计算工时工作制或不定时工作制（第 39 条），不建模违法延长工作时间的行政处罚（第 90 条），亦不建模生产经营需要、特殊原因及保障劳动者身体健康的个案事实认定。与既有 `CnLaw/Semantics/Social/LaborContract/Overtime.lean`（第 44 条加班工资支付标准）条文不重叠、分工互补。

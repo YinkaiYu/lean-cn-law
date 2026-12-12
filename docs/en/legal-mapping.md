@@ -5077,3 +5077,18 @@ Corpus source: `corpus/civil_code_tort.md` (Art. 1254, lines 277-281, quoted ver
 | Art. 1254: concrete `decide` examples with 100,000 yuan loss, 20 possible users (2 exempt), 30% manager share, and `none` cases | `directTortfeasorShareFen`, `managerEffectiveShareFen`, `possibleUsersTotalCompFen`, `uncoveredLossFen`, `recourseAmountFen` | `art1254_identified_vs_unidentified_concrete`, `art1254_manager_safety_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: physical delimitation of possible building users and evidentiary standards for proving non-involvement; industry standards and discretionary liability ratios for property managers' necessary safety measures; administrative timelines for public-security investigation; and overlap with Art. 1253 falling fixtures/hangings. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `AnimalLiabilityLadder` (Arts. 1245-1247).
+
+---
+
+## Labor Law Statutory Overtime Duration Caps (`CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean`)
+
+Corpus source: `corpus/labor_law.md` (Art. 41, line 213, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 41: exact minute-level statutory caps (1h = 60 min general daily, 3h = 180 min special daily, 36h = 2160 min monthly) | `minutesPerHour`, `normalDailyCapMinutes`, `specialDailyCapMinutes`, `monthlyCapMinutes`, `OvertimeReason`, `applicableDailyCapMinutes` | `art41_statutory_caps_exact` |
+| Art. 41: daily and monthly allowance conservation and excess conservation | `remainingDailyAllowanceMinutes`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_daily_allowance_conserved`, `art41_daily_excess_conserved`, `art41_monthly_allowance_conserved`, `art41_monthly_excess_conserved` |
+| Art. 41: consultation prerequisite, health safeguard, over-cap unlawfulness, `Option Nat` pending branches, and legality biconditional | `OvertimeSchedule`, `OvertimeLegality`, `proceduralPrerequisitesMet`, `healthConditionMet`, `dailyWithinCap`, `monthlyWithinCap`, `assessOvertimeLegality` | `art41_missing_daily_pending`, `art41_missing_monthly_pending`, `art41_consultation_required`, `art41_special_reason_requires_health`, `art41_general_daily_over_one_hour_unlawful`, `art41_special_daily_over_three_hours_unlawful`, `art41_monthly_over_36_hours_unlawful`, `art41_lawful_iff` |
+| Art. 41: concrete `decide` examples on both sides of 1h, 3h, and 36h caps plus `none` branches | `assessOvertimeLegality`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_general_daily_boundary_concrete`, `art41_special_daily_boundary_concrete`, `art41_monthly_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: emergency exemptions under Labor Law Art. 42, approved comprehensive or irregular working-hour systems (Art. 39), administrative penalties (Art. 90), and case-by-case factual findings of business need, special reasons, or worker health safeguards. Non-overlapping and complementary to `CnLaw/Semantics/Social/LaborContract/Overtime.lean` (Art. 44 overtime pay multipliers).

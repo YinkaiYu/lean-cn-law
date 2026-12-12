@@ -6504,3 +6504,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.HighAltitudeThrowingLayers.art1254_unspecified_manager_share_preserved_none
 #print axioms CnLaw.Semantics.HighAltitudeThrowingLayers.art1254_identified_vs_unidentified_concrete
 #print axioms CnLaw.Semantics.HighAltitudeThrowingLayers.art1254_manager_safety_and_none_concrete
+
+-- 《劳动法》延长工作时间法定上限（第 41 条）
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_statutory_caps_exact
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_daily_allowance_conserved
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_daily_excess_conserved
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_monthly_allowance_conserved
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_monthly_excess_conserved
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_missing_daily_pending
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_missing_monthly_pending
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_consultation_required
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_special_reason_requires_health
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_general_daily_over_one_hour_unlawful
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_special_daily_over_three_hours_unlawful
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_monthly_over_36_hours_unlawful
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_lawful_iff
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_general_daily_boundary_concrete
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_special_daily_boundary_concrete
+#print axioms CnLaw.Semantics.OvertimeHoursCap.art41_monthly_and_none_concrete

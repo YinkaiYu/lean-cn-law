@@ -453,6 +453,7 @@ import CnLaw.Semantics.Social.LaborContract.OutdoorHeat
 import CnLaw.Semantics.Social.LaborContract.OverageInsurance
 import CnLaw.Semantics.Social.LaborContract.OveragePay
 import CnLaw.Semantics.Social.LaborContract.Overtime
+import CnLaw.Semantics.Social.LaborContract.OvertimeHoursCap
 import CnLaw.Semantics.Social.LaborContract.ProbationOverrun
 import CnLaw.Semantics.Social.LaborContract.Redispatch
 import CnLaw.Semantics.Social.LaborContract.RetirementEngagement
