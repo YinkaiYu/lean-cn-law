@@ -81,6 +81,31 @@ class CorpusSpec:
     department: str | None = None
 
 
+# 人社部公布的 2021 修正文本第 20 条第 2 款漏「、社会组织」，页面写作「企业、事业单位应当
+# 依法办理」。全国人大公报 2022 年第 2 号第 26 页作「企业、事业单位、社会组织应当依法办理」，
+# 修改决定第十一条第（三）项亦将旧第十九条（即现第二十条）的「企业、事业单位」统一改为
+# 「企业、事业单位、社会组织」，两处均应替换。此处按公报勘误；expected_text_sha256 仍然
+# 校验源页面原文，勘误不改变该 pin。
+TRADE_UNION_CORRECTIONS = (
+    ("企业、事业单位应当依法办理。", "企业、事业单位、社会组织应当依法办理。"),
+)
+
+
+def apply_trade_union_corrections(text: str) -> str:
+    for old, new in TRADE_UNION_CORRECTIONS:
+        if text.count(old) != 1:
+            raise ValueError(f"Trade union correction target not unique: {old!r}")
+        text = text.replace(old, new)
+    return text
+
+
+def revert_trade_union_corrections(text: str) -> str:
+    """把已勘误的语料还原成源页面文本，供 pin 校验使用。幂等。"""
+    for old, new in TRADE_UNION_CORRECTIONS:
+        text = text.replace(new, old)
+    return text
+
+
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
         id="work_injury_regulation_article_25",
@@ -2387,6 +2412,8 @@ def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None,
         text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
     else:
         text, source_url = fetch_raw_text(spec.lawrefbook_path)
+    if spec.id == "trade_union_law":
+        text = apply_trade_union_corrections(text)
     if spec.id == "income_tax_law":
         if html_dir:
             snapshot = html_dir / "income_tax_schedules.html"

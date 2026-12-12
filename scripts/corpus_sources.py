@@ -7,7 +7,9 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from corpus_checksums import read_verified_corpus
-from fetch_corpus import CorpusSpec, SPECS, official_markdown_header, verify_pinned_entry
+from fetch_corpus import (
+    CorpusSpec, SPECS, revert_trade_union_corrections, official_markdown_header, verify_pinned_entry,
+)
 from pinned_mirror import catalog_matches
 import pension_payment_schedule
 import retirement_appendices
@@ -103,6 +105,9 @@ def verify_official_corpus(
             main_text, appendix = pension_payment_schedule.split_appendix(body.decode("utf-8"))
             pension_payment_schedule.verify_appendix(appendix)
             body = main_text.encode("utf-8")
+        if spec.id == "trade_union_law":
+            # pin 记录的是源页面原文；语料已按公报勘误，比对前先还原。
+            body = revert_trade_union_corrections(body.decode("utf-8")).encode("utf-8")
         if hashlib.sha256(body).hexdigest() != pin.lower():
             raise ValueError(f"{spec.id}: pinned official body does not match")
         checked += 1

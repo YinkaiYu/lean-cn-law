@@ -132,7 +132,7 @@ def corpusDigest? : String → Option String
   | "pension_fund_investment" => some "0ff86090c5bf4306101b4276d40e3bb8edc2f1dc5076b1ad09be0fe2866194ac"
   | "work_injury_regulation_article_25" => some "1c8e830b2ccaf873badfa59ac15562937d9e492337425efd6286a09262de30fc"
   | "online_judicial_auction" => some "4fc0f2808bd3d0b574dc7e8a62d9ad7781409491a06fe717097c2cd10f8fab8e"
-  | "trade_union_law" => some "68aa1fdf89b6c5a6d3cbd2f4032366088cf239f06ee243b316ee8b417c526811"
+  | "trade_union_law" => some "6bf06e90a6ba463071f376743f6d9dfddc259aadd5c11a0ec8e2061fa1474410"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
