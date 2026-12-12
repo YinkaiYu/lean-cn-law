@@ -594,7 +594,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     paragraphs = int(totals.get("paragraphs", 0))
     items = int(totals.get("items", 0))
     resolved_refs = int(totals.get("resolved_refs", 0))
-    historical_refs = int(totals.get("historical_refs", 0))
+    historical_refs = int(totals.get("located_historical_refs", 0))
     external_refs = int(totals.get("external_refs", 0))
 
     lean_files = sorted((root / "CnLaw").rglob("*.lean")) + [root / "CnLaw.lean", root / "Main.lean"]

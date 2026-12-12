@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
 import tempfile
@@ -272,6 +273,22 @@ end Outer
         self.assertEqual(out1, out2)
         self.assertIn("new table", out1)
         self.assertNotIn("old", out1)
+
+    def test_historical_refs_use_located_audit_total(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for rel in ("corpus/manifest.json", "results/summary.json", "CnLaw/AxiomAudit.lean"):
+                path = root / rel
+                path.parent.mkdir()
+                path.write_text("{}" if path.suffix == ".json" else "", encoding="utf-8")
+            audit = root / "reports" / "skeleton_audit.json"
+            audit.parent.mkdir()
+            for count in (0, 3):
+                with self.subTest(count=count):
+                    totals = {"located_historical_refs": count, "resolved_refs": 8, "external_refs": 1}
+                    audit.write_text(json.dumps({"totals": totals}), encoding="utf-8")
+                    metrics = sync_registry.collect_live_metrics(root)
+                    self.assertEqual(metrics["historical_refs"], count)
 
     def test_live_repository_metrics_parse_cleanly(self) -> None:
         metrics = sync_registry.collect_live_metrics(ROOT)
