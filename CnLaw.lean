@@ -271,6 +271,9 @@ import CnLaw.Semantics.CivilCommercial.IntellectualProperty.EmploymentWork
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillActs
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillRecourse
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPartition
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemption

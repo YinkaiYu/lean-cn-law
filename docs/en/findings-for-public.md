@@ -2341,6 +2341,12 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
 
+## How long does the next party have if notice is posted on the last day?
+
+The holder receives proof of dishonour on day 10 and posts a complete written notice to the agreed address with a day 13 postmark. The predecessor receives it on day 14. With no extensions, the holder is on time and the predecessor must notify the preceding party in writing by day 17. Posting on day 14 instead would leave recourse available if the other requirements are met. On a CNY 100,000 bill, verified single losses of CNY 60,000 and 120,000 caused by delay yield compensation of CNY 60,000 and 100,000 respectively. An unverified loss remains unknown.
+
+An accepted bill missing its acceptance date takes the final day of the three-day period. A blank guarantee date takes the issue date. An extra payment date on a cheque cannot postpone presentation. The same condition has no effect on the bill in a full endorsement to one person, counts as refusal in acceptance and leaves guarantee liability intact. See the [mapping](legal-mapping.md) for Articles 33, 41–43, 45–48, 66–67 and 89–91 of the Negotiable Instruments Law.
+
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.

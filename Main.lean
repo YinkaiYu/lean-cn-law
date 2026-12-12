@@ -1406,6 +1406,9 @@ def main : IO Unit := do
   CnLaw.Semantics.PensionFundReserves.demoOutput
   showPensionFutures
   showEnterpriseAnnuityCouncil
+  CnLaw.Semantics.BillActs.demoOutput
+  CnLaw.Semantics.BillDates.demoOutput
+  CnLaw.Semantics.BillRecourse.demoOutput
   showSocialInsuranceArrears
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   CnLaw.Semantics.VictimChoiceElection.demoOutput
