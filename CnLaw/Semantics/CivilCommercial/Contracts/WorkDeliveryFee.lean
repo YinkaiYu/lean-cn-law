@@ -31,7 +31,9 @@ def deliveredFee : List Batch → Nat
   | [] => 0
   | b :: rest => (if b.delivered then b.fee else 0) + deliveredFee rest
 
-/-- Missing ledger or duplicate IDs cannot support delivery-based allocation. -/
+/-- `paid` is the verified payment pool available against remuneration due as of
+the assessment date. Exclude amounts reserved for future batches. Use `none`
+if allocation is unresolved. Missing or duplicate rows preclude ledger-based assessment. -/
 def assess (s : Schedule) (ledger : Option (List Batch)) (paid : Option Nat) :
     Option Account := do
   let amount ← paid
@@ -96,7 +98,12 @@ theorem exact_payment (d) : settle d d = ⟨d, 0, 0⟩ := by
 def sample : List Batch :=
   [⟨1,200000,true⟩, ⟨2,300000,true⟩, ⟨3,500000,false⟩]
 
+-- Of CNY 1,500 paid, all is reserved for batch 3. No payment applies to batches 1–2.
 theorem partial_example :
+    assess .unresolved510 (some sample) (some (150000 - 150000)) = some ⟨500000,500000,0⟩ ∧
+    assess (.agreed 500000) (some sample) (some 0) = some ⟨500000,500000,0⟩ ∧
+    assess .unresolved510 (some sample) none = none ∧
+    -- If the full payment is available, the balance falls to CNY 3,500.
     assess .unresolved510 (some sample) (some 150000) = some ⟨500000,350000,0⟩ ∧
     assess (.agreed 100000) (some sample) (some 150000) = some ⟨100000,0,50000⟩ ∧
     assess .unresolved510 (some (sample ++ sample)) (some 150000) = none := by

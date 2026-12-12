@@ -1660,6 +1660,19 @@ The example is a December 2026 single-issue paper vote to renew a property manag
 
 Each private unit carries one paper ballot. The example resolves the expressed majority only when the same position exceeds half by owner headcount, area and original paper ballots. One owner opposes with three one-area units, while two other owners each approve with a ten-area unit. Approval leads by headcount and area but loses the paper count 2–3, so the majority remains unresolved. Ties, divergence or unresolved criteria go back to the adopted rules. This limits the calculation. Article 278 quantities alone cannot establish the validity of a resolution. The example assumes valid express ballots, effective delivery to the silent owners and an ordinary renewal motion. The Haiyue Garden case cited in the issue concerned a 2021 vote, Shanghai No. 2 Intermediate People's Court case (2022) Hu 02 Min Chu No. 16. The 2026 municipal template supplies options that a compound may lawfully adopt. [Dongguan ordinance effective 1 June 2024](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [Shanghai notice 85 of 2026 and attachment](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [Model](../../CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean) · [Issue #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## Net income from common areas, allocation and claims over its use
+
+The [Civil Code property book](../../corpus/civil_code_property.md) and the [2020 revision of the SPC condominium interpretation](../../corpus/condominium_ownership_interp.md) apply here from 1 January 2021. External findings establish common ownership, the relevant owners, actual receipts, costs and the validity of the distribution decision. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean) · [Issue #1404](https://github.com/lean-cn-law/lean-cn-law/issues/1404)
+
+| Provision | Scope of verification | Lean declarations |
+| --- | --- | --- |
+| Art. 282 | In fen, gross receipts equal established reasonable costs plus net income held in common. Equal costs and receipts give zero. Unresolved or excess costs require review. | `net_income_iff`, `net_review_iff`, `cost_boundaries` |
+| Art. 283 (income only) | Apply a clear, valid proportional agreement to the amount lawfully available for distribution. Use private unit areas if there is no agreement or its terms are unclear. An unverified agreement, terms outside this proportional model or invalid agreed weights cannot trigger the area fallback. | `agreed_allocation`, `area_fallback`, `pending_blocks` |
+| Art. 283 implementation | Require a nonempty register of distinct owner IDs and one weight per owner with a positive sum. Each area must be positive. Individual agreed weights may be zero. Each numerator is the distributable amount times the corresponding weight, over the common sum of weights. Shares total the distributable amount and none exceeds it. Adding the retained balance and costs recovers gross receipts. | `allocation_iff`, `invalid_inputs_block`, `conservation`, `one_fen_example` |
+| Interpretation Art. 14(2) | For unauthorized business use, the court must uphold a right holder’s request to apply net income to the special maintenance fund or another use jointly decided by the owners. The operator bears the burden of proving expenditure and reasonableness even while the amount is unresolved. The model makes no finding on other remedies. | `use_claim_iff`, `unassessed_cost_claim` |
+
+External checks cover completeness, matching IDs and weights in order, consistent area units and evidence (see Art. 8 of the interpretation), and settlement of fractional fen. The use of proceeds calls for separate review under [Art. 54 of the Property Management Regulation](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml). The model assumes no automatic payout and leaves the validity of resolutions under Art. 278 and administrative liability under Art. 63 of the Regulation outside its scope.
+
 ## Post-employment non-compete compensation
 
 Eligibility includes a valid post-employment restriction, actual performance for the month and a request for payment. Under Article 36 of Interpretation I the absence of an agreement to pay post-employment compensation gives the higher of 30% of the preceding twelve-month average wage and the minimum wage at the place of performance. A valid agreed amount is respected under Article 37 after resolving any special arrangements. An unresolved low amount leaves the outcome open. The national fallback after partial invalidity requires a finding setting aside the amount clause and applying that fallback. An undertaking to pay with an unsettled rate requires further findings. The confidentiality and proportionality inquiry under Interpretation II Article 13 took effect on 1 September 2025, after the Shanghai judgment.
@@ -4823,7 +4836,7 @@ Corpus sources: `corpus/civil_code_contracts.md` (Art. 946, lines 1613-1615; Art
 
 ## Remuneration for work delivered in batches (`CnLaw/Semantics/CivilCommercial/Contracts/WorkDeliveryFee.lean`)
 
-[Civil Code Arts. 782 and 510](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html), effective 1 January 2021. Use cumulative payments and the basis for amounts due as of the assessment date under one contract, in fen. Delivery-based assessment requires a complete ledger with verified remuneration and delivery status per batch. Unique IDs do not establish physical separation. Liens are outside scope.
+[Civil Code Arts. 782 and 510](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html), effective 1 January 2021. Use the basis for amounts due under one contract and only verified payments available against the remuneration due on the assessment date, in fen. Exclude funds reserved for future batches. Pass `none` if allocation is unclear and leave the balance unresolved. Delivery-based assessment requires a complete ledger with verified remuneration and delivery status per batch. Unique IDs do not establish physical separation. Liens are outside scope.
 
 | Rule | Model | Theorems |
 | --- | --- | --- |
@@ -5516,3 +5529,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quot
 | `Option Nat` isolation and 1-fen-precision concrete examples | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
 
 **Scope boundaries:** Orthogonal to `HiddenCommonPropertyPenalty.lean` (Art. 1092) and `SpousalProperty.lean` (Arts. 1062/1063/1065). Not modeled: discretionary tilt percentages, revocation of divorce property agreements (Family Interp 1 Art. 70), or valuation methods for rural land contract management rights.
+
+---
+
+## Civil Code Family Interpretation (I): Child-Support Increase Grounds (`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 215, and 217; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 58 lead-in: ability-to-pay prerequisite, strict increase requirement, and necessary conditions for support | `evalSupportModification` | `art58_lacks_ability_not_supported`, `art58_non_increase_rejected`, `art58_supported_implies_ability_and_increase` |
+| Art. 58(1)-(3): disjunctive sufficiency of three statutory grounds, exact-equality non-trigger, and event-flag requirement | `ground1Met`, `ground2Met` | `art58_ground1_sufficient`, `art58_ground2_sufficient`, `art58_ground3_sufficient`, `art58_no_ground_not_supported`, `art58_illness_flag_false_blocks_ground2`, `art58_ground1_exact_equality_insufficient` |
+| Increase-delta conservation and local living shortfall conservation invariants | `increaseDeltaFen`, `livingShortfallFen` | `art58_increase_delta_conserved`, `art58_living_shortfall_conserved` |
+| `Option` isolation and 1-fen-precision concrete examples | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
+
+**Scope boundaries:** Orthogonal to `ChildSupportRatio.lean` (Art. 49). Not modeled: asset verification of parental ability to pay, case-by-case determination of other justified reasons under Art. 58(3), or discretionary sizing of the increase amount.

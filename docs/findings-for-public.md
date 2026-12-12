@@ -1641,6 +1641,14 @@
 
 实际小区还要看面积、身份、具体规则和送达证据。人数与面积多数相反时，程序会把“随多数”留待核实。即使两者都赞成，如果一位业主持有三套并各投反对，使纸票张数的多数转为反对，也会留待核实。这里核对的是数量条件。[原议题与百户算例](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## 小区电梯广告收入10万元，业主能分多少？
+
+假设电梯属于相关业主共有，广告收入10万元，核定的合理成本为2万元。按《民法典》第282条，**8万元净收益归相关业主共有**。实际可分配多少，还要核对收益用途。按《物业管理条例》第54条，业主所得收益应当主要用于补充专项维修资金，也可以按照业主大会的决定使用。[物权编第282、283条](../corpus/civil_code_property.md) · [物业管理条例](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml)
+
+假设已依法确定这8万元可全部分配，只有两位相关业主，专有部分面积比为1∶3。按第283条，有效约定等分时各得4万元。没有约定或约定不明确时按面积分配，分别为2万元、6万元。若只有1分钱按1∶2分配，两份精确份额为1/3分和2/3分，合计仍是1分。实际支付的尾差处理另行确定。
+
+如果物业服务企业擅自利用共有部分经营，权利人可请求将扣除合理成本后的收益用于补充专项维修资金，或者用于业主共同决定的其他用途。经营者须举证证明成本已经支出且合理。程序区分已核定的零成本和仍待核实的成本，后一种情形暂缓计算。[建筑物区分所有权司法解释第14条第2款](../corpus/condominium_ownership_interp.md) · [模型与证明](../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean)
+
 ## 离职竞业限制补偿
 
 上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
@@ -2457,7 +2465,7 @@
 
 ### 交了三批中的两批，承揽报酬按三分之二算吗？
 
-《民法典》第 782 条先看约定的付款期限。只有依第 510 条仍无法确定时，才按交付成果相应支付。三批对应报酬分别为 2,000、3,000 和 5,000 元，前两批交付则到期 5,000 元。已付 1,500 元，余额 3,500 元。[模型](../CnLaw/Semantics/CivilCommercial/Contracts/WorkDeliveryFee.lean)遇到重复批号会暂停交付核算。若按约仅到期 1,000 元，则另列尚未抵充的 500 元，不直接认定应返还。
+《民法典》第 782 条先看约定的付款期限。只有依第 510 条仍无法确定时，才按交付成果相应支付。三批对应报酬分别为 2,000、3,000 和 5,000 元，前两批交付则到期 5,000 元。已付的 1,500 元若可抵充前两批，余额为 3,500 元。若该款专用于未到期的第三批，前两批仍欠 5,000 元。款项用途不明时，余额待核。[模型](../CnLaw/Semantics/CivilCommercial/Contracts/WorkDeliveryFee.lean)遇到重复批号会暂停交付核算。若按约仅到期 1,000 元，则另列尚未抵充的 500 元，不直接认定应返还。
 
 ### 迟延不可归责于承运人，还需要安排改乘吗？
 
@@ -2898,3 +2906,14 @@
 - **协议不成时的裁判照顾原则（第 1087 条第 1 款后段）**：“协议不成的，由人民法院根据财产的具体情况，按照照顾子女、女方和无过错方权益的原则判决。”经证明，当一方在三项法定照顾因素中居于净优势且共同财产总额为正时，判决分割方案须向该方倾斜，双方净优势互斥且计分恒不超过 3 项（[`art1087_care_tilt_favoring_A_requires_more`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_care_tilt_favoring_B_requires_more`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_care_tilt_antireflexive`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_care_score_bounded`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)）。
 - **共同财产总额守恒、土地承包权益保护与 `none` 隔离（第 1087 条第 2 款）**：“对夫或者妻在家庭土地承包经营中享有的权益等，应当依法予以保护。”凡通过核验的协议或判决方案，双方份额之和恒等于共同财产总额且互为补数；份额之和偏离总额或未保护家庭土地承包经营权益时均不予通过，总额或份额为 `none` 时返回待核定（[`art1087_any_approved_conserved`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_mismatch_sum_rejected`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_land_right_unprotected_rejected`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_total_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)）。
 - **具体算例**：以夫妻共同财产 1,000,000.00 元（100,000,000 分）为例，协议 40 万/60 万分割优先通过，协议合计少 1 分即触发总额不守恒；协议不成且女方直接抚养子女并无过错时，均分 500,000.00 元不符合照顾倾斜原则，倾斜至 500,000.01 元（男方 499,999.99 元）即通过，未保护土地承包经营权益则不通过（[`art1087_agreement_and_conservation_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)、[`art1087_court_tilt_and_land_right_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean)）。
+
+---
+
+### 《婚姻家庭编解释（一）》增补核验：子女请求增加抚养费法定情形与增额守恒（第 58 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean` 中对《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22号）第五十八条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family_interp1.md` 第 211、213、215、217 行，逐字引用。全部数额以分（fen）为单位并以 `Option` 承载未查明项。
+
+- **负担能力前提与有效增额要件（第 58 条首句）**：“具有下列情形之一，子女要求有负担能力的父或者母增加抚养费的，人民法院应予支持：”。经证明，父或母缺乏负担能力时即便存在法定情形亦不予支持，请求数额未高于原定数额不构成增额请求，凡获支持者恒满足负担能力成立且请求额严格高于原定额（[`art58_lacks_ability_not_supported`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_non_increase_rejected`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_supported_implies_ability_and_increase`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)）。
+- **三类法定增额情形择一充分性（第 58 条第 1–3 项）**：第 1 项“原定抚养费数额不足以维持当地实际生活水平”、第 2 项“因子女患病、上学，实际需要已超过原定数额”与第 3 项“有其他正当理由应当增加”任具其一即应予支持；其中第 1 项要求严格低于当地生活水平，第 2 项须具备患病或上学事由，第 3 项独立于前两项数额核查（[`art58_ground1_sufficient`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_ground2_sufficient`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_ground3_sufficient`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_ground1_exact_equality_insufficient`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_illness_flag_false_blocks_ground2`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)）。
+- **增额与生活缺口守恒及 `none` 隔离**：有效增额下原定数额与新增差额之和恒等于请求数额，生活不足情形下原定数额与缺口之和恒等于当地实际生活水平；负担能力、原定数额或请求数额任一项为 `none` 时均返回待核定（[`art58_increase_delta_conserved`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_living_shortfall_conserved`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_ability_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_original_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_requested_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)）。
+- **具体算例**：以原定月抚养费 2,000.00 元（200,000 分）为例，当地生活水平或患病上学实际需要为 2,000.00 元时不予支持、为 2,000.01 元（200,001 分）时即应予支持——1 分之差即发生支持与否转换；无负担能力时拦截，有其他正当理由时独立支持，负担能力 `none` 返回待核定（[`art58_ground1_and_ground2_concrete`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)、[`art58_ability_ground3_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean)）。

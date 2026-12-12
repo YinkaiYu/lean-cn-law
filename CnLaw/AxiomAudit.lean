@@ -1675,6 +1675,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OwnersBallots.paper_majority_conflict
 #print axioms CnLaw.Semantics.OwnersBallots.renewal_decisions
 
+-- Civil Code Arts. 282–283 and condominium ownership interpretation Art. 14(2)
+#print axioms CnLaw.Semantics.CommonIncome.net_income_iff
+#print axioms CnLaw.Semantics.CommonIncome.net_review_iff
+#print axioms CnLaw.Semantics.CommonIncome.cost_boundaries
+#print axioms CnLaw.Semantics.CommonIncome.allocation_iff
+#print axioms CnLaw.Semantics.CommonIncome.agreed_allocation
+#print axioms CnLaw.Semantics.CommonIncome.area_fallback
+#print axioms CnLaw.Semantics.CommonIncome.pending_blocks
+#print axioms CnLaw.Semantics.CommonIncome.invalid_inputs_block
+#print axioms CnLaw.Semantics.CommonIncome.full_allocation_boundary
+#print axioms CnLaw.Semantics.CommonIncome.conservation
+#print axioms CnLaw.Semantics.CommonIncome.use_claim_iff
+#print axioms CnLaw.Semantics.CommonIncome.unassessed_cost_claim
+#print axioms CnLaw.Semantics.CommonIncome.elevator_example
+#print axioms CnLaw.Semantics.CommonIncome.one_fen_example
+
 -- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
@@ -7041,3 +7057,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_single_care_factor_grants_advantage
 #print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_and_conservation_concrete
 #print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_court_tilt_and_land_right_concrete
+
+-- 《婚姻家庭编解释（一）》第 58 条子女请求增加抚养费三类法定情形、负担能力前提与增额守恒
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ability_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_original_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_requested_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_lacks_ability_not_supported
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_non_increase_rejected
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground2_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground3_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_no_ground_not_supported
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_supported_implies_ability_and_increase
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_increase_delta_conserved
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_living_shortfall_conserved
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_illness_flag_false_blocks_ground2
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_exact_equality_insufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_and_ground2_concrete
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ability_ground3_and_none_concrete
