@@ -518,6 +518,7 @@ import CnLaw.Semantics.TrainingSubsidy
 import CnLaw.Semantics.UnauthorizedAgencyTriple
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.UnemploymentMedicalInsurance
+import CnLaw.Semantics.UnforeseeableDamagesCap
 import CnLaw.Semantics.UnionContractExtension
 import CnLaw.Semantics.UnionNoticeCure
 import CnLaw.Semantics.UnionPaymentOrder

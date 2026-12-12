@@ -933,6 +933,20 @@
 - **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 - **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 
+
+---
+
+### 《民法典》违约损失赔偿可预见性上限增补核验：额度参数化取低结构、两侧悬崖与全额赔偿边界（第 584 条）
+
+本专题在 `CnLaw/Semantics/UnforeseeableDamagesCap.lean` 中对《民法典》第 584 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_contracts.md` 第 513 行，专题菜单标注语料与实际位置一致）。与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金调整，以经认定的实际损失为参数输入，其注释仅引用第 584 条为实际损失基础）分工互补、条文不重叠；与 `ContractTermination.lean`（第 563–566 条解除规则）不同制度。
+
+- **可预见性上限与额度参数化取低结构**（第 584 条）：以因违约造成的损失（含可得利益）为基数、以订约时预见或应当预见的损失为上限，赔偿额取二者中较低者，`min` 精确建模，无浮点近似（[`art584_cap_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_amount_eq_min`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **两侧悬崖与边界恒等**（第 584 条）：预见 80 万元 vs 实际损失 100 万元 → 赔 80 万元（上限捆绑侧）；预见 120 万元 vs 损失 100 万元 → 赔 100 万元（全额赔偿侧）；额度恰为 100,000,000 分时赔 100,000,000 分，99,999,999 分与 100,000,001 分在边界两侧 1 分之差分别赔 99,999,999 分与 100,000,000 分（[`art584_cap_cliff_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_boundary_identity`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **守恒/一致性定理**（第 584 条）：赔偿额恒不超过实际损失、恒不超过可预见额度，且实际损失或可预见额度增加均不减损赔偿额（[`art584_award_le_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_le_foreseeable`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可得利益计入赔偿基数**（第 584 条“包括合同履行后可以获得的利益”）：可得利益确定时基数为直接损失与可得利益之和，未确定（`none`）时基数仅由直接损失构成，不静默填补（[`art584_lost_profit_included`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_none_base_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_raises_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_base_includes_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可预见性标准之析取与 `Option Nat` 上限未认定不推定**（第 584 条“预见到或者应当预见到”）：实际预见与应当预见任一成立即满足标准；可预见额度未认定（`none`）时赔偿额返回 `none`，不推定为 0 或实际损失（[`art584_foreseeability_standard_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_foreseeability_standard_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_cap_none_no_award`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_iff_cap_none`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **综合赔偿额一致性**（第 584 条）：综合入口 `damagesAwardFen` 的赔偿额恒不超过损失基数与可预见额度，`none` 当且仅当上限未认定（[`art584_total_award_some_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
@@ -2220,6 +2234,10 @@
 
 考验末日犯新罪，即使期满后才发现，也应撤销缓刑、对新罪判决并依第六十九条并罚。若末日发现判决宣告前另有罪尚未判决，也走同一路径。若仅在末日严重违反判决禁止令，则撤销缓刑、执行原判刑罚。非严重违规本身不触发撤销。
 
+## 《引渡法》第 25 条的七日和十日意味着什么？
+
+[待复核线索 #449 第 4 项](https://github.com/lean-cn-law/lean-cn-law/issues/449)涉及两个期限。高院须在作出裁定之日起七日内报请复核。被请求引渡人不服符合引渡条件的裁定时，提出意见的十日期限从宣读裁定起算。两个期限都不能确定最高法何时完成复核。假设高院第 0 日作出并宣读符合引渡条件的裁定，第 1 日报请，被请求引渡人不服，第 3 日提出意见。如果最高法第 2 日完成复核，意见就在复核完成后提出；若第 13 日完成，意见就在完成前提出。若第 3 日完成，仅凭日期无法判断先后。三种情形都满足两个期限，意见权是否受影响仍待核实，不能据此认定立法瑕疵。
+
 ## 申请人拒不参加，重大行政复议案件还要听证吗？
 
 适用普通程序时，重大、疑难、复杂任一情形成立，行政复议机构就应组织听证。假设重大案件的申请人已获通知，无正当理由拒不参加。《行政复议法》第 51 条第 2 款将其视为放弃听证权利，司法部《行政复议普通程序听证办法》第 6 条要求进行缺席听证。申请人的拒绝不改变第 50 条第 1 款的启动义务。
@@ -2278,7 +2296,3 @@
 ## 社保欠费时，账户余额够不够与是否已经缴足有何区别？
 
 责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。
-
-## 《引渡法》第 25 条的七日和十日意味着什么？
-
-[待复核线索 #449 第 4 项](https://github.com/lean-cn-law/lean-cn-law/issues/449)涉及两个期限。高院须在作出裁定之日起七日内报请复核。被请求引渡人不服符合引渡条件的裁定时，提出意见的十日期限从宣读裁定起算。两个期限都不能确定最高法何时完成复核。假设高院第 0 日作出并宣读符合引渡条件的裁定，第 1 日报请，被请求引渡人不服，第 3 日提出意见。如果最高法第 2 日完成复核，意见就在复核完成后提出；若第 13 日完成，意见就在完成前提出。若第 3 日完成，仅凭日期无法判断先后。三种情形都满足两个期限，意见权是否受影响仍待核实，不能据此认定立法瑕疵。

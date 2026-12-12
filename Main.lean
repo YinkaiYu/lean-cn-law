@@ -1376,6 +1376,7 @@ def main : IO Unit := do
   CnLaw.Semantics.MarketDominance.demoOutput
   CnLaw.Semantics.CivilAdvanceExecution.demoOutput
   CnLaw.Semantics.CriminalProbation.demoOutput
+  CnLaw.Semantics.ExtraditionReview.demoOutput
   CnLaw.Semantics.ReconsiderationHearing.demoOutput
   CnLaw.Semantics.ECommercePlatform.demoOutput
   CnLaw.Semantics.EmploymentWork.demoOutput
@@ -1407,5 +1408,5 @@ def main : IO Unit := do
   showPensionFutures
   showEnterpriseAnnuityCouncil
   showSocialInsuranceArrears
-  CnLaw.Semantics.ExtraditionReview.demoOutput
+  CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   IO.println "======================================================================"
