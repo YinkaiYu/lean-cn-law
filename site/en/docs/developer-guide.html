@@ -55,6 +55,7 @@
           <li><a href="#sec-4">4. Common Engineering Conventions &amp; Pitfalls</a></li>
           <li><a href="#sec-5">5. Searching for Boundary Counterexamples</a></li>
           <li><a href="#sec-6">Offline norm candidate checks</a></li>
+          <li><a href="#sec-7">GitHub Projects CLI</a></li>
       </ul>
     </aside>
 
@@ -218,6 +219,77 @@ lake env lean NormSample.lean</code></pre>
 <div class="table-scroll"><table><thead><tr><th>Input</th><th>Contract</th></tr></thead><tbody><tr><td><code>schema</code>, <code>model</code>, <code>prompt</code></td><td>Use <code>cnlaw.norm.v1</code> and identify the model and prompt versions, including hand-labelled fixtures.</td></tr><tr><td><code>as_of</code></td><td>ISO Gregorian date for the text-validity query.</td></tr><tr><td><code>source</code>, <code>refs</code></td><td>Each position contains the corpus edition ID <code>corpus</code>, pinned <code>sha256</code>, integer <code>article</code>, optional inserted-article <code>suffix</code> and one-based <code>path</code>. An empty path denotes the article.</td></tr><tr><td><code>kind</code>, <code>who</code>, <code>what</code>, <code>quote</code></td><td>Norm kind, actor, conduct and a continuous verbatim quote at the specified node. Whitespace, punctuation and structural position matter.</td></tr><tr><td>Optional</td><td>Strings <code>when</code>, <code>amt</code>, <code>scope</code>, and string lists <code>cond</code>, <code>exc</code>, <code>external_facts</code>. The last list preserves facts that require independent findings.</td></tr></tbody></table></div>
 <p>The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields <code>unknown_validity</code>. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.</p>
 <p>The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and <code>Coverage.ok</code>. Existing <code>Norm.refs</code> can represent an article or paragraph. The accompanying <code>targets</code> retain exact item/subitem paths. The JSON report marks accepted candidates as <code>semantic_review: pending</code>. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/scripts/tests/fixtures/norm_candidates.jsonl" target="_blank" rel="noopener">Mixed fixture</a></p>
+<h2 id="sec-7">GitHub Projects CLI</h2>
+<p>Run each step separately in the same Bash session with <code>gh</code>, <code>awk</code> and an <code>upstream</code> remote pointing to this repository. Run <code>git fetch upstream main</code> first. Stop on errors or incomplete results. After a write times out, check the board before retrying.</p>
+<h3>1. Check access and look for existing work</h3>
+<pre><code>repo=lean-cn-law/lean-cn-law
+owner=lean-cn-law
+gh auth status
+identity=$(gh api graphql -f query=&#x27;{viewer{id login} organization(login:&quot;lean-cn-law&quot;){
+  projectV2(number:1){id viewerCanUpdate items{totalCount}}}}&#x27; \
+  --jq &#x27;.data | .organization.projectV2 as $p |
+        [.viewer.id,.viewer.login,$p.id,$p.viewerCanUpdate,$p.items.totalCount] | @tsv&#x27;)
+read -r user login project writable count &lt;&lt;&lt; &quot;$identity&quot;
+echo &quot;$login $project writable=$writable items=$count&quot;
+gh project field-list 1 --owner &quot;$owner&quot; --format json
+gh project item-list 1 --owner &quot;$owner&quot; --limit 1000 --format json \
+  --jq &#x27;{totalCount, fetched:(.items|length), items:.items}&#x27;
+read -rp &#x27;Topic keyword: &#x27; keyword
+gh search issues &quot;$keyword&quot; --repo &quot;$repo&quot; --include-prs
+git grep -n -F -e &quot;$keyword&quot; upstream/main --</code></pre>
+<p>Verify the account and project. For a missing OAuth scope, run <code>gh auth refresh -h github.com -s project</code> and check again. If <code>writable</code> still differs from <code>true</code>, ask a maintainer for board access. Check that <code>fetched</code>, <code>totalCount</code> and the project item count agree. Increase <code>--limit</code> to fetch more pages if needed. Search pinned announcements, Discussions, past issues and PRs by scope, module, provision and synonyms. Check recent maintainer replies. Truncated results or inaccessible items can hide existing claims.</p>
+<h3>2. Claim and verify the item</h3>
+<p>Reuse an available card first. Check the owner, status and scope. For an issue, use <code>gh issue edit &quot;$number&quot; -R &quot;$repo&quot; --add-assignee @me</code>. For an unassigned draft, use <code>updateProjectV2DraftIssue</code> with <code>draftIssueId</code> and <code>assigneeIds: [$user]</code>. Preserve others’ assignments and work under review. Skip creation when reusing an item.</p>
+<p><strong>Run once only if no matching item exists.</strong> Prepare a local <code>claim.md</code> with your handle, scope, exclusions, acceptance cases, deliverables and branch. Check that it is safe to publish. This creates a draft on the board and assigns you without opening a repository issue.</p>
+<pre><code>read -rp &#x27;Title: &#x27; title
+[[ &quot;$writable&quot; == true &amp;&amp; -n &quot;$title&quot; &amp;&amp; -s claim.md ]] &amp;&amp;
+gh api graphql -f project=&quot;$project&quot; -f user=&quot;$user&quot; -f title=&quot;$title&quot; \
+  -F body=@claim.md -f query=&#x27;
+  mutation($project:ID!, $user:ID!, $title:String!, $body:String!){
+    addProjectV2DraftIssue(input:{projectId:$project, assigneeIds:[$user],
+      title:$title, body:$body}){
+      projectItem{id fullDatabaseId content{... on DraftIssue{id title}}}
+    }
+  }&#x27;</code></pre>
+<p>Save the item <code>id</code> for field edits, <code>content.id</code> for draft title and body edits, and <code>fullDatabaseId</code> for the board link. The example uses the engineering track. Substitute <code>Legal Review</code>, <code>Defect Proof</code> or <code>Statute Batch</code> as appropriate. For department-specific work, also run e.g. <code>set_choice Department &#x27;民法商法&#x27;</code>. Match field and option names exactly. After a partial write, retry only the missing fields.</p>
+<pre><code>read -rp &#x27;Project item ID: &#x27; item
+set_choice() {
+  local field option
+  read -r field option &lt; &lt;(gh project field-list 1 --owner &quot;$owner&quot; --format json \
+    --jq &#x27;.fields[] | select(.options) | . as $f | .options[] |
+          [$f.name,.name,$f.id,.id] | @tsv&#x27; |
+    awk -F &#x27;\t&#x27; -v f=&quot;$1&quot; -v v=&quot;$2&quot; &#x27;$1==f &amp;&amp; $2==v {print $3,$4}&#x27;) || return 1
+  gh project item-edit --project-id &quot;$project&quot; --id &quot;$item&quot; \
+    --field-id &quot;$field&quot; --single-select-option-id &quot;$option&quot;
+}
+set_choice Track &#x27;Kernel &amp; Infra&#x27; &amp;&amp; set_choice Status &#x27;In Progress&#x27;</code></pre>
+<pre><code>check_card() {
+  gh api graphql -f item=&quot;$item&quot; -f query=&#x27;
+    query($item:ID!){node(id:$item){... on ProjectV2Item{
+      id fullDatabaseId project{id} isArchived
+      content{
+        __typename
+        ... on DraftIssue{id title body assignees(first:20){nodes{login}}}
+        ... on Issue{id title url assignees(first:20){nodes{login}}}
+      }
+      fieldValues(first:50){nodes{... on ProjectV2ItemFieldSingleSelectValue{
+        field{... on ProjectV2SingleSelectField{name}} name
+      }}}
+    }}}&#x27; --jq &#x27;.data.node&#x27;
+}
+check_card</code></pre>
+<p>Before starting, verify the project, active (unarchived) item, title, scope, assignees, track, department and status. Substitute the numeric ID in <code>https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&amp;itemId=&lt;fullDatabaseId&gt;</code>, save the link and include it in the PR body.</p>
+<h3>3. Sync after opening a PR</h3>
+<pre><code>read -rp &#x27;PR number: &#x27; pr
+gh pr view &quot;$pr&quot; -R &quot;$repo&quot; --json number,url,state,isDraft,headRefName,headRefOid,mergeable,statusCheckRollup,body
+check_card</code></pre>
+<ul><li>For an issue, check closing links with <code>gh issue view &quot;$number&quot; -R &quot;$repo&quot; --json closedByPullRequestsReferences</code>. Use <code>Closes #number</code> only when the PR should close that issue.</li><li>A draft’s body link does not populate the native <strong>Linked pull requests</strong> column. Keep the draft and consider prefixing its title with a single PR number. Copy the full current body into <code>updated.md</code>, preserve the scope and update the same progress section with the PR URL, branch, full HEAD SHA, verification, review and CI results. Confirm nobody edited the card in the meantime. Run the next block only for a draft.</li></ul>
+<pre><code>read -rp &#x27;DraftIssue content ID: &#x27; draft
+read -rp &#x27;Original title without PR prefix: &#x27; original
+[[ -n &quot;$original&quot; &amp;&amp; &quot;$pr&quot; =~ ^[1-9][0-9]*$ &amp;&amp; -s updated.md ]] &amp;&amp;
+gh project item-edit --id &quot;$draft&quot; --title &quot;[PR #$pr] $original&quot; --body &quot;$(cat updated.md)&quot;
+check_card</code></pre>
+<p>Recheck the PR and card on follow-up. Verify the number, links in both directions and latest commit. Keep <code>In Progress</code> during review if there is no review option. After merge, run <code>set_choice Status Done</code> and verify with <code>check_card</code>. Investigate a closed, unmerged PR before changing status.</p>
     </article>
   </main>
 

@@ -47,6 +47,7 @@
 1. **讨论用 Discussions，认领用 Projects（禁止单条认领 Issue）**
    - 架构设计、建模范式探讨与法理辩论统一前往 [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions)；
    - 任务认领、排期与审查流转统一使用 [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1)，**请勿为单个法条开设“认领 Issue”**，避免淹没真正的缺陷线索与法学复核入口；
+   - 命令行认领和 PR 状态同步示例见[开发指南](docs/developer-guide.md)的「GitHub Projects CLI」一节。
    - 实时进度与覆盖指标请查阅自动同步的 [`docs/STATUS.md`](docs/STATUS.md)，长期战略与赛道清单见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 2. **按法/按章合批 PR（或 Stacked PR）**
    - 同一部法律、同一章节或同一业务专题的多条规则，应当合并为 **1 个聚焦的专题 PR**，或拆分为清晰的 **Stacked PR 链**；

@@ -47,6 +47,7 @@ To scale concurrent contributions cleanly without merge-conflict churn or licens
 1. **Use Discussions for Ideas & Projects for Claiming (No 1-Article Claim Issues)**
    - Use [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions) for architecture proposals, modeling conventions, and doctrinal debates.
    - Use the [**GitHub Projects Board**](https://github.com/orgs/lean-cn-law/projects/1) to claim work and track reviews—**do not open single-article claim Issues**, which bury real defect leads and legal-review queues.
+   - See “GitHub Projects CLI” in the [developer guide](docs/en/developer-guide.md) for command-line claiming and PR updates.
    - Check auto-synced live counts in [`docs/en/STATUS.md`](docs/en/STATUS.md) and claimable tracks in [`docs/en/ROADMAP.md`](docs/en/ROADMAP.md).
 2. **Batch Related Provisions into One Thematic PR (or Stacked PRs)**
    - Group related provisions from the same statute, chapter, or topic into **one focused thematic PR** or a clean **Stacked PR** chain.
