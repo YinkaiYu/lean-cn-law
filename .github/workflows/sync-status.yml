@@ -12,7 +12,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: sync-status
+  group: main-writeback
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 20
           token: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
           persist-credentials: true
 
