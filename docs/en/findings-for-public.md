@@ -2484,6 +2484,16 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
+### Article 17 of the SPC Security System Interpretation: liability caps for invalid security (positive verification, not listed as a defect)
+
+This topic positively verifies the five legally determined branches of Article 17 of the *SPC Security System Interpretation* and adds no `SEMANTIC_FAULTS`. In exact integer fen, the cap on the unsatisfied portion is one half where the main contract is valid, the security contract is invalid and both parties are at fault; the full amount where only the guarantor is at fault; zero where only the creditor is at fault; zero where an invalid main contract causes the security contract to be invalid and the guarantor is not at fault; and one third where the guarantor is at fault.
+
+Examples: with an unsatisfied portion of 10,000 fen, the cap is 5,000 fen where both parties are at fault and 3,333 fen where the main contract is invalid and the guarantor is at fault (one third rounded down). The model and its 14 public theorems are in [`InvalidSecurityLiability.lean`](../../CnLaw/Semantics/CivilCommercial/Property/InvalidSecurityLiability.lean), all registered in `CnLaw/AxiomAudit.lean`.
+
+This topic does not determine fault, causation, partial inability to satisfy, counter-security or recourse. Where the debtor's contracting act constitutes a crime, Articles 21 and 24 of Fa Shi [2026] No. 19 must first determine validity, fault and the scope of liability before this model applies.
+
+---
+
 ### Civil Code General Part Verification: Exemption Claim Lists and Invalidity of Limitation-Period Agreements (Arts. 196-197)
 
 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean` provides a positive Lean 4 verification of Civil Code Arts. 196 and 197 (20 public theorems, no new defect entries). Corpus source: `corpus/civil_code_general.md` lines 781-789 (Art. 196, all four items) and 791-793 (Art. 197, both paragraphs), quoted verbatim. **Article-number correction (first of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the rules "the period, calculation method, and causes of suspension/interruption of limitation are governed by law, and party agreements are void" and "an advance waiver of limitation benefits is void" are laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat — it only connects Art. 197's invalidity of agreements. Non-overlapping and complementary to `CivilTimeLimits.lean` (Arts. 188, 192, 195(1), 199); complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement) — this module handles the Art. 196 lists and Art. 197 invalidity of agreements, not suspension, commencement, or expiry.

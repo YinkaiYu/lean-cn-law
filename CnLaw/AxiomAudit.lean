@@ -3398,6 +3398,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommonIncome.pending_blocks
 #print axioms CnLaw.Semantics.CommonIncome.unassessed_cost_claim
 #print axioms CnLaw.Semantics.CommonIncome.use_claim_iff
+-- CnLaw.Semantics.CivilCommercial.Property.InvalidSecurityLiability
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_exact_even
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_example
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_le_half
+#print axioms CnLaw.Semantics.SecurityGuarantee.both_fault_odd_boundary
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_le_unable
+#print axioms CnLaw.Semantics.SecurityGuarantee.cap_monotone
+#print axioms CnLaw.Semantics.SecurityGuarantee.creditor_fault_only_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.guarantor_fault_only_full
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_exact_multiple
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_example
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_fault_le_third
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_no_fault_zero
+#print axioms CnLaw.Semantics.SecurityGuarantee.main_invalid_remainder
+#print axioms CnLaw.Semantics.SecurityGuarantee.third_le_half
 -- CnLaw.Semantics.CivilCommercial.Property.LienReturn
 #print axioms CnLaw.Semantics.LienReturn.debtor_owned_cross_relation
 #print axioms CnLaw.Semantics.LienReturn.debtor_return_iff

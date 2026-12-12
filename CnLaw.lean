@@ -358,6 +358,7 @@ import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPartition
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemption
 import CnLaw.Semantics.CivilCommercial.Property.CollectiveDistributionRemedies
 import CnLaw.Semantics.CivilCommercial.Property.CommonIncome
+import CnLaw.Semantics.CivilCommercial.Property.InvalidSecurityLiability
 import CnLaw.Semantics.CivilCommercial.Property.LienReturn
 import CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisition
 import CnLaw.Semantics.CivilCommercial.Property.MixedJointGuarantee

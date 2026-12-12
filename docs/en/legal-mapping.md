@@ -4891,6 +4891,16 @@ Corpus source: `corpus/civil_code_general.md` (Art. 194, lines 757–769, Chapte
 
 ---
 
+## Article 17 of the SPC Security System Interpretation: liability caps for invalid security (v0.3 increment)
+
+This topic positively verifies Article 17 of the Supreme People's Court *Interpretation on Several Issues Concerning the Application of the Security System of the Civil Code* (Fa Shi [2020] No. 28) and adds no `SEMANTIC_FAULTS`. The model accepts only five legally determined branches and computes the cap on the unsatisfied portion in exact integer fen: where the main contract is valid but the security contract is invalid, the cap is one half if both parties are at fault, the full amount if only the guarantor is at fault, and zero if only the creditor is at fault; where an invalid main contract causes the security contract to be invalid, the cap is zero if the guarantor is not at fault and one third if the guarantor is at fault.
+
+The module contains 14 public theorems, all registered in `CnLaw/AxiomAudit.lean`. `cap_le_unable`, `both_fault_le_half` and `main_invalid_fault_le_third` prove the caps and floor-division boundaries; `third_le_half` and `cap_monotone` relate the branches. Examples: with an unsatisfied portion of 10,000 fen, the cap is 5,000 fen where both parties are at fault and 3,333 fen where the main contract is invalid and the guarantor is at fault.
+
+**Scope**: the model computes only the cap after the Article 17 conditions have been legally established. Where the debtor's act of entering into the main contract constitutes a crime, Article 21 of the *SPC Provisions on Several Issues Concerning the Trial of Civil Dispute Cases Involving Criminal Offences* (Fa Shi [2026] No. 19, effective 2026-09-22) separately governs rescission, fault and mitigation, and Article 24 addresses conflicts with earlier interpretations. Such cases must first determine validity, fault and the scope of liability under those Provisions. Fault, causation, partial inability to satisfy, counter-security, recourse and other consequences remain external.
+
+---
+
 ## Civil Code Exemption Claim Lists and Invalidity of Limitation-Period Agreements (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean`)
 
 Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197, lines 791-793; both articles quoted verbatim). **Article-number correction (third of three declarations)**: the task brief calls the invalidity rule "Art. 195(2)", but by the corpus's actual location the invalidity of agreements and of advance waiver is laid down in **Art. 197**; Art. 195 is the interruption rule, already modeled by `CivilTimeLimits.lean` (Art. 195(1)), which this module does not repeat. Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
