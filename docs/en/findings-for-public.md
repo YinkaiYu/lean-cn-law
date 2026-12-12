@@ -2427,6 +2427,12 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
+### Can an auctioneer pool the two commission limits?
+
+Under Arts. 56 and 66 of the Auction Law, an ordinary sale for CNY 100,000 with no agreed rates gives a ceiling of CNY 5,000 per side. If the principal paid CNY 6,000 and the buyer CNY 4,000, the principal overpaid by at least CNY 1,000. The buyer’s unused margin cannot offset that excess. Additional overcharging needs separate review.
+
+The [model](../../CnLaw/Semantics/Economic/MarketRegulation/AuctionCommission.lean) preserves fractions. At a sale price of 101 fen, a buyer paying 6 fen exceeds the 5% ceiling by at least 19/20 of a fen. Actual settlement requires verification. Art. 57 addresses the buyer for Art. 9 goods. An unsuccessful auction calls for agreed expenses from the principal or, absent agreement, verified reasonable expenses.
+
 ### Civil Code Contracts Verification: Co-Owner Termination of Property Management and Handover Duty (Arts. 946, 949)
 
 `CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean` provides a positive Lean 4 verification of Civil Code Arts. 946 and 949 (16 public theorems, no new defect entries). Corpus sources: `corpus/civil_code_contracts.md` lines 1613-1615 (Art. 946) and 1625-1627 (Art. 949), and `corpus/civil_code_general.md` (Art. 201(1)), quoted verbatim. Complementary to `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` and `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean` (Art. 278 voting/quorum verification) and aligned with `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean` (Art. 201(1) next-day counting).

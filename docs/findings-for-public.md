@@ -2432,6 +2432,12 @@
 
 ---
 
+### 拍卖佣金能把两方的额度合起来算吗？
+
+按《拍卖法》第 56、66 条，普通拍卖成交 10 万元，双方都未约定佣金比例，单方上限为 5,000 元。委托人付了 6,000 元，买受人付了 4,000 元，委托人至少超付 1,000 元。买受人少付的部分不能抵销这笔差额，是否还有超收须另核。
+
+[模型](../CnLaw/Semantics/Economic/MarketRegulation/AuctionCommission.lean)保留不足一分的边界。成交价 101 分时，买受人支付 6 分，按 5% 上限可证超额至少为 19/20 分。实际返还怎样结算还需核实。第 9 条物品成交时另按第 57 条检查买受人。未成交时向委托人核对约定费用，未约定才核实合理支出。
+
 ### 《民法典》合同编增补核验：业主共同决定解聘物业服务人、提前六十日书面通知与退出移交（第 946、949 条）
 
 本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean` 中对《民法典》第九百四十六条、第九百四十九条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 1613–1615 行（第 946 条）、第 1625–1627 行（第 949 条）及 `corpus/civil_code_general.md`（第 201 条第 1 款），逐字引用。本模块与既有 `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean`、`CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean`（第 278 条业主共同决定的参与与同意比例、表决票核对）分工互补，亦与 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`（第 201–204 条期间规则）保持口径一致。

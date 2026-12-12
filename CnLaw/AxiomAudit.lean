@@ -263,6 +263,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.SupplementaryFiling.confirmed_only
 #print axioms CnLaw.Semantics.SupplementaryFiling.two_rounds
 
+-- AuctionCommission
+#print axioms CnLaw.Semantics.AuctionCommission.ordinary_default
+#print axioms CnLaw.Semantics.AuctionCommission.special_buyer_only
+#print axioms CnLaw.Semantics.AuctionCommission.unknown_category
+#print axioms CnLaw.Semantics.AuctionCommission.invalid_zero_price
+#print axioms CnLaw.Semantics.AuctionCommission.separate_accounts
+#print axioms CnLaw.Semantics.AuctionCommission.positive_iff
+#print axioms CnLaw.Semantics.AuctionCommission.exact_at_cap
+#print axioms CnLaw.Semantics.AuctionCommission.minimum_sound
+#print axioms CnLaw.Semantics.AuctionCommission.known_due_conservation
+#print axioms CnLaw.Semantics.AuctionCommission.reject_excess_due
+#print axioms CnLaw.Semantics.AuctionCommission.cap_only
+#print axioms CnLaw.Semantics.AuctionCommission.unsold_priority
+#print axioms CnLaw.Semantics.AuctionCommission.examples
+
 -- E-Commerce Law, Article 38
 #print axioms CnLaw.Semantics.ECommercePlatform.excluded_iff
 #print axioms CnLaw.Semantics.ECommercePlatform.joint_iff
