@@ -2411,6 +2411,12 @@ In a non-marine property insurance case, a third party damages the insured prope
 
 [Articles 60–62 of the Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) govern the scope and exceptions. This example verifies claim limits at payment. It neither predicts collections nor identifies a legislative defect.
 
+## When is 10% of sales below the alternative fine cap?
+
+Take RMB 40 million in prior-year sales and two separate violations. Under Article 56 the ordinary cap for implementing a monopoly agreement is RMB 4 million, above the unimplemented cap of RMB 3 million. Under Article 58 the same RMB 4 million cap for an unlawful concentration with actual or possible anticompetitive effects is below the no-effect cap of RMB 5 million. `opposite_rankings_iff` proves both strict comparisons hold exactly between RMB 30 million and RMB 50 million, excluding both endpoints. This does not establish a reversal in actual penalties.
+
+For a unit obstructing an investigation under Article 62, RMB 1 million in prior-year sales gives a cap of RMB 10,000 versus RMB 5 million for confirmed no sales. The 500-fold ratio is specific to this example. Article 57 has no equivalent express fallback; that does not imply a zero fine. A precision test also shows that the 1%–10% bands in Articles 56 and 57 contain no whole fen for sales of 1–9 fen but do from 10 fen onward. This is not a finding about actual cases or a legislative defect.
+
 ## Market shares and individual exclusion under Article 24 of the Anti-Monopoly Law
 
 In one relevant market, shares of 35%, 31% and 9% add up to exactly three quarters. Only the third undertaking falls below one tenth. The first two remain eligible for the three-party presumption even though their combined 66% falls short of two thirds. At 35%, 30% and 10%, all three qualify because the third reaches exactly one tenth. Dominance and abuse still require separate assessments.
