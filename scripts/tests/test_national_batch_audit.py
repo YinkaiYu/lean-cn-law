@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -84,6 +85,94 @@ class NationalBatchAuditTests(unittest.TestCase):
         self.assertIsNotNone(hit)
         assert hit is not None
         self.assertEqual(hit[0], "环境保护部")
+
+
+class MutationBenchmarkTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.laws = [
+            _make_statute(f"测试法{i}", dict.fromkeys(range(1, 21), "示例。"))
+            for i in range(50)
+        ]
+
+    def test_fifty_findings_in_one_statute_only_match_one_seed(self) -> None:
+        # Keep one genuine hit and 49 different dangling targets at the same location.
+        law = self.laws[0]
+        para = law.articles[6].paragraphs[0]
+        para.text = "本法第9999条。" + "".join(f"本法第{i}条。" for i in range(100, 149))
+        rows, _ = nba.audit_statutes([law])
+        self.assertEqual(len(rows), 50)
+        para.text = "示例。"
+        with patch.object(nba, "audit_statutes", side_effect=[([], {}), (rows, {})]):
+            result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["by_kind"]["danglingRef"], {"seeded": 50, "caught": 1, "recall": 0.02})
+        self.assertEqual(result["total_caught"], 1)
+
+    def test_duplicate_and_mislocated_findings(self) -> None:
+        law = self.laws[0]
+        para = law.articles[8].paragraphs[0]
+        para.text = "由工商行政管理部门依法查处。"
+        (hit,), _ = nba.audit_statutes([law])
+        para.text = "示例。"
+        for field in ("statute", "short_title", "source_file", "line", "citation", "kind", "id"):
+            with self.subTest(field=field):
+                wrong = dict(hit, **{field: 2 if field == "line" else "other"})
+                with patch.object(nba, "audit_statutes", side_effect=[([], {}), ([wrong], {})]):
+                    self.assertEqual(nba.run_seeded_mutation_benchmark(self.laws)["total_caught"], 0)
+        with patch.object(nba, "audit_statutes", side_effect=[([], {}), ([hit, hit], {})]):
+            self.assertEqual(nba.run_seeded_mutation_benchmark(self.laws)["total_caught"], 1)
+
+    def test_baseline_and_collateral_dangling_reference(self) -> None:
+        # Removing article 10 introduces a new fault, but the seeded target already existed.
+        self.laws[0].articles[6].paragraphs[0].text = "本法第9999条。本法第十条。"
+        result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["by_kind"]["danglingRef"]["caught"], 49)
+        self.assertEqual(result["total_caught"], 249)
+
+    def test_skipped_seeds_and_zero_denominator(self) -> None:
+        for law in self.laws:
+            del law.articles[10]
+            law.articles.update(_make_statute(law.short_title, {21: "示例。"}).articles)
+        self.laws[0].articles[6].paragraphs.clear()
+        result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["by_kind"]["designationGap"], {"seeded": 0, "caught": 0, "recall": 0.0})
+        self.assertEqual(result["total_seeded"], 198)
+        self.assertEqual(result["total_caught"], 198)
+
+    def test_mixed_parentheses_are_a_single_hit(self) -> None:
+        # A bare ASCII list marker is ignored until the injected full-width opener.
+        self.laws[0].articles[7].paragraphs[0].text = "1)示例。"
+        result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["by_kind"]["punctuation"]["caught"], 50)
+
+    def test_shared_short_title_does_not_overwrite_first_source(self) -> None:
+        # The scanner emits only the first row for each shared stable ID.
+        self.laws[1].short_title = self.laws[0].short_title
+        result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["total_seeded"], 250)
+        self.assertEqual(result["total_caught"], 245)
+
+    def test_deleted_target_and_existing_article_9999_are_skipped(self) -> None:
+        self.laws[0] = _make_statute("稀疏法", dict.fromkeys(range(5, 25), "示例。"))
+        self.laws[1].articles.update(_make_statute(self.laws[1].short_title, {9999: "示例。"}).articles)
+        result = nba.run_seeded_mutation_benchmark(self.laws)
+        self.assertEqual(result["by_kind"]["refToInactive"]["seeded"], 49)
+        self.assertEqual(result["by_kind"]["danglingRef"]["seeded"], 48)
+        self.assertEqual(result["total_seeded"], 247)
+        self.assertEqual(result["total_caught"], 247)
+
+    def test_real_scanner_full_recall_and_input_unchanged(self) -> None:
+        expected = {"seeded": 50, "caught": 50, "recall": 1.0}
+        kinds = ("refToInactive", "danglingRef", "designationGap", "punctuation", "staleName")
+        self.assertEqual(nba.run_seeded_mutation_benchmark(self.laws), {
+            "total_seeded": 250,
+            "total_caught": 250,
+            "overall_recall": 1.0,
+            "by_kind": dict.fromkeys(kinds, expected),
+        })
+        for law in self.laws:
+            self.assertIn(10, law.articles)
+            for i in (6, 7, 8):
+                self.assertEqual(law.articles[i].full_text, "示例。")
 
 
 if __name__ == "__main__":
