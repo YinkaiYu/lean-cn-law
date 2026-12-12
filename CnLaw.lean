@@ -441,6 +441,7 @@ import CnLaw.Semantics.Criminal.WageOffences.UnpaidWagesSentencing
 import CnLaw.Semantics.Economic.Finance.DepositInsuranceCap
 import CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnership
 import CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform
+import CnLaw.Semantics.Economic.MarketRegulation.ExportControlFineJump
 import CnLaw.Semantics.Economic.MarketRegulation.MarketDominance
 import CnLaw.Semantics.Economic.MarketRegulation.TourismRefund
 import CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision
