@@ -71,7 +71,8 @@ class CitationIndexTests(unittest.TestCase):
     def test_cli_finds_the_two_consumer_protection_paragraphs(self):
         proc = self.cli("consumer_protection_law", "55", "--paragraph", "1")
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        rows = json.loads(proc.stdout)["references"]
+        exact = json.loads(proc.stdout)
+        rows = exact["references"]
         hits = [row for row in rows if row["source"]["corpus"] == "consumer_protection_impl"]
         self.assertEqual(
             [(row["source"]["article"], row["source"]["paragraph"], row["source"]["line"]) for row in hits],
@@ -82,7 +83,48 @@ class CitationIndexTests(unittest.TestCase):
             text = (ROOT / source["file"]).read_text(encoding="utf-8").splitlines()[source["line"] - 1]
             self.assertIn(row["words"], text)
         whole_article = query(self.index, "consumer_protection_law", "55", None)["references"]
-        self.assertTrue(all(row not in whole_article for row in hits))
+        self.assertEqual(whole_article, [])
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all("target" not in row for row in rows))
+        combined = self.cli("consumer_protection_law", "55", "--include-paragraphs")
+        self.assertEqual(combined.returncode, 0, combined.stderr)
+        result = json.loads(combined.stdout)
+        self.assertEqual(result["target"], query(self.index, "consumer_protection_law", "55", None)["target"])
+        self.assertEqual(result["references"], [{**row, "target": exact["target"]} for row in rows])
+
+    def test_article_union_matches_exact_queries_without_mutating_the_index(self):
+        row = query(self.index, "consumer_protection_law", "55", 1)["references"][0]
+        diagnostic = {**row, "status": "unresolved", "resolution_note": "unknown", "target_historical": None}
+        index = {
+            "corpora": {
+                "law": {"law_id": "law", "articles": {"5": [2, 10], "5_1": [2]}},
+                "old": {"law_id": "law", "articles": {"5": [2]}},
+            },
+            "incoming": {
+                "law": {"5:10": [row], "5_1:2": [row], "50": [row], "5:2": [diagnostic, row],
+                        "5": [row], "5:0": [diagnostic], "5:99": [diagnostic]},
+                "old": {"5:2": [{**row, "target_historical": True}]},
+                "external": {"5:1": [{**diagnostic, "status": "external"}]},
+            },
+        }
+        before = json.dumps(index)
+        for corpus, article, paragraphs in (
+            ("law", "5", [None, 0, 2, 10, 99]), ("law", "5_1", [2]),
+            ("old", "5", [2]), ("external", "5", [1]),
+        ):
+            with self.subTest(corpus=corpus, article=article):
+                expected = []
+                for para in paragraphs:
+                    exact = query(index, corpus, article, para)
+                    expected.extend({**r, "target": exact["target"]} for r in exact["references"])
+                result = query(index, corpus, article, None, include_paragraphs=True)
+                self.assertEqual(result["references"], expected)
+                self.assertEqual(result["target"]["known"], corpus != "external")
+        self.assertEqual(json.dumps(index), before)
+        with self.assertRaises(ValueError):
+            query(index, "law", "5", 0, include_paragraphs=True)
+        with self.assertRaisesRegex(ValueError, "unknown target"):
+            query(index, "external", "5", None)
 
     def test_real_targets_keep_book_inserted_and_unnumbered_identity(self):
         civil = query(self.index, "civil_code_general", "137", None)
@@ -104,12 +146,20 @@ class CitationIndexTests(unittest.TestCase):
         self.assertEqual({row["status"] for row in external["references"]}, {"external"})
         self.assertTrue(all(row["target_historical"] is None for row in external["references"]))
 
+    def test_aggregate_rejects_paragraph_key_as_article(self):
+        with self.assertRaisesRegex(ValueError, "invalid article"):
+            query(self.index, "consumer_protection_law", "55:1", None, include_paragraphs=True)
+
     def test_known_empty_results_and_invalid_queries(self):
         legacy = query(self.index, "labor_contract_law_2007", "1", None)
         self.assertTrue(legacy["target"]["known"])
         self.assertEqual(legacy["target"]["law_id"], "labor_contract_law")
         self.assertEqual(legacy["references"], [])
+        self.assertEqual(query(self.index, "labor_contract_law_2007", "1", None, include_paragraphs=True), legacy)
         for args, message in (
+            (("consumer_protection_law", "55", "--paragraph", "0", "--include-paragraphs"), b"not allowed"),
+            (("unknown_corpus", "1", "--include-paragraphs"), b"unknown corpus ID"),
+            (("consumer_protection_law", "999", "--include-paragraphs"), b"unknown target"),
             (("unknown_corpus", "1"), b"unknown corpus ID"),
             (("consumer_protection_law", "55", "--paragraph", "999"), b"unknown target"),
             (("consumer_protection_law", "55_0"), b"article must"),
@@ -175,6 +225,10 @@ class CitationIndexTests(unittest.TestCase):
         unnumbered = query(index, corpus, "unnumbered", 1)
         self.assertTrue(unnumbered["target"]["known"])
         self.assertEqual([r["status"] for r in unnumbered["references"]], ["resolved"])
+        for key, expected in (("missing", [1]), ("unnumbered", [0, 1, 2])):
+            rows = query(index, corpus, key, None, include_paragraphs=True)["references"]
+            self.assertEqual([(r["target"]["article"], r["target"]["paragraph"]) for r in rows],
+                             [(key, para) for para in expected])
         for paragraph in (0, 2):
             result = query(index, corpus, "unnumbered", paragraph)
             self.assertFalse(result["target"]["known"])

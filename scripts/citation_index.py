@@ -123,33 +123,58 @@ def render_citation_index(
     )
 
 
-def query(index: dict, corpus_id: str, article: str, paragraph: int | None) -> dict:
+def query(
+    index: dict, corpus_id: str, article: str, paragraph: int | None, *, include_paragraphs: bool = False,
+) -> dict:
+    """Optionally include recorded paragraphs in numeric order after whole-article hits."""
+    if include_paragraphs and not ARTICLE_KEY_RE.fullmatch(article):
+        raise ValueError(f"invalid article: {article}")
+    if include_paragraphs and paragraph is not None:
+        raise ValueError("--include-paragraphs cannot be combined with --paragraph")
     corpus = index["corpora"].get(corpus_id)
     targets = index["incoming"].get(corpus_id, {})
+
+    def target(para: int | None) -> dict:
+        return {
+            "corpus": corpus_id,
+            "law_id": corpus["law_id"] if corpus is not None else None,
+            "article": article,
+            "paragraph": para,
+            "known": has_location(corpus, article, para),
+        }
+
     key = target_key(article, paragraph)
-    known = has_location(corpus, article, paragraph)
-    if not known and key not in targets:
+    requested = target(paragraph)
+    # Use recorded addresses, including unresolved paragraphs absent from the inventory.
+    paragraphs = []
+    if include_paragraphs:
+        for address in targets:
+            number, sep, suffix = address.partition(":")
+            if number == article and sep and re.fullmatch(r"0|[1-9][0-9]*", suffix):
+                paragraphs.append(int(suffix))
+    if not requested["known"] and key not in targets and not paragraphs:
         if corpus is None and corpus_id not in index["incoming"]:
             raise ValueError(f"unknown corpus ID: {corpus_id}")
         raise ValueError(f"unknown target: {corpus_id} {key}")
 
-    return {
-        "target": {
-            "corpus": corpus_id,
-            "law_id": corpus["law_id"] if corpus is not None else None,
-            "article": article,
-            "paragraph": paragraph,
-            "known": known,
-        },
-        "references": targets.get(key, []),
-    }
+    references = targets.get(key, [])
+    if include_paragraphs:
+        references = [
+            {**row, "target": target(para)}
+            for para in [None, *sorted(paragraphs)]
+            for row in targets.get(target_key(article, para), [])
+        ]
+    return {"target": requested, "references": references}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", help="target corpus ID from corpus/manifest.json or a recorded citation")
     parser.add_argument("article", help="target article (e.g. 55 or 133_1), unnumbered, or missing")
-    parser.add_argument("--paragraph", type=int, help="exact paragraph or unnumbered section; omit for the whole article")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--paragraph", type=int, help="exact paragraph or unnumbered section")
+    scope.add_argument("--include-paragraphs", action="store_true",
+                       help="include paragraph hits after whole-article hits and label each target")
     args = parser.parse_args()
     if not ARTICLE_KEY_RE.fullmatch(args.article):
         parser.error("article must be a positive number, base_suffix, unnumbered, or missing")
@@ -160,7 +185,7 @@ def main() -> int:
         index = json.loads((Path(__file__).resolve().parents[1] / INDEX_PATH).read_text(encoding="utf-8"))
         if index["schema_version"] != SCHEMA_VERSION:
             raise ValueError("unsupported citation index schema; regenerate with scripts/build_skeleton.py")
-        result = query(index, args.corpus, args.article, args.paragraph)
+        result = query(index, args.corpus, args.article, args.paragraph, include_paragraphs=args.include_paragraphs)
     except OSError as exc:
         parser.exit(1, f"Could not read the citation index: {exc}\nRun scripts/build_skeleton.py to regenerate it.\n")
     except (json.JSONDecodeError, KeyError) as exc:
