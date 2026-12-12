@@ -108,6 +108,14 @@ def _select_substantive_commits(commits: list[dict[str, Any]]) -> list[dict[str,
     return out
 
 
+def _marked_repealed(mirror_state: str, latest_kind: str, latest_status: str) -> bool:
+    return (
+        mirror_state in {"repeal_notice", "repealed_text"}
+        or latest_kind == "repeal"
+        or latest_status == "已废止"
+    )
+
+
 def _build_mirror_instrument(
     mirror: Path,
     directory: Path,
@@ -177,11 +185,7 @@ def _build_mirror_instrument(
 
     latest_kind = latest_t.get("kind", "")
     latest_mirror_status = latest_t.get("status", "")
-    mirror_marked_repealed = (
-        snap["mirror_state"] in {"repeal_notice", "repealed_text"}
-        or latest_kind == "repeal"
-        or latest_mirror_status == "已废止"
-    )
+    mirror_marked_repealed = _marked_repealed(snap["mirror_state"], latest_kind, latest_mirror_status)
 
     statutory_basis = extract_statutory_basis(snap["opening_text"], self_title=title)
 
@@ -959,6 +963,53 @@ def render_errata_report(lock: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _verify_catalog_links(lock: dict[str, Any], official_rows: list[dict[str, str]]) -> None:
+    """Replay the CSV join from the mirror metadata recorded in the lockfile.
+
+    This does not authenticate mirror titles, versions or bodies. That requires
+    the pinned checkout and --mirror ... --check.
+    """
+    if lock.get("aliases") != ALIASES:
+        raise ValueError("Lockfile aliases differ from the registered aliases")
+    for key in ("instruments", "official_only", "as_of"):
+        if key not in lock:
+            raise ValueError(f"Missing lockfile field: {key}")
+    items = []
+    for inst in lock["instruments"]:
+        # The directory name is implicit in the path. Raw trailer fields are on
+        # each version, independently of its derived version_status.
+        latest = inst["versions"][-1] if inst["versions"] else {}
+        status = latest.get("mirror_status", "")
+        items.append({
+            **inst,
+            "dir_name": Path(inst["path"]).name,
+            "latest_mirror_status": status,
+            "mirror_marked_repealed": _marked_repealed(inst["mirror_state"], latest.get("kind", ""), status),
+        })
+
+    try:
+        replay = reconcile_instruments(official_rows, items, as_of=lock["as_of"])
+    except KeyError as exc:
+        raise ValueError(f"Missing field for catalog reconciliation: {exc}") from exc
+
+    def check_row(field: str, location: str, actual: Any, expected: Any) -> None:
+        # JSON numbers and booleans are distinct even though Python equates 1 and True.
+        if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+            raise ValueError(f"Lockfile {field} does not match MOJ catalog at {location}")
+
+    # Both lists have the same length and are sorted by mirror path.
+    for inst, expected in zip(lock["instruments"], replay["instruments"], strict=True):
+        for field in ("official_match", "pending_amendment"):
+            if field not in inst:
+                raise ValueError(f"Missing {field} for {inst['path']}")
+            check_row(field, inst["path"], inst[field], expected[field])
+    expected_only = replay["official_only"]
+    if len(lock["official_only"]) != len(expected_only):
+        raise ValueError("Lockfile official_only count does not match MOJ catalog")
+    for actual, expected in zip(lock["official_only"], expected_only, strict=True):
+        check_row("official_only", f"serial {expected['serial']}", actual, expected)
+
+
 def verify_committed_artifacts(
     *,
     moj_csv: Path = MOJ_CATALOG_PATH,
@@ -986,11 +1037,6 @@ def verify_committed_artifacts(
     if off_meta.get("total") != len(official_rows):
         raise ValueError(f"MOJ catalog total mismatch: lockfile={off_meta.get('total')} disk={len(official_rows)}")
 
-    # Verify aliases have official source URLs
-    for title, alias in lock.get("aliases", {}).items():
-        if not alias.get("path") or not alias.get("source"):
-            raise ValueError(f"Unverified alias in lockfile: {title!r}")
-
     instruments = lock.get("instruments", [])
     official_only = lock.get("official_only", [])
     errata = lock.get("errata", [])
@@ -999,6 +1045,8 @@ def verify_committed_artifacts(
     inst_paths = [i["path"] for i in instruments]
     if inst_paths != sorted(inst_paths):
         raise ValueError("Lockfile instruments are not sorted by path")
+    if len(inst_paths) != len(set(inst_paths)):
+        raise ValueError("Duplicate mirror path in lockfile instruments")
     off_only_serials = [o["serial"] for o in official_only]
     if off_only_serials != sorted(off_only_serials):
         raise ValueError("Lockfile official_only is not sorted by serial")
@@ -1039,6 +1087,8 @@ def verify_committed_artifacts(
         for v in inst["versions"]:
             if v["version_status"] not in VALID_STATUSES:
                 raise ValueError(f"Invalid version_status {v['version_status']!r} in {inst['path']}")
+
+    _verify_catalog_links(lock, official_rows)
 
     # Verify recomputed counts match committed counts exactly
     expected_counts = _compute_counts(

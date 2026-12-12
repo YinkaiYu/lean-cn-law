@@ -13,6 +13,7 @@ Covers:
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -493,6 +494,47 @@ class SyntheticMirrorAndReconciliationTests(unittest.TestCase):
 
 
 class CommittedArtifactsOfflineTests(unittest.TestCase):
+    def test_rejects_swapped_or_altered_catalog_links(self) -> None:
+        lock = json.loads(arc.LOCK_PATH.read_bytes())
+        rows = [i for i in lock["instruments"] if i["official_match"] is not None]
+        first, second = rows[:2]
+        only = lock["official_only"][0]
+        pending = next(i for i in rows if i["pending_amendment"])
+        # Keep the CSV and counts fixed, and regenerate the report from each
+        # altered lock. Aggregate and file-format checks alone cannot detect this.
+        cases = [
+            (first["official_match"], "law_id", "999999999", "official_match"),
+            (first["official_match"], "history_dates", ["2000-01-01"], "official_match"),
+            (first["official_match"], "history_count", True, "official_match"),
+            (first, "official_match", None, "official_match"),
+            (only, "law_id", first["official_match"]["law_id"], "official_only"),
+            (only, "effective_as_of", not only["effective_as_of"], "official_only"),
+            (pending["pending_amendment"], "official_url", "", "pending_amendment"),
+            (lock, "aliases", {"unregistered": {"path": first["path"], "source": "example"}}, "aliases"),
+            (second, "path", first["path"], "Duplicate mirror path"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            lock_path, report = Path(tmp) / "lock.json", Path(tmp) / "report.md"
+
+            def check_rejected(field: str) -> None:
+                lock_path.write_bytes(arc.encode_json_bytes(lock))
+                report.write_bytes(arc.render_errata_report(lock).encode("utf-8"))
+                with self.assertRaisesRegex(ValueError, field):
+                    arc.verify_committed_artifacts(lock_path=lock_path, errata_path=report)
+
+            for row, key, bad_value, field in cases:
+                with self.subTest(field=field, key=key):
+                    original = row[key]
+                    row[key] = bad_value
+                    try:
+                        check_rejected(field)
+                    finally:
+                        row[key] = original
+
+            # Each complete row is still in the CSV, but attached to the wrong path.
+            first["official_match"], second["official_match"] = second["official_match"], first["official_match"]
+            check_rejected("official_match")
+
     def test_committed_moj_lockfile_and_errata_report_valid(self) -> None:
         lock = arc.verify_committed_artifacts()
         c = lock["counts"]
