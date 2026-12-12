@@ -2,6 +2,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.CommissionDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.SalePaymentPlace
+import CnLaw.Semantics.CivilCommercial.Contracts.SafePowerSupply
 import CnLaw
 
 open CnLaw
@@ -1385,6 +1386,7 @@ def main : IO Unit := do
   CnLaw.Semantics.MandateDirectBinding.demoOutput
   CnLaw.Semantics.CommissionDeposit.demoOutput
   CnLaw.Semantics.SalePaymentPlace.demo
+  CnLaw.Semantics.SafePowerSupply.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
