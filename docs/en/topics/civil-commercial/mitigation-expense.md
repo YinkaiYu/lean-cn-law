@@ -1,0 +1,3 @@
+## Can an insurer refuse mitigation costs simply because the measures failed?
+
+Suppose the insurable value is 3 fen, the sum insured is 2 fen and the covered loss is 1 fen. Without special terms, proportional indemnity is 2/3 fen. If the insured also paid 3 fen in necessary and reasonable mitigation costs after the event, the separate limit allows 2 fen more, for a total of 8/3 fen. Ineffectiveness alone does not defeat the expense claim. Necessity and reasonableness still require evidence. [Insurance Law and Interpretation IV](../../../../CnLaw/Semantics/CivilCommercial/Insurance/MitigationExpense.lean)
