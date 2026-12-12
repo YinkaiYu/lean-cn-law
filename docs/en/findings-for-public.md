@@ -2081,6 +2081,12 @@ Both defects in paragraph 2 share the same knowledge exception. Maturity, materi
 
 Suppose the plaintiff seeks annulment, the original act still has content open to annulment and the only violation is procedural. Exclude major and manifest illegality, serious harm to state or public interests from annulment, and special routes such as variation. A slight processing delay with no actual impact on the plaintiff’s rights leads to a declaration of unlawfulness without annulment. Actual impact defeats that exception even for a slight delay. Denying a legally protected hearing and substantially impairing that right leads to annulment in whole or in part. This [rule check](legal-mapping.md#annulment-declaration-of-unlawfulness-and-declaration-of-invalidity) under Arts. 70, 74 and 75 of the Administrative Litigation Law sets no numerical cutoff for a slight delay.
 
+## If two witnesses sign each page of a printed will, who signed every page?
+
+A, B and C are all present and qualified. The testator signs and dates both pages. A and B sign the first page. If B and A sign the second, both have signed every page. If A and C sign the second, the headcounts stay the same, but only A has signed both pages.
+
+Under Civil Code Articles 1136 and 1140 and Article 24 of the Supreme People's Court's Interpretation (I) on Succession, the [identity check](../../CnLaw/Semantics/CivilCommercial/Succession/PrintedWillWitnesses.lean) first identifies qualified witnesses present, then determines who signed every page. For example, if B is a creditor of a legatee, B cannot count even after signing both pages. The model checks only these necessary conditions. Signature authenticity and the validity of the will require separate assessment.
+
 ## Can an heir revoke a notarized gift after delivery?
 
 Suppose the gift was notarized, the property delivered and rights transferred. The donee’s unlawful act caused the donor’s death. The heir first learned of the ground for revocation on 15 January 2025 and had no reason to know earlier. With no holiday adjustment, the six-month period ends on 15 July. The heir can revoke on 15 June (five months later). An attempt on 15 August (seven months later) is too late. Effective revocation in June allows the heir to demand return of the property from the donee. Holding the right alone is insufficient.

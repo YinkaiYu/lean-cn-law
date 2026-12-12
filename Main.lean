@@ -1224,6 +1224,9 @@ private def showCoreReport : IO Unit := do
   let pOk : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨true, 2, dtOk⟩
   let pBad : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨false, 2, dtOk⟩
   IO.println s!"    - 第1136条打印遗嘱第2页缺签名 vs 全3页齐全: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pBad, pOk])} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pOk, pOk])}"
+  let byIdentity := fun ids => CnLaw.Semantics.PrintedWillWitnesses.check
+    (CnLaw.Semantics.PrintedWillWitnesses.twoPages ids)
+  IO.println s!"    - 第1136条同两人逐页签名，第一页甲乙，第二页乙甲 {repr (byIdentity [2, 1])}，第二页甲丙 {repr (byIdentity [1, 3])}"
   IO.println s!"    - 第1138条口头遗嘱危急消除且能改立 vs 危急消除仍无能力改立: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true true)} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true false)}"
   IO.println "《民法典》第686-702条保证方式推定、保证期间180日断崖与主合同变动"
   IO.println s!"    - 第686条无约定/约定不明默认方式: {repr (CnLaw.Semantics.SuretyshipContract.resolveGuaranteeMode .noneOrUnclear)}"

@@ -2922,6 +2922,17 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
 
+-- 《民法典》第 1136、1140 条与继承编解释（一）第 24 条，打印遗嘱的见证人身份
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.qualified_iff
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.check_none_iff
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.check_iff
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.implies_counts
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.incomplete_page
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.empty_pages
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.same_counts_different_signers
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.pairwise_is_not_global
+#print axioms CnLaw.Semantics.PrintedWillWitnesses.identity_boundaries
+
 -- 《民法典》第 686–702 条及《担保制度解释》第 32 条保证方式推定、保证期间与主合同变动
 #print axioms CnLaw.Semantics.SuretyshipContract.art686_default_mode_is_general
 #print axioms CnLaw.Semantics.SuretyshipContract.art687_prior_execution_defense_and_exceptions_concrete
