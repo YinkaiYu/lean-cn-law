@@ -6002,3 +6002,15 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete
+
+-- 《核安全法》第43条放射性废物许可豁免（认领 #1249 后续草稿）
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_processing_iff
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_storage_iff
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_disposal_not_exempt
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_requires_own_waste
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_requires_auxiliary
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_requires_operator
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_specialized_needs_licence
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_needs_licence_after_exemption_iff
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exempt_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyWasteExemption.art43_exemption_narrower_than_licence_scope
