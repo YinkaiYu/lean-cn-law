@@ -165,6 +165,13 @@ python scripts/verify.py</code></pre>
 <p>面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 <a href="roadmap.html"><code>docs/ROADMAP.md</code></a>），须遵守四条架构红线：</p>
 <ol><li><strong>分片与增量构建</strong>：批量生成的 Lean 骨架与规范模块须按法律部门分包、每文件约 100–120 条分片，并沿用 64 条分块零 <code>maxRecDepth</code> 证明，禁止单文件巨石膨胀。</li><li><strong>第 1 层零大模型确定性扫描</strong>：目录对账（对接 <code>lexifina/china-law</code> 与全国人大官方目录）、全网跨法互引、废止/重编条号检测、法定定义抽取与《立法法》位阶校验必须完全由确定性 Python 脚本与 Lean 内核完成，可 100% 离线复现。</li><li><strong>第 2 层 <code>Norm</code> IR 三道 Fail-Closed 防幻觉门禁</strong>：LLM 批量抽取的类型化规范必须记录模型/Prompt/Schema 版本，经确定性编译器转成 Lean 时严格校验<strong>路径存在于第 1 层骨架、引文与官方原文逐字一致、引用目标存在于结构索引</strong>，未通过项一律丢弃并输出统计，绝不允许未经校验的生成内容进入证明层。</li><li><strong>第 3 层案例与裁判文书校准边界</strong>：引入司法解释、指导性案例、人民法院案例库与公开脱敏裁判文书时，仅用于反向校准法条建模（纠偏过严假设）与佐证实务分歧（“同案不同判”），不得将其改造为自动化个案裁判打分工具。</li></ol>
 <p><code>OpenTextureTag</code> 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/20" target="_blank" rel="noopener">开放纹理讨论 #20</a></p>
+<h4>全国语义扫雷的试跑与复核（M3.3）</h4>
+<p><code>scripts/national_semantic_sweep.py</code> 的在线扫描会调用模型。使用固定镜像和仓库外的私有配置。带 <code>--limit-units</code> 的局部试跑要用独立的空输出目录。每次试跑可指定新的输出位置，继续使用原断点目录。</p>
+<pre><code>python scripts/national_semantic_sweep.py --mirror &quot;$MIRROR&quot; --keys-file &quot;$KEYS&quot; --checkpoint-dir &quot;$CACHE&quot; --limit-units 2 --out-dir &quot;$TRIAL&quot;
+python scripts/national_semantic_sweep.py --render-only --out-dir &quot;$TRIAL&quot;</code></pre>
+<p>初筛按请求内容、法源和模型配置复用断点。盲审还核对候选、算例和邻近条文。缺少请求依据的旧记录需要重算。合法的空发现计入完成，解析失败和无效裁断可在下次运行重试。报告的 <code>scope</code> 分列选中、双路完成和未完成的单元。只有一部法律的全部单元均经两路成功扫描时，才计为整部完成。</p>
+<p><code>quote_article</code> 标记引文所在条，<code>articles</code> 另含有关联的条号。插条保留后缀，无条号决定按正文核验。多处同文而无法唯一定位的引文单列排除。同条同类不足以认定两模型共识，可在 <code>evidence</code> 中逐路核对引文与算例。留存结果均待法学复核。离线渲染仅重建 Markdown，沿用原摘要证据，缺失的范围信息标为未记录。</p>
+<p>离线重建已发布分册时，先把原来的 <code>summary.json</code> 与 <code>all_screened.jsonl</code> 复制到独立目录并将它指定为 <code>--out-dir</code>。脚本拒绝直接在已发布目录中离线重写分册。</p>
 <h4>明文定义抽取（M3.2）</h4>
 <p>在仓库根目录运行 <code>python scripts/extract_definitions.py</code>，离线生成 UTF-8 JSON。脚本扫描语料清单 <code>corpora</code> 中的编号条文，识别款首“本法／本办法／本编等所称……是指／包括”的直接表述。每条记录保留款文、同款下解析到的项文、条款定位、源文件行号及语料版本。清单已登记的款级废止信息随记录输出，无编号批复列入 <code>skipped_unnumbered</code>。</p>
 <p>例如，《公司法》第 2 条可定位到“公司”，《刑法》第 91 条保留“公共财产”定义下的三项列举。<code>same_term_candidates</code> 列出两份以上语料中同字形术语的位置，供后续人工比较。首版覆盖上述款首句式，跨条隐含定义与术语含义仍需结合原文核对。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/company_law.md" target="_blank" rel="noopener">《公司法》</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/criminal_law_general.md" target="_blank" rel="noopener">《刑法》总则</a></p>

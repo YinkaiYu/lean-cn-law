@@ -210,6 +210,21 @@ python scripts/verify.py
 
 `OpenTextureTag` 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。[开放纹理讨论 #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
 
+#### 全国语义扫雷的试跑与复核（M3.3）
+
+`scripts/national_semantic_sweep.py` 的在线扫描会调用模型。使用固定镜像和仓库外的私有配置。带 `--limit-units` 的局部试跑要用独立的空输出目录。每次试跑可指定新的输出位置，继续使用原断点目录。
+
+```sh
+python scripts/national_semantic_sweep.py --mirror "$MIRROR" --keys-file "$KEYS" --checkpoint-dir "$CACHE" --limit-units 2 --out-dir "$TRIAL"
+python scripts/national_semantic_sweep.py --render-only --out-dir "$TRIAL"
+```
+
+初筛按请求内容、法源和模型配置复用断点。盲审还核对候选、算例和邻近条文。缺少请求依据的旧记录需要重算。合法的空发现计入完成，解析失败和无效裁断可在下次运行重试。报告的 `scope` 分列选中、双路完成和未完成的单元。只有一部法律的全部单元均经两路成功扫描时，才计为整部完成。
+
+`quote_article` 标记引文所在条，`articles` 另含有关联的条号。插条保留后缀，无条号决定按正文核验。多处同文而无法唯一定位的引文单列排除。同条同类不足以认定两模型共识，可在 `evidence` 中逐路核对引文与算例。留存结果均待法学复核。离线渲染仅重建 Markdown，沿用原摘要证据，缺失的范围信息标为未记录。
+
+离线重建已发布分册时，先把原来的 `summary.json` 与 `all_screened.jsonl` 复制到独立目录并将它指定为 `--out-dir`。脚本拒绝直接在已发布目录中离线重写分册。
+
 #### 明文定义抽取（M3.2）
 
 在仓库根目录运行 `python scripts/extract_definitions.py`，离线生成 UTF-8 JSON。脚本扫描语料清单 `corpora` 中的编号条文，识别款首“本法／本办法／本编等所称……是指／包括”的直接表述。每条记录保留款文、同款下解析到的项文、条款定位、源文件行号及语料版本。清单已登记的款级废止信息随记录输出，无编号批复列入 `skipped_unnumbered`。
