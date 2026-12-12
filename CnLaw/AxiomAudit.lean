@@ -6002,3 +6002,6 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete
+
+#print axioms CnLaw.Semantics.VatTaxPointFiling.accepted_iff
+#print axioms CnLaw.Semantics.VatTaxPointFiling.unknown_period_refused

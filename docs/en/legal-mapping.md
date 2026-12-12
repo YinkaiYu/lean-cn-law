@@ -2374,6 +2374,10 @@ The [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) t
 
 Under [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 30 (paras. 1, 2 and 4) and art. 38 and the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 43, inputs are a verified domestic liability date from 2026 onward and an applicable full Gregorian month or quarter already determined by the competent authority. Output is the period endpoints and the unadjusted fifteenth day after it. The model does not determine the basis or liability date, and excludes customs, per-transaction and short cycles, unusual transition periods, holiday extensions and actual filing deadlines. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+## Joint VAT liability date and monthly or quarterly filing baseline
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 28 para. 1 item 1 and arts. 30 and 38; [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) arts. 39 and 43. The existing full-price ordinary domestic goods liability ordinal (civil days since 1 January 2026) maps to a Gregorian date and is passed to the independently confirmed full calendar month or quarter rule. The result retains the triggering basis and gives only the unadjusted fifteenth-day baseline, not an actual deadline or a special-case determination. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatTaxPointFiling.lean) · `accepted_iff`, `unknown_period_refused`
+
 ## Public institution discipline across calendar years
 
 [Rules on Disciplinary Sanctions for Public Institution Staff](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), HRSS No. 58 of 2023, issued 6 November 2023 and effective upon release under Article 45. This check covers Articles 2, 4–7 and 43. [Lean model](../../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)

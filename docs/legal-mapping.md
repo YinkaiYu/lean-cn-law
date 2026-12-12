@@ -2380,6 +2380,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+## 普通内销货物纳税时点与月季归期联算
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 28 条第 1 款第 1 项、第 30、38 条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 39、43 条。将已覆盖的全额普通内销货物纳税时点按自 2026 年 1 月 1 日起的民用日序转换为公历日期，传给已核定的完整公历月或季归期规则。保留触发依据，只输出期满后第 15 日未顺延基准，不认定实际期限、逾期或特殊场景。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatTaxPointFiling.lean) · `accepted_iff`、`unknown_period_refused`
+
 ## 事业单位处分跨年的考核与参评
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
