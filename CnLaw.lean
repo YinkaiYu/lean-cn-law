@@ -241,6 +241,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryOffset
 import CnLaw.Semantics.CivilCommercial.Contracts.SuretyshipContract
 import CnLaw.Semantics.CivilCommercial.Contracts.Termination
+import CnLaw.Semantics.CivilCommercial.Contracts.TrialSaleRules
 import CnLaw.Semantics.CivilCommercial.Contracts.UnforeseeableDamagesCap
 import CnLaw.Semantics.CivilCommercial.Contracts.UnjustEnrichment
 import CnLaw.Semantics.CivilCommercial.Contracts.WorkAssistance
@@ -440,6 +441,7 @@ import CnLaw.Semantics.Social.HousingProvidentFund.Contributions
 import CnLaw.Semantics.Social.HousingProvidentFund.Opening
 import CnLaw.Semantics.Social.HousingProvidentFund.Relief
 import CnLaw.Semantics.Social.HousingProvidentFund.Withdrawal
+import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
 import CnLaw.Semantics.Social.LaborContract.AffiliatePayment
 import CnLaw.Semantics.Social.LaborContract.AnnualLeave
 import CnLaw.Semantics.Social.LaborContract.AnnualLeaveTransfer
