@@ -17,6 +17,8 @@ import argparse
 import json
 import re
 import sys
+from bisect import bisect_right
+from itertools import accumulate
 from pathlib import Path
 from typing import Any
 
@@ -33,9 +35,13 @@ def norm_ws(s: str) -> str:
     return re.sub(r"\s+", "", s).replace("“", '"').replace("”", '"')
 
 
-def load_corpus_texts(root: Path = ROOT) -> dict[str, tuple[str, list[str]]]:
+Source = tuple[str, list[str]]
+Corpus = dict[str, Source | list[Source]]
+
+
+def load_corpus_texts(root: Path = ROOT) -> Corpus:
     manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
-    out: dict[str, tuple[str, list[str]]] = {}
+    out: Corpus = {}
     for entry in manifest.get("corpora", []):
         cid = entry["id"]
         loc = root / entry["local_file"]
@@ -43,10 +49,10 @@ def load_corpus_texts(root: Path = ROOT) -> dict[str, tuple[str, list[str]]]:
             raw = loc.read_text(encoding="utf-8")
             out[cid] = (entry["local_file"], raw.splitlines())
         elif loc.is_dir():
-            lines: list[str] = []
-            for p in sorted(loc.glob("第*.md")):
-                lines.extend(p.read_text(encoding="utf-8").splitlines())
-            out[cid] = (entry["local_file"], lines)
+            out[cid] = [
+                (p.relative_to(root).as_posix(), p.read_text(encoding="utf-8").splitlines())
+                for p in sorted(loc.glob("第*.md"))
+            ]
     return out
 
 
@@ -58,7 +64,31 @@ def extract_corpus_id(provision_id: str) -> str | None:
     return None
 
 
-def screen_fault(row: dict[str, Any], corpus_texts: dict[str, tuple[str, list[str]]]) -> dict[str, Any]:
+def match_segments(segments: list[str], lines: list[str]) -> tuple[int, list[int], bool]:
+    """Locate the first full occurrence of each segment in one physical file."""
+    normalized = [norm_ws(line) for line in lines]
+    text = "".join(normalized)
+    ends = list(accumulate(map(len, normalized)))
+    hits = 0
+    prefix_only = False
+    matched: set[int] = set()
+    for segment in segments:
+        if not segment:
+            continue
+        start = text.find(segment)
+        if start < 0:
+            # The old 40-character probe is diagnostic only, never evidence.
+            if len(segment) > 40 and segment[:40] in text:
+                prefix_only = True
+            continue
+        hits += 1
+        first = bisect_right(ends, start)
+        last = bisect_right(ends, start + len(segment) - 1)
+        matched.update(i + 1 for i in range(first, last + 1) if normalized[i])
+    return hits, sorted(matched), prefix_only
+
+
+def screen_fault(row: dict[str, Any], corpus_texts: Corpus) -> dict[str, Any]:
     pid = row.get("provision_id", "")
     words = row.get("words", "")
     cid = extract_corpus_id(pid)
@@ -67,26 +97,31 @@ def screen_fault(row: dict[str, Any], corpus_texts: dict[str, tuple[str, list[st
     quote_verified = False
     corpus_file = ""
 
-    # Check quote against local corpus (handle multi-part quotes separated by " / ")
-    segments = [seg.strip() for seg in words.split(" / ") if seg.strip()]
+    # Only provision_id identifies a pinned corpus. A free-text target_citation
+    # cannot assign segments to other sources. Keep evidence within one file.
+    segments = [norm_ws(seg) for seg in words.split(" / ")]
     if cid and cid in corpus_texts:
-        corpus_file, lines = corpus_texts[cid]
-        full_norm = norm_ws("".join(lines))
+        source = corpus_texts[cid]
+        files = source if isinstance(source, list) else [source]
+        if isinstance(source, tuple):
+            corpus_file = source[0]
         hits = 0
-        for seg in segments:
-            probe = norm_ws(seg)[:40]
-            if probe and probe in full_norm:
-                hits += 1
-                for idx, ln in enumerate(lines, 1):
-                    if probe[:18] in norm_ws(ln):
-                        matched_lines.append(idx)
-                        break
-        if hits == len(segments) and segments:
-            quote_verified = True
-        elif hits > 0:
-            quote_verified = True
+        prefix_only = False
+        for path, lines in files:
+            count, evidence, prefix = match_segments(segments, lines)
+            if count > hits:
+                prefix_only = prefix
+                hits, matched_lines, corpus_file = count, evidence, path
+            elif count == hits == 0:
+                prefix_only |= prefix
+            if hits == len(segments):
+                break
+        quote_verified = hits == len(segments)
+        if prefix_only:
+            notes.append(f"quote_prefix_only_in_{cid}")
+        if 0 < hits < len(segments):
             notes.append(f"partial_quote_match:{hits}/{len(segments)}_segments_in_{cid}")
-        else:
+        elif not hits:
             notes.append(f"quote_not_found_in_{cid}")
     else:
         notes.append("external_norm_or_policy_document")
@@ -115,7 +150,7 @@ def screen_fault(row: dict[str, Any], corpus_texts: dict[str, tuple[str, list[st
         "corpus_id": cid or "",
         "corpus_file": corpus_file,
         "quote_verified": quote_verified,
-        "matched_lines": sorted(set(matched_lines)),
+        "matched_lines": matched_lines,
         "screen_notes": notes,
         "clean_pass": quote_verified and review_status == "confirmed",
     }
@@ -139,7 +174,7 @@ def main() -> int:
     screened = screen_all(ROOT)
     rendered = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in screened)
     if args.check:
-        if not OUT_JSONL.exists() or OUT_JSONL.read_text(encoding="utf-8") != rendered:
+        if not OUT_JSONL.exists() or OUT_JSONL.read_bytes() != rendered.encode("utf-8"):
             print("OUT OF SYNC: results/logic_screen.jsonl", file=sys.stderr)
             return 1
         print(f"Logic screen sync passed ({len(screened)} findings screened).")
