@@ -16,12 +16,11 @@ LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory 
 Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now running system-wide diagnostics across all 300 active PRC national statutes alongside four deep formalization tracks—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law):
 
 <!-- status-summary:start -->
-| Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |
+| Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
-| **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes covered by deterministic static audit, dual-model semantic sweep, and Lean 4 structural skeleton compilation (23,258 articles/bodies, 37,894 paragraphs, 1,235 structural theorems) |
-| **National Structured Norm Compilation** | `██████████` **99.5%** | **300 / 300** live national laws compiled into verbatim-checked Lean 4 Hohfeldian norms: **23,145 / 23,257 articles (99.52%)**, **48,329** norms (922 path/count theorems, exporting 6,895 numeric/penalty rules & 2,079 tension pairs) |
-| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. all 1,260 Civil Code articles), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,541** zero-`sorry` deep theorems) |
-| **Findings & Legal Review** | `███████░░░` **73%** (core registry reviewed) | **16** retained & 6 under review out of 22 registered deep findings; **24** Lean-proved static national findings + **10** newly Lean-proved dual-consensus semantic discoveries; **393** blind-screened candidates open for legal-expert review (**148** high-priority, 799 false positives / intentional policy choices filtered upfront) |
+| **300 National Laws: Baseline Formalization** | `██████████` **100.0%** | All **300 / 300** active PRC national laws completed **100%** structural baseline checks and **100.00%** rule formalization (**23,256 / 23,257** articles, **48,546** rights, duties, and penalty rules) |
+| **In-Depth Statute-by-Statute Verification** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 major legal branches**: **103** laws & regulations, **4,842** articles, and **6,492** machine-verified rule logic checks (**16 / 300** national laws, **35** judicial interpretations, **14** administrative regulations, and **38** departmental & local rules) |
+| **Legal Issues Found & Expert Verification** | `███████░░░` **73%** (core reviewed) | **50** issues mathematically verified and confirmed (**16 / 22** deep-audit items reviewed with 6 under review, plus **34** proved across the 300-law audit); **393** blind-screened candidates await legal-expert review (**148** high-priority), with **799** false alarms and intentional legislative discretion already filtered out |
 <!-- status-summary:end -->
 
 Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.github.io/en/).
@@ -204,9 +203,41 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/GarrisonDivision">
+        <img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="64" height="64" alt="GarrisonDivision" /><br />
+        <sub><b>@GarrisonDivision</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/HDH666">
+        <img src="https://avatars.githubusercontent.com/u/64251988?v=4&amp;s=96" width="64" height="64" alt="HDH666" /><br />
+        <sub><b>@HDH666</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/jiashenggu">
         <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
         <sub><b>@jiashenggu</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/King-ty">
+        <img src="https://avatars.githubusercontent.com/u/56447783?v=4&amp;s=96" width="64" height="64" alt="King-ty" /><br />
+        <sub><b>@King-ty</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/laazy">
+        <img src="https://avatars.githubusercontent.com/u/27678339?v=4&amp;s=96" width="64" height="64" alt="laazy" /><br />
+        <sub><b>@laazy</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/LaugHan">
+        <img src="https://avatars.githubusercontent.com/u/41116918?v=4&amp;s=96" width="64" height="64" alt="LaugHan" /><br />
+        <sub><b>@LaugHan</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -268,6 +299,12 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/ripple-zhu">
+        <img src="https://avatars.githubusercontent.com/u/367739163?v=4&amp;s=96" width="64" height="64" alt="ripple-zhu" /><br />
+        <sub><b>@ripple-zhu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/scruple2026">
         <img src="https://avatars.githubusercontent.com/u/281195729?v=4&amp;s=96" width="64" height="64" alt="scruple2026" /><br />
         <sub><b>@scruple2026</b></sub>
@@ -279,18 +316,30 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Sierror0908</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/taohuang1998th-droid">
         <img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="64" height="64" alt="taohuang1998th-droid" /><br />
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
         <sub><b>@tongkeliu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Trut2110">
+        <img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="64" height="64" alt="Trut2110" /><br />
+        <sub><b>@Trut2110</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/w1ndz321">
+        <img src="https://avatars.githubusercontent.com/u/106135010?v=4&amp;s=96" width="64" height="64" alt="w1ndz321" /><br />
+        <sub><b>@w1ndz321</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -299,6 +348,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@weartem13</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/WenjieChenfromChina">
         <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
@@ -317,8 +368,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@YinkaiYu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zaenzhang">
         <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
@@ -331,6 +380,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
