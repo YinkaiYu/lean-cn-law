@@ -314,3 +314,11 @@ lake env lean NormSample.lean
 程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
 
 Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。[混合样本](../scripts/tests/fixtures/norm_candidates.jsonl)
+
+### 逐款核对已读标记
+
+在 [Norm 内核](../CnLaw/Kernel/Norm.lean) 中，调用方用 `Coverage.worded` 列出目标顺序。`none` 代表整条，`some 0` 代表第一款。`Coverage.ok` 检查每条记录的条文 ID、位置和规则引用。`Coverage.complete` 只检查目标索引是否依次出现。两款位置齐全但第二款标为未读时，两项都能通过。
+
+单独调用 `Coverage.readComplete` 即可核对已读覆盖。它要求 `ok` 通过，所有记录（包括未读占位）的 `Sec` 与账本完全一致（包括来源和行号），再按顺序匹配 `read = true` 的记录。可以跳过多余记录。重复目标每次都要匹配一条新的已读记录。空目标只检查记录合法性和快照一致性，空账本也能通过。
+
+`Item.read` 默认为 `true`，未读占位须显式填 `false`。已读记录允许 `rules = []`。判定只核对给定清单和标记，无法确认实际阅读、目标清单或规则抽取是否完整，也无法判断法学正确性。可运行 `lake build CnLaw.Kernel.Norm` 核验 `Coverage.readComplete_examples` 中的两款算例。

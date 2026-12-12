@@ -94,6 +94,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+-- CnLaw.Kernel.Norm
+#print axioms CnLaw.Coverage.complete_of_readComplete
+#print axioms CnLaw.Coverage.exists_read_of_readComplete
+#print axioms CnLaw.Coverage.readComplete_examples
+#print axioms CnLaw.Coverage.readComplete_iff
+#print axioms CnLaw.Coverage.readComplete_nil
 -- CnLaw.Kernel.Organization
 #print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
 #print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
