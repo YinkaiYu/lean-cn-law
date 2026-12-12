@@ -1,0 +1,21 @@
+## Civil Code Art. 672: Agreed Supervision, Material Scope, and Periodic Reporting (`CnLaw/Semantics/CivilCommercial/Contracts/LoanUseSupervision.lean`)
+
+Source: `corpus/civil_code_contracts.md`, line 777; effective 1 January 2021; compared verbatim with the [official publication](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) on 12 December 2026. Corpus SHA-256: `364c933616570b699df229b796c8f6aa85d89587c9963d4c97fba6b80aa97363`. Positive verification of Art. 672; all 40 public theorems are collected by the live inventory for axiom audit.
+
+| Provision and purpose | Model | Public theorems |
+|---|---|---|
+| First sentence: inspection and supervision of loan use as agreed | `AccessKey`, `reviewAccess` | `access_allowed_iff`, `access_no_agreement`, `each_agreed_access_permitted`, `inspection_does_not_grant_supervision`, `supervision_does_not_grant_inspection`, `unrelated_use_not_authorized` |
+| First sentence: unresolved agreement and relevance to loan use | `Evidence`, `ScopeResult` | `access_unknown_states`, `loan_use_unknown_states` |
+| Second sentence: agreed statements or other materials, with distinct categories and identifiers | `Material`, `Requirement.includes`, `reviewMaterial` | `material_scope_iff`, `material_unknown_and_absent`, `material_categories_distinct`, `access_and_material_boundaries` |
+| Second sentence: agreed alternatives or joint requirements; nonempty requirements and extra materials | `Requirement.metBy` | `alternatives_are_disjunctive`, `joint_requirement_needs_both`, `requirement_not_vacuous`, `agreed_item_with_extras_satisfies`, `alternative_and_joint_examples` |
+| Second sentence: cumulative provision by the agreed deadline, timely versus late | `providedBy`, `classifyPeriod` | `on_time_iff`, `late_iff`, `single_provision_deadline_boundary`, `nonempty_on_time_and_late_witnesses`, `accumulated_delivery_and_later_extras` |
+| Second sentence: pending, overdue non-provision/incomplete content, and time zero | `PeriodResult` | `empty_before_deadline_pending`, `empty_after_deadline_unprovided`, `incomplete_after_deadline`, `deadline_and_zero_boundaries` |
+| Second sentence: absent terms and unresolved agreement, deadline, assessment time, or provision history | `PeriodFacts`, `reviewPeriodFacts`, `reviewPeriod` | `no_agreed_report_duty`, `report_agreement_unknown_states`, `provision_unknown_states`, `deadline_unknown_states`, `assessment_time_unknown_states`, `missing_is_not_proven_nonprovision` |
+| Second sentence: wrong content and purported future actual provisions | `hasFutureProvision`, `classifyPeriod` | `future_provision_is_conflict`, `wrong_content_and_future_provision` |
+| Quarterly acceptance: retain on-time, on-time, late, and missing-evidence outcomes | `Quarterly`, `reviewQuarters`, `quarterRows` | `four_quarter_acceptance`, `fourth_period_keeps_first_three`, `all_quarters_retained` |
+| Independently agreed rights and reporting, without inference between the two | `assess` | `access_independent_of_reporting`, `reporting_independent_of_access` |
+
+**Input and conclusion boundaries:** The statute sets no uniform number of days per quarter. `either` requires an established contractual choice; `both` represents an independently established joint requirement. `known none` is established absence of this agreement, not missing evidence. `known []` is an established complete empty provision history, not an unavailable record. Provision times, contents, period attribution, contractual validity, and applicability are external determinations. Missing evidence, factual conflict, and unresolved interpretation/discretion are distinct. Within one period, multiple unresolved inputs are classified in the order conflict, missing evidence, then assessment needed; the original inputs remain intact. Missing evidence for one period does not overwrite others. The model produces no Article 673 remedies, legislative-defect finding, or monetary calculation.
+
+
+`agreed_completion_basis_examples` verifies dispatch-completes, receipt-completes, and unresolved contractual completion criteria separately (day-365 deadline, dispatch on day 365, arrival on day 366). These are supplied contractual facts, not competing statutory defaults.
