@@ -442,6 +442,9 @@ def main() -> int:
             rejected_counts["not_object"] += 1
             continue
         lid = obj.get("law_id", "")
+        if not isinstance(lid, str):
+            rejected_counts["invalid_law_id"] += 1
+            continue
         if lid not in art_maps:
             rejected_counts["unknown_law"] += 1
             continue
