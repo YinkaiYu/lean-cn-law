@@ -3083,6 +3083,29 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；抵销通知应采取的形式、通知效力争议的举证、超过诉讼时效债务或自然债务的抵销限制、约定抵销中协商一致的个案认定及法定与约定抵销竞合的选择属外部范围；`AssignedClaimSetoff.lean` 第 549 条转让场景中由外部核定的一般抵销要件由本模块第 568、569 条的核验补足。
 
+## 船舶检验和估价的主体资格
+
+[《中华人民共和国海事诉讼特别程序法》第 86 条](https://www.gqb.gov.cn/node2/node3/node5/node9/node110/userobject7ai1383.html)（1999-12-25 公布，2000-07-01 施行）位于第八章第一节，涉及船舶碰撞案件。[全国骨架](../CnLawNational/S/Procedural/S005.lean)定位为 `cn_09_005#art86`，[规范条目 `i_111`](../CnLawNational/N/Procedural/S005/Part001.lean#L119)分别收录两句原文。[最高法适用该法的解释第 60 条](https://njhsfy.gov.cn/zh/service/detail/id/330.html)（法释〔2003〕3号，[2003-02-01 施行](https://www.sdcourt.gov.cn/qdhsfy/spgk/sszn31/sszy4575/774849/index.html)）将本条扩及需要进行船舶检验或者估价的其他海事海商案件，未规定两项资格如何组合。
+
+[Lean 模型](../CnLaw/Semantics/MaritimeEligibility.lean)以本条适用为前提，固定同一机构或个人、同一事项和时点。A 表示国家授权，P 表示专业资格。首句将“国家授权或者其他具有专业资格”理解为两条途径，满足 A 或 P 即符合主体条件。次句对该主体所作的检验或者估价结论规定海事法院不予采纳的情形。文义假设分别否定两项（非 A 或非 P），对照假设整体否定两条途径（非 A 且非 P）。下表两个排除栏的“否”只表示未触发相应排除条件，不推定法院必须采纳。
+
+| A | P | 满足首句主体条件 | 文义排除 | 对照排除 |
+|---|---|---|---|---|
+| 无 | 无 | 否 | 是 | 是 |
+| 有 | 无 | 是 | 是 | 否 |
+| 无 | 有 | 是 | 是 | 否 |
+| 有 | 有 | 是 | 否 | 否 |
+
+- `four_cases` 复现四格。`overlap_iff` 证明满足首句且触发文义排除，恰限于已查明仅具其一的两格。两句规范对象不同，不能由此推出同时要求采纳和不予采纳。
+- `requirement_spec`、`literal_spec`、`joint_absence_spec` 覆盖全部九种证据状态。未查明记为 `none`。另一项确定具备时，首句满足，文义排除待定，对照不排除。另一项确定欠缺时，首句待定，文义排除，对照待定。两项均待查时三项判断均待定。
+- `disagreement_iff` 证明在任意外部给定的可行域内，两种排除读法有分歧当且仅当至少一格单项资格可实现。若授权必含专业资格，只能排去“仅授权”一格。若二者互相蕴含，两种读法结果一致。`both_outside_current_rules` 核对解释内核的状态，文义假设待核，对照为反事实，均不作为已确认口径。
+
+**配套核对（2026-12-12）**。在最高法、海事法院、交通运输部和市场监管总局公开文本中检索船舶检验、估价、国家授权和专业资格，所核条款未直接解决单项资格的结论采纳问题。
+
+- [《船舶检验管理规定》第 7、9 条](https://xxgk.mot.gov.cn/gz/202112/t20211224_3632838.html)（2016-05-01 施行）分别约束机构业务范围和检验人员资质。不能把机构获批和人员持证拼成同一主体的两项资格。
+- [《资产评估法》第 3、28 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a57124de6414b9eb2db48bfcdaef0c3.html)（2016-12-01 施行）区分自愿与法定评估，法定评估业务须由评估机构指定至少两名相应专业类别的评估师承办。船舶估价是否属于该情形须另核。
+- [最高法《关于民事诉讼证据的若干规定》第 32 条、第 40 条第 1 款第 1 项](https://www.court.gov.cn/zixun/xiangqing/212721.html)（2019 年修正，2020-05-01 施行）涉及鉴定人选定和鉴定人不具备相应资格时申请重新鉴定。须先核实是否适用鉴定规则。
+
 ## 全国 300 部现行法律语义扫雷的 10 项新发现
 
 2026 年 12 月针对 300 部现行全国性法律（23,257 条，锁定 `lexifina/china-law@8cfb75cfc5`）开展双推理模型通读、逐字原文校验与跨模型盲审后，对首批全部通过反方盲审且均为双模型独立共识（`CONFIRMED_HIGH` + `dual_model_consensus`）的 10 项跨部门规范缺陷建立纯 Lean 4.36.0 模型与修法补丁证明（共 27 条公开定理，均纳入 `CnLaw/AxiomAudit.lean` 全量审计）。[Lean 模型](../CnLaw/Semantics/NationalSweepDiscoveries.lean) · [分部门核查清单](../reports/national_300_semantic_audit/README.md)
@@ -4601,26 +4624,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 3 款。`court_iff` 核验未足额且确认未提供担保。该款未另列余额不足。征收机构可以申请人民法院扣押、查封、拍卖价值与应缴费额相当的财产，以拍卖所得抵缴。申请还需另核适用程序，包括[《行政强制法》第 53、54 条](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html)适用时的期限与催告。模型不推断法院准予执行。
 
 `balance_boundary` 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 `none`。担保效力由外部核实。依[人社部令第 13 号第 21、22 条](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由[第 46 号令](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml)废止。
+---
 
-## 船舶检验和估价的主体资格
+## 《民法典》违约损失赔偿可预见性上限（`CnLaw/Semantics/UnforeseeableDamagesCap.lean`）
 
-[《中华人民共和国海事诉讼特别程序法》第 86 条](https://www.gqb.gov.cn/node2/node3/node5/node9/node110/userobject7ai1383.html)（1999-12-25 公布，2000-07-01 施行）位于第八章第一节，涉及船舶碰撞案件。[全国骨架](../CnLawNational/S/Procedural/S005.lean)定位为 `cn_09_005#art86`，[规范条目 `i_111`](../CnLawNational/N/Procedural/S005/Part001.lean#L119)分别收录两句原文。[最高法适用该法的解释第 60 条](https://njhsfy.gov.cn/zh/service/detail/id/330.html)（法释〔2003〕3号，[2003-02-01 施行](https://www.sdcourt.gov.cn/qdhsfy/spgk/sszn31/sszy4575/774849/index.html)）将本条扩及需要进行船舶检验或者估价的其他海事海商案件，未规定两项资格如何组合。
+语料依据：`corpus/civil_code_contracts.md`（第 584 条，第 513 行）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
-[Lean 模型](../CnLaw/Semantics/MaritimeEligibility.lean)以本条适用为前提，固定同一机构或个人、同一事项和时点。A 表示国家授权，P 表示专业资格。首句将“国家授权或者其他具有专业资格”理解为两条途径，满足 A 或 P 即符合主体条件。次句对该主体所作的检验或者估价结论规定海事法院不予采纳的情形。文义假设分别否定两项（非 A 或非 P），对照假设整体否定两条途径（非 A 且非 P）。下表两个排除栏的“否”只表示未触发相应排除条件，不推定法院必须采纳。
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 584 条：损失赔偿额以实际损失（含可得利益）为基数、以订约时可预见损失为上限，取低 | `foreseeabilityStandard`, `awardAmountFen`, `foreseeableCappedDamages` | `art584_award_amount_eq_min`, `art584_cap_iff`, `art584_cap_cliff_concrete`, `art584_boundary_identity` |
+| 第 584 条：可预见额度未认定（`none`）不推定，综合入口 `none` 当且仅当上限未认定 | `foreseeableCappedDamages`, `damagesAwardFen` | `art584_cap_none_no_award`, `art584_total_award_none_iff_cap_none`, `art584_total_award_none_concrete` |
+| 第 584 条：赔偿额恒不越实际损失与可预见额度（守恒/一致性） | `awardAmountFen` | `art584_award_le_actual`, `art584_award_le_foreseeable`, `art584_award_monotone_in_actual`, `art584_award_monotone_in_cap` |
+| 第 584 条：“包括合同履行后可以获得的利益”——可得利益计入赔偿基数，未确定不静默填补 | `BreachLoss`, `lossBaseFen` | `art584_lost_profit_included`, `art584_lost_profit_none_base_direct`, `art584_lost_profit_raises_base`, `art584_base_includes_direct` |
+| 第 584 条：“预见到或者应当预见到”的可预见性标准之析取 | `foreseeabilityStandard` | `art584_foreseeability_standard_iff`, `art584_foreseeability_standard_concrete` |
+| 第 584 条：综合赔偿额恒不越损失基数与可预见额度 | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
 
-| A | P | 满足首句主体条件 | 文义排除 | 对照排除 |
-|---|---|---|---|---|
-| 无 | 无 | 否 | 是 | 是 |
-| 有 | 无 | 是 | 是 | 否 |
-| 无 | 有 | 是 | 是 | 否 |
-| 有 | 有 | 是 | 否 | 否 |
-
-- `four_cases` 复现四格。`overlap_iff` 证明满足首句且触发文义排除，恰限于已查明仅具其一的两格。两句规范对象不同，不能由此推出同时要求采纳和不予采纳。
-- `requirement_spec`、`literal_spec`、`joint_absence_spec` 覆盖全部九种证据状态。未查明记为 `none`。另一项确定具备时，首句满足，文义排除待定，对照不排除。另一项确定欠缺时，首句待定，文义排除，对照待定。两项均待查时三项判断均待定。
-- `disagreement_iff` 证明在任意外部给定的可行域内，两种排除读法有分歧当且仅当至少一格单项资格可实现。若授权必含专业资格，只能排去“仅授权”一格。若二者互相蕴含，两种读法结果一致。`both_outside_current_rules` 核对解释内核的状态，文义假设待核，对照为反事实，均不作为已确认口径。
-
-**配套核对（2026-12-12）**。在最高法、海事法院、交通运输部和市场监管总局公开文本中检索船舶检验、估价、国家授权和专业资格，所核条款未直接解决单项资格的结论采纳问题。
-
-- [《船舶检验管理规定》第 7、9 条](https://xxgk.mot.gov.cn/gz/202112/t20211224_3632838.html)（2016-05-01 施行）分别约束机构业务范围和检验人员资质。不能把机构获批和人员持证拼成同一主体的两项资格。
-- [《资产评估法》第 3、28 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a57124de6414b9eb2db48bfcdaef0c3.html)（2016-12-01 施行）区分自愿与法定评估，法定评估业务须由评估机构指定至少两名相应专业类别的评估师承办。船舶估价是否属于该情形须另核。
-- [最高法《关于民事诉讼证据的若干规定》第 32 条、第 40 条第 1 款第 1 项](https://www.court.gov.cn/zixun/xiangqing/212721.html)（2019 年修正，2020-05-01 施行）涉及鉴定人选定和鉴定人不具备相应资格时申请重新鉴定。须先核实是否适用鉴定规则。
+**建模边界：**本模块不建模第 585 条违约金调整（`LiquidatedDamagesAdjustment.lean` 已建模违约金的增加与适当减少，并把经认定的实际损失作为参数输入，其注释仅引用第 584 条为实际损失基础；本模块不重复 585）；不建模第 563–566 条合同解除与解除后果（`ContractTermination.lean` 核验，本模块仅处理违约损失赔偿额度的上限，与解除制度不同）；不建模第 591 条减损义务、第 590 条不可抗力免责（同批其他专题）；不建模可预见性标准的个案裁量认定、可得利益的具体计算、违约与损失间因果关系的认定，以及惩罚性赔偿（本条为补偿性赔偿）。金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。

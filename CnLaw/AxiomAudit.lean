@@ -3806,6 +3806,15 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables
 
+-- 《海事诉讼特别程序法》第 86 条，承担主体条件与结论排除
+#print axioms CnLaw.Semantics.MaritimeEligibility.requirement_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.literal_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.joint_absence_spec
+#print axioms CnLaw.Semantics.MaritimeEligibility.overlap_iff
+#print axioms CnLaw.Semantics.MaritimeEligibility.both_outside_current_rules
+#print axioms CnLaw.Semantics.MaritimeEligibility.disagreement_iff
+#print axioms CnLaw.Semantics.MaritimeEligibility.four_cases
+
 -- National 300-Statute Semantic Sweep Verified Discoveries (10 dual-model CONFIRMED_HIGH discoveries, 27 theorems)
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_ref15_hits_plea_leniency
@@ -5898,11 +5907,25 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.secured_blocks_court
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.balance_boundary
 
--- 《海事诉讼特别程序法》第 86 条，承担主体条件与结论排除
-#print axioms CnLaw.Semantics.MaritimeEligibility.requirement_spec
-#print axioms CnLaw.Semantics.MaritimeEligibility.literal_spec
-#print axioms CnLaw.Semantics.MaritimeEligibility.joint_absence_spec
-#print axioms CnLaw.Semantics.MaritimeEligibility.overlap_iff
-#print axioms CnLaw.Semantics.MaritimeEligibility.both_outside_current_rules
-#print axioms CnLaw.Semantics.MaritimeEligibility.disagreement_iff
-#print axioms CnLaw.Semantics.MaritimeEligibility.four_cases
+-- 《民法典》违约损失赔偿的可预见性上限（额度参数化取低结构，第 584 条）
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_amount_eq_min
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_foreseeable
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_boundary_identity
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_cliff_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_none_no_award
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_included
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_none_base_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_raises_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_base_includes_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_iff_cap_none
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_some_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_concrete
