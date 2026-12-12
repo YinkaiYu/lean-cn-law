@@ -11,10 +11,10 @@
 <!-- status:start -->
 | Metric | Count | Source |
 |---|---:|---|
-| Current corpus entries (Civil Code books & supplement separate) / historical editions | **90 (16 national laws, 35 judicial interpretations, 10 admin regulations, 22 departmental/local rules) / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
-| Current numbered articles / paragraphs / items | **4,294 + 7 unnumbered sections / 6,552 / 2,103** | [Structural audit](../../reports/skeleton_audit.json) |
-| Resolved in-corpus article references / historical locations / external targets | **1,163 / 0 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Core Lean source files / public theorems (`CnLaw`, zero `sorry` / zero custom axioms) | **286 / 2,541** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Current corpus entries (Civil Code books & supplement separate) / historical editions | **129 (16 national laws, 35 judicial interpretations, 33 admin regulations, 38 departmental/local rules) / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
+| Current numbered articles / paragraphs / items | **4,842 + 10 unnumbered sections / 7,315 / 2,538** | [Structural audit](../../reports/skeleton_audit.json) |
+| Resolved in-corpus article references / historical locations / external targets | **1,199 / 0 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
+| Core Lean source files / public theorems (`CnLaw`, zero `sorry` / zero custom axioms) | **580 / 5,311** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
 | Registered deep findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
 | 300-statute national deterministic static audit | **300/300 live laws · 23,257 articles · 137 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
 | 300-statute dual-model semantic sweep & blind screening | **300 laws / 854 units · 393 surviving review (148 high-priority, 799 filtered) · 10 newly Lean-proved** | [National semantic audit](../../reports/national_300_semantic_audit/README.md) |
