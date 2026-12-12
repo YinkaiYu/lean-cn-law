@@ -48,6 +48,17 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
 
+open CnLaw.Semantics.LaborDispatchFine in
+private def showDispatchFine : IO Unit := do
+  IO.println "《劳动合同法》第92条第1款，未经许可擅自经营劳务派遣，适用通常罚则且无应退赔款项"
+  for g in [0, 1, 100, 999_999, 1_000_000, 1_000_001] do
+    let description ← match assess .confirmed (some g) with
+      | .assessed (.discretionary cap) => pure s!"可不罚，罚款上限 {formatFen cap}"
+      | .assessed (.fineAndConfiscation lo hi confiscation) =>
+        pure s!"罚款 {formatFen lo} 至 {formatFen hi}，另没收 {formatFen confiscation}"
+      | _ => throw (IO.userError "已核定的派遣算例缺少罚款幅度")
+    IO.println s!"    - 违法所得 {formatFen g}，{description}"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -608,6 +619,7 @@ def main : IO Unit := do
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
   showEmployeePensionPaymentMonths
+  showDispatchFine
   showDispatchRatio
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"

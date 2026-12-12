@@ -364,6 +364,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
 
+-- Unlicensed labor dispatch (Labor Contract Law Art. 92(1))
+#print axioms CnLaw.Semantics.LaborDispatchFine.source_paragraphs
+#print axioms CnLaw.Semantics.LaborDispatchFine.outside_model
+#print axioms CnLaw.Semantics.LaborDispatchFine.review_iff
+#print axioms CnLaw.Semantics.LaborDispatchFine.discretionary_iff
+#print axioms CnLaw.Semantics.LaborDispatchFine.positive_gain
+#print axioms CnLaw.Semantics.LaborDispatchFine.ceiling_lower_iff
+#print axioms CnLaw.Semantics.LaborDispatchFine.ceiling_equal_iff
+#print axioms CnLaw.Semantics.LaborDispatchFine.ceiling_higher_iff
+#print axioms CnLaw.Semantics.LaborDispatchFine.acceptance
+
 -- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
 #print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
 #print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review

@@ -1005,6 +1005,10 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
 
+## Fine Ceiling for Unlicensed Labor Dispatch
+
+Under Article 92(1) of the Labor Contract Law, an operator with no unlawful gains may face no fine or a fine of up to CNY 50,000. Under the ordinary rule with no restitution due, a gain of CNY 1 brings a fine of CNY 1 to 5 plus confiscation of CNY 1. The fine ceiling is lower for gains from CNY 0.01 through 9,999.99 and equal at CNY 10,000. The ceilings alone cannot rank actual penalties. Whether this is a legislative defect remains open for review. [Provisions and proofs](legal-mapping.md#fine-ceiling-for-unlicensed-labor-dispatch)
+
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)

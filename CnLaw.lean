@@ -174,6 +174,7 @@ import CnLaw.Semantics.InstallmentSaleTermination
 import CnLaw.Semantics.LaborArbitrationFinality
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract
+import CnLaw.Semantics.LaborDispatchFine
 import CnLaw.Semantics.LaborDispatchRatio
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.LaborOvertime
