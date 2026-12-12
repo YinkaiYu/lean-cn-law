@@ -6802,3 +6802,39 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BankruptcyDischargeRemainder.art43_120_termination_requires_announcement
 #print axioms CnLaw.Semantics.BankruptcyDischargeRemainder.art94_art106_discharge_concrete
 #print axioms CnLaw.Semantics.BankruptcyDischargeRemainder.art43_120_termination_and_15day_concrete
+
+-- 《企业破产法》第 33、34、128 条绝对无效行为、无追溯期限限制、管理人追回权与财产回填守恒
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_requires_debtor_property
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_item1_conceal_transfer_evasion_void
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_item1_without_evasion_not_void
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_item2_fabricated_debt_void
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_item2_untrue_debt_void
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_no_lookback_period_limit
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_void_act_triggers_recovery
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_non_void_no_art33_recovery
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_recovery_amount_exact
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_non_void_recovery_zero
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_unspecified_property_preserves_none
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_estate_restoration_conservation
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art128_responsible_personnel_liability
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art128_no_harm_no_personal_liability
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art33_34_evasion_and_no_lookback_concrete
+#print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_128_restoration_and_liability_concrete
+
+-- 《企业破产法》涉外破产域外效力与外国破产裁判承认执行要件（第 5 条）
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_extraterritorial_iff
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_uncommenced_no_estate
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_unknown_foreign_preserves_none
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_total_estate_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_veto_partition_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_no_veto_iff_count_zero
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_procedural_missing_unrecognized
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_no_treaty_no_reciprocity_refused
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_treaty_satisfies_basis
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_reciprocity_satisfies_basis
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_each_veto_refuses
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_recognized_iff
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_unknown_domestic_property_preserves_none
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_domestic_property_conserved
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para1_concrete
+#print axioms CnLaw.Semantics.BankruptcyCrossBorder.art5_para2_concrete

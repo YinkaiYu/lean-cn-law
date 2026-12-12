@@ -1455,4 +1455,6 @@ def main : IO Unit := do
   CnLaw.Semantics.EcologicalPunitiveDamages.demoOutput
   CnLaw.Semantics.EcologicalTortConcurrent.demoOutput
   CnLaw.Semantics.BankruptcyDischargeRemainder.demoOutput
+  CnLaw.Semantics.BankruptcyVoidActs.demoOutput
+  CnLaw.Semantics.BankruptcyCrossBorder.demoOutput
   IO.println "======================================================================"

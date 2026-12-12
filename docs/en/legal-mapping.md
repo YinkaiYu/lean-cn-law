@@ -5325,3 +5325,33 @@ Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 43(4), 94, 106, 120,
 | Arts. 43, 94, 106, 120: concrete `decide` examples for discharge, 1-fen expense boundary, and 15-day window | `evaluateDebtDischarge`, `administratorMustPetitionTermination`, `courtRulingWithin15Days` | `art94_art106_discharge_concrete`, `art43_120_termination_and_15day_concrete` |
 
 **Scope boundaries:** Orthogonal and complementary to `Bankruptcy/Basic.lean`, `Compromise.lean`, `ReorganizationPlan.lean`, and `SupplementaryFiling.lean`; does not model supplementary distribution for unfiled claims (Art. 56), two-year post-termination additional distribution (Art. 123), or guarantor/co-debtor continuing liability exceptions (Arts. 92(3), 101, 124); holiday end-date adjustments require separate calendar verification.
+
+---
+
+## Enterprise Bankruptcy Law Void Acts and Administrator Recovery (`CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean`)
+
+Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 33, 34, 128, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 33: debtor-property precondition, debt-evasion transfers, fabricated/untrue debts, and unbounded lookback | `DebtorPropertyActKind`, `VoidActRecord`, `isVoidAct` | `art33_requires_debtor_property`, `art33_item1_conceal_transfer_evasion_void`, `art33_item1_without_evasion_not_void`, `art33_item2_fabricated_debt_void`, `art33_item2_untrue_debt_void`, `art33_no_lookback_period_limit` |
+| Art. 34: administrator recovery right, exact amount, `Option Nat` preservation, and estate restoration conservation | `administratorHasRecoveryRight`, `recoverableAmountFen`, `EstateRestoration`, `applyRecovery` | `art34_void_act_triggers_recovery`, `art34_non_void_no_art33_recovery`, `art34_recovery_amount_exact`, `art34_non_void_recovery_zero`, `art34_unspecified_property_preserves_none`, `art34_estate_restoration_conservation` |
+| Art. 128: compensation liability of legal representative and directly responsible personnel | `responsiblePersonnelLiable` | `art128_responsible_personnel_liability`, `art128_no_harm_no_personal_liability` |
+| Arts. 33, 34, 128: concrete `decide` examples for 1,000-day pre-acceptance transfer, estate restoration, and liability | `isVoidAct`, `recoverableAmountFen`, `applyRecovery`, `responsiblePersonnelLiable` | `art33_34_evasion_and_no_lookback_concrete`, `art34_128_restoration_and_liability_concrete` |
+
+**Scope boundaries:** Orthogonal and complementary to `Bankruptcy/Basic.lean` (Arts. 31–32 voidable acts); does not model subjective bad-faith proof for debt evasion, accounting forensics for fabricated debts, Art. 123 two-year additional distribution, or civil execution reversal procedures.
+
+---
+
+## Enterprise Bankruptcy Law Cross-Border Insolvency Effect and Recognition (`CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean`)
+
+Corpus source: `corpus/enterprise_bankruptcy_law.md` (Art. 5, lines 19-21, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 5(1): extraterritorial effect, uncommenced/`none` foreign property preservation, and estate sum conservation | `DomesticBankruptcyEstate`, `extraterritorialEffectApplies`, `totalEffectiveEstateFen` | `art5_para1_extraterritorial_iff`, `art5_para1_uncommenced_no_estate`, `art5_para1_unknown_foreign_preserves_none`, `art5_para1_total_estate_conserved` |
+| Art. 5(2): procedural prerequisites, treaty/reciprocity basis, four veto grounds count conservation, and iff characterization | `ReviewBasis`, `VetoAssessment`, `ForeignRulingCase`, `RecognitionOutcome`, `triggeredVetoCount`, `clearVetoCount`, `evalForeignRuling` | `art5_para2_veto_partition_conserved`, `art5_para2_no_veto_iff_count_zero`, `art5_para2_procedural_missing_unrecognized`, `art5_para2_no_treaty_no_reciprocity_refused`, `art5_para2_treaty_satisfies_basis`, `art5_para2_reciprocity_satisfies_basis`, `art5_para2_each_veto_refuses`, `art5_para2_recognized_iff` |
+| Art. 5(2): enforced vs. retained domestic property conservation and `none` preservation | `enforcedDomesticPropertyFen`, `retainedDomesticPropertyFen` | `art5_para2_unknown_domestic_property_preserves_none`, `art5_para2_domestic_property_conserved` |
+| Art. 5: concrete `decide` examples covering extraterritorial effect and foreign ruling recognition | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
+
+**Scope boundaries:** Not modeled: factual review of foreign insolvency proceedings, judicial policy standards for reciprocity, or service of judicial assistance documents. Non-overlapping and complementary to `Bankruptcy/Basic.lean`, `Procedure.lean`, `ReorganizationPlan.lean`, and `Compromise.lean`.
