@@ -1,4 +1,5 @@
 import CnLaw
+import CnLaw.Semantics.Economic.MarketRegulation.AntimonopolyFines
 
 open CnLaw
 open CnLaw.Generated
@@ -1455,6 +1456,7 @@ def main : IO Unit := do
   CnLaw.Semantics.InsuranceDisclosure.demoOutput
   CnLaw.Semantics.InsuranceSubrogation.demoOutput
   CnLaw.Semantics.MarketDominance.demoOutput
+  CnLaw.Semantics.AntimonopolyFines.demoOutput
   CnLaw.Semantics.CivilAdvanceExecution.demoOutput
   CnLaw.Semantics.CriminalProbation.demoOutput
   CnLaw.Semantics.ReconsiderationHearing.demoOutput
