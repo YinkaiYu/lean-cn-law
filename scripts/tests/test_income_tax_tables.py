@@ -73,6 +73,90 @@ class IncomeTaxTableTests(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_open_ended_top_bracket_drift_is_detected(self) -> None:
+        """Review on #209: editing 超过960000元 to 超过950000元 must fail closed."""
+        tmp = self._sandbox()
+        try:
+            p = tmp / "corpus" / "income_tax_law.md"
+            src = p.read_text(encoding="utf-8")
+            p.write_text(
+                src.replace("超过960000元的部分", "超过950000元的部分", 1), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError) as ctx:
+                tables.verify_income_tax_tables(tmp)
+            self.assertIn("级距不连续", str(ctx.exception))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_gap_between_middle_brackets_is_detected(self) -> None:
+        tmp = self._sandbox()
+        try:
+            p = tmp / "corpus" / "income_tax_law.md"
+            src = p.read_text(encoding="utf-8")
+            p.write_text(
+                src.replace("超过144000元至300000元的部分", "超过140000元至300000元的部分", 1),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError) as ctx:
+                tables.verify_income_tax_tables(tmp)
+            self.assertIn("级距不连续", str(ctx.exception))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_rate_monotonicity_is_detected(self) -> None:
+        """Keep corpus and Lean in agreement but break rate monotonicity."""
+        tmp = self._sandbox()
+        try:
+            p = tmp / "corpus" / "income_tax_law.md"
+            src = p.read_text(encoding="utf-8")
+            p.write_text(
+                src.replace("| 2 | 超过36000元至144000元的部分 | 10 |",
+                            "| 2 | 超过36000元至144000元的部分 | 3 |", 1),
+                encoding="utf-8",
+            )
+            lean = tmp / "CnLaw" / "Semantics" / "IncomeTax.lean"
+            lsrc = lean.read_text(encoding="utf-8")
+            lean.write_text(
+                lsrc.replace("x ≤ 14_400_000 then (x * 10)",
+                             "x ≤ 14_400_000 then (x * 3)", 1),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError) as ctx:
+                tables.verify_income_tax_tables(tmp)
+            self.assertIn("税率未严格递增", str(ctx.exception))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_business_table_boundary_drift_is_detected(self) -> None:
+        """Table II has no Lean counterpart; its bracket chain is still checked."""
+        tmp = self._sandbox()
+        try:
+            p = tmp / "corpus" / "income_tax_law.md"
+            src = p.read_text(encoding="utf-8")
+            p.write_text(
+                src.replace("超过500000元的部分", "超过400000元的部分", 1), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError) as ctx:
+                tables.verify_income_tax_tables(tmp)
+            self.assertIn("business税率表级距不连续", str(ctx.exception))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_business_rate_monotonicity_is_detected(self) -> None:
+        """Monotonicity is the only rate check available for table II."""
+        tmp = self._sandbox()
+        try:
+            p = tmp / "corpus" / "income_tax_law.md"
+            src = p.read_text(encoding="utf-8")
+            p.write_text(src.replace("| 2 | 超过30000元至90000元的部分 | 10 |",
+                                     "| 2 | 超过30000元至90000元的部分 | 5 |", 1),
+                         encoding="utf-8")
+            with self.assertRaises(ValueError) as ctx:
+                tables.verify_income_tax_tables(tmp)
+            self.assertIn("经营所得税率表税率未严格递增", str(ctx.exception))
+        finally:
+            shutil.rmtree(tmp)
+
 
 if __name__ == "__main__":
     unittest.main()
