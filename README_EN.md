@@ -101,10 +101,12 @@ Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone t
 3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
 
 <p>
-  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code">
+  <a href="https://lean-cn-law.com/wechat/">
+    <img src="site/wechat/uplocal/qrcode.png" width="240" alt="Lean CN Law Community WeChat Group QR Code">
+  </a>
 </p>
 
-> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it. For academic collaboration, doctrinal review, or general inquiries, you can also reach us at [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com).
+> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml) so we can refresh it. For academic collaboration, doctrinal review, or general inquiries, you can also reach us at [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com).
 
 ---
 

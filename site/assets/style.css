@@ -780,9 +780,14 @@ main, .site-footer {
   opacity: 0.85;
 }
 
-.community-wechat-qr {
+.community-wechat > a {
   flex: 0 0 auto;
-  width: 176px;
+  max-width: 100%;
+}
+
+.community-wechat-qr {
+  display: block;
+  max-width: 100%;
   height: auto;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -795,6 +800,10 @@ main, .site-footer {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
+  }
+
+  .community-wechat > a {
+    align-self: center;
   }
 }
 

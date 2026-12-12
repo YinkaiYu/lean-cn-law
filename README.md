@@ -107,10 +107,12 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 当前社区贡献十分活跃，维护团队急需更多**法学研究者、实务律师、立法/司法工作者与开源维护者**共同参与法条复核、PR 评审与第三阶段批量流水线建设。欢迎扫码加入 **Lean CN Law 社区微信群**：
 
 <p>
-  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law 社区微信群二维码">
+  <a href="https://lean-cn-law.com/wechat/">
+    <img src="site/wechat/uplocal/qrcode.png" width="240" alt="Lean CN Law 社区微信群二维码">
+  </a>
 </p>
 
-> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 留言提醒我们刷新；学术合作、法学复核或公共联系也可直接致信社区官方邮箱 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)）。
+> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml) 留言提醒我们刷新；学术合作、法学复核或公共联系也可直接致信社区官方邮箱 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)）。
 
 ---
 
