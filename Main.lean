@@ -1,5 +1,6 @@
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw
 
 open CnLaw
@@ -1505,6 +1506,7 @@ def main : IO Unit := do
   CnLaw.Semantics.LeaseCasualty.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
+  CnLaw.Semantics.SaleFruits.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
