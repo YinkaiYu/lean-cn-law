@@ -1871,6 +1871,12 @@ An agency receives two complete applications on the same day. One is for manual 
 
 One debtor receives a payment order covering two unpaid claims. On day 15 the debtor files a written objection with the court. Formal review leaves the court with reasonable doubt about the conditions for issuing the order on claim A. The court terminates the order procedure for A. The debtor acknowledges B and asks only for more time. The court dismisses that objection. With no extension or ground affecting the entire order, on day 16 the order has lapsed for A and the creditor may apply to enforce B. If review of A is still pending, the model leaves A unresolved. This example checks the existing rule for separate claims. [Civil Procedure Law, Arts. 227–228](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) · [SPC Interpretation, Arts. 432, 435–436](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)
 
+## Would a CNY 20,000 fine fit both Shenzhen employers after they miss correction deadlines?
+
+Under Articles 52–53 of the [Shenzhen Employee Wage Payment Regulation](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), CNY 20,000 reaches the lower limit for failing to provide the required pay slip. For the other employer, which paid wages in kind, the lower limit is CNY 30,000. The authority retains discretion over whether to impose a fine in either case.
+
+Additional compensation for the employee is a separate question. Article 53, second paragraph, covers below-minimum pay, withheld wages and unjustified delays. Payment in kind alone falls outside that list. Any further compensation conditions need separate review.
+
 ## Shenzhen arbitration hearings and paid time for witnesses
 
 Under [Article 27(3) of the Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), take a covered employee whose normal working hours run from 09:00 to 12:00. If the employee participates in arbitration as a witness from 10:00 to 12:00, the employer must treat all 120 minutes as normal work and pay wages. Merely observing for the same period counts for 0 minutes under this item. If the employee instead participates in litigation as a witness from 11:00 to 13:00, only the 60 minutes before noon overlap.

@@ -1322,6 +1322,7 @@ def main : IO Unit := do
   showShanghaiCollectiveCredit
   showShenzhenRestPay
   showShenzhenWageRecipient
+  CnLaw.Semantics.ShenzhenWageSanctions.demoOutput
   CnLaw.Semantics.ShenzhenWitnessPay.demoOutput
   CnLaw.Semantics.BasicPensionFees.demoOutput
   CnLaw.Semantics.UnionPaymentOrder.demoOutput

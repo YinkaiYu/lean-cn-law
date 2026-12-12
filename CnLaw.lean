@@ -585,6 +585,7 @@ import CnLaw.Semantics.Social.WagePayment.MigrantWageSuccession
 import CnLaw.Semantics.Social.WagePayment.Payday
 import CnLaw.Semantics.Social.WagePayment.ShenzhenBonus
 import CnLaw.Semantics.Social.WagePayment.ShenzhenRestPay
+import CnLaw.Semantics.Social.WagePayment.ShenzhenSanctions
 import CnLaw.Semantics.Social.WagePayment.ShenzhenSickPay
 import CnLaw.Semantics.Social.WagePayment.ShenzhenStoppage
 import CnLaw.Semantics.Social.WagePayment.ShenzhenWageDelay

@@ -2544,6 +2544,18 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ShenzhenWageRecipient.cash_only_iff
 #print axioms CnLaw.Semantics.ShenzhenWageRecipient.after_death_iff
 
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.warning_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.additional_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.deadline_without_additional_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.power_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.checkFine_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.review_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.rejected_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.endpoints
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.invalid_amounts
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.fine_gap_iff
+#print axioms CnLaw.Semantics.ShenzhenWageSanctions.additional_does_not_imply_fine
+
 -- Shanghai special occupations and transitional pension (2026 notice, Parts I, III–V).
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_numbering_ok
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_increasing_ok
