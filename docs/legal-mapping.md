@@ -5568,3 +5568,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option` 未查明事实隔离与 2,000 元两侧各差 1 分具体算例 | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
 
 **建模边界：**本模块与既有 `ChildSupportRatio.lean`（第 49 条抚养费 20%–30%/50% 比例）正交；不建模父或母负担能力的资产核实、第 58 条第 3 项其他正当理由的个案裁量，以及具体增加幅度的酌定。
+
+---
+
+## 《民法典》与《婚姻家庭编解释（一）》探望权单独起诉、中止恢复与执行边界（`CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1086 条，第 221、223、225 行）与 `corpus/civil_code_family_interp1.md`（第 65–68 条，第 233、235、237、239 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 解释（一）第 65 条：生效离婚判决未涉及探望权时单独起诉受理及 `none` 隔离 | `evalStandaloneSuit`, `StandaloneSuitVerdict` | `art65_unaddressed_effective_admissible`, `art65_addressed_not_reopened`, `art65_unknown_addressed_undetermined` |
+| 解释（一）第 66、67 条与民法典第 1086 条第 3 款：中止请求权主体、征询双方意见与身心健康不利审查 | `hasSuspensionStanding`, `evalSuspension` | `art67_standing_iff`, `art67_non_statutory_applicant_rejected`, `art66_requires_consultation`, `art1086_harmful_none_undetermined`, `art1086_suspend_when_harmful`, `art1086_keep_active_when_not_harmful` |
+| 民法典第 1086 条第 3 款后段与解释（一）第 66 条后段：恢复探望要件与中止-恢复状态闭环 | `evalRestoration`, `nextStateAfterSuspension`, `nextStateAfterRestoration` | `art66_restore_requires_party_request`, `art66_restore_cause_none_undetermined`, `art1086_art66_restore_when_cause_ended`, `art1086_art66_suspend_restore_roundtrip` |
+| 解释（一）第 68 条：强制执行对象禁区全称不变量与具体算例 | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
+
+**建模边界：**本模块不建模“不利于子女身心健康”的医学或心理评估标准、子女真实意愿查明程序，以及第 68 条下拘留期限与罚款数额等强制执行措施裁量。
