@@ -1,5 +1,5 @@
 import CnLaw.Generated.Social.WorkInjuryRegulationArticles39To41
-import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.Constitutional.Organization.Authority
 
 /-! 《工伤保险条例》第41条（国务院令第586号修订，2011-01-01起）。
 事故与下落不明的关联、查询月所适用的状态、亲属资格和困难事实均由外部核定。

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.CorpusPosition
 
 /-!
 《社会保险法》第 30 条。按同一笔尚未先付的费用评估，金额均为分。

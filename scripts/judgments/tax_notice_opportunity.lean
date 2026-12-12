@@ -1,4 +1,4 @@
-import CnLaw.Semantics.PersonalNotice
+import CnLaw.Semantics.Shared.PersonalNotice
 
 open CnLaw.Semantics.PersonalNotice
 

@@ -1,5 +1,5 @@
 import CnLaw.Kernel.RulePair
-import CnLaw.Semantics.CivilCommercial.Succession.Succession
+import CnLaw.Semantics.CivilCommercial.Succession.Basic
 
 namespace CnLaw.Semantics.ExceptionCases
 

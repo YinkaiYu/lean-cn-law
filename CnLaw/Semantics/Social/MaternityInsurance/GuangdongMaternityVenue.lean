@@ -1,4 +1,4 @@
-import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.Constitutional.Organization.Authority
 
 /-!
 广东省职工生育保险经办规程（粤医保规〔2024〕5号）第13–16、33条。

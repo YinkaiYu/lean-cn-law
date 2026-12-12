@@ -38,7 +38,7 @@
 
 <!-- phase:v0.2 -->
 
-> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
+> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
 
 ## 四、建议完善《中华人民共和国企业破产法》草案（第二阶段 v0.2 增量）
 

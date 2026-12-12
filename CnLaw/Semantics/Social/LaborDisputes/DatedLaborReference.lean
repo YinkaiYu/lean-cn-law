@@ -1,5 +1,5 @@
 import CnLaw.Generated.DatedReferenceData
-import CnLaw.Semantics.Social.LaborDisputes.LaborDispute
+import CnLaw.Semantics.Social.LaborDisputes.Basic
 
 namespace CnLaw.Semantics.DatedLaborReference
 

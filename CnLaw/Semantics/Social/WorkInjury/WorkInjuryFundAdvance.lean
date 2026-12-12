@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.CorpusPosition
 
 /-!
 # 单位未依法缴纳工伤保险费时的先行支付

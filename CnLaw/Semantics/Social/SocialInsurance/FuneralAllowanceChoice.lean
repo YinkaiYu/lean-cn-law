@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.CorpusPosition
 
 /-!
 《社会保险法》（2018 修正）第 49 条第 2 款。

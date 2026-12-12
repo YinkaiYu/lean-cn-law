@@ -1,5 +1,5 @@
 import CnLaw
-import CnLaw.Semantics.Social.LaborInspection.LaborInspectionPeriod
+import CnLaw.Semantics.Social.LaborInspection.Period
 
 /-!
 # CnLaw.AxiomAudit — 全量核心定理公理依赖审计

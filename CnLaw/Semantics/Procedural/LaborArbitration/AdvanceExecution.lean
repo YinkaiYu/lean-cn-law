@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Procedural.LaborArbitration.LaborArbitrationFinality
+import CnLaw.Semantics.Procedural.LaborArbitration.Finality
 
 /-!
 # 劳动仲裁先予执行

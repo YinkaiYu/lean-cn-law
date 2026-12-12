@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.LaborContract.LaborContract
+import CnLaw.Semantics.Social.LaborContract.Basic
 
 /-! 法释〔2025〕12号第十一条、第二十一条。仅处理实际期满后继续工作的场景。
 原文见 corpus/labor_dispute_interp2.md。按请求逐项查询，不推定自动续订。 -/

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.CorpusPosition
 
 /-!
 # 重新就业后再次失业的失业保险金期限
