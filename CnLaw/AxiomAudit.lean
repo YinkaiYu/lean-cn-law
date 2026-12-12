@@ -6002,3 +6002,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
 #print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete
+
+-- 《核安全法》第77–89条罚则区间（认领 #1249 后续草稿）
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_standard_tier_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art77_fine_range_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_art79_unit_range_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_art80_range_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art86_nonsevere_standard_tier
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art86_severe_tier_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art86_tier_shared_endpoint
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art86_severe_raises_both_bounds
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.art86_severe_matches_art80_range
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.dual_track_personal_le_unit_min
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_art82_art84_endpoint_touch
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_responsible_person_ranges_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_no_personal_track_concrete
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_range_wellformed
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_out_of_chapter_none
+#print axioms CnLaw.Semantics.NuclearSafetyPenalties.penalty_art75_out_of_table
