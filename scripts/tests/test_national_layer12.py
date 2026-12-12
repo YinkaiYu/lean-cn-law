@@ -163,6 +163,33 @@ class TestNationalLayer12(unittest.TestCase):
         self.assertIsNone(normalize_article_key(True))
         self.assertIsNone(normalize_article_key(None))
 
+    def test_validate_norm_preserves_full_fields_on_revalidation(self) -> None:
+        text = "甲" * 220 + "尾"
+        art = Article(
+            law_id="demo", article_no=1, header_raw="第一条",
+            paragraphs=[Paragraph(para_no=1, text=text, line_no=1)],
+            open_texture=[], source_file="demo.md", line_no=1,
+        )
+        for delta in (-1, 0, 1):
+            with self.subTest(delta=delta):
+                fields = {
+                    "who": "甲" * (160 + delta),
+                    "what": "乙" * (300 + delta),
+                    "when": "丙" * (120 + delta),
+                    "amt": "1" * (179 + delta) + "元",
+                    "scope": "丁" * (120 + delta),
+                    "quote": text[:220 + delta],
+                    "cond": [str(i) + "甲" * (179 + delta) for i in range(6 + delta)],
+                    "exc": [str(i) + "乙" * (179 + delta) for i in range(6 + delta)],
+                }
+                raw = dict(article="1", para=1, kind="duty", **fields)
+                clean, error = validate_norm(raw, "demo", {"1": art})
+                self.assertIsNone(error)
+                self.assertIsNotNone(clean)
+                for key, value in fields.items():
+                    self.assertEqual(clean[key], value, key)
+                self.assertEqual(validate_norm(clean, "demo", {"1": art}), (clean, None))
+
     def test_validate_norm_fail_closed_gates(self) -> None:
         art = Article(
             law_id="cn_06_015",
