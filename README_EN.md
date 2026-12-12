@@ -18,8 +18,9 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 <!-- status-summary:start -->
 | Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |
 |---|---|---|
-| **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes (23,257 articles) covered by deterministic static audit & dual-model semantic sweep |
-| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. selected books/excerpts), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,507** zero-`sorry` theorems) |
+| **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes covered by deterministic static audit, dual-model semantic sweep, and Lean 4 structural skeleton compilation (23,258 articles/bodies, 37,894 paragraphs, 1,235 structural theorems) |
+| **National Structured Norm Compilation** | `██████████` **99.5%** | **300 / 300** live national laws compiled into verbatim-checked Lean 4 Hohfeldian norms: **23,145 / 23,257 articles (99.52%)**, **48,329** norms (922 path/count theorems, exporting 6,895 numeric/penalty rules & 2,079 tension pairs) |
+| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. all 1,260 Civil Code articles), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,541** zero-`sorry` deep theorems) |
 | **Findings & Legal Review** | `███████░░░` **73%** (core registry reviewed) | **16** retained & 6 under review out of 22 registered deep findings; **24** Lean-proved static national findings + **10** newly Lean-proved dual-consensus semantic discoveries; **393** blind-screened candidates open for legal-expert review (**148** high-priority, 799 false positives / intentional policy choices filtered upfront) |
 <!-- status-summary:end -->
 
@@ -59,7 +60,7 @@ Suppose all five eligible creditors attend a vote on a property realization plan
 - **Reading A (count all affirmative voters in the numerator)**: Headcount is 3/5 (> 50%), and affirmative claims are 15M ÷ 10M = **150% ≥ 50%**, so the resolution **passes**—with zero unsecured creditor support and a ratio absurdly exceeding 100%.
 - **Reading B (restrict the numerator to unsecured claims)**: The numerator drops to 0 and the resolution **fails**—stripping secured creditors of all claim-amount weight even though Article 59(3) grants them voting rights.
 
-Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/Bankruptcy.lean#L377) · [2026 Draft verification](CnLaw/Semantics/BankruptcyDraft20260828.lean#L22)):
+Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean#L390) · [2026 Draft verification](CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean#L36)):
 
 - **Exact logical divergence**: Proved that the two readings yield opposite outcomes on the same ballot (`art64_secured_voter_amount_divergence`).
 - **Draft fix verified with zero regression**: Draft Article 81 aligns the denominator with total claims eligible to vote on that motion; Lean 4 proves the ratio can never exceed 100% (`art64_patched_ratio_le_one`) and agrees identically with both readings of the 2006 Act whenever no secured creditors vote (`art64_patched_agrees_when_no_secured`).

@@ -151,8 +151,13 @@ def main() -> int:
     check_purity(files)
 
     modules = national_lean_modules()
-    # Build every enumerated module explicitly so orphan modules cannot escape compilation.
-    run_cmd(lean_cmd("lake build CnLawNational " + " ".join(modules)))
+    # Build every enumerated module explicitly in bounded batches (avoids Windows CreateProcess 32 KB cmd limit)
+    # so orphan modules cannot escape compilation.
+    batch_size = 120
+    for start in range(0, len(modules), batch_size):
+        chunk = modules[start : start + batch_size]
+        run_cmd(lean_cmd("lake build " + " ".join(chunk)))
+    run_cmd(lean_cmd("lake build CnLawNational"))
 
     public_theorems, audited = collect_native_national_theorems(modules)
     missing = sorted(set(public_theorems) - audited)
