@@ -137,16 +137,17 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     nat_norms = json.loads(norm_cov_path.read_text(encoding="utf-8")) if norm_cov_path.exists() else None
     nat_audit_path = root / "CnLawNational" / "AxiomAudit.lean"
     nat_audited_theorems = 0
+    nat_norm_audited_theorems = 0
     if nat_audit_path.exists():
         nat_audit_text = nat_audit_path.read_text(encoding="utf-8")
         nat_audited_theorems = len(re.findall(r"^\s*#print\s+axioms\s+", nat_audit_text, re.MULTILINE))
+        nat_norm_audited_theorems = len(
+            re.findall(r"^\s*#print\s+axioms\s+CnLawNational\.N\.", nat_audit_text, re.MULTILINE)
+        )
     nat_lean_dir = root / "CnLawNational"
-    nat_lean_files = 0
     nat_norm_lean_files = 0
-    if nat_lean_dir.exists():
-        nat_lean_files = len(list(nat_lean_dir.rglob("*.lean"))) + (1 if (root / "CnLawNational.lean").exists() else 0)
-        if (nat_lean_dir / "N").exists():
-            nat_norm_lean_files = len(list((nat_lean_dir / "N").rglob("*.lean")))
+    if (nat_lean_dir / "N").exists():
+        nat_norm_lean_files = len(list((nat_lean_dir / "N").rglob("*.lean")))
     sweep_lean_path = root / "CnLaw" / "Semantics" / "NationalSweepDiscoveries.lean"
     sweep_lean_discoveries = 0
     if sweep_lean_path.exists():
@@ -178,11 +179,22 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "semantic_300": sem,
         "national_skeleton": nat_skel,
         "national_norms": nat_norms,
-        "national_lean_files": nat_lean_files,
         "national_norm_lean_files": nat_norm_lean_files,
         "national_audited_theorems": nat_audited_theorems,
+        "national_norm_audited_theorems": nat_norm_audited_theorems,
         "sweep_lean_discoveries": sweep_lean_discoveries,
     }
+
+
+def _join_en_clauses(parts: list[str]) -> str:
+    """Join 1-3 English noun phrases with proper conjunction and Oxford comma."""
+    if not parts:
+        return ""
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return f"{parts[0]} and {parts[1]}"
+    return ", ".join(parts[:-1]) + f", and {parts[-1]}"
 
 
 def render_progress_bar(ratio: float, width: int = 10) -> str:
@@ -226,8 +238,7 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
     nnorm = m.get("national_norms")
     if nnorm:
         nt = nnorm.get("totals", {})
-        skel_thms = int((nskel or {}).get("totals", {}).get("public_theorems", 0))
-        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_thms = int(m.get("national_norm_audited_theorems", 0))
         lines.append(
             f"| 300 部全国性法律 Layer-2 `Norm` IR 全量 Lean 4 编译（`CnLawNational.N`） | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} 部 · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} 条（{float(nt.get('article_coverage_pct', 0.0)):.2f}%）· {int(nt.get('norms_compiled', 0)):,} 条原文校验规范 · {int(m.get('national_norm_lean_files', 0)):,} 个文件 · {norm_thms:,} 条定理（另导出 {int(nt.get('numeric_penalty_rules', 0)):,} 条数值/罚则、{int(nt.get('norm_tension_candidates', 0)):,} 组张力候选）** | [Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) |"
         )
@@ -266,8 +277,7 @@ def render_status_table_en(m: dict[str, Any]) -> str:
     nnorm = m.get("national_norms")
     if nnorm:
         nt = nnorm.get("totals", {})
-        skel_thms = int((nskel or {}).get("totals", {}).get("public_theorems", 0))
-        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_thms = int(m.get("national_norm_audited_theorems", 0))
         lines.append(
             f"| 300-statute Layer-2 `Norm` IR Lean 4 library (`CnLawNational.N`) | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} laws · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} articles ({float(nt.get('article_coverage_pct', 0.0)):.2f}%) · {int(nt.get('norms_compiled', 0)):,} verbatim-verified norms · {int(m.get('national_norm_lean_files', 0)):,} files · {norm_thms:,} theorems ({int(nt.get('numeric_penalty_rules', 0)):,} numeric/penalty rules & {int(nt.get('norm_tension_candidates', 0)):,} tension pairs exported)** | [Layer-2 coverage report](../../reports/national_300_norm_coverage.md) |"
         )
@@ -334,7 +344,7 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
         nt = nnorm.get("totals", {})
         norm_pct = float(nt.get("article_coverage_pct", 0.0))
         norm_bar = f"`{render_progress_bar(norm_pct / 100.0)}` **{norm_pct:.1f}%**"
-        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_thms = int(m.get("national_norm_audited_theorems", 0))
         norm_detail = (
             f"**{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)} 部**现行全国性法律完成机器可读规范编译，原文逐字校验入库 **{int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} 条（{norm_pct:.2f}%）**、**{int(nt.get('norms_compiled', 0)):,} 条**权责与罚则规范（{norm_thms:,} 条路径定理，另汇总 {int(nt.get('numeric_penalty_rules', 0)):,} 条数值/罚则与 {int(nt.get('norm_tension_candidates', 0)):,} 组张力候选）"
         )
@@ -368,12 +378,6 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
     reviewed_core_ratio = m["confirmed_findings"] / max(1, m["total_findings"])
     triage_bar = f"`{render_progress_bar(reviewed_core_ratio)}` **{reviewed_core_ratio * 100:.0f}%** (core registry reviewed)"
 
-    skel_suffix = (
-        f", and Layer-1 Lean 4 skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
-        if skel_thms > 0
-        else ""
-    )
-
     if sem:
         sem_laws = int(sem.get("live_statutes_scanned", live_laws))
         survived = int(sem.get("survived_for_expert_review", 0))
@@ -381,8 +385,13 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         vc = sem.get("stage3_verdict_counts", {})
         dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
         scan_bar = f"`{render_progress_bar(sem_laws / max(1, live_laws))}` **100%**"
+        scan_steps = ["deterministic static audit", "dual-model semantic sweep"]
+        if skel_thms > 0:
+            scan_steps.append(
+                f"Lean 4 structural skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+            )
         scan_detail = (
-            f"**{sem_laws} / {live_laws}** live PRC national statutes covered by deterministic static audit, dual-model semantic sweep{skel_suffix}"
+            f"**{sem_laws} / {live_laws}** live PRC national statutes covered by {_join_en_clauses(scan_steps)}"
         )
         triage_detail = (
             f"**{m['confirmed_findings']}** retained & {m['under_review_findings']} under review out of {m['total_findings']} registered deep findings; "
@@ -391,8 +400,13 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         )
     else:
         scan_bar = f"`{render_progress_bar(1.0)}` **100%**"
+        scan_steps = ["zero-LLM static audit"]
+        if skel_thms > 0:
+            scan_steps.append(
+                f"Lean 4 structural skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+            )
         scan_detail = (
-            f"**{live_laws} / {live_laws}** live PRC national statutes ({total_nat_articles:,} articles) passed zero-LLM static audit{skel_suffix}"
+            f"**{live_laws} / {live_laws}** live PRC national statutes ({total_nat_articles:,} articles) completed {_join_en_clauses(scan_steps)}"
         )
         triage_detail = (
             f"**{m['confirmed_findings']}** retained & {m['under_review_findings']} under review out of {m['total_findings']} registered deep findings; "
@@ -409,7 +423,7 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         nt = nnorm.get("totals", {})
         norm_pct = float(nt.get("article_coverage_pct", 0.0))
         norm_bar = f"`{render_progress_bar(norm_pct / 100.0)}` **{norm_pct:.1f}%**"
-        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_thms = int(m.get("national_norm_audited_theorems", 0))
         norm_detail = (
             f"**{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)}** live national laws compiled into verbatim-checked Lean 4 Hohfeldian norms: **{int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} articles ({norm_pct:.2f}%)**, **{int(nt.get('norms_compiled', 0)):,}** norms ({norm_thms:,} path/count theorems, exporting {int(nt.get('numeric_penalty_rules', 0)):,} numeric/penalty rules & {int(nt.get('norm_tension_candidates', 0)):,} tension pairs)"
         )
@@ -467,7 +481,7 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
         if nnorm:
             nt = nnorm.get("totals", {})
             norm_pct = float(nt.get("article_coverage_pct", 0.0))
-            norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+            norm_thms = int(m.get("national_norm_audited_theorems", 0))
             rows.append(
                 (
                     "全量法条规范结构化编译",
@@ -488,28 +502,33 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
         )
         rows.append(("漏洞发现与法学复核", f"{core_pct}%", core_pct, "is-crimson", triage_detail))
     else:
-        skel_note = (
-            f", and Layer-1 Lean 4 skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
-            if skel_thms > 0
-            else ""
-        )
         if sem:
             sem_laws = int(sem.get("live_statutes_scanned", live_laws))
             survived = int(sem.get("survived_for_expert_review", 0))
             high_pri = int(sem.get("confirmed_high_priority", 0))
             vc = sem.get("stage3_verdict_counts", {})
             dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
-            scan_detail = f"{sem_laws} / {live_laws} live PRC national laws completed static diagnostics, dual-model semantic sweep{skel_note}"
+            scan_steps = ["static diagnostics", "dual-model semantic sweep"]
+            if skel_thms > 0:
+                scan_steps.append(
+                    f"Lean 4 structural skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+                )
+            scan_detail = f"{sem_laws} / {live_laws} live PRC national laws completed {_join_en_clauses(scan_steps)}"
             triage_detail = f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} dual-consensus semantic Lean proofs; {survived} blind-screened candidates open for expert triage ({high_pri} high-priority, {dismissed} filtered)"
         else:
-            scan_detail = f"{live_laws} / {live_laws} live PRC national laws ({total_nat_articles:,} articles) completed static diagnostics{skel_note}"
+            scan_steps = ["static diagnostics"]
+            if skel_thms > 0:
+                scan_steps.append(
+                    f"Lean 4 structural skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+                )
+            scan_detail = f"{live_laws} / {live_laws} live PRC national laws ({total_nat_articles:,} articles) completed {_join_en_clauses(scan_steps)}"
             triage_detail = f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} semantic Lean proofs"
 
         rows.append(("National Statute System Audit", "100%", 100, "", scan_detail))
         if nnorm:
             nt = nnorm.get("totals", {})
             norm_pct = float(nt.get("article_coverage_pct", 0.0))
-            norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+            norm_thms = int(m.get("national_norm_audited_theorems", 0))
             rows.append(
                 (
                     "National Structured Norm Compilation",
