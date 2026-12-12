@@ -289,6 +289,10 @@ For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority
 
 Two rule-pair examples use the same commands to check a contract extension and opposing presumptions in an archived succession model. [Rules, facts and results](rule-pairs.md)
 
+Run the pilot with `python scripts/search_boundaries.py --batch scripts/tests/fixtures/boundaries.json`. Supply a nonempty JSON array. Copy the source (corpus SHA-256 for voting, notice URL for bonuses), unit and condition from the fixture for each model above. For `vote`, `domain` bounds total membership inclusively. Search minimizes members, attendees and yes votes in that order. For `bonus`, both adjacent amounts must lie in the closed interval in integer fen. Search returns the smallest lower amount. Duplicate keys, noninteger numbers or invalid files fail the command.
+
+Standard output preserves order, zero-based indices and inputs. Results are `counterexample` (candidate), `no_counterexample` (unsatisfiable only within the stated domain and assumptions), `unknown` (incomplete search) or `insufficient` (invalid evidence, conditions or domain). Batch mode writes no Lean files. Candidates still require replay and legal review.
+
 ## Offline norm candidate checks
 
 Each JSON line is one proposed rule. Run the commands below to inspect the same input and emit its accepted records as Lean. In the fixture, rows 1 and 2 pass, row 3 quotes the adjacent paragraph, and row 4 cites Interpretation I Article 32(1) on its repeal date, 1 September 2025. Each rejection includes its physical line, field and reason. Both modes emit the good records and exit with status 1 when any record is rejected. An empty or wholly accepted batch returns 0.

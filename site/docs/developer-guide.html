@@ -206,6 +206,8 @@ python scripts/search_boundaries.py --check
 lake build</code></pre>
 <p>《立法法》第 27、44、52 条的搜索条件是赞成票超过出席人数的一半，同时未超过全体人数的一半。约束另取至少三分之二出席且有反对或弃权者的情形。最小人数例是全体 4 人、出席 3 人、赞成 2 人，在线性的整数约束中可以复现，无须指定会议规模。示例检验表决分母。年终奖示例在所有非负整数分上搜索，多发一分钱会使单独计税模型的税后净额降低的输入共有六个。求解器每找到一个输入，就排除它并继续搜索；Lean 独立证明每一对输入的净额关系。法学复核时应保留“居民个人符合单独计税条件并选择该方式”的前提。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/legislation_law.md" target="_blank" rel="noopener">2023 年《立法法》</a> · <a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html" target="_blank" rel="noopener">财政部、税务总局公告 2023 年第 30 号第一项及附表</a></p>
 <p>两个跨条文算例沿用相同的复现命令，分别核验期满续延的例外和旧继承模型中的互斥推定。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">规则、事实和核验结果</a></p>
+<p>批量试点运行 <code>python scripts/search_boundaries.py --batch scripts/tests/fixtures/boundaries.json</code>。输入为非空 JSON 数组。沿用上文两项模型，按样例原样填写来源（表决用语料 SHA-256，奖金用公告网址）、单位和适用条件。<code>vote</code> 的 <code>domain</code> 是全体人数闭区间，按全体、出席、赞成的顺序取字典序最小见证。<code>bonus</code> 要求相邻两笔金额均在整数分闭区间内，返回最小的较低金额。重复键、非整数数字或无效文件会使命令失败。</p>
+<p>标准输出按原顺序保留从零开始的索引和输入。结果为 <code>counterexample</code>（候选）、<code>no_counterexample</code>（仅该域与前提下无解）、<code>unknown</code>（求解未完成）或 <code>insufficient</code>（材料、条件或取值域不符）。批量模式不写 Lean 文件，候选仍需回放与法学复核。</p>
 <h2 id="sec-6">离线核验候选规范</h2>
 <p>每行一个 JSON 对象组成一批待核规则。运行下列命令可以检查同一份输入，并把合格记录生成 Lean 文件。示例中的第1、2行通过，第3行将相邻款的“劳务关系”误作本款引文，第4行在2025年9月1日引用当日已废止的第32条第1款。程序保留两条合格记录，每条错误均报告原始行号、字段和原因。只要有拒绝项，两种输出模式的退出码都是 1。空批与全数通过返回 0。</p>
 <pre><code>python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl
