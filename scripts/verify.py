@@ -418,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    from test_article_order import lean_article_order_checks
     from tax_schedules import comprehensive_schedule_check
     from norm_batch import CorpusIndex, compile_lines, render_lean
     from retirement_appendices import CORPUS_ID, lean_appendix_checks
@@ -443,6 +444,7 @@ def main(argv: list[str] | None = None) -> int:
         audited_decls,
         require_manifest_coverage=args.strict_audit_manifest,
     )
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=lean_article_order_checks())
     index = CorpusIndex()
     for fixture, expected in (("norm_candidates.jsonl", [1, 2]), ("norm_excerpt.jsonl", [1])):
         with (ROOT / "scripts/tests/fixtures" / fixture).open("rb") as candidates:

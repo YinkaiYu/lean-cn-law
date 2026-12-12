@@ -22,13 +22,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from citation_index import INDEX_PATH, render_citation_index  # noqa: E402
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
-from corpus_checksums import inspect_corpus_paths  # noqa: E402
+from corpus_checksums import inspect_corpus_paths, read_verified_corpus  # noqa: E402
 from dated_references import repeal_path  # noqa: E402
 from law_departments import DEPARTMENT_NAMES  # noqa: E402
 import pension_payment_schedule  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
+    PINNED_SPANS,
+    pinned_article_map,
     ExtractedRef,
     article_label,
     article_parts,
@@ -1240,9 +1242,14 @@ def main() -> int:
         elif unnumbered:
             arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
         elif corpus_format in ("single_md", "enumerated_md"):
-            source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
-            if source_bytes is not None:
-                authority_digests[c["id"]] = hashlib.sha256(source_bytes).hexdigest()
+            source_bytes = None
+            if c["id"] in PINNED_SPANS:
+                source_bytes = read_verified_corpus(ROOT, c)[c["local_file"]]
+            elif c["id"] in registered_authorities:
+                source_bytes = path.read_bytes()
+            if c["id"] in registered_authorities:
+                authority_digests[c["id"]] = (c["sha256"] if c["id"] in PINNED_SPANS
+                                               else hashlib.sha256(source_bytes).hexdigest())
             arts = parse_single_markdown(
                 c["id"], path, c["local_file"],
                 source_bytes=source_bytes,
@@ -1255,7 +1262,7 @@ def main() -> int:
         if c["id"] == "criminal_law_general":
             check_criminal_general_inventory(arts)
         parsed_articles[c["id"]] = arts
-        statutes[c["id"]] = {a.article_no: a for a in arts}
+        statutes[c["id"]] = pinned_article_map(c["id"], arts)
 
         p_issues = check_parentheses_balance(arts)
         paren_issues_all.extend(p_issues)

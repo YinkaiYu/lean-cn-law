@@ -139,4 +139,44 @@ def hierarchyConsistent (upper lower : Statute) : Bool :=
 def countOpenTextureSections (secs : List Sec) : Nat :=
   (secs.filter (fun s => !s.openTexture.isEmpty)).length
 
+/-- 统一查询键。既有 Sec 沿用基本号与增设号，点后数字串保留前导零。 -/
+inductive ArticleKey where
+  | numbered (id : ArticleId)
+  | dotted (part : Nat) (digits : String)
+  deriving DecidableEq, Repr
+
+def Sec.articleKey (s : Sec) : ArticleKey := .numbered s.articleId
+
+/-- 一个版本、一个区段。核对清单独立于解析结果，缺证或顺序不符时不推断前驱。 -/
+structure ArticleSpan where
+  corpus : String
+  scope : String
+  rows : List (ArticleKey × Status)
+
+namespace ArticleSpan
+
+def status? (span : ArticleSpan) (key : ArticleKey) : Option Status :=
+  span.rows.lookup key
+
+/-- 默认查询结构前驱。仅正文检索可显式跳过非有效位置。 -/
+def previous? (span : ArticleSpan) (evidence : Option (String × String × List ArticleKey))
+    (key : ArticleKey) (liveOnly : Bool := false) : Option ArticleKey :=
+  let keys := span.rows.map Prod.fst
+  if span.corpus.isEmpty || span.scope.isEmpty || !decide keys.Nodup ||
+      evidence != some (span.corpus, span.scope, keys) then none
+  else go none span.rows
+where
+  go (prev : Option ArticleKey) : List (ArticleKey × Status) → Option ArticleKey
+    | [] => none
+    | (k, status) :: rest =>
+      if k == key then prev
+      else go (if liveOnly && status != .inForce then prev else some k) rest
+
+-- 即使条号恰好连续，也不能从无证据推出任何前驱。
+example (span : ArticleSpan) (key : ArticleKey) (liveOnly : Bool) :
+    span.previous? none key liveOnly = none := by
+  simp [previous?]
+
+end ArticleSpan
+
 end CnLaw
