@@ -847,6 +847,9 @@ private def showCoreReport : IO Unit := do
   IO.println ""
   IO.println "[5] 专题四：《企业破产法》补充申报、清偿顺位守恒与表决门槛核验"
   showSupplementaryFiling
+  let substitute := SubstituteRecovery.allocate 100 70 (.substituteDelivered true) .beforeAcceptance
+  let insurance := SubstituteRecovery.allocate 100 70 (.insurance true) .beforeAcceptance
+  IO.println s!"    - 受理前损失100分，假定未弥补部分均已形成债权，已交付债务人的70分可区分代偿物和保险金两案（可取回、普通债权、共益债务、待核） {repr substitute} / {repr insurance}"
   let classes : ClaimClasses :=
     { feesFen := 50_000_000, commonBenefitFen := 30_000_000, employeeFen := 120_000_000
       taxSocialFen := 80_000_000, ordinaryFen := 1_000_000_000 }

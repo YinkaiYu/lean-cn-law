@@ -4100,6 +4100,17 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.NssfHandover.consent_transition
 #print axioms CnLaw.Semantics.NssfHandover.independent_change
 
+-- 企业破产法第38、42条及破产法规定（二）第32条
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.sources
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.invalid_iff
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.reclaimable_iff
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.conserved
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.components
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.no_proceeds
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.full_recovery
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.last_fen
+#print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.delivery_boundary
+
 -- Enterprise Bankruptcy Law and SPC Interpretation II, Article 39.
 #print axioms CnLaw.Semantics.Bankruptcy.Transit.sources
 #print axioms CnLaw.Semantics.Bankruptcy.Transit.outside_iff

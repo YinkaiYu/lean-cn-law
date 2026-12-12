@@ -174,6 +174,7 @@ import CnLaw.Semantics.CivilCommercial.Bankruptcy.Meeting
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Procedure
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.ReorganizationPlan
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Setoff
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.SubstituteRecovery
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.SupplementaryFiling
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Transit
 import CnLaw.Semantics.CivilCommercial.CivilCode

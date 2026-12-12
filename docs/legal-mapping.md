@@ -707,6 +707,18 @@
 - 第29、36条。模型将应退事由成立或另已进入更换、退任程序作为交接起点。第57条重大损失等要件经核实后按规定和合同更换或退任，不一概计作应退。社保基金会应尽快聘任继任者，未确定时聘任及备案均待办。仅计算本次聘任向财政部、人力资源社会保障部和全部相关金融监管机构的备案，遗漏任一方即未齐。未设固定天数，不判断逾期或第12条其他备案。
 - [Lean](../CnLaw/Semantics/Social/SocialInsurance/NssfHandover.lean) 的 `transition` 和 `filing_pending_iff` 分别核验原任退任节点和备案。节点仅表示满足条文时序条件，不证明实际履职无间断。
 
+## 破产中他人财产毁损、灭失后的代偿取回与损失分流
+
+[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2007 年 6 月 1 日施行）第 38 条、第 42 条第 5 项与[最高法破产法规定（二）](https://www.court.gov.cn/fabu/xiangqing/282631.html)（法释〔2013〕22 号，2020 年修正，修正文本自 2021 年 1 月 1 日起施行）第 32 条。见 [SubstituteRecovery.lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/SubstituteRecovery.lean) 的 `sources` 和 `allocate`。
+
+| 条款 | 核验内容 | 定理 |
+|---|---|---|
+| 第 38 条与规定第 32 条第 1 款 | 未交付给债务人的保险金、赔偿金、代偿物均可主张取回。已交付的三类中，仅能区分的代偿物走这一分支 | `reclaimable_iff`、`delivery_boundary` |
+| 第 42 条第 5 项与规定第 32 条第 2、3 款 | 只扣可取回部分。受理前毁损、灭失所形成的损失债权按普通破产债权处理。发生在受理后，且损害由管理人或相关人员执行职务所致，余额为共益债务。其余余额待核 | `components`、`no_proceeds`、`conserved` |
+| 金额边界 | 未获补偿须记零。一项已核定补偿须为正且不超过正损失。超出模型范围返回 `none`。足额取回后余额为零，差一分即保留一分 | `invalid_iff`、`full_recovery`、`last_fen` |
+
+第 32 条第 3 款不足额处原文为“赔偿物”。模型联读第 1、2 款的“赔偿金”，假定赔偿金的不足部分同样分流。适用前提为已受理破产申请，债务人占有他人财产，权利人已依法提出取回主张且无其他特别限制。交付、可区分性、估值与损失额由外部核定。受理前分支以未弥补余额已依法形成等额损失债权为前提，模型不判断赔偿责任是否成立。时点不明、受理后职务因果关系未证实或不成立的余额均保留待核。未计算实际受偿或第 33 条补充赔偿责任。
+
 ## 买受人破产时的在途取回与继续交付
 
 [《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日施行）第三十九条与[最高法破产法规定（二）](https://www.court.gov.cn/fabu/xiangqing/282631.html)（法释〔2013〕22号，依法释〔2020〕18号修正，修正版自 2021 年 1 月 1 日施行）第三十九条两款。`CnLaw.Semantics.Bankruptcy.Transit` 在 `BankruptcyTransit.lean` 中以 `sources` 核验三处款级定位。

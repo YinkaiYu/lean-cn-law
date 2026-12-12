@@ -1090,6 +1090,12 @@ If a periodic assessment finds that the person is no longer dangerous and no lon
 
 A owed RMB 1 million at formation under the articles and paid RMB 600,000. A, B and C were the founding shareholders. D joined later. Under Article 50 of the Company Law, A, B and C share joint and several liability for a single RMB 400,000 shortfall. After B pays RMB 150,000 toward it, only RMB 250,000 remains recoverable in total. D incurs no liability under this provision merely by joining later. [Lean](../../CnLaw/Semantics/CivilCommercial/Company/Formation.lean)
 
+## Can the owner reclaim both replacement property and insurance proceeds?
+
+Property held for another person is lost before the court accepts the bankruptcy petition. The verified loss is 100 fen. Each example assumes that liability has been established separately and that the owner has a valid claim against the debtor for the uncovered balance. The debtor receives a replacement worth 70 fen that remains identifiable apart from the estate. The owner may reclaim it on a proper request and has an ordinary bankruptcy claim for the remaining 30 fen.
+
+If the debtor instead receives 70 fen in insurance proceeds, the owner cannot reclaim those funds under the same rule. Payment to the debtor leaves the owner uncompensated, so the ordinary claim covers all 100 fen. If the proceeds have yet to reach the debtor, the owner may reclaim them and the remaining 30 fen is classified separately. The [proof](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/SubstituteRecovery.lean) accounts for the loss. The actual payout depends on the distribution.
+
 ## Can a seller reclaim goods after they reach the administrator?
 
 When the court accepts a bankruptcy petition concerning the buyer, the goods have been dispatched but the buyer has yet to receive them. The buyer has paid RMB 90,000 of RMB 100,000. The seller asks the carrier to return the goods in transit, but interception fails. The administrator must allow a renewed claim on arrival. If the seller first claims after arrival without any timely exercise, the administrator must refuse.
