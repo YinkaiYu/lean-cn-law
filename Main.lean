@@ -1422,4 +1422,30 @@ def main : IO Unit := do
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
+  CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
+  CnLaw.Semantics.CustodyAgePrinciples.demoOutput
+  CnLaw.Semantics.ParentalHomePurchase.demoOutput
+  CnLaw.Semantics.MortgageRepayCompensation.demoOutput
+  CnLaw.Semantics.ChildSupportRatio.demoOutput
+  CnLaw.Semantics.DivorceDamagesList.demoOutput
+  CnLaw.Semantics.HiddenCommonPropertyPenalty.demoOutput
+  CnLaw.Semantics.ReservedShareHeirs.demoOutput
+  CnLaw.Semantics.EstatePartitionFirst.demoOutput
+  CnLaw.Semantics.GuardianLiabilityStructure.demoOutput
+  CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
+  CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
+  CnLaw.Semantics.SchoolLiabilityDualTrack.demoOutput
+  CnLaw.Semantics.MedicalThreeImmunities.demoOutput
+  CnLaw.Semantics.EnvironmentalThreeImmunities.demoOutput
+  CnLaw.Semantics.AnimalLiabilityLadder.demoOutput
+  CnLaw.Semantics.HighAltitudeThrowingLayers.demoOutput
+  CnLaw.Semantics.OvertimeHoursCap.demoOutput
+  CnLaw.Semantics.DivorceEconomicAid.demoOutput
+  CnLaw.Semantics.TestamentaryBequestDiscretion.demoOutput
+  CnLaw.Semantics.PensionFifteenYearThreshold.demoOutput
+  CnLaw.Semantics.EstateAdministrator.demoOutput
+  CnLaw.Semantics.MoralDamages.demoOutput
+  CnLaw.Semantics.ReputationNewsDefense.demoOutput
+  CnLaw.Semantics.AcceptanceLateChangeRules.demoOutput
+  CnLaw.Semantics.RiskTransferDelivery.demoOutput
   IO.println "======================================================================"
