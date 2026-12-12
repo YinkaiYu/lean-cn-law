@@ -3,6 +3,8 @@ import Init
 /-!
 《民法典》第 899、900 条（2021-01-01 起），corpus/civil_code_contracts.md。
 适用普通保管，限原物返还。排除仓储、第 901 条替代返还及保管过错判断。
+第 896 条的保全、执行措施与第 903 条的留置权及另约须另核。
+returnBoth 只列原物和孳息的未返数量，不判断能否立即交付。
 -/
 namespace CnLaw.Semantics.CustodyCollection
 
