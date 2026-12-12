@@ -1,0 +1,5 @@
+## Can the owner reclaim both replacement property and insurance proceeds?
+
+Property held for another person is lost before the court accepts the bankruptcy petition. The verified loss is 100 fen. Each example assumes that liability has been established separately and that the owner has a valid claim against the debtor for the uncovered balance. The debtor receives a replacement worth 70 fen that remains identifiable apart from the estate. The owner may reclaim it on a proper request and has an ordinary bankruptcy claim for the remaining 30 fen.
+
+If the debtor instead receives 70 fen in insurance proceeds, the owner cannot reclaim those funds under the same rule. Payment to the debtor leaves the owner uncompensated, so the ordinary claim covers all 100 fen. If the proceeds have yet to reach the debtor, the owner may reclaim them and the remaining 30 fen is classified separately. The [proof](../../../../CnLaw/Semantics/CivilCommercial/Bankruptcy/SubstituteRecovery.lean) accounts for the loss. The actual payout depends on the distribution.
