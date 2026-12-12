@@ -2786,3 +2786,222 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《民法典》时间效力司法解释深度形式化（法释〔2020〕15号第 1–5、8、14–15、20、23、25、27–28 条）
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art28_before_commencement_false
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art28_applies_on_or_after_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art5_final_judgment_retrial_always_old
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art1_para1_after_always_code
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art1_para2_special_override_code
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art1_para3_spanning_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art2_beneficial_retroactivity_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art3_gap_filling_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art4_principle_only_reasoning
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art8_rescues_pre2021_contract_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art14_subrogation_retroactive_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art15_printed_will_retroactive_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art20_applies_civil_code_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art20_boundary_anchors
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_invalid_chronology_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_cross_era_new_will_uses_civil_code
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_pre2021_death_uses_old_law
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_both_pre2021_death_post2021_gap_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art25_one_year_from_commencement_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art25_post_commencement_uses_art564_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art27_ambiguous_supported_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art27_omitted_supported_iff
+
+-- 最高法涉彩礼纠纷司法解释深度形式化（法释〔2024〕1号第 1–7 条联动婚姻家庭编解释（一）第 5 条）
+#print axioms CnLaw.Semantics.BridePriceRules.art3_exclusions_not_bride_price
+#print axioms CnLaw.Semantics.BridePriceRules.art4_divorce_bars_parent_co_parties
+#print axioms CnLaw.Semantics.BridePriceRules.art4_engagement_allows_actual_parents_iff
+#print axioms CnLaw.Semantics.BridePriceRules.art2_extortion_always_returns
+#print axioms CnLaw.Semantics.BridePriceRules.art5_married_without_divorce_requires_divorce
+#print axioms CnLaw.Semantics.BridePriceRules.family_interp1_art5_unmarried_no_cohab_supported
+#print axioms CnLaw.Semantics.BridePriceRules.family_interp1_art5_divorced_grounds_supported
+#print axioms CnLaw.Semantics.BridePriceRules.art5_married_cohabited_exception_iff
+#print axioms CnLaw.Semantics.BridePriceRules.art5_single_prong_insufficient
+#print axioms CnLaw.Semantics.BridePriceRules.art6_unmarried_cohabited_discretionary
+#print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
+#print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
+
+-- 《民法典》总则编第三人欺诈可撤销要件、相对人善意悬崖与撤销请求现实可提性（第 149 条）
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_revocation_cliffs_concrete
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_revocable_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_good_faith_bars
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_counterparty_bad_faith_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_knew_suffices
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_ought_to_know_suffices
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_third_party_fraud_required
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_against_true_intent_required
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_good_faith_iff_not_bad_faith
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_faith_exhaustive
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_given_elements_revocable_iff_bad_faith
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
+-- 《民法典》总则编意思表示生效时点：对话、非对话与数据电文（第 137 条）
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_conversational_knowledge_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_conversational_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_nonconversational_arrival_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_nonconversational_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_designated_entry_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_designated_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_knowledge_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_agreement_override_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_agreement_only_binds_data_message
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_rule_isolation_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_missing_fact_never_effective
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_no_dual_effective_point
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 《民法典》要约撤回时序与撤回优先顺序（第 141、475 条）
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_withdrawal_cliff_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_branches_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_decide_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_succeeds_iff_not_after
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_survives_iff_strictly_after
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_priority_partition
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_mutual_exclusion
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_before_arrival_succeeds
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_simultaneous_arrival_succeeds
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_after_arrival_bars_withdrawal
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_translation_invariant
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_known_some_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_unknown_none
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 《民法典》第146条通谋虚伪表示（表面行为无效）与隐藏行为效力双分支（第143、153、502条）
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_iff_false_declaration
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_act_valid_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_capacity_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_true_intent_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_branches_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_public_order_void
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_none_not_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_some_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_cliff_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_none_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_single_evaluation_invariant
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_effective_act_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 《民法典》第 150 条胁迫撤销权除斥期间起算点与一年除斥窗口（第 150 条、第 152 条第 1 款第（二）项）
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_cliffs_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_third_party_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_one_year_cliff_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_deadline_determined_by_termination
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_correct_anchor_not_earlier
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_act_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_knowledge_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_trichotomy
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_mutex
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_alive_extinguished_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_consistency
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 《民法典》附条件民事法律行为不正当促成/阻止的双向拟制（第 159 条）
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_core_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_opposite_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_flips_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_no_distortion_preserves_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_deems_achieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_promotion_deems_unachieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_proper_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_not_for_own_benefit_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_neither_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_prevention_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_promotion_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_four_quadrants_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_day_some_iff_deemed
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_unachieved_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_actual_unfulfilled_iff_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_day
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_promotion_deemed_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_switch_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 《民法典》总则编无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.effectiveAgainstPrincipal_eq_timely
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_three_defects_all_unauthorized_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_three_defects_same_outcome
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_ratification_window_cliffs_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_within_window_iff
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_effective_iff_timely_ratification
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_silence_deemed_refusal_cliffs_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_explicit_refusal_never_effective
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_late_ratification_is_refusal
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_revocation_before_ratification_wins_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_ratification_before_revocation_wins_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_no_revocation_means_effective_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_ratification_revocation_mutually_exclusive
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_effect_trichotomy
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_no_revocation
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_damages_cap_concrete
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_recoverable_damages_capped
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_recoverable_none_when_expected_none
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_recoverable_none_when_claimed_none
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
+#print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 《民法典》总则编自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_consent_exception_iff
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_prohibited_without_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_both_required_iff
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_one_sided_ineffective
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_ratification_equivalent
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_alone_sufficient
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_alone_sufficient
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_none_not_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_some_is_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consideration_independent
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consideration_independence_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_trichotomy
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_mutex
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_iff_approval_count_conserved
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- 《民法典》合同编减损义务的损失切割、扩大禁止与合理费用负担（第 591 条）
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_loss_split_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigated_expansion_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_omission_without_causation_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_zero_expansion_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_eq_expanded_iff
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_pos_iff
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_loss_conserved
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_monotone
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_compensable_le_total
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_compensable_eq_total_iff_no_disallowance
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigated_full_compensation
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_no_causation_no_disallowance
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cost_none_zero
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cost_some_passthrough
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
