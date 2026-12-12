@@ -145,3 +145,11 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **适用范围 / Scope**：适用于全仓库长期治理、文档体系、GitHub 协作入口及后续全部阶段研发；历史归档报告保持不变。
 - **出处 / Source**：[PR #1503](https://github.com/lean-cn-law/lean-cn-law/pull/1503)、[PR #1520](https://github.com/lean-cn-law/lean-cn-law/pull/1520)、[`AGENTS.md`](../AGENTS.md)、[`GOVERNANCE.md`](../GOVERNANCE.md)、[`docs/ROADMAP.md`](ROADMAP.md) 与 [`.github/CODEOWNERS`](../.github/CODEOWNERS)
 
+## 2026-12-13 · 启用独立自定义域名 `lean-cn-law.com` / Custom Domain Migration to `lean-cn-law.com`
+
+- **决定（ZH）**：项目与组织所有者决定启用独立顶级域名 [`https://lean-cn-law.com/`](https://lean-cn-law.com/) 作为社区官网的唯一正式入口（取代并承接 `2026-12-11` 决定中的默认 `lean-cn-law.github.io` 域名）。DNS 托管于阿里云解析（apex `@` 配置 GitHub Pages 官方 IPv4 `A` 与 IPv6 `AAAA` 记录，`www` 配置 `CNAME` 指向 `lean-cn-law.github.io`），由组织官网仓库 [`lean-cn-law/lean-cn-law.github.io`](https://github.com/lean-cn-law/lean-cn-law.github.io) 绑定自定义域名并开启强制 HTTPS；旧 `https://lean-cn-law.github.io/` 与 `https://www.lean-cn-law.com/` 均通过 301 永久重定向至 `https://lean-cn-law.com/`。同步更新 GitHub 组织与仓库主页链接、双语 `README`、站内所有活跃页面及 `scripts/build_site.py` 的 `canonical` 链接；已封存的 `v0.1` 与 `v0.2.0` 历史研究报告归档快照（`site/{,en/}research/phase-{1,2}.html`）严格保持原貌不变。
+- **Decision (EN)**: The project and organization owner decided to adopt [`https://lean-cn-law.com/`](https://lean-cn-law.com/) as the canonical domain for the community portal (superseding the default `lean-cn-law.github.io` URL recorded on 2026-12-11). DNS is configured on Alibaba Cloud DNS (official GitHub Pages apex `A`/`AAAA` records plus `www` `CNAME` to `lean-cn-law.github.io`), bound to [`lean-cn-law/lean-cn-law.github.io`](https://github.com/lean-cn-law/lean-cn-law.github.io) with HTTPS enforced; both `https://lean-cn-law.github.io/` and `https://www.lean-cn-law.com/` permanently redirect (301) to `https://lean-cn-law.com/`. GitHub organization/repository homepages, bilingual `README` files, active site pages, and `scripts/build_site.py` canonical URLs are updated accordingly, while frozen `v0.1` / `v0.2.0` research archives (`site/{,en/}research/phase-{1,2}.html`) remain untouched.
+- **理由 / Rationale**：独立域名便于法学界、立法实务界与公众记忆、引用和传播，同时通过 301 重定向保证既有外链零失效。
+- **适用范围 / Scope**：适用于组织官网发布、GitHub 组织/仓库元数据、双语文档与 `site/` 活跃页面；不影响历史归档快照与代码仓库路径。
+
+

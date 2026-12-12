@@ -1,7 +1,7 @@
 # 给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂
 
 > LEAN-CHINA-LAW 第二期公众报告（2026 年 12 月）  
-> 在线图文阅读版：<https://lean-cn-law.github.io/public/phase-2.html> · 开源仓库：<https://github.com/lean-cn-law/lean-cn-law>
+> 在线图文阅读版：<https://lean-cn-law.com/public/phase-2.html> · 开源仓库：<https://github.com/lean-cn-law/lean-cn-law>
 
 一部法律写得是否严密，过去往往要等到它施行数年、法院遇到大量棘手案件、各地判决开始打架之后，人们才慢慢意识到某一条的措辞留下了盲区。但成文法里大量关于顺位、比例、期限、适用范围与罚则的规定，本质上是一套清晰的逻辑与数学规则——完全可以在纠纷发生之前，就交由计算机里的数学证明器逐条核验。
 
@@ -123,4 +123,4 @@
 3. **部门规章与地方性法规跨省对比**：聚焦劳动社保、财税、市监等高频民生规则，把各地配套细则放进同一数学契约横向对照，对接备案审查；
 4. **指导性案例与裁判文书反演校准**：用最高法指导性案例与公开生效裁判反向检验模型、修正隐含前提，并为每一项修法建议提供司法实证。
 
-欢迎法学研究者、律师、立法与司法工作者以及所有关心法治的读者前往 [GitHub 开源仓库](https://github.com/lean-cn-law/lean-cn-law) 或 [在线阅读门户](https://lean-cn-law.github.io/) 参与共建。
+欢迎法学研究者、律师、立法与司法工作者以及所有关心法治的读者前往 [GitHub 开源仓库](https://github.com/lean-cn-law/lean-cn-law) 或 [在线阅读门户](https://lean-cn-law.com/) 参与共建。

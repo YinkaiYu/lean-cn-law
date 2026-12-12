@@ -672,7 +672,7 @@ def render_shell(
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
   <meta name="author" content="{html.escape(author_meta, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="canonical" href="https://lean-cn-law.github.io/{canonical_rel}">
+  <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1157,7 +1157,7 @@ def phase1_archive_urls(page: str) -> str:
         "https://github.com/lean-cn-law/lean-cn-law",
         "https://github.com/YinkaiYu/lean-cn-law",
     ).replace(
-        "https://lean-cn-law.github.io/",
+        "https://lean-cn-law.com/",
         "https://www.yykspace.com/lean-cn-law/",
     )
 
