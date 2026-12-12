@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -22,6 +23,7 @@ from build_national_skeleton import (  # noqa: E402
     parse_unnumbered_markdown,
     sec_name_for,
 )
+import national_norm_extract as extract  # noqa: E402
 from national_batch_audit import StatuteRecord  # noqa: E402
 from national_norm_extract import (  # noqa: E402
     art_key,
@@ -232,6 +234,73 @@ class TestNationalLayer12(unittest.TestCase):
             self.assertIn("cn_01_001__1", done_ids)
             self.assertIn("cn_01_001__2", done_ids)
             self.assertIn(("cn_01_001", "1", 1), covered)
+
+    def test_extraction_limits_results_to_requested_paragraphs(self) -> None:
+        articles = {
+            a: Article(
+                law_id="demo", article_no=a, header_raw="", open_texture=[], source_file="demo.md", line_no=1,
+                paragraphs=[Paragraph(para_no=p, text=f"合成样本{a}条{p}款甲应通知乙。", line_no=p)
+                            for p in range(1, count + 1)],
+            )
+            for a, count in [(1, 2), (2, 1), (3, 17)]
+        }
+
+        def norm(a, p, kind="duty"):
+            return dict(article=str(a), para=p, kind=kind, who="甲", what="通知乙",
+                        quote=articles[a].paragraphs[p - 1].text)
+
+        responses = [
+            ({"norms": norms}, "offline") for norms in [
+                [norm(2, 1), norm(1, 1), norm(1, 1, "procedure")],
+                [norm(1, 2)],
+                [norm(3, 15)],
+                [norm(3, 17)],
+                [norm(1, 1, "right"), norm(1, 2), norm(3, 17), norm(3, 16)],
+            ]
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "reports").mkdir()
+            meta = dict(law_id="demo", title_zh="合成样本", mirror_path="demo.md", department_en="demo")
+            (root / "reports/national_300_skeleton_index.json").write_text(
+                json.dumps({"statutes": [meta]}), encoding="utf-8",
+            )
+            args = SimpleNamespace(
+                out_dir=root, keys_file=None, mirror=root, deepseek_model=None,
+                depts=None, limit_statutes=None, max_articles=1, max_chars=2800,
+                deepseek_workers=1, step_workers=0, skip_repair=False,
+            )
+            live = [SimpleNamespace(mirror_path="demo.md", articles=articles)]
+
+            def rows(name):
+                return [json.loads(line) for line in (root / name).read_text(encoding="utf-8").splitlines()]
+
+            with (
+                mock.patch.object(extract, "ROOT", root),
+                mock.patch.object(extract, "load_keys", return_value={"deepseek": {}}),
+                mock.patch.object(extract, "load_live_300_complete", return_value=live),
+                mock.patch.object(extract, "call_llm", side_effect=responses) as llm,
+            ):
+                self.assertEqual(extract.run_extraction(args), 0)
+
+            batches = rows("batches.jsonl")
+            self.assertEqual([len(b["accepted"]) for b in batches], [2, 0, 0, 1])
+            self.assertEqual([b["outside_request"] for b in batches],
+                             [["2#1"], ["1#2"], ["3#15"], []])
+            self.assertEqual(batches[2]["rejected_reasons"], {"outside_request": 1})
+            repair_prompt = llm.call_args.args[2]
+            self.assertIn("合成样本1条2款", repair_prompt)
+            self.assertIn("合成样本2条1款", repair_prompt)
+            self.assertIn("合成样本3条15款", repair_prompt)
+            self.assertNotIn("合成样本1条1款", repair_prompt)
+            repair, = rows("repair.jsonl")
+            self.assertEqual(repair["outside_request"], ["1#1", "3#17"])
+            self.assertEqual(repair["rejected_count"], 2)
+            self.assertEqual(
+                [(n["article"], n["para"], n["kind"]) for n in rows("verified_norms.jsonl")],
+                [("1", 1, "duty"), ("1", 1, "procedure"), ("3", 17, "duty"),
+                 ("1", 2, "duty"), ("3", 16, "duty")],
+            )
 
     def test_extract_json_object_handles_fences(self) -> None:
         raw = '```json\n{"norms": [{"article": "1"}]}\n```'

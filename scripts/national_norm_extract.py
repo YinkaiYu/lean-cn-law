@@ -514,6 +514,36 @@ def run_extraction(args: argparse.Namespace) -> int:
     ckpt_path = out_dir / "batches.jsonl"
     repair_path = out_dir / "repair.jsonl"
 
+    def validate_response(job: dict[str, Any], parsed: dict[str, Any], model: str) -> dict[str, Any]:
+        lid = job["law_id"]
+        # First-pass articles can be slices. Repair jobs send only their missing paragraphs.
+        repair = "missing_map" in job
+        requested = job["missing_map"] if repair else {
+            art_key(a.article_no): {p.para_no for p in a.paragraphs} for a in job["articles"]
+        }
+        accepted = []
+        rejected: collections.Counter[str] = collections.Counter()
+        outside = []
+        for raw in parsed.get("norms", []):
+            clean, reason = validate_norm(raw, lid, art_maps[lid])
+            if clean is None:
+                rejected[(reason or "unknown").split(":")[0]] += 1
+                continue
+            ak, para = clean["article"], clean["para"]
+            if para not in requested.get(ak, ()):
+                rejected["outside_request"] += 1
+                outside.append(f"{ak}#{para}")
+                continue
+            clean["model"] = model
+            clean["prompt"] = PROMPT_VERSION + ("-repair" if repair else "")
+            accepted.append(clean)
+        return {
+            "accepted": accepted,
+            "rejected_count": sum(rejected.values()),
+            "rejected_reasons": dict(rejected),
+            "outside_request": outside,
+        }
+
     done_batches: dict[str, dict[str, Any]] = {}
     if ckpt_path.is_file():
         for line in ckpt_path.read_text(encoding="utf-8").splitlines():
@@ -597,18 +627,6 @@ def run_extraction(args: argparse.Namespace) -> int:
                             stats["err"] += 1
                         continue
 
-                accepted: list[dict[str, Any]] = []
-                rejected: list[dict[str, str]] = []
-                amap = art_maps[law_id]
-                for rn in parsed.get("norms", []):
-                    clean, reason = validate_norm(rn, law_id, amap)
-                    if clean is not None:
-                        clean["model"] = used_model
-                        clean["prompt"] = PROMPT_VERSION
-                        accepted.append(clean)
-                    else:
-                        rejected.append({"reason": reason or "unknown", "raw_article": str(rn.get("article", "")) if isinstance(rn, dict) else ""})
-
                 rec_out = {
                     "batch_id": bid,
                     "law_id": law_id,
@@ -616,17 +634,15 @@ def run_extraction(args: argparse.Namespace) -> int:
                     "provider": used_provider,
                     "model": used_model,
                     "article_keys": [art_key(a.article_no) for a in batch["articles"]],
-                    "accepted": accepted,
-                    "rejected_count": len(rejected),
-                    "rejected_reasons": dict(collections.Counter(r["reason"].split(":")[0] for r in rejected)),
+                    **validate_response(batch, parsed, used_model),
                 }
                 with _WRITE_LOCK:
                     with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
                         fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
                     done_batches[bid] = rec_out
                     stats["ok"] += 1
-                    stats["accepted"] += len(accepted)
-                    stats["rejected"] += len(rejected)
+                    stats["accepted"] += len(rec_out["accepted"])
+                    stats["rejected"] += rec_out["rejected_count"]
                     done_n = stats["ok"] + stats["err"]
                     if done_n % 50 == 0 or done_n == len(pending):
                         elapsed = max(0.1, time.time() - t0)
@@ -735,25 +751,18 @@ def run_extraction(args: argparse.Namespace) -> int:
                     lines.append("")
                 try:
                     parsed, used_model = call_llm(repair_provider, repair_cfg, "\n".join(lines), timeout=90)
-                    accepted = []
-                    for rn in parsed.get("norms", []):
-                        clean, _ = validate_norm(rn, lid, art_maps[lid])
-                        if clean is not None:
-                            clean["model"] = used_model
-                            clean["prompt"] = PROMPT_VERSION + "-repair"
-                            accepted.append(clean)
                     out = {
                         "repair_id": job["repair_id"],
                         "law_id": lid,
                         "item_ids": job["item_ids"],
                         "status": "ok",
-                        "accepted": accepted,
+                        **validate_response(job, parsed, used_model),
                     }
                     with _WRITE_LOCK:
                         with repair_path.open("a", encoding="utf-8", newline="\n") as fh:
                             fh.write(json.dumps(out, ensure_ascii=False) + "\n")
                         rstats["done"] += 1
-                        rstats["accepted"] += len(accepted)
+                        rstats["accepted"] += len(out["accepted"])
                 except Exception as e:
                     with _WRITE_LOCK:
                         rstats["done"] += 1
