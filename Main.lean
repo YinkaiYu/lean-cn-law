@@ -743,4 +743,13 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
+  CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
+  CnLaw.Semantics.ContractFormationTiming.demoOutput
+  CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
+  CnLaw.Semantics.ShamContractHiddenAct.demoOutput
+  CnLaw.Semantics.DuressRevocableWindow.demoOutput
+  CnLaw.Semantics.ConditionsFabricated.demoOutput
+  CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
+  CnLaw.Semantics.SelfDealingAgency.demoOutput
+  CnLaw.Semantics.DamageMitigationSplit.demoOutput
   IO.println "======================================================================"
