@@ -20,6 +20,18 @@ HAS_Z3 = importlib.util.find_spec("z3") is not None
 class PureParserAndArtifactTests(unittest.TestCase):
     """Tests that run unconditionally (with or without z3-solver installed)."""
 
+    def test_grouped_fines_preserve_exact_values_and_source_offsets(self) -> None:
+        for extract, clause, bounds in (
+            (z3s.extract_fixed_fines, "1,000.01元以上2,500元以下罚款", (100001, 250000)),
+            (z3s.extract_fixed_fines, "1,234,567万元以下罚金", (0, 1234567000000)),
+            (z3s.extract_prop_fines, "1,200%以上2,300%以下罚款", (12, 23)),
+            (z3s.extract_prop_fines, "1,000.5倍以下罚款", (0, Fraction(2001, 2))),
+        ):
+            with self.subTest(clause=clause):
+                self.assertEqual(extract("处" + clause + "。"), [(*bounds, 1, 1 + len(clause), clause)])
+        self.assertIsNone(z3s.parse_yuan_fen("1,000.001", "元"))
+        self.assertIsNone(z3s.parse_rate_token("1,23%"))
+
     def test_chinese_numeral_and_yuan_parsing(self) -> None:
         self.assertEqual(z3s.parse_cn_number("五"), Fraction(5))
         self.assertEqual(z3s.parse_cn_number("十五"), Fraction(15))

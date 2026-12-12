@@ -102,8 +102,11 @@ CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
 CN_N = r"[一二三四五六七八九十百千万亿两零〇0-9]+(?:\.[0-9]+|点[零一二三四五六七八九]+)?"
 CN_INT_N = r"[一二三四五六七八九十百千万亿两零〇0-9]+"
 YUAN_U = r"(?:亿元|万元|千元|百元|十元|元)"
-AMT_RE = rf"({CN_N})({YUAN_U})"
-RATE_TOK = rf"(?:百分之{CN_N}|千分之{CN_N}|万分之{CN_N}|{CN_N}倍|{CN_N}%)"
+# Keep punctuation in source spans. Only normalize a fully matched grouped numeral.
+GROUPED_N = r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?"
+FINE_N = rf"(?:{GROUPED_N}|{CN_N})"
+AMT_RE = rf"({FINE_N})({YUAN_U})"
+RATE_TOK = rf"(?:百分之{FINE_N}|千分之{FINE_N}|万分之{FINE_N}|{FINE_N}倍|{FINE_N}%)"
 FRAC_RE = rf"(?:({CN_INT_N})分之({CN_INT_N})|({CN_INT_N})倍)"
 
 # Known benchmarks already Lean-proved in CnLaw/Findings/NationalSweepDiscoveries.lean
@@ -241,6 +244,8 @@ def canonical_finding_id(seed: str) -> str:
 def parse_cn_number(text: str) -> Fraction | None:
     """Parse Chinese or Arabic integer/decimal numerals into an exact Fraction."""
     s = text.strip()
+    if re.fullmatch(GROUPED_N, s):
+        return Fraction(s.replace(",", ""))
     if not s:
         return None
     if re.fullmatch(r"\d+(?:\.\d+)?", s):
@@ -309,11 +314,11 @@ def parse_yuan_fen(num_str: str, unit_str: str) -> int | None:
 def parse_rate_token(tok: str) -> Fraction | None:
     """Parse multiplier/percentage/permille tokens into an exact rational Fraction."""
     patterns = (
-        (rf"百分之({CN_N})", 100),
-        (rf"千分之({CN_N})", 1000),
-        (rf"万分之({CN_N})", 10000),
-        (rf"({CN_N})%", 100),
-        (rf"({CN_N})倍", 1),
+        (rf"百分之({FINE_N})", 100),
+        (rf"千分之({FINE_N})", 1000),
+        (rf"万分之({FINE_N})", 10000),
+        (rf"({FINE_N})%", 100),
+        (rf"({FINE_N})倍", 1),
     )
     for pat, denom in patterns:
         m = re.fullmatch(pat, tok)
