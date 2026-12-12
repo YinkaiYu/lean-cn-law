@@ -65,7 +65,7 @@
 
 ## 第二阶段（v0.2）PR #6 增补审查记录（26 件民法典配套及相关民事司法解释）
 
-- **背景与核验范围**：社区贡献者 `Albert` 通过 PR #6 收录 26 件已正式公布的民法典配套及相关民事司法解释与规定（753 条编号条文，不重复收录既有继承编解释（一），亦不将继承编解释（二）征求意见稿列为有效解释；全库累计 39 部文本、1,269 条编号条文与 1 份无条号批复、240 条公开定理、53 个 `.lean` 文件），并建立 `CnLaw/Semantics/CivilProcedureAndCompensation.lean`（经审查加强至 25 条公开定理）。
+- **背景与核验范围**：社区贡献者 `Albert` 通过 PR #6 收录 26 件已正式公布的民法典配套及相关民事司法解释与规定（753 条编号条文，不重复收录既有继承编解释（一），亦不将继承编解释（二）征求意见稿列为有效解释；全库累计 39 部文本、1,269 条编号条文与 1 份无条号批复、240 条公开定理、53 个 `.lean` 文件），并建立 `CnLaw/Semantics/CivilCommercial/JudicialInterpretations/CivilProcedureAndCompensation.lean`（经审查加强至 25 条公开定理）。
 - **多视角独立审查与迭代整改**：合并前由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）执行对抗性审查，完成以下闭环修改并确认全部收敛：
   1. **交叉引用提取补全**：在 `scripts/parsers.py` 补全《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》及《最高人民法院关于审理人身损害赔偿案件适用法律问题的解释》跨解释引用（纳入合同编通则解释第 28、30 条及道交（二）第 7 条共 5 处引用边，使体内有效互引由 269 处增至 274 处，另含 1 处历史废止定位与 329 处《民法典》跨编外部引用）。
   2. **时序边界、全称定理与单元测试加固**：在 `ordinaryTimeBasis` 中补全再审终审日早于事实结束日（`retrialFinal < factEnd`）时返回 `needsReview` 的时间顺序防御；为时间效力与过渡截止边界、价款超级优先权十日登记门槛与登记先后、道交实际受偿封顶及人身损害赔偿年限与死亡赔偿基数补充 12 条全称量化定理（合并原有 13 条共 25 条公开定理）；在 `scripts/civil_sources.py` 中对缺失条目改抛明确 `ValueError`，并在 `scripts/tests/test_court_sources.py` 补充 `verify_civil_corpus` 与多关键词自指作用域单元测试（两套回归测试合计 10 项全部通过），`set_option maxRecDepth 4096 in` 严格局限于 `all_resolved_refs_ok` 且仍经纯内核 `by decide` 与公理审计通过。
@@ -160,7 +160,7 @@
 
 以下数据对应原贡献提交 `af330b3` 的审查快照。
 
-2026-12-11，新增 `CnLaw/Semantics/MortgagePriority.lean`，以22条公开定理核验第414条第1款的两笔抵押权：已登记按时间先后、已登记先于未登记、均未登记按债权比例。模型证明精确分配守恒、不超额、严格顺位、价款单调性与比例对称性；相同时间序号、适用前提未确认及零债权返回 `none`，不据此新增法律缺陷或修法草案。全库审计增至440条公开定理、67个 `.lean` 文件，登记发现仍为22项。
+2026-12-11，新增 `CnLaw/Semantics/CivilCommercial/Property/MortgagePriority.lean`，以22条公开定理核验第414条第1款的两笔抵押权：已登记按时间先后、已登记先于未登记、均未登记按债权比例。模型证明精确分配守恒、不超额、严格顺位、价款单调性与比例对称性；相同时间序号、适用前提未确认及零债权返回 `none`，不据此新增法律缺陷或修法草案。全库审计增至440条公开定理、67个 `.lean` 文件，登记发现仍为22项。
 
 三路独立只读审查最初均因审查环境的文件读取工具不可用而阻塞，未将访问失败记作通过。随后按审查职责向原三位审查员直接提供只读材料：法条审查获得冻结原文、模型法律相关定义与入口、算例及中英文新增说明（算术证明省略）；形式化审查获得带行号的完整新模块；双语审查获得中英文正文、映射、实现约束与生成页摘录。各自在所供材料范围内实际核对后继续审查，三路均给出 `VERDICT: CONVERGED`（0严重 / 0重要 / 0实质性次要）。法条审查确认三项规则、第1款与第2款边界、外部适用前提及超额价款处理忠实；形式化审查确认四种登记组合、全部 `none` 分支、自然数截断减法、正分母、守恒和非空真性；双语审查确认22条定理映射、6000/4000/5000与3000元算例、三分之一分边界、440/67统计及中英文站点一致。
 
@@ -177,6 +177,8 @@
 ### 第三阶段复核 · 第七天通知退货后，何时应当退款
 
 独立复核覆盖四类法定除外、单次购买确认、必要查验和两个期限。另以寄件及签收次序颠倒的反例验证订单回放。 `VERDICT: CONVERGED`. [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
+
+审查指出原模型把通知和退款在末日的动作一律判为及时。本轮逐一核验截止前、恰在截止、截止后、时间缺证和休假日顺延，并核验默认勾选与逐单主动确认。 [PR #259](https://github.com/lean-cn-law/lean-cn-law/pull/259)
 
 ## 《民法典》第1121条第2款社区勘误
 
@@ -230,7 +232,7 @@
 
 ## 跨单位年休假的资格与余数
 
-对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
+对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/AnnualLeaveTransfer.lean)
 
 独立复核逐项比对法源，并将三个档位的两段折算与社区五天档贡献中的通用公式交叉证明一致。对年内跨档、已多安排休假、首末切分及双语归档复核后，结论为 `VERDICT: CONVERGED`。
 
@@ -247,7 +249,7 @@
 
 ## 业主表决的名册与未回票
 
-核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 [议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean)
+核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 [议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean)
 
 独立复核核对了三份法源、纸票2比3与其余两个多数方向相反的算例，以及任意位置证据缺失的全称证明。复算全部31项归档指标，并逐字节对照两期中英报告后，结论为 `VERDICT: CONVERGED`。
 
@@ -295,7 +297,7 @@
 
 ## 企业年金个人缴费扣除（#596）
 
-核对[财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第一条第 2–4 项的企业年金个人缴费口径。[Lean](../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) 覆盖三倍工资封顶、4% 限额、整分临界点、零缴费、本人均资为零及拆分守恒。仅作规则核验。
+核对[财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第一条第 2–4 项的企业年金个人缴费口径。[Lean](../CnLaw/Semantics/Economic/Taxation/EnterpriseAnnuityDeduction.lean) 覆盖三倍工资封顶、4% 限额、整分临界点、零缴费、本人均资为零及拆分守恒。仅作规则核验。
 
 ## 企业年金方案的 15 日异议期
 
@@ -315,7 +317,7 @@
 
 ## 非工伤第三人侵权医疗费的医保先行支付与追偿
 
-第 30 条规则核验，区分第三人付款、个人垫付、基金实付以及个人退还与向第三人追偿两条路径。未新增缺陷定性。 [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../CnLaw/Semantics/MedicalAdvance.lean)
+第 30 条规则核验，区分第三人付款、个人垫付、基金实付以及个人退还与向第三人追偿两条路径。未新增缺陷定性。 [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../CnLaw/Semantics/Social/MedicalInsurance/Advance.lean)
 
 ## 派遣退回后无工作期间的按月报酬
 
@@ -339,7 +341,7 @@
 
 ## 有限责任公司设立时的出资缺口
 
-《公司法》第五十条规则核验。按设立时身份锁定责任人，区分显著性待认定与已否定，证明任意付款序列的累计受偿上限。算例核对其他设立股东清偿后各方共用的余额。未新增缺陷定性。 [Lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
+《公司法》第五十条规则核验。按设立时身份锁定责任人，区分显著性待认定与已否定，证明任意付款序列的累计受偿上限。算例核对其他设立股东清偿后各方共用的余额。未新增缺陷定性。 [Lean](../CnLaw/Semantics/CivilCommercial/Company/Formation.lean)
 
 ## 第三阶段 · 行政强制执行中止、恢复与终结
 
@@ -363,7 +365,7 @@
 
 ## 提前退休一次性补贴（#608）
 
-[公式核验](../CnLaw/Semantics/EarlyRetirementTax.lean)覆盖财税〔2018〕164号第五条第（二）项。将速算法与逐档边际税率累加对照，检查分摊余数、零税额及年度数为零的处理。未新增缺陷认定。
+[公式核验](../CnLaw/Semantics/Economic/Taxation/EarlyRetirementTax.lean)覆盖财税〔2018〕164号第五条第（二）项。将速算法与逐档边际税率累加对照，检查分摊余数、零税额及年度数为零的处理。未新增缺陷认定。
 
 ## 派遣任务与劳动合同期限（第 5 条）
 
@@ -395,7 +397,7 @@
 
 ## 离岗职业健康检查（第17条）
 
-对照[劳动争议解释（二）第17、21条](https://www.court.gov.cn/fabu/xiangqing/472691.html)，[模型](../CnLaw/Semantics/ExitHealthCheck.lean)分开核验施行日与一审法庭辩论终结时点。固定安排位置，分别将检查结果置于终结前、终结时和终结后，再核对先拒检后补检的两种理由情形。仅核验本条规则。
+对照[劳动争议解释（二）第17、21条](https://www.court.gov.cn/fabu/xiangqing/472691.html)，[模型](../CnLaw/Semantics/Social/LaborContract/ExitHealthCheck.lean)分开核验施行日与一审法庭辩论终结时点。固定安排位置，分别将检查结果置于终结前、终结时和终结后，再核对先拒检后补检的两种理由情形。仅核验本条规则。
 
 ## 残保金减免与缓缴申请上限
 
@@ -433,7 +435,7 @@
 
 ## 第三阶段 · 社会保险登记注销（#581）
 
-[第 10 条规则核验](../CnLaw/Semantics/SocialRegistration.lean)分别检查用人单位注销前三项余额及四类申请的办结期限。回归覆盖仅余罚款 100 元与第 10、11 个工作日。未新增缺陷定性。
+[第 10 条规则核验](../CnLaw/Semantics/Social/SocialInsurance/Registration.lean)分别检查用人单位注销前三项余额及四类申请的办结期限。回归覆盖仅余罚款 100 元与第 10、11 个工作日。未新增缺陷定性。
 
 ## 合并或分立前的农民工欠薪清偿
 
@@ -467,7 +469,7 @@
 
 对照《深圳市员工工资支付条例》第四次修正文本第十六条，核验同一配偶作为现金代领人和银行账户持有人的不同条件。本人现金签收、授权对象及死亡后领取资格分别核验。本项为规则核验，无新增缺陷登记。
 
-## 深圳员工参加仲裁，作证与旁听如何计薪？（`CnLaw/Semantics/ShenzhenWitnessPay.lean`）
+## 深圳员工参加仲裁，作证与旁听如何计薪？（`CnLaw/Semantics/Social/WagePayment/ShenzhenWitnessPay.lean`）
 
 核验第27条第（三）项的活动与时段交集。正常工作时间内仲裁作证 120 分钟与同期仅旁听 0 分钟的对照仅涉及本项，不新增漏洞定性。 [#679](https://github.com/lean-cn-law/lean-cn-law/issues/679)
 
@@ -539,7 +541,7 @@
 
 [议题 #587](https://github.com/lean-cn-law/lean-cn-law/issues/587)。对照第四次修正后公报网页及 PDF，节录第十四条两款。核验未满周期奖金的计发顺序、事实待查和精确折算，区分支付周期与实际工作量。仅作规则核验。
 
-[深圳市政府公报](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [第十四条原文](../corpus/shenzhen_wage_payment.md) · [Lean](../CnLaw/Semantics/ShenzhenBonus.lean)
+[深圳市政府公报](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [第十四条原文](../corpus/shenzhen_wage_payment.md) · [Lean](../CnLaw/Semantics/Social/WagePayment/ShenzhenBonus.lean)
 
 ## 骗取社会保险基金支出的罚款与机构处理
 
@@ -551,7 +553,7 @@
 
 ## 第三阶段 · 职业培训等补贴的证书
 
-对照[国务院原文](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html)逐款核对《社会保险经办条例》第24条，证书要求定位于第3款。模型区分证书提供、审核与办结，核验收件起算的10个工作日边界。此次规则核验不新增缺陷。 [第24条第3款](../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../CnLaw/Semantics/TrainingSubsidy.lean)
+对照[国务院原文](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html)逐款核对《社会保险经办条例》第24条，证书要求定位于第3款。模型区分证书提供、审核与办结，核验收件起算的10个工作日边界。此次规则核验不新增缺陷。 [第24条第3款](../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../CnLaw/Semantics/Social/Employment/TrainingSubsidy.lean)
 
 ## 医保代购身份证明（#619）
 
@@ -570,7 +572,7 @@
 
 ## 事业单位人事管理条例第14条聘用至退休合同
 
-[规则核验](../CnLaw/Semantics/PublicInstitutionRetirement.lean)覆盖两处十年边界、本人特定请求及到龄或超过法定退休年龄的范围处理。[节录](../corpus/public_institution_personnel_article_14.md)已与[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)核对。
+[规则核验](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/ContractUntilRetirement.lean)覆盖两处十年边界、本人特定请求及到龄或超过法定退休年龄的范围处理。[节录](../corpus/public_institution_personnel_article_14.md)已与[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)核对。
 
 ## 事业单位旷工日数核验
 
@@ -598,6 +600,98 @@
 
 [议题 #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) 核对《社会保险法》第 63 条第 2、3 款。分别检验余额不足与未足额缴费且未担保，覆盖部分缴费、相差一分和事实不明。限于规则核验，不推断法院裁定。
 
-## 商业保险理赔与保费 · #1306–#1310
+## 预付式消费七日退款（[议题 #1178](https://github.com/lean-cn-law/lean-cn-law/issues/1178)）
 
-两轮独立只读审查核对《保险法》2015 年第三次修正及保险法解释（二）2020 年修正第 15 条。首轮提出核定起点、补件到达、同日核定与拒赔先后及无效日历问题。第二轮要求补足逆序、缺失证据和零金额的全称边界。修订后复核通过，44 项公开定理均纳入公理审计。核验涵盖现行规则和给定事实。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Insurance/CommercialInsurance.lean)
+对照最高法法释〔2025〕4号第1、14、26、27条，分别核验订约时的两种既往来源、付款后的请求期限和优待约定。仅核验规则，不认定漏洞。
+
+## 预付式消费解约结算（[议题 #1135](https://github.com/lean-cn-law/lean-cn-law/issues/1135)）
+
+法释〔2025〕4号第15条第1款、第18—20条。合同已解除时，分别核验折扣与赠额的本金折算及原价差额追收限制。第20条保护区间外不推定消费者应补款。第14条的请求资格由另一模块判断。
+
+## 信托财产的执行隔离（[议题 #1048](https://github.com/lean-cn-law/lean-cn-law/issues/1048)）
+
+逐项核对《信托法》第十七条并对照第三十七条的债务负担规则。独立复核覆盖优先权取得时点、依法行使、债权人清偿请求、税款归属、其他法定依据及违法执行后的异议权。已纠正双语页面法源地址的重复转义。此项仅核验规则，未登记缺陷。
+
+## 仲裁协议独立性、补充协议与效力异议
+
+[认领 #1030](https://github.com/lean-cn-law/lean-cn-law/issues/1030) 的独立只读初审对照修订《仲裁法》第 27–31 条和最高法解释原公布文本，核查了效力判断、程序分流、公理登记与双语页面。根据反馈，新增两条全称定理，直接列明哪些输入构成补充失败、哪些输入使约定可确定。双语映射也明确了每方至多提出一次且异议与请求同时提出是模型限制。
+
+## 保险事故迟延通知的免责范围
+
+[议题 #1043](https://github.com/lean-cn-law/lean-cn-law/issues/1043) 的独立只读审查对照《保险法》（2015 年第三次修正）第二十一条，核对了通知义务、迟延导致无法确定的金额、保险人另途及时知道或应当及时知道的例外，以及 10 条定理的审计登记和双语算例。审查未发现实质问题。本项核验规则边界，不增加漏洞定性。
+
+## 董事、高级管理人员的职务致害与控制人指示
+
+[议题 #1050](https://github.com/lean-cn-law/lean-cn-law/issues/1050) 核对《公司法》（2023 年修订，2024 年 7 月 1 日施行）第 191、192 条。分别检验过错变化、指示对象与行为错配，以及仅有客户损失的情形。属于规则核验，未新增漏洞定性。
+
+## 认罪认罚案件的量刑建议（[议题 #1039](https://github.com/lean-cn-law/lean-cn-law/issues/1039)）
+
+核对刑诉法第201条与刑诉法解释第353、354条。分别核验采纳例外、调整授权和检察院回应后的判决规则。辩护人单独反对一年建议的算例保留被告人认可事实的前提。高检发〔2026〕5号第47至49点的配套程序在条文映射中另列。
+
+## 民事诉讼特别授权（[议题 #1068](https://github.com/lean-cn-law/lean-cn-law/issues/1068)）
+
+核对民事诉讼法第 62、63 条与民诉法解释第 89 条。`settlement_only` 和 `settlement_and_counterclaim` 分别刻画两份清单对任意行为的授权范围。通知义务单独核验，未通知的效力不作推断。本项为规则核验。
+
+## 刑事简易程序的三年分界（[议题 #1079](https://github.com/lean-cn-law/lean-cn-law/issues/1079)）
+
+独立审查核对刑诉法第 214–216、220 条和最高法刑诉解释第 359、360、366 条，复查 `CriminalSummary` 的八条定理、公理依赖和双语映射。36 与 37 个月的算例区分了必须合议与可以延期。刑罚评估由模型外提供。
+
+## 行政协议变更与解除（[议题 #1110](https://github.com/lean-cn-law/lean-cn-law/issues/1110)）
+
+核对行政复议法第七十一条两款及实施条例第十条、第六十二条。分别核验违法行为的责任选择、合法行为的补偿审查和外部认定待查的边界。未新增缺陷或修法建议。
+
+## 死者人格利益与近亲属请求资格（[议题 #1116](https://github.com/lean-cn-law/lean-cn-law/issues/1116)）
+
+按民法典第 994 条和第 1045 条第 2 款核对两类请求人。固定死者无配偶、子女且父亲已故，母亲健在但拒诉、已故、生死未明时，弟弟的本条资格分别为排除、成立、待核。本次仅作规则核验。
+
+## 视听作品整体归属与单独行权（[议题 #1115](https://github.com/lean-cn-law/lean-cn-law/issues/1115)）
+
+逐款核对国家版权局公布的《著作权法》第十七条（2020 年修正，2021 年 6 月 1 日起施行）。核验其他视听作品约定不明确与约定情况待查的区别，以及整体权属变化时可单独使用的配乐作者行权条件保持不变。未新增缺陷或修法建议。
+
+## 职工董事席位与民主选举（[议题 #1146](https://github.com/lean-cn-law/lean-cn-law/issues/1146)）
+
+对照《公司法》第 68 条第 1 款、第 69、120、121 条核验 299 人到 300 人的边界。分别检查监督机构例外与职工民主选举，排除不设董事会和特别规则情形。本项仅核验规则。
+
+## 保证金账户余额浮动（[议题 #1136](https://github.com/lean-cn-law/lean-cn-law/issues/1136)）
+
+复核担保制度解释第七十条三款，明确实际控制主体为债权人，区分两条成立路径与仅凭浮动提出的异议。算例统一将元换算为分。零上限仅描述当期覆盖能力，不据此判断清偿后权利存续。
+
+## 破产和解中漏报债权的行使阶段（[议题 #1155](https://github.com/lean-cn-law/lean-cn-law/issues/1155)）
+
+核对《企业破产法》第100至106条及民法典担保制度解释第24条。100 元算例区分执行中禁止行权与完毕后依约主张 40 元、免责 60 元。六条定理覆盖适用范围、阶段、精确金额及对第三人的既有权利。
+
+## 刑事二审开庭与发回重审 ([#1148](https://github.com/lean-cn-law/lean-cn-law/issues/1148))
+
+核对法释〔2021〕1号第 393、394、400 条及第 655 条施行规定。九条定理登记公理审计，覆盖开庭判定、同案上诉与依法不开庭的程序义务。未认定规范缺陷。
+
+## 紧急自助 ([#1204](https://github.com/lean-cn-law/lean-cn-law/issues/1204))
+
+逐款核对民法典第 1177 条。许可成立后未立即请求处理且未造成他人损害时，只有请求义务未履行。另核立即请求仍不排除措施不当致损责任。
+
+## 死亡保险的本人认可与撤销通知
+
+[议题 #1171](https://github.com/lean-cn-law/lean-cn-law/issues/1171) 的独立只读审查核对了《保险法》第 33、34 条、解释（三）第 1 至 3 条及修正范围、九条定理与公理登记、双语说明和第三阶段页面。重点确认了口头追认与书面撤销的区别，以及双通知后法院仍有判断空间。审查结论为 `VERDICT: CONVERGED`。
+
+## 外国法查明责任与补查
+
+[议题 #1173](https://github.com/lean-cn-law/lean-cn-law/issues/1173) 核对法释〔2023〕12号第 1、2、9、10 条。独立只读审查覆盖原文与适用边界、10 条定理及其公理审计、双语说明和生成页面。仅凭未协助不能认定不能查明，选法后无正当理由逾期未提供时法院保留裁量。未新增缺陷定性。
+
+## 在先商标继续使用的时间与范围
+
+[议题 #1200](https://github.com/lean-cn-law/lean-cn-law/issues/1200) 的独立只读审查核对了《商标法》（2019 年修正）第五十九条第三款、版本边界、国家知识产权局 2021 年批复、七项定理及审计登记、双语说明和生成页。按建议明确了使用单元的分组前提。复核确认原范围和扩大部分分别判断，未认定立法缺陷。
+
+## 承揽工作交由第三人完成
+
+[议题 #1199](https://github.com/lean-cn-law/lean-cn-law/issues/1199) 的独立审查逐款核对了《民法典》第 772、773 条，区分设备等要求的另约与外发授权，并检查了空清单、重复工作及逐项成果责任。英文算例已明确授权对象是将加工交由第三人完成。
+
+## 转委托的追认与紧急保护例外
+
+[议题 #1194](https://github.com/lean-cn-law/lean-cn-law/issues/1194) 的独立只读审查核对了民法典第九百二十三条、施行日期、七条定理与公理审计登记及双语专题说明。五项布尔事实共 32 种组合，其中 24 种有同意或追认，7 种适用第三人行为的一般归责，1 种适用紧急保护但书。审查确认但书分支未推定直接指示权或全面免责。
+
+## 行政机关负责人再次出庭的通知
+
+[议题 #1190](https://github.com/lean-cn-law/lean-cn-law/issues/1190) 的独立只读审查指出，法释〔2020〕3号第七条所说的再次出庭也包括首次自愿到庭后，法院才首次通知出庭的情形。模型改为只看法院是否要求本庭出庭，增加 `first_call_after_voluntary` 并同步双语条文映射。该核验保留法院认定履行的裁量。
+
+## 网络司法拍卖成交后悔拍
+
+[议题 #1179](https://github.com/lean-cn-law/lean-cn-law/issues/1179) 的独立只读审查对照[法释〔2016〕18号第二十四条](https://www.court.gov.cn/zixun/xiangqing/24391.html)，复核了保证金四项分配、未分余额与原买受人禁入。修订后，尚未决定重拍与已启动重拍分开处理。算术示例明确起拍价，另列符合第十七条比例的例子。九条定理、公理登记及双语页面均经复核。
