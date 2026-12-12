@@ -8,6 +8,7 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 
+from law_departments import DEPARTMENT_NAMES
 from verify import ROOT, lean_cmd, lean_file_path, run_cmd
 
 
@@ -25,14 +26,15 @@ def check_department_artifacts(oleans: Path, target: str) -> None:
     for required in (pilot, KERNEL):
         if not (oleans / required).is_file():
             raise RuntimeError(f"{target}: expected an .olean file at {required}")
-    for other in PILOTS.values():
-        if other == pilot:
-            continue
-        artifact = oleans / other
-        if not os.path.lexists(artifact):
-            artifact = next(artifact.with_suffix("").rglob("*.olean"), None)
-        if artifact is not None:
-            raise RuntimeError(f"{target}: unexpected .olean at {artifact.relative_to(oleans)}")
+    # A foreign statute, shard or semantic module can be imported directly,
+    # without building that department's pilot (if it even has one).
+    department = Path(pilot).parent.name
+    for other in sorted(DEPARTMENT_NAMES - {department}):
+        for group in ("Generated", "Semantics"):
+            directory = oleans / "CnLaw" / group / other
+            artifact = min(directory.rglob("*.olean"), default=None)
+            if artifact is not None:
+                raise RuntimeError(f"{target}: unexpected .olean at {artifact.relative_to(oleans)}")
 
 
 def main() -> None:
