@@ -65,10 +65,9 @@ def schedule_brackets(corpus: str, title: str, count: int) -> list[tuple[int | N
 
 
 def comprehensive_schedule_check(corpus: str) -> str:
-    """Lean checks the entire quick-tax function against a formula derived from Schedule I."""
+    """Check Schedule I by quick deduction and Schedule II by exact marginal slices."""
     brackets = schedule_brackets(corpus, SCHEDULE_TITLES[0], 7)
-    # There is currently no Lean business-income tax function. Validate Schedule II's shape.
-    schedule_brackets(corpus, SCHEDULE_TITLES[1], 5)
+    business = schedule_brackets(corpus, SCHEDULE_TITLES[1], 5)
     clauses = []
     lower_fen = previous_rate = deduction = 0
     for upper_yuan, rate in brackets:
@@ -80,7 +79,22 @@ def comprehensive_schedule_check(corpus: str) -> str:
             lower_fen = upper_yuan * 100
             clauses.append(f"if x ≤ {lower_fen} then {tax} else")
         previous_rate = rate
+    # Keep hundredths of a fen until the end. The final slice is unbounded.
+    slices = []
+    lower_fen = 0
+    for upper_yuan, rate in business:
+        cap = "x" if upper_yuan is None else f"min x {upper_yuan * 100}"
+        width = f"({cap} - {lower_fen})" if lower_fen else cap
+        slices.append(f"{width} * {rate}")
+        if upper_yuan is not None:
+            lower_fen = upper_yuan * 100
     return ("import CnLaw.Semantics.Economic.Taxation.IncomeTax\n"
+            "import CnLaw.Semantics.Economic.Taxation.BusinessIncome\n"
             "open CnLaw.Semantics.IncomeTax\n"
             "example (x : Nat) : comprehensiveTaxQuickFen x =\n    "
-            + "\n    ".join(clauses) + " := by rfl\n")
+            + "\n    ".join(clauses) + " := by rfl\n"
+            "example (x : Nat) : CnLaw.Semantics.BusinessIncome.byBracket x =\n    "
+            + " +\n    ".join(slices) + " := by\n"
+            # On a mismatch, compare the expressions without reducing large Nat bounds.
+            "  unfold CnLaw.Semantics.BusinessIncome.byBracket\n"
+            "  with_reducible rfl\n")
