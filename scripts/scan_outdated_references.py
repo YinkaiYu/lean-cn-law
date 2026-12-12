@@ -26,13 +26,14 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from corpus_checksums import read_verified_corpus  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     article_label,
     article_parts,
     parse_china_law_dir,
     parse_single_markdown,
-    parse_unnumbered_reply,
+    UNNUMBERED_PARSERS,
 )
 
 MANIFEST_REL = pathlib.Path("corpus") / "manifest.json"
@@ -110,18 +111,14 @@ def load_manifest(root: pathlib.Path) -> Tuple[List[Dict[str, Any]], List[Dict[s
 
 
 def verify_corpus_checksums(root: pathlib.Path, corpora: Iterable[Dict[str, Any]]) -> None:
-    """Verify each current corpus file byte-for-byte against its manifest digest."""
+    """Verify every current corpus against the repository's pinned-digest helper.
+
+    `read_verified_corpus` supports both single files and `per_article_dir`
+    directory digests and fails closed on missing, added or mismatched members.
+    """
     checked = 0
     for entry in corpora:
-        path = root / entry["local_file"]
-        if not path.is_file():
-            raise ValueError(f"Missing corpus file: {entry['local_file']}")
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != entry["sha256"]:
-            raise ValueError(
-                f"SHA-256 mismatch for {entry['local_file']}: "
-                f"expected {entry['sha256']}, got {actual}"
-            )
+        read_verified_corpus(root, entry)
         checked += 1
     if not checked:
         raise ValueError("No corpus files to verify")
@@ -135,9 +132,13 @@ def parse_corpus(entry: Dict[str, Any], root: pathlib.Path) -> List[Article]:
     fmt = entry.get("format", "single_md")
     if fmt == "per_article_dir":
         return parse_china_law_dir(law_id, path, rel_root=root)
-    if fmt == "unnumbered_reply":
-        return parse_unnumbered_reply(law_id, path, rel)
-    return parse_single_markdown(law_id, path, rel)
+    if fmt in UNNUMBERED_PARSERS:
+        return UNNUMBERED_PARSERS[fmt](law_id, path, rel)
+    if fmt == "enumerated_md":
+        return parse_single_markdown(law_id, path, rel, enumerated=True)
+    if fmt == "single_md":
+        return parse_single_markdown(law_id, path, rel)
+    raise ValueError(f"Unsupported corpus format for {law_id}: {fmt}")
 
 
 def _segments(article: Article) -> Iterable[Tuple[str, int, int]]:

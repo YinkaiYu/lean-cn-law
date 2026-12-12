@@ -172,7 +172,7 @@ class OutdatedReferenceScanTests(unittest.TestCase):
     def test_bad_checksum_is_rejected(self) -> None:
         self.ws.corpora[0]["sha256"] = "0" * 64
         self.ws.write_manifest()
-        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+        with self.assertRaisesRegex(ValueError, "(?:SHA-256|Checksum) mismatch"):
             self.ws.build()
 
     def test_missing_repeal_authority_is_rejected(self) -> None:
