@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from civil_sources import civil_self_scopes, verify_civil_corpus
-from court_sources import OfficialSource, extract_official_text
+from court_sources import OfficialSource, extract_official_text, official_paragraphs
 from fetch_corpus import SPECS
 
 
@@ -39,6 +39,34 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_annuity_notice_excludes_unrelated_tax_provisions(self):
+        from norm_sources import CorpusIndex, Position, Rejection
+
+        index = CorpusIndex()
+        corpus = "iit_transition_notice"
+        digest = index.meta[corpus]["sha256"]
+        self.assertEqual([p.para_no for p in index.parsed[corpus][0].paragraphs], [4])
+        fourth = Position(corpus, digest, 0, 0, (4,))
+        index.check_quote(fourth, "按季领取的，平均分摊计入各月", 20261212)
+        self.assertEqual(index.evidence(fourth, 20261212, "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(fourth, 20181231, "source")
+        for path, quote in (((1, 1), "全年一次性奖金"), ((7, 2), "外籍个人")):
+            absent = Position(corpus, digest, 0, 0, path)
+            with self.assertRaisesRegex(Rejection, "missing_path"):
+                index.check_quote(absent, quote, 20261212)
+            with self.assertRaisesRegex(Rejection, "missing_path"):
+                index.evidence(absent, 20261212, "source")
+
+    def test_registered_official_hosts(self):
+        from court_sources import OFFICIAL_HOSTS
+        from urllib.parse import urlsplit
+
+        for spec in SPECS:
+            if spec.official_source:
+                with self.subTest(corpus=spec.id):
+                    self.assertIn(urlsplit(spec.official_source.url).hostname, OFFICIAL_HOSTS)
+
     def test_pension_transfer_opinions_keep_twelve_points_and_continuations(self):
         from parsers import parse_unnumbered_reply
 
@@ -65,6 +93,26 @@ class CourtSourcesTest(unittest.TestCase):
             with self.subTest(article_no=article_no):
                 paragraph, = articles[article_no - 1].paragraphs
                 self.assertEqual([item[:3] for item in paragraph.items], markers.split())
+    def test_older_unemployed_pension_notice_window(self):
+        from dated_references import day_key
+        from norm_sources import CorpusIndex, Position, Rejection
+
+        index = CorpusIndex()
+        corpus = "older_unemployed_pension_notice"
+        entry = index.meta[corpus]
+        self.assertEqual(entry["document_number"], "人社部发〔2024〕76号")
+        sections = list(index.parsed[corpus].values())
+        self.assertEqual([s.header_raw for s in sections], [f"{n}、" for n in "一二三四五六"])
+        self.assertTrue(sections[4].paragraphs[0].text.startswith("五、关于停缴情形。"))
+        closing = Position(corpus, entry["sha256"], 6, 0, (3,))
+        for day in ("2025-01-01", "2039-12-31"):
+            index.check_quote(closing, "本通知自2025年1月1日起开始施行，执行至2039年12月31日。", day_key(day))
+            self.assertEqual(index.evidence(closing, day_key(day), "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(closing, day_key("2024-12-31"), "source")
+        with self.assertRaisesRegex(Rejection, "no_longer_effective"):
+            index.evidence(closing, day_key("2040-01-01"), "source")
+
     def test_personal_pension_notice_source_item_and_effective_date(self):
         from dated_references import day_key
         from norm_sources import CorpusIndex, Position, Rejection
@@ -128,6 +176,16 @@ class CourtSourcesTest(unittest.TestCase):
         body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
+
+    def test_foreign_worker_registration_paragraphs(self):
+        from parsers import parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "foreign_worker_insurance")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 13)))
+        self.assertEqual([len(a.paragraphs) for a in articles[2:4]], [2, 3])
+        self.assertEqual(len(articles[-1].paragraphs), 1)
 
     def test_fund_advance_measures_are_complete_and_keep_article_6_items(self):
         from parsers import child_paths, parse_single_markdown
@@ -279,6 +337,37 @@ class CourtSourcesTest(unittest.TestCase):
     def test_no_fallback_to_layout_text_when_body_is_missing(self):
         with self.assertRaisesRegex(ValueError, "No official content body"):
             extract_official_text(SOURCE, HTML.replace("txt_txt", "unrelated"))
+
+    def test_ignored_subtrees_cannot_supply_or_duplicate_the_official_body(self):
+        for tag in ("noscript", "template", "script", "style"):
+            hidden = f'<{tag} id="zoom"><div class="txt_txt">备用文本</div></{tag}>'
+            with self.subTest(tag=tag):
+                with self.assertRaisesRegex(ValueError, "No official content body"):
+                    official_paragraphs(hidden)
+                self.assertEqual(official_paragraphs(hidden + '<div id="zoom">正文</div>'), ["正文"])
+                self.assertEqual(extract_official_text(SOURCE, hidden + HTML + hidden), BODY)
+
+    def test_nested_templates_do_not_split_paragraphs_or_change_the_body_pin(self):
+        hidden = (
+            '<template><p>模板</p><template><br/></template>'
+            '<noscript><div class="txt_txt">备用</div></noscript>尾注</template>'
+        )
+        html = HTML.replace('class="txt_txt"', 'class="layout txt_txt other"')
+        html = html.replace("第一个<span>", f"第一个{hidden}<span>")
+        pinned = replace(SOURCE, expected_text_sha256=hashlib.sha256(BODY.encode()).hexdigest())
+        self.assertEqual(extract_official_text(pinned, html), BODY)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_text(pinned, html.replace("完整", "变更"))
+
+    def test_nested_body_matches_are_ambiguous_but_id_is_not_a_class_list(self):
+        for selector, attr in (("id:zoom", 'id="zoom"'), ("class:txt_txt", 'class="txt_txt other"')):
+            with self.subTest(selector=selector):
+                with self.assertRaisesRegex(ValueError, "Non-unique official body selector"):
+                    official_paragraphs(f'<div {attr}>甲<section {attr}>乙</section></div>', selector)
+        self.assertEqual(official_paragraphs(
+            '<div id="zoom other">旁注</div><div id="zoom">甲<template>模板</template>乙</div>',
+            "id:zoom",
+        ), ["甲乙"])
 
     def test_civil_self_scopes_allows_multi_keyword_ecological_punitive(self):
         scopes = civil_self_scopes()

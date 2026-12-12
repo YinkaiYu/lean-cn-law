@@ -1,103 +1,135 @@
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.Fault
-import CnLaw.Generated.PensionSystemTransition
-import CnLaw.Generated.SocialInsuranceLaw
-import CnLaw.Generated.UnemploymentInsuranceRegulation
-import CnLaw.Generated.UnemploymentBenefitMeasures
-import CnLaw.Generated.LaborContractLaw
-import CnLaw.Generated.LaborContractLawImpl
-import CnLaw.Generated.LaborDispatchInterimRules
-import CnLaw.Generated.LaborArbitrationLaw
-import CnLaw.Generated.AnnualLeaveRegulation
-import CnLaw.Generated.AnnualLeaveMeasures
-import CnLaw.Generated.EnterpriseAnnuityMeasures
-import CnLaw.Generated.PensionTransferMeasures
-import CnLaw.Generated.PensionTransferOpinions
-import CnLaw.Generated.IncomeTaxLaw
-import CnLaw.Generated.WorkInjuryRegulationArticle43
-import CnLaw.Generated.IncomeTaxImpl
-import CnLaw.Generated.CivilCodeProperty
-import CnLaw.Generated.CivilCodeContracts
-import CnLaw.Generated.CivilCodeSuccession
-import CnLaw.Generated.CivilCodeSuccessionInterp1
-import CnLaw.Generated.EnterpriseBankruptcyLaw
-import CnLaw.Generated.CompanyLaw
-import CnLaw.Generated.LaborDisputeInterp1
-import CnLaw.Generated.LaborDisputeInterp2
-import CnLaw.Generated.PublicInstitutionServiceReply
-import CnLaw.Generated.TradeUnionLawInterp
-import CnLaw.Generated.WorkInjuryAdminInterp
-import CnLaw.Generated.EnterpriseAnnuityFund
-import CnLaw.Generated.PublicInstitutionPersonnelInterp
-import CnLaw.Generated.LegislationLaw
-import CnLaw.Generated.CivilCodeTimeEffect
-import CnLaw.Generated.CivilCodeGeneralInterp
-import CnLaw.Generated.CivilCodePropertyInterp1
-import CnLaw.Generated.CivilCodeSecurityInterp
-import CnLaw.Generated.CivilCodeContractGeneralInterp
-import CnLaw.Generated.CivilCodeFamilyInterp2
-import CnLaw.Generated.CivilCodeFamilyInterp1
-import CnLaw.Generated.CivilCodeTortInterp1
-import CnLaw.Generated.CivilCriminalOverlap
-import CnLaw.Generated.EcologicalTortInterp
-import CnLaw.Generated.EcologicalPunitiveInterp
-import CnLaw.Generated.ConstructionContractInterp2
-import CnLaw.Generated.TrafficAccidentInterp2
-import CnLaw.Generated.IpPunitiveInterp
-import CnLaw.Generated.MineralResourcesInterp
-import CnLaw.Generated.BridePriceRules
-import CnLaw.Generated.PersonalInjuryInterp
-import CnLaw.Generated.OnlineConsumerInterp1
-import CnLaw.Generated.FacialRecognitionRules
-import CnLaw.Generated.ConstructionContractInterp1
-import CnLaw.Generated.CivilLimitationInterp
-import CnLaw.Generated.SaleContractInterp
-import CnLaw.Generated.PrivateLendingInterp
-import CnLaw.Generated.CondominiumOwnershipInterp
-import CnLaw.Generated.PropertyServiceInterp
-import CnLaw.Generated.TrafficAccidentInterp1
-import CnLaw.Generated.CriminalLawGeneral
-import CnLaw.Generated.BeneficialOwnershipMeasures
-import CnLaw.Generated.BankruptcyInterp2
-import CnLaw.Generated.BankruptcyPendingCases
-import CnLaw.Generated.CivilCodeGeneral
-import CnLaw.Generated.CivilCodePersonality
-import CnLaw.Generated.CivilCodeFamily
-import CnLaw.Generated.CivilCodeTort
-import CnLaw.Generated.CivilCodeSupplementary
-import CnLaw.Generated.InsuranceLawArticle56
-import CnLaw.Generated.ConsumerProtectionLaw
-import CnLaw.Generated.ConsumerProtectionImpl
-import CnLaw.Generated.RoadTrafficSafetyLaw
-import CnLaw.Generated.RoadTrafficSafetyLawImpl
-import CnLaw.Generated.GradualRetirementDecision
-import CnLaw.Generated.FlexibleRetirementInterimMeasures
-import CnLaw.Generated.AdministrativePenaltyLaw
-import CnLaw.Generated.LegalAidLaw
-import CnLaw.Generated.DisabilityAllowanceMeasures
-import CnLaw.Generated.WorkInjuryRegulationArticle17
-import CnLaw.Generated.EnterprisePensionSurvivorMeasures
-import CnLaw.Generated.OccupationalAnnuityMeasures
-import CnLaw.Generated.ShanghaiResidentPensionImplementation
-import CnLaw.Generated.ShanghaiResidentPensionSubsidy
-import CnLaw.Generated.PersonalPensionWithdrawalNotice
-import CnLaw.Generated.LaborLaw
-import CnLaw.Generated.WorkTimeWageConversion2025
-import CnLaw.Generated.LaborArbitrationCaseRules
-import CnLaw.Generated.MigrantWorkerWagePaymentRegulation
-import CnLaw.Generated.WorkInjuryRegulationArticle34
-import CnLaw.Generated.WorkInjuryRegulationArticle35
-import CnLaw.Generated.MedicalLeaveRegulation
-import CnLaw.Generated.SocialInsuranceLawImplementation
-import CnLaw.Generated.ShanghaiEnterprisePensionNotice
-import CnLaw.Generated.EmployeePensionDecision
-import CnLaw.Generated.SocialInsuranceFundAdvanceMeasures
-import CnLaw.Generated.WomenWorkersProtection
-import CnLaw.Generated.PersonalPensionMeasures
-import CnLaw.Generated.WorkInjuryRegulationArticles39To41
-import CnLaw.Generated.WorkInjuryRegulationArticles26To28
-import CnLaw.Generated.WorkInjuryRegulationArticle44
-import CnLaw.Generated.ShenzhenWagePayment
+import CnLaw.Generated.Social.PensionSystemTransition
+import CnLaw.Generated.Social.SocialInsuranceLaw
+import CnLaw.Generated.Social.UnemploymentInsuranceRegulation
+import CnLaw.Generated.Social.UnemploymentBenefitMeasures
+import CnLaw.Generated.Social.LaborContractLaw
+import CnLaw.Generated.Social.LaborContractLawImpl
+import CnLaw.Generated.Social.LaborDispatchInterimRules
+import CnLaw.Generated.Procedural.LaborArbitrationLaw
+import CnLaw.Generated.Social.AnnualLeaveRegulation
+import CnLaw.Generated.Social.AnnualLeaveMeasures
+import CnLaw.Generated.Social.EnterpriseAnnuityMeasures
+import CnLaw.Generated.Social.PensionTransferMeasures
+import CnLaw.Generated.Social.PensionTransferOpinions
+import CnLaw.Generated.Economic.IncomeTaxLaw
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle43
+import CnLaw.Generated.Economic.IncomeTaxImpl
+import CnLaw.Generated.CivilCommercial.CivilCodeProperty
+import CnLaw.Generated.CivilCommercial.CivilCodeContracts
+import CnLaw.Generated.CivilCommercial.CivilCodeSuccession
+import CnLaw.Generated.CivilCommercial.CivilCodeSuccessionInterp1
+import CnLaw.Generated.CivilCommercial.EnterpriseBankruptcyLaw
+import CnLaw.Generated.CivilCommercial.CompanyLaw
+import CnLaw.Generated.Social.LaborDisputeInterp1
+import CnLaw.Generated.Social.LaborDisputeInterp2
+import CnLaw.Generated.Social.PublicInstitutionServiceReply
+import CnLaw.Generated.Social.TradeUnionLawInterp
+import CnLaw.Generated.Social.WorkInjuryAdminInterp
+import CnLaw.Generated.Social.EnterpriseAnnuityFund
+import CnLaw.Generated.Social.PublicInstitutionPersonnelInterp
+import CnLaw.Generated.Constitutional.LegislationLaw
+import CnLaw.Generated.CivilCommercial.CivilCodeTimeEffect
+import CnLaw.Generated.CivilCommercial.CivilCodeGeneralInterp
+import CnLaw.Generated.CivilCommercial.CivilCodePropertyInterp1
+import CnLaw.Generated.CivilCommercial.CivilCodeSecurityInterp
+import CnLaw.Generated.CivilCommercial.CivilCodeContractGeneralInterp
+import CnLaw.Generated.CivilCommercial.CivilCodeFamilyInterp2
+import CnLaw.Generated.CivilCommercial.CivilCodeFamilyInterp1
+import CnLaw.Generated.CivilCommercial.CivilCodeTortInterp1
+import CnLaw.Generated.Procedural.CivilCriminalOverlap
+import CnLaw.Generated.Ecology.EcologicalTortInterp
+import CnLaw.Generated.Ecology.EcologicalPunitiveInterp
+import CnLaw.Generated.CivilCommercial.ConstructionContractInterp2
+import CnLaw.Generated.CivilCommercial.TrafficAccidentInterp2
+import CnLaw.Generated.CivilCommercial.IpPunitiveInterp
+import CnLaw.Generated.CivilCommercial.MineralResourcesInterp
+import CnLaw.Generated.CivilCommercial.BridePriceRules
+import CnLaw.Generated.CivilCommercial.PersonalInjuryInterp
+import CnLaw.Generated.CivilCommercial.OnlineConsumerInterp1
+import CnLaw.Generated.CivilCommercial.FacialRecognitionRules
+import CnLaw.Generated.CivilCommercial.ConstructionContractInterp1
+import CnLaw.Generated.CivilCommercial.CivilLimitationInterp
+import CnLaw.Generated.CivilCommercial.SaleContractInterp
+import CnLaw.Generated.CivilCommercial.PrivateLendingInterp
+import CnLaw.Generated.CivilCommercial.CondominiumOwnershipInterp
+import CnLaw.Generated.CivilCommercial.PropertyServiceInterp
+import CnLaw.Generated.CivilCommercial.TrafficAccidentInterp1
+import CnLaw.Generated.Criminal.CriminalLawGeneral
+import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
+import CnLaw.Generated.CivilCommercial.BankruptcyInterp2
+import CnLaw.Generated.CivilCommercial.BankruptcyPendingCases
+import CnLaw.Generated.CivilCommercial.CivilCodeGeneral
+import CnLaw.Generated.CivilCommercial.CivilCodePersonality
+import CnLaw.Generated.CivilCommercial.CivilCodeFamily
+import CnLaw.Generated.CivilCommercial.CivilCodeTort
+import CnLaw.Generated.CivilCommercial.CivilCodeSupplementary
+import CnLaw.Generated.CivilCommercial.InsuranceLawArticle56
+import CnLaw.Generated.CivilCommercial.ConsumerProtectionLaw
+import CnLaw.Generated.CivilCommercial.ConsumerProtectionImpl
+import CnLaw.Generated.Administrative.RoadTrafficSafetyLaw
+import CnLaw.Generated.Administrative.RoadTrafficSafetyLawImpl
+import CnLaw.Generated.Social.GradualRetirementDecision
+import CnLaw.Generated.Social.FlexibleRetirementInterimMeasures
+import CnLaw.Generated.Administrative.AdministrativePenaltyLaw
+import CnLaw.Generated.Social.LegalAidLaw
+import CnLaw.Generated.Social.DisabilityAllowanceMeasures
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle17
+import CnLaw.Generated.Social.EnterprisePensionSurvivorMeasures
+import CnLaw.Generated.Social.OccupationalAnnuityMeasures
+import CnLaw.Generated.Social.ShanghaiResidentPensionImplementation
+import CnLaw.Generated.Social.ShanghaiResidentPensionSubsidy
+import CnLaw.Generated.Social.PersonalPensionWithdrawalNotice
+import CnLaw.Generated.Social.LaborLaw
+import CnLaw.Generated.Social.WorkTimeWageConversion2025
+import CnLaw.Generated.Procedural.LaborArbitrationCaseRules
+import CnLaw.Generated.Social.MigrantWorkerWagePaymentRegulation
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle34
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle35
+import CnLaw.Generated.Social.MedicalLeaveRegulation
+import CnLaw.Generated.Social.SocialInsuranceLawImplementation
+import CnLaw.Generated.Social.ShanghaiEnterprisePensionNotice
+import CnLaw.Generated.Social.EmployeePensionDecision
+import CnLaw.Generated.Social.SocialInsuranceFundAdvanceMeasures
+import CnLaw.Generated.Social.WomenWorkersProtection
+import CnLaw.Generated.Social.PersonalPensionMeasures
+import CnLaw.Generated.Social.WorkInjuryRegulationArticles39To41
+import CnLaw.Generated.Social.WorkInjuryRegulationArticles26To28
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle44
+import CnLaw.Generated.Social.ShenzhenWagePayment
+import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle46
+import CnLaw.Generated.Economic.PersonalPensionTaxNotice
+import CnLaw.Generated.Social.LaborInspectionRegulationArticle20
+import CnLaw.Generated.Social.BeijingSocialInsuranceBases2026
+import CnLaw.Generated.Social.ChildLaborProhibition
+import CnLaw.Generated.Social.BeijingPensionAdjustment2025
+import CnLaw.Generated.Social.HeatPreventionMeasures
+import CnLaw.Generated.Social.OlderUnemployedPensionNotice
+import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle18
+import CnLaw.Generated.Social.ForeignWorkerInsurance
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle37
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle64
+import CnLaw.Generated.Social.WagePayment
+import CnLaw.Generated.Social.CollectiveContractRules
+import CnLaw.Generated.Social.SocialInsuranceHandlingArticle26
+import CnLaw.Generated.Economic.IitTransitionNotice
+import CnLaw.Generated.Social.SocialInsuranceHandlingArticle20
+import CnLaw.Generated.Social.SocialInsuranceHandlingArticle55
+import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle24
+import CnLaw.Generated.Social.MedicalSecurityFundRegulation
+import CnLaw.Generated.Social.ShanghaiResidentPensionMeasures
+import CnLaw.Generated.Administrative.PublicInstitutionPersonnel
+import CnLaw.Generated.Administrative.PublicInstitutionPersonnelArticle14
+import CnLaw.Generated.Social.ConstructionWageGuarantee
+import CnLaw.Generated.Administrative.PublicInstitutionAbsence
+import CnLaw.Generated.Administrative.PublicInstitutionArticle16
+import CnLaw.Generated.Social.LaborInspectionRegulationArticle17
+import CnLaw.Generated.Social.IllegalEmploymentCompensation
+import CnLaw.Generated.Social.SocialInsuranceAdministrationArticle31
+import CnLaw.Generated.Social.PensionFundInvestment
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle25
+import CnLaw.Generated.Procedural.OnlineJudicialAuction
 
 /-!
 # CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明
@@ -1333,6 +1365,40 @@ def resolvedRefs_chunk_18 : List Ref := [
   { site := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_39, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_39, path := "1", idx := some 0 }, words := "本条第一款" },
   { site := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_39, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_39, path := "1", idx := some 0 }, words := "本条第一款" },
   { site := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_41, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.WorkInjuryRegulationArticles39To41.sec_39, path := "", idx := none }, words := "本条例第三十九条" },
+  { site := { sec := CnLaw.Generated.ShenzhenWagePayment.sec_34, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ShenzhenWagePayment.sec_34, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ShenzhenWagePayment.sec_53, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ShenzhenWagePayment.sec_53, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LaborInspectionRegulationArticle20.sec_20, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborInspectionRegulationArticle20.sec_20, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ChildLaborProhibition.sec_6, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ChildLaborProhibition.sec_6, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ChildLaborProhibition.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.ChildLaborProhibition.sec_4, path := "", idx := none }, words := "本规定第四条" },
+  { site := { sec := CnLaw.Generated.ChildLaborProhibition.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.ChildLaborProhibition.sec_6, path := "", idx := none }, words := "本规定第六条、第七条、第八条" },
+  { site := { sec := CnLaw.Generated.ChildLaborProhibition.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.ChildLaborProhibition.sec_7, path := "", idx := none }, words := "本规定第六条、第七条、第八条" },
+  { site := { sec := CnLaw.Generated.ChildLaborProhibition.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.ChildLaborProhibition.sec_8, path := "", idx := none }, words := "本规定第六条、第七条、第八条" },
+  { site := { sec := CnLaw.Generated.ForeignWorkerInsurance.sec_4, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ForeignWorkerInsurance.sec_4, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.CollectiveContractRules.sec_29, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CollectiveContractRules.sec_27, path := "", idx := none }, words := "本规定第二十七条、第二十八条" },
+  { site := { sec := CnLaw.Generated.CollectiveContractRules.sec_29, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CollectiveContractRules.sec_28, path := "", idx := none }, words := "本规定第二十七条、第二十八条" },
+  { site := { sec := CnLaw.Generated.CollectiveContractRules.sec_46, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CollectiveContractRules.sec_42, path := "", idx := none }, words := "本规定第四十二条" },
+  { site := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_30, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_40, path := "", idx := none }, words := "本条例第四十条" },
+  { site := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_30, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_41, path := "", idx := none }, words := "本条例第四十一条" },
+  { site := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_40, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_38, path := "", idx := none }, words := "本条例第三十八条" },
+  { site := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_41, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.MedicalSecurityFundRegulation.sec_41, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_11, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_11, path := "3", idx := some 2 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_19, path := "", idx := none }, words := "本规定第十九条" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_19, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_19, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_20, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_20, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_22, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_22, path := "1", idx := some 0 }, words := "本条第一款" },
+  { site := { sec := CnLaw.Generated.ConstructionWageGuarantee.sec_25, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.MigrantWorkerWagePaymentRegulation.sec_55, path := "", idx := none }, words := "《保障农民工工资支付条例》第五十五条" },
+  { site := { sec := CnLaw.Generated.IllegalEmploymentCompensation.sec_2, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.IllegalEmploymentCompensation.sec_2, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.IllegalEmploymentCompensation.sec_5, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.IllegalEmploymentCompensation.sec_5, path := "2", idx := some 1 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.PensionFundInvestment.sec_58, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PensionFundInvestment.sec_19, path := "", idx := none }, words := "本办法第十九条" },
+  { site := { sec := CnLaw.Generated.PensionFundInvestment.sec_59, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PensionFundInvestment.sec_25, path := "", idx := none }, words := "本办法第二十五条和第三十三条" },
+  { site := { sec := CnLaw.Generated.PensionFundInvestment.sec_59, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PensionFundInvestment.sec_33, path := "", idx := none }, words := "本办法第二十五条和第三十三条" },
+  { site := { sec := CnLaw.Generated.PensionFundInvestment.sec_60, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PensionFundInvestment.sec_37, path := "", idx := none }, words := "本办法第三十七条和第三十八条" },
+  { site := { sec := CnLaw.Generated.PensionFundInvestment.sec_60, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PensionFundInvestment.sec_38, path := "", idx := none }, words := "本办法第三十七条和第三十八条" },
+  { site := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_15, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_13, path := "", idx := none }, words := "本规定第十三条、第十四条" },
+  { site := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_15, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_14, path := "", idx := none }, words := "本规定第十三条、第十四条" },
+  { site := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_35, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_8, path := "2", idx := some 1 }, words := "本规定第八条第二款" },
+  { site := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_35, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_34, path := "", idx := none }, words := "本规定第三十四条" },
+  { site := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_35, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.OnlineJudicialAuction.sec_35, path := "1", idx := some 0 }, words := "前款" },
 ]
 
 def resolvedRefs : List Ref := resolvedRefs_chunk_0 ++ (resolvedRefs_chunk_1 ++ (resolvedRefs_chunk_2 ++ (resolvedRefs_chunk_3 ++ (resolvedRefs_chunk_4 ++ (resolvedRefs_chunk_5 ++ (resolvedRefs_chunk_6 ++ (resolvedRefs_chunk_7 ++ (resolvedRefs_chunk_8 ++ (resolvedRefs_chunk_9 ++ (resolvedRefs_chunk_10 ++ (resolvedRefs_chunk_11 ++ (resolvedRefs_chunk_12 ++ (resolvedRefs_chunk_13 ++ (resolvedRefs_chunk_14 ++ (resolvedRefs_chunk_15 ++ (resolvedRefs_chunk_16 ++ (resolvedRefs_chunk_17 ++ resolvedRefs_chunk_18)))))))))))))))))
@@ -1342,7 +1408,7 @@ def historicalRefs : List Ref := [
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.PensionSystemTransition.statute, CnLaw.Generated.SocialInsuranceLaw.statute, CnLaw.Generated.UnemploymentInsuranceRegulation.statute, CnLaw.Generated.UnemploymentBenefitMeasures.statute, CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.LaborDispatchInterimRules.statute, CnLaw.Generated.LaborArbitrationLaw.statute, CnLaw.Generated.AnnualLeaveRegulation.statute, CnLaw.Generated.AnnualLeaveMeasures.statute, CnLaw.Generated.EnterpriseAnnuityMeasures.statute, CnLaw.Generated.PensionTransferMeasures.statute, CnLaw.Generated.PensionTransferOpinions.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.WorkInjuryRegulationArticle43.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.EnterpriseAnnuityFund.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute, CnLaw.Generated.InsuranceLawArticle56.statute, CnLaw.Generated.ConsumerProtectionLaw.statute, CnLaw.Generated.ConsumerProtectionImpl.statute, CnLaw.Generated.RoadTrafficSafetyLaw.statute, CnLaw.Generated.RoadTrafficSafetyLawImpl.statute, CnLaw.Generated.GradualRetirementDecision.statute, CnLaw.Generated.FlexibleRetirementInterimMeasures.statute, CnLaw.Generated.AdministrativePenaltyLaw.statute, CnLaw.Generated.LegalAidLaw.statute, CnLaw.Generated.DisabilityAllowanceMeasures.statute, CnLaw.Generated.WorkInjuryRegulationArticle17.statute, CnLaw.Generated.EnterprisePensionSurvivorMeasures.statute, CnLaw.Generated.OccupationalAnnuityMeasures.statute, CnLaw.Generated.ShanghaiResidentPensionImplementation.statute, CnLaw.Generated.ShanghaiResidentPensionSubsidy.statute, CnLaw.Generated.PersonalPensionWithdrawalNotice.statute, CnLaw.Generated.LaborLaw.statute, CnLaw.Generated.WorkTimeWageConversion2025.statute, CnLaw.Generated.LaborArbitrationCaseRules.statute, CnLaw.Generated.MigrantWorkerWagePaymentRegulation.statute, CnLaw.Generated.WorkInjuryRegulationArticle34.statute, CnLaw.Generated.WorkInjuryRegulationArticle35.statute, CnLaw.Generated.MedicalLeaveRegulation.statute, CnLaw.Generated.SocialInsuranceLawImplementation.statute, CnLaw.Generated.ShanghaiEnterprisePensionNotice.statute, CnLaw.Generated.EmployeePensionDecision.statute, CnLaw.Generated.SocialInsuranceFundAdvanceMeasures.statute, CnLaw.Generated.WomenWorkersProtection.statute, CnLaw.Generated.PersonalPensionMeasures.statute, CnLaw.Generated.WorkInjuryRegulationArticles39To41.statute, CnLaw.Generated.WorkInjuryRegulationArticles26To28.statute, CnLaw.Generated.WorkInjuryRegulationArticle44.statute, CnLaw.Generated.ShenzhenWagePayment.statute
+  CnLaw.Generated.PensionSystemTransition.statute, CnLaw.Generated.SocialInsuranceLaw.statute, CnLaw.Generated.UnemploymentInsuranceRegulation.statute, CnLaw.Generated.UnemploymentBenefitMeasures.statute, CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.LaborDispatchInterimRules.statute, CnLaw.Generated.LaborArbitrationLaw.statute, CnLaw.Generated.AnnualLeaveRegulation.statute, CnLaw.Generated.AnnualLeaveMeasures.statute, CnLaw.Generated.EnterpriseAnnuityMeasures.statute, CnLaw.Generated.PensionTransferMeasures.statute, CnLaw.Generated.PensionTransferOpinions.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.WorkInjuryRegulationArticle43.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.EnterpriseAnnuityFund.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute, CnLaw.Generated.InsuranceLawArticle56.statute, CnLaw.Generated.ConsumerProtectionLaw.statute, CnLaw.Generated.ConsumerProtectionImpl.statute, CnLaw.Generated.RoadTrafficSafetyLaw.statute, CnLaw.Generated.RoadTrafficSafetyLawImpl.statute, CnLaw.Generated.GradualRetirementDecision.statute, CnLaw.Generated.FlexibleRetirementInterimMeasures.statute, CnLaw.Generated.AdministrativePenaltyLaw.statute, CnLaw.Generated.LegalAidLaw.statute, CnLaw.Generated.DisabilityAllowanceMeasures.statute, CnLaw.Generated.WorkInjuryRegulationArticle17.statute, CnLaw.Generated.EnterprisePensionSurvivorMeasures.statute, CnLaw.Generated.OccupationalAnnuityMeasures.statute, CnLaw.Generated.ShanghaiResidentPensionImplementation.statute, CnLaw.Generated.ShanghaiResidentPensionSubsidy.statute, CnLaw.Generated.PersonalPensionWithdrawalNotice.statute, CnLaw.Generated.LaborLaw.statute, CnLaw.Generated.WorkTimeWageConversion2025.statute, CnLaw.Generated.LaborArbitrationCaseRules.statute, CnLaw.Generated.MigrantWorkerWagePaymentRegulation.statute, CnLaw.Generated.WorkInjuryRegulationArticle34.statute, CnLaw.Generated.WorkInjuryRegulationArticle35.statute, CnLaw.Generated.MedicalLeaveRegulation.statute, CnLaw.Generated.SocialInsuranceLawImplementation.statute, CnLaw.Generated.ShanghaiEnterprisePensionNotice.statute, CnLaw.Generated.EmployeePensionDecision.statute, CnLaw.Generated.SocialInsuranceFundAdvanceMeasures.statute, CnLaw.Generated.WomenWorkersProtection.statute, CnLaw.Generated.PersonalPensionMeasures.statute, CnLaw.Generated.WorkInjuryRegulationArticles39To41.statute, CnLaw.Generated.WorkInjuryRegulationArticles26To28.statute, CnLaw.Generated.WorkInjuryRegulationArticle44.statute, CnLaw.Generated.ShenzhenWagePayment.statute, CnLaw.Generated.SocialInsuranceAdministrationArticle46.statute, CnLaw.Generated.PersonalPensionTaxNotice.statute, CnLaw.Generated.LaborInspectionRegulationArticle20.statute, CnLaw.Generated.BeijingSocialInsuranceBases2026.statute, CnLaw.Generated.ChildLaborProhibition.statute, CnLaw.Generated.BeijingPensionAdjustment2025.statute, CnLaw.Generated.HeatPreventionMeasures.statute, CnLaw.Generated.OlderUnemployedPensionNotice.statute, CnLaw.Generated.SocialInsuranceAdministrationArticle18.statute, CnLaw.Generated.ForeignWorkerInsurance.statute, CnLaw.Generated.WorkInjuryRegulationArticle37.statute, CnLaw.Generated.WorkInjuryRegulationArticle64.statute, CnLaw.Generated.WagePayment.statute, CnLaw.Generated.CollectiveContractRules.statute, CnLaw.Generated.SocialInsuranceHandlingArticle26.statute, CnLaw.Generated.IitTransitionNotice.statute, CnLaw.Generated.SocialInsuranceHandlingArticle20.statute, CnLaw.Generated.SocialInsuranceHandlingArticle55.statute, CnLaw.Generated.SocialInsuranceAdministrationArticle24.statute, CnLaw.Generated.MedicalSecurityFundRegulation.statute, CnLaw.Generated.ShanghaiResidentPensionMeasures.statute, CnLaw.Generated.PublicInstitutionPersonnel.statute, CnLaw.Generated.PublicInstitutionPersonnelArticle14.statute, CnLaw.Generated.ConstructionWageGuarantee.statute, CnLaw.Generated.PublicInstitutionAbsence.statute, CnLaw.Generated.PublicInstitutionArticle16.statute, CnLaw.Generated.LaborInspectionRegulationArticle17.statute, CnLaw.Generated.IllegalEmploymentCompensation.statute, CnLaw.Generated.SocialInsuranceAdministrationArticle31.statute, CnLaw.Generated.PensionFundInvestment.statute, CnLaw.Generated.WorkInjuryRegulationArticle25.statute, CnLaw.Generated.OnlineJudicialAuction.statute
 ]
 
 theorem pension_system_transition_numbering_ok :
@@ -2034,6 +2100,198 @@ theorem shenzhen_wage_payment_numbering_ok :
 
 theorem shenzhen_wage_payment_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.ShenzhenWagePayment.sections = true := by decide
+
+theorem social_insurance_administration_article_46_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceAdministrationArticle46.statute = true := by decide
+
+theorem social_insurance_administration_article_46_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceAdministrationArticle46.sections = true := by decide
+
+theorem personal_pension_tax_notice_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PersonalPensionTaxNotice.statute = true := by decide
+
+theorem personal_pension_tax_notice_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PersonalPensionTaxNotice.sections = true := by decide
+
+theorem labor_inspection_regulation_article_20_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LaborInspectionRegulationArticle20.statute = true := by decide
+
+theorem labor_inspection_regulation_article_20_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LaborInspectionRegulationArticle20.sections = true := by decide
+
+theorem beijing_social_insurance_bases_2026_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.BeijingSocialInsuranceBases2026.statute = true := by decide
+
+theorem beijing_social_insurance_bases_2026_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.BeijingSocialInsuranceBases2026.sections = true := by decide
+
+theorem child_labor_prohibition_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.ChildLaborProhibition.statute = true := by decide
+
+theorem child_labor_prohibition_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.ChildLaborProhibition.sections = true := by decide
+
+theorem beijing_pension_adjustment_2025_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.BeijingPensionAdjustment2025.statute = true := by decide
+
+theorem beijing_pension_adjustment_2025_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.BeijingPensionAdjustment2025.sections = true := by decide
+
+theorem heat_prevention_measures_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.HeatPreventionMeasures.statute = true := by decide
+
+theorem heat_prevention_measures_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.HeatPreventionMeasures.sections = true := by decide
+
+theorem older_unemployed_pension_notice_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.OlderUnemployedPensionNotice.statute = true := by decide
+
+theorem older_unemployed_pension_notice_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.OlderUnemployedPensionNotice.sections = true := by decide
+
+theorem social_insurance_administration_article_18_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceAdministrationArticle18.statute = true := by decide
+
+theorem social_insurance_administration_article_18_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceAdministrationArticle18.sections = true := by decide
+
+theorem foreign_worker_insurance_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.ForeignWorkerInsurance.statute = true := by decide
+
+theorem foreign_worker_insurance_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.ForeignWorkerInsurance.sections = true := by decide
+
+theorem work_injury_regulation_article_37_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.WorkInjuryRegulationArticle37.statute = true := by decide
+
+theorem work_injury_regulation_article_37_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.WorkInjuryRegulationArticle37.sections = true := by decide
+
+theorem work_injury_regulation_article_64_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.WorkInjuryRegulationArticle64.statute = true := by decide
+
+theorem work_injury_regulation_article_64_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.WorkInjuryRegulationArticle64.sections = true := by decide
+
+theorem wage_payment_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.WagePayment.statute = true := by decide
+
+theorem wage_payment_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.WagePayment.sections = true := by decide
+
+theorem collective_contract_rules_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.CollectiveContractRules.statute = true := by decide
+
+theorem collective_contract_rules_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.CollectiveContractRules.sections = true := by decide
+
+theorem social_insurance_handling_article_26_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceHandlingArticle26.statute = true := by decide
+
+theorem social_insurance_handling_article_26_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceHandlingArticle26.sections = true := by decide
+
+theorem iit_transition_notice_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.IitTransitionNotice.statute = true := by decide
+
+theorem iit_transition_notice_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.IitTransitionNotice.sections = true := by decide
+
+theorem social_insurance_handling_article_20_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceHandlingArticle20.statute = true := by decide
+
+theorem social_insurance_handling_article_20_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceHandlingArticle20.sections = true := by decide
+
+theorem social_insurance_handling_article_55_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceHandlingArticle55.statute = true := by decide
+
+theorem social_insurance_handling_article_55_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceHandlingArticle55.sections = true := by decide
+
+theorem social_insurance_administration_article_24_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceAdministrationArticle24.statute = true := by decide
+
+theorem social_insurance_administration_article_24_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceAdministrationArticle24.sections = true := by decide
+
+theorem medical_security_fund_regulation_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.MedicalSecurityFundRegulation.statute = true := by decide
+
+theorem medical_security_fund_regulation_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.MedicalSecurityFundRegulation.sections = true := by decide
+
+theorem shanghai_resident_pension_measures_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.ShanghaiResidentPensionMeasures.statute = true := by decide
+
+theorem shanghai_resident_pension_measures_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.ShanghaiResidentPensionMeasures.sections = true := by decide
+
+theorem public_institution_personnel_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionPersonnel.statute = true := by decide
+
+theorem public_institution_personnel_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionPersonnel.sections = true := by decide
+
+theorem public_institution_personnel_article_14_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionPersonnelArticle14.statute = true := by decide
+
+theorem public_institution_personnel_article_14_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionPersonnelArticle14.sections = true := by decide
+
+theorem construction_wage_guarantee_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.ConstructionWageGuarantee.statute = true := by decide
+
+theorem construction_wage_guarantee_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.ConstructionWageGuarantee.sections = true := by decide
+
+theorem public_institution_absence_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionAbsence.statute = true := by decide
+
+theorem public_institution_absence_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionAbsence.sections = true := by decide
+
+theorem public_institution_article_16_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionArticle16.statute = true := by decide
+
+theorem public_institution_article_16_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionArticle16.sections = true := by decide
+
+theorem labor_inspection_regulation_article_17_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LaborInspectionRegulationArticle17.statute = true := by decide
+
+theorem labor_inspection_regulation_article_17_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LaborInspectionRegulationArticle17.sections = true := by decide
+
+theorem illegal_employment_compensation_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.IllegalEmploymentCompensation.statute = true := by decide
+
+theorem illegal_employment_compensation_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.IllegalEmploymentCompensation.sections = true := by decide
+
+theorem social_insurance_administration_article_31_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.SocialInsuranceAdministrationArticle31.statute = true := by decide
+
+theorem social_insurance_administration_article_31_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.SocialInsuranceAdministrationArticle31.sections = true := by decide
+
+theorem pension_fund_investment_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PensionFundInvestment.statute = true := by decide
+
+theorem pension_fund_investment_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PensionFundInvestment.sections = true := by decide
+
+theorem work_injury_regulation_article_25_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.WorkInjuryRegulationArticle25.statute = true := by decide
+
+theorem work_injury_regulation_article_25_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.WorkInjuryRegulationArticle25.sections = true := by decide
+
+theorem online_judicial_auction_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.OnlineJudicialAuction.statute = true := by decide
+
+theorem online_judicial_auction_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.OnlineJudicialAuction.sections = true := by decide
 
 theorem all_historical_refs_locate :
     historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide
