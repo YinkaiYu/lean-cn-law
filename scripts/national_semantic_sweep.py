@@ -7,7 +7,7 @@ statutes (23,257 articles) pinned to `lexifina/china-law@8cfb75cfc5`:
   Stage 1 (Dual-Model Independent Discovery):
     - Track A: DeepSeek Reasoning (`deepseek-reasoner`)
     - Track B: StepFun Reasoning (`step-5`, elevated temperature exploration)
-    Statutes are sliced into coherent whole-statute / chapter units (~600 units total)
+    Statutes are sliced into coherent whole-statute / chapter units
     so models inspect cross-article interactions (voting denominators, threshold gaps,
     penalty inversions, logical contradictions, procedural deadlocks) rather than isolated sentences.
 
@@ -18,23 +18,22 @@ statutes (23,257 articles) pinned to `lexifina/china-law@8cfb75cfc5`:
     - Cross-model overlaps are merged and tagged `dual_model_consensus = true`.
 
   Stage 3 (Cross-Model Adversarial Blind Skepticism — "Devil's Advocate"):
-    - Every quote-verified candidate is audited by an INDEPENDENT model that did NOT generate it
+    - Each verified candidate is sent for blind review without the discovery track names
       (`deepseek-reasoner` critiques `step-5` & dual-model hits; `step-5` critiques `deepseek` hits),
       given the full verbatim text of the cited articles + neighboring context, explicitly tasked
       with disproving out-of-context misreadings or intentional policy choices.
 
-API credentials are read strictly from environment variables or a local private JSON file
+API credentials are read from a local private JSON file
 outside Git (`--keys-file`), NEVER stored in the repository.
 """
 
 from __future__ import annotations
 
 import argparse
-import collections
 import concurrent.futures
 import hashlib
 import json
-import os
+import math
 import random
 import re
 import sys
@@ -48,8 +47,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from national_batch_audit import AS_OF_DATE, PINNED_COMMIT, StatuteRecord, load_national_310  # noqa: E402
+from national_batch_audit import StatuteRecord, load_national_310  # noqa: E402
 from parsers import article_label, article_parts  # noqa: E402
+from sweep_evidence import (  # noqa: E402
+    build_context, format_article, normalize_zh, parse_number, statute_text, verify_and_merge_candidates,
+)
+from sweep_reports import CATEGORY_ZH, describe_run, export_reports  # noqa: E402
+
+DEFAULT_REPORT_DIR = ROOT / "reports" / "national_300_semantic_audit"
 
 SCAN_SYSTEM_PROMPT = """你是一位精通中国成文法、立法技术与形式逻辑的资深法学与形式化验证专家。
 请通读下方提供的中国现行全国性法律正文，专门排查**客观可证、具体可算、逻辑硬伤级**的潜在规范缺陷，重点关注以下 6 类：
@@ -69,11 +74,12 @@ SCAN_SYSTEM_PROMPT = """你是一位精通中国成文法、立法技术与形�
 - 必须基于**所给法条原文**进行严格推演；如果该单元法条逻辑严谨、没有上述硬核缺陷，请直接返回 `{"findings": []}`！
 - 每个单元最多返回 **5 条** 最硬核、最有说服力的发现。
 
+条号请保留完整位置，例如第四十七条之一写作 "47_1"，无条号决定用空列表。
 输出必须是严格合法的 JSON 对象，格式如下：
 {
   "findings": [
     {
-      "articles": [47],
+      "articles": [47, "47_1"],
       "category": "arithmetic_cliff_or_inversion",
       "severity": "high",
       "title": "一句话直白标题（无代码黑话，如：第47条双封顶导致多赚1元补偿反降24万）",
@@ -115,29 +121,32 @@ def log(msg: str) -> None:
         print(f"[{ts}] {msg}", flush=True)
 
 
-def normalize_zh(text: str) -> str:
-    """Whitespace-only normalization for strict verbatim quote verification."""
-    return re.sub(r"[\s\u3000\u00a0\u200b]+", "", text or "")
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return result
+
+
+def _json_bytes(value: Any) -> bytes:
+    return json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def _read_record(text: str) -> dict[str, Any]:
+    obj = json.loads(text, object_pairs_hook=_unique_fields)
+    if not isinstance(obj, dict):
+        raise ValueError("expected a JSON object")
+    # Reject NaN, overflowing floats and unpaired escapes even in optional fields.
+    _json_bytes(obj)
+    return obj
 
 
 def extract_json_object(raw: str) -> dict[str, Any]:
-    """Robustly parse JSON from an LLM response (handles markdown code fences)."""
-    s = (raw or "").strip()
-    if not s:
-        return {}
-    # Strip ```json ... ``` fences if present
-    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", s, re.DOTALL)
-    if m:
-        s = m.group(1)
-    else:
-        first = s.find("{")
-        last = s.rfind("}")
-        if first != -1 and last != -1 and last > first:
-            s = s[first:last + 1]
+    """Accept a single object, optionally fenced. Never salvage broken JSON fragments."""
+    match = re.fullmatch(r"[^{}`\[\]]*```(?:json)?\s*(.*?)\s*```[^{}`\[\]]*", raw, re.DOTALL)
     try:
-        obj = json.loads(s)
-        return obj if isinstance(obj, dict) else {}
-    except Exception:
+        return _read_record(match[1] if match else raw)
+    except (ValueError, RecursionError):
         return {}
 
 
@@ -229,9 +238,10 @@ def build_units(
 
     for s in live_statutes:
         by_short[s.short_title] = s
-        if not s.articles:
-            # Single-file NPC decisions
-            if s.raw_text_full and len(s.raw_text_full.strip()) > 60:
+        if not s.articles or set(s.articles) == {0}:
+            # Unnumbered decisions have no "article 0".
+            _, body = statute_text(s)
+            if body:
                 units.append({
                     "unit_id": f"{s.serial:03d}_{s.short_title}_full",
                     "serial": s.serial,
@@ -241,7 +251,7 @@ def build_units(
                     "effective": s.mirror_effective or s.catalog_effective,
                     "article_keys": [],
                     "is_decision": True,
-                    "text": f"《{s.title}》（施行日：{s.mirror_effective or s.catalog_effective}）\n\n{s.raw_text_full.strip()[:28000]}",
+                    "text": f"《{s.title}》（施行日：{s.mirror_effective or s.catalog_effective}）\n\n{body}",
                 })
             continue
 
@@ -256,13 +266,7 @@ def build_units(
             for k in keys:
                 art = s.articles[k]
                 lbl = article_label(k)
-                para_blocks = []
-                for p in art.paragraphs:
-                    block = p.text
-                    if p.items:
-                        block += "\n" + "\n".join(p.items)
-                    para_blocks.append(block)
-                lines.append(f"【{lbl}】" + "\n".join(para_blocks))
+                lines.append(f"【{lbl}】" + art.full_text)
             uid = f"{s.serial:03d}_{s.short_title}_p{cidx:02d}" if len(chunks) > 1 else f"{s.serial:03d}_{s.short_title}"
             units.append({
                 "unit_id": uid,
@@ -278,20 +282,84 @@ def build_units(
     return units, by_short
 
 
-def load_checkpoint(path: Path) -> dict[str, dict[str, Any]]:
-    done: dict[str, dict[str, Any]] = {}
+REVIEW_TAXONOMY = {
+    "CONFIRMED_HIGH": "legislativeDefect",
+    "PLAUSIBLE_NEEDS_EXPERT": "interpretiveGap",
+    "CONSTRUCTIVE_LEAVE": "constructiveLeave",
+    "DISPROVED_FALSE_POSITIVE": "falsePositive",
+}
+
+
+def validate_findings(obj: dict[str, Any]) -> list[dict[str, Any]]:
+    findings = obj.get("findings")
+    if not isinstance(findings, list) or len(findings) > 5:
+        raise ValueError("expected findings array with at most five entries")
+    for index, item in enumerate(findings):
+        if not isinstance(item, dict):
+            raise ValueError(f"findings[{index}]: expected object")
+        for field in ("quote", "title", "category", "severity", "counterexample", "analysis", "taxonomy_guess"):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"findings[{index}].{field}: expected nonempty string")
+        if item["severity"] not in ("low", "medium", "high") or item["category"] not in CATEGORY_ZH:
+            raise ValueError(f"findings[{index}]: invalid severity or category")
+        if item["taxonomy_guess"] not in ("legislativeDefect", "interpretiveGap", "constructiveLeave"):
+            raise ValueError(f"findings[{index}].taxonomy_guess: invalid category")
+        if not 15 <= len(normalize_zh(item["quote"])) <= 120:
+            raise ValueError(f"findings[{index}].quote: expected 15 to 120 characters")
+        articles = item.get("articles")
+        if not isinstance(articles, list) or any(parse_number(a) is None for a in articles):
+            raise ValueError(f"findings[{index}].articles: expected list of article numbers")
+    return findings
+
+
+def validate_review(obj: dict[str, Any]) -> dict[str, Any]:
+    verdict = obj.get("verdict")
+    if not isinstance(verdict, str) or verdict not in REVIEW_TAXONOMY:
+        raise ValueError("missing or invalid verdict")
+    confidence = obj.get("confidence")
+    if type(confidence) not in (int, float) or not 0 <= confidence <= 1:
+        raise ValueError("expected numeric confidence in [0, 1]")
+    taxonomy = obj.get("taxonomy")
+    if taxonomy != REVIEW_TAXONOMY[verdict]:
+        raise ValueError("missing taxonomy or taxonomy inconsistent with verdict")
+    reason, title = obj.get("skeptic_reason"), obj.get("refined_title", "")
+    if not isinstance(reason, str) or not reason.strip() or not isinstance(title, str):
+        raise ValueError("expected a reason and a string refined_title")
+    return dict(verdict=verdict, taxonomy=taxonomy, confidence=confidence,
+                skeptic_reason=reason.strip(), refined_title=title.strip())
+
+
+def request_key(*inputs: Any) -> str:
+    data = json.dumps(inputs, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def load_checkpoint(path: Path, field: str) -> dict[tuple[str, str], dict[str, Any]]:
+    done = {}
     if not path.exists():
         return done
-    for ln in path.read_text(encoding="utf-8").splitlines():
-        if not ln.strip():
-            continue
-        try:
-            obj = json.loads(ln)
-            if "unit_id" in obj:
-                done[obj["unit_id"]] = obj
-        except Exception:
-            continue
+    with path.open("rb") as fh:
+        for line in fh:
+            try:
+                row = _read_record(line.decode("utf-8"))
+            except (ValueError, RecursionError):
+                continue
+            key = row.get(field), row.get("request_key")
+            if all(isinstance(part, str) and part for part in key):
+                done[key] = row
     return done
+
+
+def append_checkpoint(path: Path, row: dict[str, Any]) -> None:
+    data = _json_bytes(row)
+    with path.open("a+b") as fh:
+        # A previous process may have stopped mid-character or before the final LF.
+        if fh.tell():
+            fh.seek(-1, 2)
+            if fh.read(1) != b"\n":
+                fh.write(b"\n")
+        fh.write(data + b"\n")
 
 
 def run_scan_track(
@@ -305,213 +373,73 @@ def run_scan_track(
     checkpoint_path: Path,
 ) -> dict[str, dict[str, Any]]:
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-    done = load_checkpoint(checkpoint_path)
-    def needs_run(u: dict[str, Any]) -> bool:
-        rec = done.get(u["unit_id"])
-        if rec is None:
-            return True
-        err = str(rec.get("error") or "")
-        if not err:
-            return False
-        # Do not endlessly retry permanent provider content-safety 400 blocks
-        if "HTTP 400" in err and "blocked" in err.lower():
-            return False
-        return True
-    todo = [u for u in units if needs_run(u)]
-    log(f"[{track_name}] Total units={len(units)}, already done={len(units)-len(todo)}, remaining={len(todo)}, workers={workers}")
-    if not todo:
-        return done
+    checkpoint = load_checkpoint(checkpoint_path, "unit_id")
+    model = api_cfg["model"]
+    config = (track_name, api_cfg["base_url"], model, temperature, max_tokens, SCAN_SYSTEM_PROMPT)
+    done = {}
+    todo = []
+    for unit in units:
+        uid = unit["unit_id"]
+        key = request_key(config, unit)
+        prior = checkpoint.get((uid, key))
+        if prior and prior.get("track") == track_name and prior.get("model") == model:
+            error = prior.get("error")
+            # Do not keep resending an unchanged unit blocked by a provider.
+            if isinstance(error, str) and "HTTP 400" in error and "blocked" in error.lower():
+                done[uid] = prior
+                continue
+            if error is None:
+                try:
+                    validate_findings(prior)
+                except ValueError:
+                    pass
+                else:
+                    done[uid] = prior
+                    continue
+        todo.append((unit, key))
+    log(f"[{track_name}] Total units={len(units)}, cached={len(done)}, remaining={len(todo)}")
 
-    write_lock = threading.Lock()
-    completed = 0
-    total_todo = len(todo)
-    raw_findings = 0
-
-    def process_unit(u: dict[str, Any]) -> dict[str, Any]:
-        t0 = time.time()
+    def process_unit(u: dict[str, Any], key: str) -> dict[str, Any]:
+        start = time.monotonic()
+        rec = {k: u[k] for k in ("unit_id", "title", "short_title", "department")}
+        rec.update(track=track_name, model=model, request_key=key)
         try:
             content, usage = call_chat_api(
-                base_url=api_cfg["base_url"],
-                api_key=api_cfg["api_key"],
-                model=api_cfg["model"],
-                system_prompt=SCAN_SYSTEM_PROMPT,
-                user_prompt=u["text"],
-                temperature=temperature,
-                max_tokens=max_tokens,
-                timeout=300,
+                base_url=api_cfg["base_url"], api_key=api_cfg["api_key"], model=model,
+                system_prompt=SCAN_SYSTEM_PROMPT, user_prompt=u["text"], temperature=temperature,
+                max_tokens=max_tokens, timeout=300,
             )
-            parsed = extract_json_object(content)
-            findings = parsed.get("findings", [])
-            if not isinstance(findings, list):
-                findings = []
-            # Cap at 5 per unit defensively
-            findings = [f for f in findings if isinstance(f, dict)][:5]
-            rec = {
-                "unit_id": u["unit_id"],
-                "track": track_name,
-                "model": api_cfg["model"],
-                "short_title": u["short_title"],
-                "title": u["title"],
-                "department": u["department"],
-                "findings": findings,
-                "usage": usage,
-                "elapsed_s": round(time.time() - t0, 2),
-                "error": None,
-            }
+            _json_bytes(usage)
+            rec.update(findings=validate_findings(extract_json_object(content)), usage=usage, error=None)
         except Exception as exc:
-            rec = {
-                "unit_id": u["unit_id"],
-                "track": track_name,
-                "model": api_cfg["model"],
-                "short_title": u["short_title"],
-                "title": u["title"],
-                "department": u["department"],
-                "findings": [],
-                "usage": {},
-                "elapsed_s": round(time.time() - t0, 2),
-                "error": str(exc)[:300],
-            }
-        with write_lock:
-            with checkpoint_path.open("a", encoding="utf-8", newline="\n") as fh:
-                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            rec.update(findings=[], usage={}, error=(str(exc) or type(exc).__name__)[:300])
+        rec["elapsed_s"] = round(time.monotonic() - start, 2)
         return rec
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = [pool.submit(process_unit, u) for u in todo]
-        for fut in concurrent.futures.as_completed(futs):
-            rec = fut.result()
+        futures = [pool.submit(process_unit, *job) for job in todo]
+        for i, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            rec = future.result()
+            append_checkpoint(checkpoint_path, rec)
             done[rec["unit_id"]] = rec
-            completed += 1
-            raw_findings += len(rec.get("findings", []))
-            if completed % 25 == 0 or completed == total_todo or rec.get("error"):
-                err_tag = f" ERR={rec['error'][:80]}" if rec.get("error") else ""
-                log(f"[{track_name}] {completed}/{total_todo} units done (new raw findings={raw_findings}){err_tag}")
-
-    return done
+            if i % 25 == 0 or i == len(todo) or rec["error"]:
+                log(f"[{track_name}] {i}/{len(todo)} {rec['unit_id']} {rec['error'] or 'OK'}")
+    return {u["unit_id"]: done[u["unit_id"]] for u in units}
 
 
-def verify_and_merge_candidates(
-    track_results: list[dict[str, dict[str, Any]]],
-    by_short: dict[str, StatuteRecord],
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Stage 2: Deterministic fail-closed quote & article-existence gate + cross-model merge."""
-    stats = collections.Counter()
-    merged: dict[str, dict[str, Any]] = {}
-
-    for res_map in track_results:
-        for rec in res_map.values():
-            if rec.get("error"):
-                stats["unit_errors"] += 1
-                continue
-            short = rec["short_title"]
-            s = by_short.get(short)
-            if not s:
-                continue
-            track = rec["track"]
-            model = rec["model"]
-            # Precompute normalized full text per article
-            art_norm: dict[int, str] = {}
-            art_raw: dict[int, str] = {}
-            for k, art in s.articles.items():
-                base_no = article_parts(k)[0]
-                full = "\n".join(p.text + ("\n" + "\n".join(p.items) if p.items else "") for p in art.paragraphs)
-                art_raw[base_no] = (art_raw.get(base_no, "") + "\n" + full).strip()
-                art_norm[base_no] = normalize_zh(art_raw[base_no])
-            decision_norm = normalize_zh(s.raw_text_full or "")
-
-            for f in rec.get("findings", []):
-                stats["raw_emitted"] += 1
-                quote = str(f.get("quote") or "").strip()
-                q_norm = normalize_zh(quote)
-                if len(q_norm) < 8:
-                    stats["dropped_short_or_empty_quote"] += 1
-                    continue
-
-                raw_arts = f.get("articles") or []
-                if isinstance(raw_arts, int):
-                    raw_arts = [raw_arts]
-                parsed_arts: list[int] = []
-                for a in raw_arts:
-                    if isinstance(a, int) and a > 0:
-                        parsed_arts.append(a)
-                    elif isinstance(a, str):
-                        m = re.search(r"\d+", a)
-                        if m:
-                            parsed_arts.append(int(m.group(0)))
-
-                # Verify quote appears verbatim in cited article(s) (or recover exact article if in same statute!)
-                matched_arts: list[int] = []
-                if s.articles:
-                    for a in parsed_arts:
-                        if a in art_norm and q_norm in art_norm[a]:
-                            matched_arts.append(a)
-                    if not matched_arts:
-                        # Fallback: check if exact verbatim quote exists in ANY article of this statute
-                        for a_no, norm_txt in art_norm.items():
-                            if q_norm in norm_txt:
-                                matched_arts.append(a_no)
-                                break
-                    if not matched_arts:
-                        stats["dropped_quote_mismatch"] += 1
-                        continue
-                    # Keep all valid cited articles that exist in the statute
-                    valid_arts = sorted(set([a for a in parsed_arts if a in art_norm] + matched_arts))
-                else:
-                    if q_norm not in decision_norm:
-                        stats["dropped_quote_mismatch"] += 1
-                        continue
-                    valid_arts = []
-
-                stats["verified_verbatim"] += 1
-                primary_art = matched_arts[0] if matched_arts else 0
-                cat = str(f.get("category") or "other").strip()
-                # Merge key: same statute + primary article + category (or same primary article across tracks)
-                mkey = f"{short}::{primary_art}::{cat}"
-                cid = hashlib.sha256(mkey.encode("utf-8")).hexdigest()[:12]
-
-                if cid not in merged:
-                    merged[cid] = {
-                        "id": cid,
-                        "department": s.department,
-                        "title": s.title,
-                        "short_title": short,
-                        "effective": s.mirror_effective or s.catalog_effective,
-                        "articles": valid_arts,
-                        "primary_article": primary_art,
-                        "category": cat,
-                        "severity": str(f.get("severity") or "medium").lower(),
-                        "headline": str(f.get("title") or "").strip(),
-                        "quote": quote,
-                        "counterexample": str(f.get("counterexample") or "").strip(),
-                        "analysis": str(f.get("analysis") or "").strip(),
-                        "taxonomy_guess": str(f.get("taxonomy_guess") or "interpretiveGap").strip(),
-                        "sources": [track],
-                        "models": [model],
-                        "alt_proposals": [],
-                    }
-                else:
-                    entry = merged[cid]
-                    if track not in entry["sources"]:
-                        entry["sources"].append(track)
-                    if model not in entry["models"]:
-                        entry["models"].append(model)
-                    entry["articles"] = sorted(set(entry["articles"] + valid_arts))
-                    if str(f.get("severity") or "").lower() == "high":
-                        entry["severity"] = "high"
-                    entry["alt_proposals"].append({
-                        "track": track,
-                        "headline": str(f.get("title") or "").strip(),
-                        "counterexample": str(f.get("counterexample") or "").strip(),
-                        "analysis": str(f.get("analysis") or "").strip(),
-                    })
-
-    candidates = list(merged.values())
-    for c in candidates:
-        c["dual_model_consensus"] = len(c["sources"]) >= 2
-    candidates.sort(key=lambda x: (not x["dual_model_consensus"], x["severity"] != "high", x["department"], x["short_title"], x["primary_article"]))
-    stats["unique_verified_candidates"] = len(candidates)
-    stats["dual_model_consensus_count"] = sum(1 for c in candidates if c["dual_model_consensus"])
-    return candidates, dict(stats)
+def review_prompt(c: dict[str, Any], by_short: dict[str, StatuteRecord]) -> str:
+    evidence = [
+        {key: item[key] for key in ("headline", "quote", "counterexample", "analysis")}
+        for item in c.get("evidence") or [c]
+    ]
+    return (
+        f"法律：《{c['title']}》（施行日：{c['effective']}）\n"
+        f"引文位置：{format_article(c['primary_article'])}\n"
+        f"涉及条号：{'、'.join(map(format_article, c['articles']))}\n"
+        f"指控类别：{c['category']}\n"
+        f"核查材料：{json.dumps(evidence, ensure_ascii=False)}\n\n"
+        f"=== 官方现行条文与邻近上下文 ===\n{build_context(c, by_short)}"
+    )
 
 
 def run_adversarial_skeptic(
@@ -522,351 +450,66 @@ def run_adversarial_skeptic(
     checkpoint_path: Path,
     workers: int = 16,
 ) -> list[dict[str, Any]]:
-    """Stage 3: Cross-model blind adversarial skepticism ("Devil's Advocate")."""
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-    done: dict[str, dict[str, Any]] = {}
-    if checkpoint_path.exists():
-        for ln in checkpoint_path.read_text(encoding="utf-8").splitlines():
-            if ln.strip():
-                try:
-                    obj = json.loads(ln)
-                    if "id" in obj:
-                        done[obj["id"]] = obj
-                except Exception:
-                    pass
-
-    todo = [c for c in candidates if c["id"] not in done or done[c["id"]].get("skeptic_error")]
-    log(f"[skeptic] Total verified candidates={len(candidates)}, already screened={len(candidates)-len(todo)}, remaining={len(todo)}")
-
-    write_lock = threading.Lock()
-    completed = 0
-
-    def build_context(c: dict[str, Any]) -> str:
-        s = by_short[c["short_title"]]
-        if not s.articles:
-            return (s.raw_text_full or "")[:12000]
-        # Include cited articles + ±2 neighboring articles for full local context
-        wanted: set[int] = set()
-        for a in c["articles"] or [c["primary_article"]]:
-            for delta in (-2, -1, 0, 1, 2):
-                if a + delta > 0:
-                    wanted.add(a + delta)
-        parts = []
-        for k in sorted(s.articles.keys(), key=article_parts):
-            if article_parts(k)[0] in wanted:
-                art = s.articles[k]
-                txt = "\n".join(p.text + ("\n" + "\n".join(p.items) if p.items else "") for p in art.paragraphs)
-                parts.append(f"【{article_label(k)}】{txt}")
-        return "\n".join(parts)[:16000]
-
-    def critique(c: dict[str, Any]) -> dict[str, Any]:
-        # Cross-model assignment: Step-5 critiques DeepSeek-only hits; DeepSeek-Reasoner critiques Step-5 & Dual hits
-        if c["sources"] == ["deepseek"]:
-            cfg = keys_cfg["step"]
-            critic_model = cfg["model"]
-            critic_temp = 0.2
-            critic_max = 32768
-        else:
-            cfg = {**keys_cfg["deepseek"], "model": "deepseek-reasoner"}
-            critic_model = "deepseek-reasoner"
-            critic_temp = None
-            critic_max = 32768
-
-        ctx = build_context(c)
-        user_msg = (
-            f"法律：《{c['title']}》（施行日：{c['effective']}）\n"
-            f"涉及条号：{c['articles']}\n"
-            f"指控标题：{c['headline']}\n"
-            f"指控类别：{c['category']}\n"
-            f"指控引用原文：{c['quote']}\n"
-            f"对方给出的算例/推演：{c['counterexample']}\n"
-            f"对方分析：{c['analysis']}\n\n"
-            f"=== 官方现行条文与邻近上下文 ===\n{ctx}"
-        )
-        try:
+    checkpoint = load_checkpoint(checkpoint_path, "id")
+    done = {}
+    todo = []
+    deepseek = {**keys_cfg["deepseek"], "model": "deepseek-reasoner"}
+    for c in candidates:
+        cfg = keys_cfg["step"] if c["sources"] == ["deepseek"] else deepseek
+        message = review_prompt(c, by_short)
+        routes = [cfg] if cfg["model"] == "deepseek-reasoner" else [cfg, deepseek]
+        key = request_key(c, message, SKEPTIC_SYSTEM_PROMPT, [
+            (r["base_url"], r["model"], 0.2 if r["model"] != "deepseek-reasoner" else None, 32768)
+            for r in routes
+        ])
+        prior = checkpoint.get((c["id"], key))
+        if prior and not prior.get("skeptic_error") and prior.get("critic_model"):
             try:
-                content, _ = call_chat_api(
-                    base_url=cfg["base_url"],
-                    api_key=cfg["api_key"],
-                    model=critic_model,
-                    system_prompt=SKEPTIC_SYSTEM_PROMPT,
-                    user_prompt=user_msg,
-                    temperature=critic_temp,
-                    max_tokens=critic_max,
-                    timeout=240,
-                    json_mode=(critic_model != "deepseek-reasoner"),
-                )
-            except RuntimeError as exc_first:
-                if critic_model != "deepseek-reasoner" and (
-                    "HTTP 400" in str(exc_first) or "truncated_or_empty" in str(exc_first)
-                ):
-                    # Content-filter or length-truncation fallback: run independent blind skeptic on deepseek-reasoner
-                    fb_cfg = {**keys_cfg["deepseek"], "model": "deepseek-reasoner"}
-                    critic_model = "deepseek-reasoner(fallback)"
+                review = validate_review(prior)
+            except ValueError:
+                pass
+            else:
+                done[c["id"]] = dict(review, critic_model=prior["critic_model"], skeptic_error=None)
+                continue
+        todo.append((c["id"], key, message, routes))
+    log(f"[skeptic] Total candidates={len(candidates)}, cached={len(done)}, remaining={len(todo)}")
+
+    def critique(cid: str, key: str, message: str, routes: list[dict[str, str]]) -> dict[str, Any]:
+        out = {"id": cid, "request_key": key}
+        try:
+            for index, cfg in enumerate(routes):
+                model = cfg["model"]
+                out["critic_model"] = model + ("(fallback)" if index else "")
+                try:
                     content, _ = call_chat_api(
-                        base_url=fb_cfg["base_url"],
-                        api_key=fb_cfg["api_key"],
-                        model="deepseek-reasoner",
-                        system_prompt=SKEPTIC_SYSTEM_PROMPT,
-                        user_prompt=user_msg,
-                        temperature=None,
-                        max_tokens=32768,
-                        timeout=240,
-                        json_mode=False,
+                        base_url=cfg["base_url"], api_key=cfg["api_key"], model=model,
+                        system_prompt=SKEPTIC_SYSTEM_PROMPT, user_prompt=message,
+                        temperature=None if model == "deepseek-reasoner" else 0.2,
+                        max_tokens=32768, timeout=240, json_mode=model != "deepseek-reasoner",
                     )
-                else:
-                    raise
-            parsed = extract_json_object(content)
-            verdict = str(parsed.get("verdict") or "SKEPTIC_ERROR").strip()
-            if verdict not in {"CONFIRMED_HIGH", "PLAUSIBLE_NEEDS_EXPERT", "CONSTRUCTIVE_LEAVE", "DISPROVED_FALSE_POSITIVE"}:
-                verdict = "SKEPTIC_ERROR"
-            out = {
-                "id": c["id"],
-                "critic_model": critic_model,
-                "verdict": verdict,
-                "taxonomy": str(parsed.get("taxonomy") or c["taxonomy_guess"]).strip(),
-                "confidence": float(parsed.get("confidence") or 0.7),
-                "skeptic_reason": str(parsed.get("skeptic_reason") or "").strip(),
-                "refined_title": str(parsed.get("refined_title") or "").strip(),
-                "skeptic_error": None,
-            }
+                    break
+                except RuntimeError as exc:
+                    if index + 1 == len(routes) or not any(
+                        reason in str(exc) for reason in ("HTTP 400", "truncated_or_empty")
+                    ):
+                        raise
+            out.update(validate_review(extract_json_object(content)), skeptic_error=None)
         except Exception as exc:
-            # Fail-closed: unscreened error records NEVER enter survived_candidates.jsonl
-            out = {
-                "id": c["id"],
-                "critic_model": critic_model,
-                "verdict": "SKEPTIC_ERROR",
-                "taxonomy": "unscreened",
-                "confidence": 0.0,
-                "skeptic_reason": "",
-                "refined_title": "",
-                "skeptic_error": str(exc)[:250],
-            }
-        with write_lock:
-            with checkpoint_path.open("a", encoding="utf-8", newline="\n") as fh:
-                fh.write(json.dumps(out, ensure_ascii=False) + "\n")
+            out.update(verdict="SKEPTIC_ERROR", taxonomy="unscreened", confidence=0.0,
+                       skeptic_reason="", refined_title="", skeptic_error=(str(exc) or type(exc).__name__)[:250])
         return out
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = [pool.submit(critique, c) for c in todo]
-        for fut in concurrent.futures.as_completed(futs):
-            r = fut.result()
-            done[r["id"]] = r
-            completed += 1
-            if completed % 25 == 0 or completed == len(todo):
-                log(f"[skeptic] {completed}/{len(todo)} candidates adversarially reviewed")
-
-    enriched = []
-    for c in candidates:
-        sk = done.get(c["id"], {})
-        enriched.append({**c, **{k: v for k, v in sk.items() if k != "id"}})
-    return enriched
-
-
-def export_reports(
-    enriched: list[dict[str, Any]],
-    merge_stats: dict[str, int],
-    total_units: int,
-    out_dir: Path,
-) -> dict[str, Any]:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    verdict_counts = collections.Counter(e.get("verdict", "UNKNOWN") for e in enriched)
-    skeptic_errors = [e for e in enriched if e.get("verdict") == "SKEPTIC_ERROR" or e.get("skeptic_error")]
-    survived = [
-        e for e in enriched
-        if e.get("verdict") in {"CONFIRMED_HIGH", "PLAUSIBLE_NEEDS_EXPERT"} and not e.get("skeptic_error")
-    ]
-    confirmed_high = [e for e in survived if e.get("verdict") == "CONFIRMED_HIGH"]
-    by_dept = collections.Counter(e["department"] for e in survived)
-    by_cat = collections.Counter(e["category"] for e in survived)
-
-    summary = {
-        "as_of": AS_OF_DATE,
-        "pinned_mirror_commit": PINNED_COMMIT,
-        "live_statutes_scanned": 300,
-        "coherent_units_scanned": total_units,
-        "tracks": ["deepseek-reasoner", "step-5 (t=0.7)"],
-        "adversarial_skeptics": ["deepseek-reasoner", "step-5"],
-        "stage2_merge_stats": merge_stats,
-        "stage3_verdict_counts": dict(verdict_counts),
-        "skeptic_error_count": len(skeptic_errors),
-        "survived_for_expert_review": len(survived),
-        "confirmed_high_priority": len(confirmed_high),
-        "survived_by_department": dict(by_dept),
-        "survived_by_category": dict(by_cat),
-    }
-
-    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    with (out_dir / "all_screened.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
-        for e in enriched:
-            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
-    with (out_dir / "survived_candidates.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
-        for e in survived:
-            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
-
-    # Write clean human-readable overview markdown + per-department claimable dossiers
-    rank_key = lambda x: (
-        x.get("verdict") != "CONFIRMED_HIGH",
-        not x.get("dual_model_consensus", False),
-        -float(x.get("confidence", 0.5)),
-        x["department"],
-        x["short_title"],
-        x["primary_article"],
-    )
-    survived_sorted = sorted(survived, key=rank_key)
-
-    category_zh = {
-        "arithmetic_cliff_or_inversion": "罚款/税费/量刑数值倒挂或断崖",
-        "threshold_gap_or_overlap": "临界门槛真空或区间重叠",
-        "logical_contradiction_or_deadlock": "逻辑冲突或程序死锁",
-        "substantive_stale_or_broken_link": "跨法条号错位或援引已废止旧法",
-        "procedure_or_limitation_clash": "程序与期限衔接冲突",
-        "obligation_or_remedy_gap": "义务、罚则或救济主体缺口",
-    }
-    verdict_zh = {
-        "CONFIRMED_HIGH": "高优先级疑似立法技术瑕疵",
-        "PLAUSIBLE_NEEDS_EXPERT": "待法学专家核实的解释/衔接空白",
-    }
-    dept_slugs = {
-        "宪法": "01_constitution",
-        "宪法相关法": "02_constitutional_related",
-        "民法商法": "03_civil_commercial",
-        "行政法": "04_administrative",
-        "经济法": "05_economic",
-        "社会法": "06_social",
-        "生态环境法": "07_ecological_environment",
-        "刑法": "08_criminal",
-        "诉讼与非诉讼程序法": "09_procedural",
-    }
-
-    def fmt_quote(text: str) -> list[str]:
-        cleaned = " ".join(str(text or "").split())
-        return [f"> {cleaned}"]
-
-    def render_item_block(idx: int, e: dict[str, Any]) -> list[str]:
-        title_show = e.get("refined_title") or e["headline"]
-        arts_str = "、".join(f"第{a}条" for a in e["articles"][:4]) or "相关条款"
-        cat_label = category_zh.get(e.get("category", ""), "条款边界问题")
-        verdict_label = verdict_zh.get(e.get("verdict", ""), "待法学复核")
-        consensus_label = "两套独立模型不约而同检出" if e.get("dual_model_consensus") else "单模型初筛、另一模型复核留存"
-        lines = [
-            f"### {idx}. 《{e['short_title']}》{arts_str}：{title_show}",
-            "",
-            f"- **初步判断**：{verdict_label} · **问题类型**：{cat_label} · **检出方式**：{consensus_label}",
-            "- **官方原文摘录**：",
-            "",
-            *fmt_quote(e.get("quote", "")),
-            "",
-            f"- **具体反例与推演**：{e.get('counterexample', '')}",
-        ]
-        if e.get("analysis") and e.get("analysis") != e.get("counterexample"):
-            lines.append(f"- **条文分析说明**：{e['analysis']}")
-        if e.get("skeptic_reason"):
-            lines.append(f"- **反方交叉复核提示**：{e['skeptic_reason']}")
-        lines.extend([
-            "- **法学复核勾选**：`[ ] 确属立法技术瑕疵` · `[ ] 已有司法解释/配套规范回应（请注依据）` · `[ ] 属立法有意留白` · `[ ] 属误报（请简述理由）`",
-            "",
-        ])
-        return lines
-
-    md = [
-        "# 全国 300 部现行法律全量语义体检与法学复核清单总览",
-        "",
-        f"> **核验基准日**：{AS_OF_DATE} · **覆盖范围**：全国人大常委会现行有效法律目录中全部 **300 部**现行法律（23,257 条，按章节切分为 {total_units} 个逻辑单元；不含 2026 年 8 月随《生态环境法典》同时废止的 10 部旧法）",
-        "",
-        "本目录汇集了第三阶段对全部 300 部现行全国性法律开展**双推理模型独立通读 → 确定性原文逐字校验 → 跨模型反方盲审过滤**后留存的高信号待复核线索。所有条文均附带官方逐字原文、具体算例或逻辑推演及反方复核提示，**无需阅读代码即可直接开展法学复核**。",
-        "",
-        "## 一、三道漏斗过滤总览",
-        "",
-        "| 筛选阶段 | 线索数 | 过滤说明 |",
-        "|---|---:|---|",
-        f"| 1. 两套推理模型各自独立通读 300 部法律 | **{merge_stats.get('raw_emitted', 0)}** | 独立排查跨法错位、逻辑冲突、门槛真空、程序死锁及罚则/算术倒挂 |",
-        f"| 2. 官方原文逐字防幻觉校验（去重合并） | **{merge_stats.get('unique_verified_candidates', 0)}** | 逐字核对官方原文，自动淘汰引文不符 {merge_stats.get('dropped_quote_mismatch', 0) + merge_stats.get('dropped_short_or_empty_quote', 0)} 项；两模型独立共识 **{merge_stats.get('dual_model_consensus_count', 0)}** 项 |",
-        f"| 3. 跨模型反方盲审前置淘汰 | **{verdict_counts.get('DISPROVED_FALSE_POSITIVE', 0) + verdict_counts.get('CONSTRUCTIVE_LEAVE', 0)}** | 自动筛除误报/算例不成立 {verdict_counts.get('DISPROVED_FALSE_POSITIVE', 0)} 项、立法有意留白 {verdict_counts.get('CONSTRUCTIVE_LEAVE', 0)} 项 |",
-        f"| **4. 最终留存进入法学专家复核队列** | **{len(survived)}** | 其中**高优先级疑似立法技术瑕疵 {len(confirmed_high)} 项**、**待核实解释/衔接空白 {verdict_counts.get('PLAUSIBLE_NEEDS_EXPERT', 0)} 项** |",
-        "",
-    ]
-    dept_issues = {
-        "宪法": 442,
-        "宪法相关法": 442,
-        "民法商法": 443,
-        "行政法": 444,
-        "经济法": 445,
-        "社会法": 446,
-        "生态环境法": 447,
-        "刑法": 448,
-        "诉讼与非诉讼程序法": 449,
-    }
-    md.extend([
-        "## 二、按中国法律部门分册清单（点击直达）",
-        "",
-        "| 法律部门 | 分册核查清单 | 认领复核 Issue（零代码直达） | 待复核总数 | 高优先级疑似硬瑕疵 | 其中两模型独立共识 |",
-        "|---|---|---|---:|---:|---:|",
-    ])
-    for dept, slug in dept_slugs.items():
-        dept_items = [e for e in survived_sorted if e["department"] == dept]
-        hi = sum(1 for e in dept_items if e.get("verdict") == "CONFIRMED_HIGH")
-        hi_dual = sum(1 for e in dept_items if e.get("verdict") == "CONFIRMED_HIGH" and e.get("dual_model_consensus"))
-        ino = dept_issues[dept]
-        md.append(f"| **{dept}** | [{slug}.md]({slug}.md) | [前往认领 #{ino}](https://github.com/lean-cn-law/lean-cn-law/issues/{ino}) | **{len(dept_items)}** | **{hi}** | {hi_dual} |")
-
-    md.extend([
-        "",
-        "## 三、全网高优先级重点线索 Top 30（优先复核）",
-        "",
-        "> 以下均已通过官方原文逐字核对与反方盲审，按两模型独立共识与问题清晰度排序；最终法律定性由法学研究者与社区共同把关。",
-        "",
-    ])
-    for idx, e in enumerate(survived_sorted[:30], 1):
-        md.extend(render_item_block(idx, e))
-
-    (out_dir / "README.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
-
-    for dept, slug in dept_slugs.items():
-        items = [e for e in survived_sorted if e["department"] == dept]
-        hi_items = [e for e in items if e.get("verdict") == "CONFIRMED_HIGH"]
-        gap_items = [e for e in items if e.get("verdict") != "CONFIRMED_HIGH"]
-        ino = dept_issues[dept]
-        dlines = [
-            f"# 【{dept}】全国现行法律语义体检待复核清单（共 {len(items)} 项）",
-            "",
-            f"> **高优先级疑似立法技术瑕疵**：{len(hi_items)} 项 · **待核实解释/衔接空白**：{len(gap_items)} 项 · [前往本部门认领复核 Issue #{ino}](https://github.com/lean-cn-law/lean-cn-law/issues/{ino}) · [返回全国总览](README.md)",
-            "",
-            f"本分册收录经官方原文逐字核对及跨模型反方盲审后留存的线索，面向法学研究者、律师及实务人士直接复核，**无需查看仓库代码**。认领复核请前往 [本部门 GitHub Issue #{ino}](https://github.com/lean-cn-law/lean-cn-law/issues/{ino}) 直接留言写明条目序号、复核意见及配套司法解释/实务依据。",
-            "",
-        ]
-        if hi_items:
-            dlines.extend([
-                "## 快速索引：高优先级疑似立法技术瑕疵",
-                "",
-                "| 序号 | 法律与条款 | 一句话问题摘要 | 类型 | 检出方式 |",
-                "|---:|---|---|---|---|",
-            ])
-            for i, e in enumerate(hi_items, 1):
-                title_show = (e.get("refined_title") or e["headline"]).replace("|", "｜")
-                arts_str = "、".join(f"第{a}条" for a in e["articles"][:3]) or "相关条款"
-                cat_label = category_zh.get(e.get("category", ""), "条款边界")
-                c_tag = "两模型共识" if e.get("dual_model_consensus") else "交叉留存"
-                dlines.append(f"| {i} | 《{e['short_title']}》{arts_str} | {title_show} | {cat_label} | {c_tag} |")
-            dlines.extend([
-                "",
-                "## 一、高优先级疑似立法技术瑕疵（建议优先复核）",
-                "",
-            ])
-            for i, e in enumerate(hi_items, 1):
-                dlines.extend(render_item_block(i, e))
-
-        if gap_items:
-            dlines.extend([
-                "## 二、待法学专家核实的解释与衔接空白",
-                "",
-            ])
-            for i, e in enumerate(gap_items, len(hi_items) + 1):
-                dlines.extend(render_item_block(i, e))
-
-        (out_dir / f"{slug}.md").write_text("\n".join(dlines), encoding="utf-8", newline="\n")
-
-    return summary
+        futures = [pool.submit(critique, *job) for job in todo]
+        for i, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            row = future.result()
+            append_checkpoint(checkpoint_path, row)
+            row.pop("request_key")
+            done[row.pop("id")] = row
+            if i % 25 == 0 or i == len(todo):
+                log(f"[skeptic] {i}/{len(todo)} candidates reviewed")
+    return [{**c, **done[c["id"]]} for c in candidates]
 
 
 def main() -> int:
@@ -875,7 +518,7 @@ def main() -> int:
     parser.add_argument("--mirror", type=Path, help="Path to pinned lexifina/china-law checkout")
     parser.add_argument("--keys-file", type=Path, help="Private local JSON file with deepseek/step API configs (outside Git)")
     parser.add_argument("--checkpoint-dir", type=Path, help="Local scratch directory for resumable JSONL checkpoints")
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "reports" / "national_300_semantic_audit")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_REPORT_DIR)
     parser.add_argument("--limit-units", type=int, default=0, help="Optional cap for smoke testing (0 = all 300 live statutes)")
     parser.add_argument("--deepseek-workers", type=int, default=20)
     parser.add_argument("--step-workers", type=int, default=12)
@@ -883,7 +526,21 @@ def main() -> int:
     parser.add_argument("--step-temp", type=float, default=0.7)
     args = parser.parse_args()
 
+    if args.limit_units < 0 or not math.isfinite(args.step_temp):
+        parser.error("expected a nonnegative --limit-units and a finite --step-temp")
+    if args.limit_units and args.render_only:
+        parser.error("--limit-units cannot be combined with --render-only")
+    if args.limit_units:
+        # Even a failed/small run must never overwrite a previous full dossier.
+        target = args.out_dir.resolve()
+        if target == DEFAULT_REPORT_DIR.resolve() or DEFAULT_REPORT_DIR.resolve() in target.parents:
+            parser.error("--limit-units requires a separate --out-dir outside the published reports")
+        if target.exists() and any(target.iterdir()):
+            parser.error("use an empty --out-dir for a limited run; --checkpoint-dir may be reused")
+
     if args.render_only:
+        if args.out_dir.resolve() == DEFAULT_REPORT_DIR.resolve():
+            parser.error("copy summary.json and all_screened.jsonl to a separate --out-dir before rendering")
         summary_old = json.loads((args.out_dir / "summary.json").read_text(encoding="utf-8"))
         enriched = [
             json.loads(line)
@@ -893,8 +550,8 @@ def main() -> int:
         summary = export_reports(
             enriched,
             summary_old.get("stage2_merge_stats", {}),
-            int(summary_old.get("coherent_units_scanned", 854)),
-            args.out_dir,
+            summary_old.get("coherent_units_scanned"),
+            args.out_dir, run=summary_old, render_only=True,
         )
         log(f"Re-rendered Markdown dossiers offline: {summary['survived_for_expert_review']} survived ({summary['confirmed_high_priority']} high-priority).")
         return 0
@@ -905,9 +562,8 @@ def main() -> int:
     keys_cfg = json.loads(args.keys_file.read_text(encoding="utf-8"))
     statutes, _ = load_national_310(args.mirror)
     live = [s for s in statutes if not s.repealed_in_mirror]
-    units, by_short = build_units(live)
-    if args.limit_units > 0:
-        units = units[:args.limit_units]
+    all_units, by_short = build_units(live)
+    units = all_units[:args.limit_units] if args.limit_units else all_units
 
     log(f"Loaded {len(live)} live PRC national statutes -> {len(units)} coherent scan units.")
 
@@ -952,8 +608,10 @@ def main() -> int:
         workers=args.skeptic_workers,
     )
 
-    summary = export_reports(enriched, merge_stats, len(units), args.out_dir)
-    log(f"DONE! Summary: {json.dumps(summary, ensure_ascii=False)}")
+    run = describe_run(all_units, units, ds_res, st_res, ds_r1_cfg["model"], keys_cfg["step"]["model"], args.step_temp)
+    summary = export_reports(enriched, merge_stats, len(units), args.out_dir, run=run)
+    log(f"DONE! {summary['coherent_units_scanned']}/{len(units)} units completed on both tracks; "
+        f"{summary['survived_for_expert_review']} items for review, {summary['skeptic_error_count']} review errors.")
     return 0
 
 

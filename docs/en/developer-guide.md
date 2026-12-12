@@ -214,6 +214,21 @@ For automated batch compilation across national laws, administrative regulations
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping.
 
+#### Trial runs and review of national semantic sweeps (M3.3)
+
+Online runs of `scripts/national_semantic_sweep.py` call model providers. Use the pinned mirror and a private configuration outside the repository. With `--limit-units`, choose a separate empty output directory for each trial. The checkpoint directory can be reused.
+
+```sh
+python scripts/national_semantic_sweep.py --mirror "$MIRROR" --keys-file "$KEYS" --checkpoint-dir "$CACHE" --limit-units 2 --out-dir "$TRIAL"
+python scripts/national_semantic_sweep.py --render-only --out-dir "$TRIAL"
+```
+
+Discovery reuses checkpoints for the same request, source text and model settings. Blind review also checks the candidate, examples and neighboring provisions. Records without request evidence require a fresh run. An explicit empty list counts as a successful scan. Invalid responses and failed reviews can be retried. The report's `scope` distinguishes selected units, units completed by both tracks and incomplete units. A statute counts as complete only when both tracks succeed on every unit.
+
+`quote_article` identifies the location of the quotation. The `articles` list also includes related provisions. Inserted articles retain their suffixes. Unnumbered decisions are checked against the body text. Ambiguous matches are excluded and counted separately. Agreement requires more than the same article and category. Inspect each track's quotation and example in `evidence`. All surviving leads require legal review. Offline rendering rebuilds only Markdown and marks missing scope information as unrecorded.
+
+To render a published dossier offline, copy its `summary.json` and `all_screened.jsonl` to a separate directory and pass that directory as `--out-dir`. The renderer rejects the published directory itself.
+
 #### Extracting explicit definitions (M3.2)
 
 Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
