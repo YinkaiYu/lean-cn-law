@@ -1,4 +1,5 @@
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
+import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleFruits
 import CnLaw
@@ -1397,6 +1398,7 @@ private def showCoreReport : IO Unit := do
 
 def main : IO Unit := do
   CnLaw.Semantics.CustodyTransfer.demoOutput
+  CnLaw.Semantics.MandateDirectBinding.demoOutput
   showCoreReport
   showMaternityLeave
   showPersonalPensionRecontribution
