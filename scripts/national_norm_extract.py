@@ -206,7 +206,7 @@ def validate_norm(
     raw_para = raw_norm["para"]
     if type(raw_para) is int:
         para_no = raw_para
-    elif isinstance(raw_para, str) and raw_para.strip().isdigit():
+    elif isinstance(raw_para, str) and raw_para.strip().isascii() and raw_para.strip().isdigit():
         para_no = int(raw_para.strip())
     else:
         return None, "invalid_para"
@@ -543,7 +543,12 @@ def run_extraction(args: argparse.Namespace) -> int:
 
         def worker(provider: str, wid: int) -> None:
             cfg = keys[provider]
-            fallback_provider = "deepseek" if provider == "step" and "deepseek" in keys else None
+            if provider == "step" and "deepseek" in keys:
+                fallback_provider = "deepseek"
+            elif provider == "deepseek" and "step" in keys:
+                fallback_provider = "step"
+            else:
+                fallback_provider = None
             while True:
                 try:
                     batch = work_q.get_nowait()
@@ -556,7 +561,10 @@ def run_extraction(args: argparse.Namespace) -> int:
                 try:
                     parsed, used_model = call_llm(provider, cfg, prompt, timeout=150 if provider == "step" else 90)
                 except Exception as exc:
-                    if fallback_provider:
+                    should_fallback = fallback_provider and (
+                        provider == "step" or "content_blocked" in str(exc)
+                    )
+                    if should_fallback:
                         try:
                             used_provider = fallback_provider
                             parsed, used_model = call_llm(fallback_provider, keys[fallback_provider], prompt, timeout=90)

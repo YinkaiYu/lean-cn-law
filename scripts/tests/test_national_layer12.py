@@ -238,6 +238,47 @@ class TestNationalLayer12(unittest.TestCase):
         parsed = extract_json_object(raw)
         self.assertEqual(len(parsed["norms"]), 1)
 
+    def test_validate_norm_rejects_unicode_superscript_para(self) -> None:
+        art = Article(
+            law_id="cn_06_015",
+            article_no=47,
+            header_raw="第四十七条",
+            paragraphs=[Paragraph(para_no=1, text="经济补偿按劳动者在本单位工作的年限支付。", line_no=3)],
+            open_texture=[],
+            source_file="法律/劳动合同法/第47条.md",
+            line_no=1,
+        )
+        res, err = validate_norm(
+            {
+                "article": "47",
+                "para": "²",
+                "kind": "duty",
+                "who": "用人单位",
+                "what": "支付补偿",
+                "quote": "经济补偿按劳动者在本单位工作的年限支付。",
+            },
+            "cn_06_015",
+            {"47": art},
+        )
+        self.assertIsNone(res)
+        self.assertEqual(err, "invalid_para")
+
+    def test_layer2_norm_coverage_report_and_exports_present(self) -> None:
+        cov_path = ROOT / "reports" / "national_300_norm_coverage.json"
+        self.assertTrue(cov_path.is_file(), "Missing reports/national_300_norm_coverage.json")
+        cov = json.loads(cov_path.read_text(encoding="utf-8"))
+        t = cov["totals"]
+        self.assertEqual(t["statutes_total"], 300)
+        self.assertEqual(t["statutes_with_norms"], 300)
+        self.assertGreaterEqual(t["article_coverage_pct"], 99.0)
+        self.assertGreaterEqual(t["paragraph_coverage_pct"], 99.0)
+        self.assertGreaterEqual(t["norms_compiled"], 45000)
+        self.assertEqual(t["rejected_at_compile"], {})
+        self.assertEqual(len(cov["by_department"]), len(DEPT_SPECS))
+        self.assertTrue((ROOT / "CnLawNational" / "N" / "Index.lean").is_file())
+        self.assertTrue((ROOT / "results" / "national_300_norms" / "numeric_penalty_catalog.jsonl").is_file())
+        self.assertTrue((ROOT / "results" / "national_300_norms" / "norm_tension_candidates.jsonl").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
