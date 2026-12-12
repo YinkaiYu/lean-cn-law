@@ -2781,3 +2781,29 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《民法典》时间效力司法解释深度形式化（法释〔2020〕15号第 1–5、8、14–15、20、23、25、27–28 条）
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art5_final_judgment_retrial_always_old
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art1_para1_after_always_code
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art2_beneficial_retroactivity_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art3_gap_filling_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art4_principle_only_reasoning
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art8_rescues_contract_iff
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art14_15_settled_estate_blocks_retroactivity
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art20_splits_at_commencement_day
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_cross_era_new_will_uses_civil_code
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art23_both_wills_pre2021_death_post2021_gap
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art25_boundary_split
+#print axioms CnLaw.Semantics.CivilCodeTimeEffect.art27_surety_transition_boundaries
+
+-- 最高法涉彩礼纠纷司法解释深度形式化（法释〔2024〕1号第 1–7 条联动婚姻家庭编解释（一）第 5 条）
+#print axioms CnLaw.Semantics.BridePriceRules.art3_exclusions_not_bride_price
+#print axioms CnLaw.Semantics.BridePriceRules.art4_divorce_bars_parent_co_parties
+#print axioms CnLaw.Semantics.BridePriceRules.art4_engagement_allows_actual_parents_iff
+#print axioms CnLaw.Semantics.BridePriceRules.art2_extortion_always_returns
+#print axioms CnLaw.Semantics.BridePriceRules.art5_married_without_divorce_requires_divorce
+#print axioms CnLaw.Semantics.BridePriceRules.art5_married_cohabited_exception_iff
+#print axioms CnLaw.Semantics.BridePriceRules.art5_single_prong_insufficient
+#print axioms CnLaw.Semantics.BridePriceRules.art6_unmarried_cohabited_proportional
+#print axioms CnLaw.Semantics.BridePriceRules.art7_temporal_and_retrial_boundaries
+

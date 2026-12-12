@@ -1761,3 +1761,47 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+---
+
+## 《民法典》时间效力司法解释深度形式化（`CnLaw/Semantics/CivilCodeTimeEffect.lean`）
+
+语料依据：`corpus/civil_code_time_effect.md`（法释〔2020〕15号，第 1–5、8、14–15、20、23、25、27–28 条，2021-01-01 施行）。本专题为 M3.5 司法解释深度可执行建模（12 条公开定理），显式刻画终审再审不溯及红线、一般时际路由及第 23 条双施行前遗嘱跨施行日死亡的解释边界（`interpretiveGap`），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1–5 条：施行前终审再审一律适用旧法红线、施行后恒适用民法典、第 2 条“三更有利”有利溯及、第 3 条空白填补与三项除外红线、第 4 条原则性旧法 + 民法典具体说理 | `GeneralCase`, `FactTiming`, `OldLawState`, `GoverningRegime`, `resolveGeneral` | `art5_final_judgment_retrial_always_old`, `art1_para1_after_always_code`, `art2_beneficial_retroactivity_iff`, `art3_gap_filling_iff`, `art4_principle_only_reasoning` |
+| 第 8 条：施行前成立但旧法无效、民法典有效的合同救济有效（受第 5 条终审红线约束） | `resolveArt8ContractValidity` | `art8_rescues_contract_iff` |
+| 第 14、15 条：侄甥代位继承与打印遗嘱溯及适用的“遗产未在施行前处理完毕”硬前提 | `resolveArt14Or15Estate` | `art14_15_settled_estate_blocks_retroactivity` |
+| 第 20 条：跨施行日履行合同按引发争议的履行行为时段在 `2021-01-01` 切分 | `resolveArt20SpanningContract` | `art20_splits_at_commencement_day` |
+| 第 23 条：施行前公证遗嘱 + 施行后新遗嘱适用民法典第 1142 条第 3 款；两份遗嘱均立于施行前而死亡于施行后显式标注为解释边界（`bothPre2021DeathPost2021Gap`） | `Art23WillOutcome`, `resolveArt23NotarizedWill` | `art23_cross_era_new_will_uses_civil_code`, `art23_both_wills_pre2021_death_post2021_gap` |
+| 第 25 条：无约定且未催告的解除权一年期间起算日在 `2021-01-01` 切分（受第 5 条约束） | `Art25TerminationWindow`, `resolveArt25TerminationWindow` | `art25_boundary_split` |
+| 第 27 条：施行前保证合同保证期间过渡衔接（约定不明未满 24 个月 / 无约定未满 6 个月，受第 5 条约束） | `SuretyClauseKind`, `art27SupportedMonths` | `art27_surety_transition_boundaries` |
+
+**建模边界：**第 2 条“三更有利”与第 3 条三项除外情形属开放价值判断，由外部布尔前提输入；第 27 条以主债务届满至施行日已过整月数刻画过渡门槛；第 6–7、9–13、16–19、21–22、24、26 条其余具体溯及与衔接条款待后续按专题补充。
+
+---
+
+## 最高法涉彩礼纠纷司法解释深度形式化（`CnLaw/Semantics/BridePriceRules.lean`）
+
+语料依据：`corpus/bride_price_rules.md`（法释〔2024〕1号，第 1–7 条，2024-02-01 施行）联动 `corpus/civil_code_family_interp1.md`（法释〔2020〕22号，第 5 条）。本专题为 M3.5 司法解释深度可执行建模（9 条公开定理），无新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 2 条：以彩礼为名借婚姻索取财物无论是否登记结婚、共同生活或离婚均应予返还 | `TransferNature`, `ReturnCase`, `decideReturn` | `art2_extortion_always_returns` |
+| 第 3 条第 2 款：节日纪念日小额礼金、日常感情消费支出、其他价值不大财物不属于彩礼 | `qualifiesAsBridePrice` | `art3_exclusions_not_bride_price` |
+| 第 4 条：婚约财产纠纷可列实际给付/接收父母为共同当事人；离婚纠纷严格限定夫妻双方 | `SuitKind`, `parentsCanBeCoParties` | `art4_divorce_bars_parent_co_parties`, `art4_engagement_allows_actual_parents_iff` |
+| 第 5 条联动婚姻家庭编解释（一）第 5 条：已登记未离婚不得直接判令返还常规彩礼；已登记且共同生活离婚时须同时满足“共同生活时间较短 ∧ 彩礼数额过高”方酌定返还，单要件不足 | `ReturnDisposition`, `decideReturn` | `art5_married_without_divorce_requires_divorce`, `art5_married_cohabited_exception_iff`, `art5_single_prong_insufficient` |
+| 第 6 条：未办理结婚登记但已共同生活的统一进入综合考量比例返还通道 | `decideReturn` | `art6_unmarried_cohabited_proportional` |
+| 第 7 条：`2024-02-01` 施行，未审结一审/二审适用，施行前已终审再审案件不适用 | `ProceduralStage`, `appliesArt7` | `art7_temporal_and_retrial_boundaries` |
+
+**建模边界：**“共同生活时间较短”“彩礼数额过高”及具体返还比例属法定综合裁量因素，由布尔前提输入与 `discretionaryProportion` 通道承接；婚姻家庭编解释（一）第 5 条第 1 款第（三）项“婚前给付并导致给付人生活困难”需另行结合生活困难标准认定。
+
+---
+
+## 最高法指导性案例第 18 号、第 183 号与司法解释边界回放（`scripts/judgments/guiding_cases_labor_and_time_effect.lean`）
+
+本脚本将 M3.5 判例回放扩展至最高人民法院公开发布的指导性案例与上述两件司法解释深度模型（已接入 `scripts/verify.py` 全量回归）：
+- **指导性案例 18 号**（中兴通讯（杭州）诉王鹏，`(2011)杭滨民初字第885号`）：核验违法解除赔偿金 `2N` 守恒及已付 `1N` 后剩余赔偿金余额精确匹配生效判决 `36,596.28` 元（以 6 年工龄反推实发月均工资 `6,099.38` 元，注明公开文本中基本工资为 `3,840` 元、另含销售提成未拆列）；
+- **指导性案例 183 号**（房玥诉大都会人寿，`(2018)沪02民终11292号`）：核验 5 个月未签劳动合同双倍工资差额精确匹配 `192,500` 元（`doubleWagePenaltyMonths 6 = 5` × 月薪 `38,500` 元），并复验改判税前年终奖 `138,600` 元单独计税税后净额 `124,950` 元及其相对相邻 `144,000 → 144,001` 元税负断崖的位置；
+- **司法解释边界回放**：同步回归验证 `CivilCodeTimeEffect`（第 5、23 条）与 `BridePriceRules`（第 4、5 条及婚姻家庭编解释（一）第 5 条）可执行判定结果。

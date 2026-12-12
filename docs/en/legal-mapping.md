@@ -1761,3 +1761,47 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 546-549). Positive rule v
 | Art. 549: debtor setoff against the assignee (earlier-or-same maturity or same contract), maturity cliff, amount conservation | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **Scope boundaries:** Periods are modeled as integer day ordinals (consistent with `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`); the switch takes effect on the arrival day itself. Notice form/arrival determination (Art. 137), validity of the assignment contract itself, partial/multiple assignment priority, Art. 550 performance costs, and setoff exercise mechanics (Art. 568(2)) remain external. Boundary with the same-batch `StatutoryOffset.lean` (Arts. 568-569 general setoff): Art. 549 is the transfer-scenario special setoff right, no article overlap; the existing `AssignedClaimSetoff.lean` (evidence-pending Art. 549 basis assessor) uses a different interface with consistent legal conclusions; mentions in `MortgagePriority.lean`/`SuretyshipContract.lean` are negative-scope declarations.
+
+---
+
+## SPC Civil Code Temporal Effect Interpretation (`CnLaw/Semantics/CivilCodeTimeEffect.lean`)
+
+Corpus source: `corpus/civil_code_time_effect.md` (Fa Shi [2020] No. 15, Arts. 1–5, 8, 14–15, 20, 23, 25, 27–28, effective `2021-01-01`). Executable M3.5 judicial-interpretation formalization (12 public theorems); explicitly models the Art. 5 non-retroactivity bar for pre-2021 final judgments, general intertemporal routing, and the Art. 23 interpretive boundary (`interpretiveGap`) where both conflicting wills precede 2021 while death occurs after 2021. Adds no `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1–5: non-retroactivity of pre-2021 final judgments on retrial; post-2021 application; Art. 2 three-prong beneficial retroactivity; Art. 3 gap-filling with three adverse bars; Art. 4 principle-only old law with Civil Code reasoning | `GeneralCase`, `FactTiming`, `OldLawState`, `GoverningRegime`, `resolveGeneral` | `art5_final_judgment_retrial_always_old`, `art1_para1_after_always_code`, `art2_beneficial_retroactivity_iff`, `art3_gap_filling_iff`, `art4_principle_only_reasoning` |
+| Art. 8: contracts void under old law but valid under the Civil Code rescued (subject to Art. 5) | `resolveArt8ContractValidity` | `art8_rescues_contract_iff` |
+| Arts. 14–15: niece/nephew subrogation and printed-will retroactivity gated by unsettled-estate prerequisite | `resolveArt14Or15Estate` | `art14_15_settled_estate_blocks_retroactivity` |
+| Art. 20: spanning contract performance split at `2021-01-01` by disputed performance day | `resolveArt20SpanningContract` | `art20_splits_at_commencement_day` |
+| Art. 23: pre-2021 notarized will vs. post-2021 new will governed by Civil Code Art. 1142(3); both-pre-2021 wills with post-2021 death tagged as `bothPre2021DeathPost2021Gap` | `Art23WillOutcome`, `resolveArt23NotarizedWill` | `art23_cross_era_new_will_uses_civil_code`, `art23_both_wills_pre2021_death_post2021_gap` |
+| Art. 25: unagreed/unprompted termination right one-year window split at `2021-01-01` (subject to Art. 5) | `Art25TerminationWindow`, `resolveArt25TerminationWindow` | `art25_boundary_split` |
+| Art. 27: pre-2021 suretyship transitional periods (ambiguous `< 24` months, omitted `< 6` months, subject to Art. 5) | `SuretyClauseKind`, `art27SupportedMonths` | `art27_surety_transition_boundaries` |
+
+**Scope boundaries:** Open-textured evaluative standards in Art. 2 and Art. 3 are supplied as Boolean premises; Art. 27 tracks whole elapsed months from principal-debt maturity to commencement; the remaining specific transitional articles (Arts. 6–7, 9–13, 16–19, 21–22, 24, 26) are deferred to topic modules.
+
+---
+
+## SPC Bride-Price Dispute Interpretation (`CnLaw/Semantics/BridePriceRules.lean`)
+
+Corpus source: `corpus/bride_price_rules.md` (Fa Shi [2024] No. 1, Arts. 1–7, effective `2024-02-01`), linked with `corpus/civil_code_family_interp1.md` (Fa Shi [2020] No. 22, Art. 5). Executable M3.5 judicial-interpretation formalization (9 public theorems); adds no `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 2: property extorted under the guise of marriage is always returnable regardless of registration, cohabitation, or divorce | `TransferNature`, `ReturnCase`, `decideReturn` | `art2_extortion_always_returns` |
+| Art. 3(2): small holiday/birthday gifts, routine courtship spending, and other low-value transfers excluded from bride price | `qualifiesAsBridePrice` | `art3_exclusions_not_bride_price` |
+| Art. 4: engagement-property suits allow actual paying/receiving parents as co-parties; divorce suits strictly limit parties to spouses | `SuitKind`, `parentsCanBeCoParties` | `art4_divorce_bars_parent_co_parties`, `art4_engagement_allows_actual_parents_iff` |
+| Art. 5 linked with Family Interp. I Art. 5: registered marriage without divorce bars ordinary return; divorced married cohabitants trigger proportional return iff both short cohabitation and excessive amount hold | `ReturnDisposition`, `decideReturn` | `art5_married_without_divorce_requires_divorce`, `art5_married_cohabited_exception_iff`, `art5_single_prong_insufficient` |
+| Art. 6: unmarried cohabitants enter holistic proportional return evaluation | `decideReturn` | `art6_unmarried_cohabited_proportional` |
+| Art. 7: effective `2024-02-01`, applies to pending first/second-instance cases, barred for pre-effective final judgments on retrial | `ProceduralStage`, `appliesArt7` | `art7_temporal_and_retrial_boundaries` |
+
+**Scope boundaries:** Determinations of "short cohabitation," "excessive amount," and exact refund proportions remain judicial balancing factors modeled via Boolean inputs and the `discretionaryProportion` channel; Family Interp. I Art. 5(1)(3) ("financial hardship caused by pre-marital payment") requires separate hardship-threshold modeling.
+
+---
+
+## SPC Guiding Cases No. 18 & No. 183 and Judicial-Interpretation Boundary Replay (`scripts/judgments/guiding_cases_labor_and_time_effect.lean`)
+
+Executable regression script wired into `scripts/verify.py`:
+- **SPC Guiding Case No. 18** (*ZTE Hangzhou v. Wang Peng*, `(2011) Hang Bin Min Chu Zi No. 885`): verifies `2N` unlawful-termination conservation and exact post-`1N` balance RMB `36,596.28` (`3,659,628` fen) across 6 years of service (noting published basic monthly wage RMB `3,840` and implied 12-month sales-inclusive average RMB `6,099.38`);
+- **SPC Guiding Case No. 183** (*Fang Yue v. MetLife*, `(2018) Hu 02 Min Zhong No. 11292`): verifies 5-month unwritten-contract double-wage difference RMB `192,500` (`doubleWagePenaltyMonths 6 = 5` × RMB `38,500`) and evaluates the awarded RMB `138,600` pre-tax annual bonus separate-tax net (`124,950` RMB) alongside the adjacent `144,000 → 144,001` RMB tax cliff;
+- **Judicial-interpretation replays**: exercises key boundaries in `CivilCodeTimeEffect` (Arts. 5, 23) and `BridePriceRules` (Arts. 4, 5 and Family Interp. I Art. 5).
