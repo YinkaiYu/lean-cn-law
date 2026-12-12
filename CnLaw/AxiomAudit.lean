@@ -2242,6 +2242,13 @@ import CnLaw.Semantics.Social.LaborInspection.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
 
+-- Art. 69(2): imprisonment absorbs concurrent detention and can invert the ceiling (#448 item 3).
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_pair_upper
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.added_fixed_absorbs_pair_detention
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.art69_absorption_inverts_ceiling
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.art69_absorption_twelve_to_six
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.art69_absorption_constructive_leave
+
 #print axioms CnLaw.Semantics.LeaseTerms.term_end_spec
 #print axioms CnLaw.Semantics.LeaseTerms.renewal_excess_only
 #print axioms CnLaw.Semantics.LeaseTerms.writing_threshold
