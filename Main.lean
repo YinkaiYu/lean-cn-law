@@ -1,3 +1,6 @@
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillActs
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillRecourse
 import CnLaw.Semantics.CivilCommercial.Contracts.BrokerRemuneration
 import CnLaw.Semantics.CivilCommercial.Contracts.CommissionPrice
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateAdvance
@@ -1531,6 +1534,9 @@ def main : IO Unit := do
   CnLaw.Semantics.PensionFundReserves.demoOutput
   showPensionFutures
   showEnterpriseAnnuityCouncil
+  CnLaw.Semantics.BillActs.demoOutput
+  CnLaw.Semantics.BillDates.demoOutput
+  CnLaw.Semantics.BillRecourse.demoOutput
   showSocialInsuranceArrears
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   CnLaw.Semantics.MultipleSales.demoOutput
