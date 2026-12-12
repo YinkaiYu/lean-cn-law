@@ -1,3 +1,13 @@
+import CnLaw.Semantics.CivilCommercial.Contracts.BrokerRemuneration
+import CnLaw.Semantics.CivilCommercial.Contracts.CommissionPrice
+import CnLaw.Semantics.CivilCommercial.Contracts.MandateAdvance
+import CnLaw.Semantics.CivilCommercial.Contracts.PartnershipRecourse
+import CnLaw.Semantics.CivilCommercial.Contracts.PassengerDisruption
+import CnLaw.Semantics.CivilCommercial.Contracts.PowerInterruption
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.SaleExcess
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkAssistance
+import CnLaw.Semantics.CivilCommercial.Contracts.WorkDeliveryFee
 import CnLaw.Semantics.CivilCommercial.Contracts.CustodyTransfer
 import CnLaw.Semantics.CivilCommercial.Contracts.MandateDirectBinding
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
@@ -1527,6 +1537,16 @@ def main : IO Unit := do
   CnLaw.Semantics.SaleFruits.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
+  CnLaw.Semantics.SaleExcess.demoOutput
+  CnLaw.Semantics.PowerInterruption.demoOutput
+  CnLaw.Semantics.WorkAssistance.demoOutput
+  CnLaw.Semantics.WorkDeliveryFee.demoOutput
+  CnLaw.Semantics.PassengerDisruption.demoOutput
+  CnLaw.Semantics.MandateAdvance.demoOutput
+  CnLaw.Semantics.PropertyFeeCollection.demoOutput
+  CnLaw.Semantics.CommissionPrice.demoOutput
+  CnLaw.Semantics.BrokerRemuneration.demoOutput
+  CnLaw.Semantics.PartnershipRecourse.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput
