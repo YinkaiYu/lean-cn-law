@@ -2380,6 +2380,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+## 同期专票进项和存货进项转出联算
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 16、22 条；[税务总局公告 2026 年第 24 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件 2 主表填写说明第（六）至（八）项和附列资料（二）。仅接入已确认适用 2027 年起正式新表的一般项目；核对期初、销项、专票、转出和主表的纳税人及所属期标签，并复算已填的 0B02、0B04。期初余额使用本期归属标签，而非上期申报键；标签真实性、转出及抵扣资格、期初来源、资料完整性、0B11 减征及 0C01 预缴须外部核实；不扩张底层规则。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatCreditReconciliation.lean) · `accepted_iff`、`mismatched_evidence_refused`
+
 ## 事业单位处分跨年的考核与参评
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)

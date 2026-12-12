@@ -1722,6 +1722,10 @@ For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility c
 
 For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
+### Joint reconciliation of special-invoice credit and inventory input-tax transfers
+
+Assume a confirmed January 2027 general-items return under the national new form, no additional credit or opening carryforward, output VAT of RMB 26, special-invoice credit of RMB 22 and inventory transfers out of RMB 1.30. Line 0B07 is RMB 5.30; confirmed relief of RMB 0.30 and prepayment of RMB 1 leave RMB 4 payable on line 0C02. Different taxpayer or period tags, or a one-fen mismatch in 0B02 or 0B04, are refused. This does not determine eligibility. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCreditReconciliation.lean)
+
 ## Specialized training service period penalty cap
 
 This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 36 months served, once uniform allocation and a qualifying trigger are established, an agreed RMB 20,000 yields a claim ceiling of RMB 12,000 and an agreed RMB 10,000 yields a ceiling of RMB 10,000. Termination by the worker under Article 38 is not a service-period breach. For employer termination the model separates Article 26 listed grounds, termination without worker fault and cases pending verification. [Provisions, assumptions and proofs](legal-mapping.md#remaining-share-cap-on-specialized-training-service-period-penalties)

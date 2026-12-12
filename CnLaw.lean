@@ -325,6 +325,7 @@ import CnLaw.Semantics.Economic.Taxation.SmallLowProfitCIT
 import CnLaw.Semantics.Economic.Taxation.TaxRecovery
 import CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
 import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
+import CnLaw.Semantics.Economic.Taxation.VatCreditReconciliation
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
 import CnLaw.Semantics.Economic.Taxation.VatCurrentSettlement
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
