@@ -216,6 +216,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.GiftRevocation
 import CnLaw.Semantics.CivilCommercial.Contracts.InsecurityDefense
 import CnLaw.Semantics.CivilCommercial.Contracts.InstallmentSaleTermination
 import CnLaw.Semantics.CivilCommercial.Contracts.JointDebtRecourse
+import CnLaw.Semantics.CivilCommercial.Contracts.LeaseCasualty
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseTerms
 import CnLaw.Semantics.CivilCommercial.Contracts.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.CivilCommercial.Contracts.LoanInterestStructure

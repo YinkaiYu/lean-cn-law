@@ -6103,6 +6103,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_third_party_sale_validity_invariant
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_infringement_concrete
 
+-- 《民法典》第 729 条：租赁物毁损、灭失
+#print axioms CnLaw.Semantics.LeaseCasualty.missing_event
+#print axioms CnLaw.Semantics.LeaseCasualty.intact_excludes_both
+#print axioms CnLaw.Semantics.LeaseCasualty.rent_iff
+#print axioms CnLaw.Semantics.LeaseCasualty.termination_iff
+#print axioms CnLaw.Semantics.LeaseCasualty.rent_independent_of_purpose
+#print axioms CnLaw.Semantics.LeaseCasualty.missing_purpose
+#print axioms CnLaw.Semantics.LeaseCasualty.purpose_preserved
+#print axioms CnLaw.Semantics.LeaseCasualty.unresolved_cause
+#print axioms CnLaw.Semantics.LeaseCasualty.attributable_review
+#print axioms CnLaw.Semantics.LeaseCasualty.purpose_switch
+#print axioms CnLaw.Semantics.LeaseCasualty.partial_and_total_examples
+
 -- 《民法典》合同编承租人欠租催告、合理期限与租赁合同解除权（第 722 条）
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_rent_payment_conserved
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_full_timely_payment_no_default

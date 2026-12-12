@@ -2395,6 +2395,12 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 ---
 
+### Does partial damage to leased property always permit termination?
+
+Assume the cause of damage is not attributable to the lessee. Under Civil Code Art. 729, partial damage to rented equipment that leaves the contractual purpose achievable allows a request for rent reduction or nonpayment. The termination condition is unmet. If damage to a critical component defeats that purpose, even partial damage can permit termination. Total loss that defeats the purpose also meets both tests.
+
+The [model](../../CnLaw/Semantics/CivilCommercial/Contracts/LeaseCasualty.lean) sets no rent percentage and does not treat eligibility as actual termination. With disputed attribution and a preserved purpose, rent relief awaits review while the termination condition is unmet. Uncertainty about frustration of purpose leaves termination pending separately.
+
 ### Civil Code Contracts Verification: Rent Arrears Demand, Reasonable Grace Period, and Lease Termination (Art. 722)
 
 `CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean` provides a positive Lean 4 verification of Civil Code Art. 722 (15 public theorems, no new defect entries). Corpus source: `corpus/civil_code_contracts.md` line 935, quoted verbatim. Rent is denominated in fen (1 yuan = 100 fen), post-demand grace periods follow Art. 201(1) next-day start (`[demandDay + 1, demandDay + graceDays]`), and discretionary concepts (just cause and reasonable grace duration) are explicitly parameterized as external inputs. Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 563-566 general termination rules).

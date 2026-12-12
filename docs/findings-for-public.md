@@ -2400,6 +2400,12 @@
 
 ---
 
+### 租赁物部分毁损，承租人一定能解除合同吗？
+
+依《民法典》第 729 条，假设毁损事由不可归责于承租人。租用的设备部分毁损，若仍能实现合同目的，承租人可以请求减少租金或者不支付租金，但本条解除条件未满足。若损坏的恰是关键部件，导致合同目的不能实现，即使只是部分毁损，也可以解除合同。设备全部灭失并因此无法实现合同目的时，模型同样确认两项救济。
+
+[核验模型](../CnLaw/Semantics/CivilCommercial/Contracts/LeaseCasualty.lean)没有设定减租比例，也不把解除资格当作合同已经解除。若归责有争议而合同目的仍可实现，租金请求待核，解除条件未满足。若目的是否落空尚不清楚，解除问题单独待核。
+
 ### 《民法典》合同编增补核验：承租人欠租催告、合理期限与解除权（第 722 条）
 
 本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean` 中对《民法典》第七百二十二条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料依据 `corpus/civil_code_contracts.md` 第 935 行，逐字引用。租金数额统一以分为计量单位，催告后的合理期限依第 201 条第 1 款次日起算、闭区间计日（`[demandDay + 1, demandDay + graceDays]`），并将“无正当理由”“合理期限”两项裁量概念显式参数化且声明不建模其个案裁量标准。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 563–566 条合同解除一般规则）条文不重叠、功能互补。
