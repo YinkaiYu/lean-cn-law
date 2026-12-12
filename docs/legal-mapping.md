@@ -4702,3 +4702,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 196 条与第 197 条衔接：豁免定性不因期间约定而改变 | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
 
 **建模边界：**本模块不建模侵害、妨碍、危险是否存在的个案事实认定，不动产物权与登记的动产物权的登记效力与权利认定，抚养费/赡养费/扶养费的数额与给付期间，第（四）项「依法」所指其他法律规范的具体内容，以及约定无效后的缔约过失或返还后果。本模块不重复 `CivilTimeLimits.lean` 已建模的第 188、192、195(1)、199 条；法定期间长度以 `CivilTimeLimits.lean` 的日历口径（第 201 条次日起算、闭区间）输入，本模块仅就第 197 条约定无效作衔接核验。与同批 `prescription-suspension-window`（第 194 条中止）、`prescription-special-start`（第 190–191 条起算）分工互补。
+
+
+### 第 24 条第（三）项：古旧图书与自然人自用旧物
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)。 向社会收购的古书或旧书，与自然人出售本人用过的物品，是两条独立路径。只核对该免税项目，不判断最终免税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatUsedGoodsExemption.lean)
+
+
+### 第 24 条第（八）项：学历教育与勤工俭学
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)。 分别核对已确认的学校学历教育服务和学生勤工俭学服务。学校、学生身份和服务事实由外部核实，不将培训或普通兼职直接认作本项。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatEducationExemption.lean)

@@ -336,6 +336,7 @@ import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
 import CnLaw.Semantics.Economic.Taxation.VatCurrentSettlement
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
+import CnLaw.Semantics.Economic.Taxation.VatEducationExemption
 import CnLaw.Semantics.Economic.Taxation.VatFilingBaseline
 import CnLaw.Semantics.Economic.Taxation.VatGeneralMainline
 import CnLaw.Semantics.Economic.Taxation.VatGoodsTaxPoint
@@ -346,6 +347,7 @@ import CnLaw.Semantics.Economic.Taxation.VatMixedUseEquipment
 import CnLaw.Semantics.Economic.Taxation.VatMonthlySmallPolicy
 import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
+import CnLaw.Semantics.Economic.Taxation.VatUsedGoodsExemption
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.DirectFiling
 import CnLaw.Semantics.Procedural.AdministrativeLitigation.Evidence

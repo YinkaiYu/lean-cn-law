@@ -4678,3 +4678,13 @@ Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197
 | Art. 196-197 connection: the exemption is unaffected by a period agreement | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
 
 **Scope boundaries:** Not modeled: the case-by-case factual determination of infringement, obstruction, or danger; the registration effect and identification of real rights and registered movable rights; the amount and payment period of child support, maintenance, or family support; the specific content of the other statutes referenced by Art. 196(4); and the culpa in contrahendo or restitution consequences after an agreement is voided. This module does not repeat `CivilTimeLimits.lean`'s Arts. 188, 192, 195(1), or 199; the statutory period length is supplied using `CivilTimeLimits.lean`'s calendar convention (Art. 201 next-day start, closed interval), and this module only verifies the Art. 197 invalidity of agreements. Complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement).
+
+
+### Article 24(1)(3): antique or used books and previously used items
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html). Antique or used books acquired from the public and goods previously used by a natural-person seller are separate grounds. Test this item only, not final exemption. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatUsedGoodsExemption.lean)
+
+
+### Article 24(1)(8): formal education and student work-study
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html). Check verified formal education by a school and student work-study as separate grounds. School, student and service facts are externally verified; ordinary training or part-time work is not presumed eligible. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatEducationExemption.lean)
