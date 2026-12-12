@@ -273,6 +273,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.Basic
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
+import CnLaw.Semantics.CivilCommercial.Tort.Instigation
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
 import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages

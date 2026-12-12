@@ -2091,6 +2091,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
 
+-- 《民法典》第 1169 条第 2 款与侵权责任编解释（一）第 11、12 条，监护人先付与追偿
+#print axioms CnLaw.Semantics.Instigation.invalid_iff
+#print axioms CnLaw.Semantics.Instigation.plea_iff
+#print axioms CnLaw.Semantics.Instigation.plea_preserves_amounts
+#print axioms CnLaw.Semantics.Instigation.full_balance
+#print axioms CnLaw.Semantics.Instigation.fits_iff
+#print axioms CnLaw.Semantics.Instigation.recourse_amount
+#print axioms CnLaw.Semantics.Instigation.recourse_iff
+#print axioms CnLaw.Semantics.Instigation.recourse_one_fen
+#print axioms CnLaw.Semantics.Instigation.net_conservation
+#print axioms CnLaw.Semantics.Instigation.zero_share
+#print axioms CnLaw.Semantics.Instigation.zero_loss
+#print axioms CnLaw.Semantics.Instigation.payment_examples
+
 -- 企业职工年休假折算（实施办法第5、12条）
 #print axioms CnLaw.Semantics.AnnualLeave.termination_pay_exact
 #print axioms CnLaw.Semantics.AnnualLeave.termination_pay_zero_iff

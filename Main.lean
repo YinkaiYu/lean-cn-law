@@ -1252,6 +1252,7 @@ private def showCoreReport : IO Unit := do
   IO.println "《民法典》第1213/1217条机动车交通事故三层赔偿顺位与好意同乘"
   IO.println s!"    - 第1213条80万损害(交强20万+商业50万) vs 45万无商业险: {repr (CnLaw.Semantics.TrafficCompensationOrder.allocateThreeTierCompensation true 800000 200000 (some 500000))} / {repr (CnLaw.Semantics.TrafficCompensationOrder.allocateThreeTierCompensation true 450000 200000 none)}"
   IO.println s!"    - 第1217条好意同乘减责(一般过失 vs 故意/重大过失 vs 营运): {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨true, true, true, false⟩} / {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨true, true, true, true⟩} / {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨false, true, true, false⟩}"
+  CnLaw.Semantics.Instigation.demoOutput
   IO.println "《民法典》第1176/1198/1217条：自甘风险、安全保障义务与好意同乘"
   IO.println s!"    - 自愿参加风险文体活动、因其他参加者受损且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false false)}"
   IO.println s!"    - 同上但其他参加者有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false true)}"
