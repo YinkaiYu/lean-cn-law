@@ -6120,6 +6120,40 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_grace_window_concrete
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_just_cause_and_no_demand_concrete
 
+-- Civil Code Art. 630: fruits of the subject matter of a sale
+#print axioms CnLaw.Semantics.SaleFruits.default_before
+#print axioms CnLaw.Semantics.SaleFruits.default_after
+#print axioms CnLaw.Semantics.SaleFruits.default_coincident
+#print axioms CnLaw.Semantics.SaleFruits.default_seller_iff
+#print axioms CnLaw.Semantics.SaleFruits.default_buyer_iff
+#print axioms CnLaw.Semantics.SaleFruits.default_pending_iff
+#print axioms CnLaw.Semantics.SaleFruits.missing_quantity
+#print axioms CnLaw.Semantics.SaleFruits.missing_production
+#print axioms CnLaw.Semantics.SaleFruits.unknown_agreement
+#print axioms CnLaw.Semantics.SaleFruits.missing_delivery
+#print axioms CnLaw.Semantics.SaleFruits.agreement_priority
+#print axioms CnLaw.Semantics.SaleFruits.inconsistent_agreement_pending
+#print axioms CnLaw.Semantics.SaleFruits.agreement_independent_of_delivery
+#print axioms CnLaw.Semantics.SaleFruits.exact_handover_boundary
+#print axioms CnLaw.Semantics.SaleFruits.delivery_order_changes_allocation
+#print axioms CnLaw.Semantics.SaleFruits.allocated_conserves
+#print axioms CnLaw.Semantics.SaleFruits.batch_quantity_conserved
+#print axioms CnLaw.Semantics.SaleFruits.batch_unknown_quantity_count
+#print axioms CnLaw.Semantics.SaleFruits.applicability_unknown
+#print axioms CnLaw.Semantics.SaleFruits.applicability_excluded
+#print axioms CnLaw.Semantics.SaleFruits.duplicate_ids_rejected
+#print axioms CnLaw.Semantics.SaleFruits.assessed_requires_scope_and_unique_ids
+#print axioms CnLaw.Semantics.SaleFruits.case_quantity_conserved
+#print axioms CnLaw.Semantics.SaleFruits.case_unknown_quantities_preserved
+#print axioms CnLaw.Semantics.SaleFruits.resolved_case_conserved
+#print axioms CnLaw.Semantics.SaleFruits.two_batches_default
+#print axioms CnLaw.Semantics.SaleFruits.positive_case_witness
+#print axioms CnLaw.Semantics.SaleFruits.acceptance_three_five
+#print axioms CnLaw.Semantics.SaleFruits.acceptance_agreement_override
+#print axioms CnLaw.Semantics.SaleFruits.acceptance_partial_pending
+#print axioms CnLaw.Semantics.SaleFruits.acceptance_missing_delivery
+#print axioms CnLaw.Semantics.SaleFruits.zero_and_empty_boundaries
+
 -- 《民法典》合同编借款合同成立时点、禁止高利放贷与利息三重结构（第 679、680 条）
 #print axioms CnLaw.Semantics.LoanInterestStructure.art679_natural_unfunded_not_formed
 #print axioms CnLaw.Semantics.LoanInterestStructure.art679_natural_formed_at_disbursement

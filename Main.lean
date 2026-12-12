@@ -1418,6 +1418,7 @@ def main : IO Unit := do
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
+  CnLaw.Semantics.SaleFruits.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
   CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput

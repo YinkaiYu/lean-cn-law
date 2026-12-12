@@ -2341,6 +2341,12 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
 
+## Who takes fruits produced around delivery of goods?
+
+Under Civil Code Art. 630, assume there is no contrary agreement. If three units arise before delivery and five after, the seller takes three and the buyer five. Valid agreements reversing allocation for both batches give the seller five and the buyer three.
+
+If the second batch and delivery share a timestamp and their order cannot be established, the default rule assigns the first three to the seller and leaves five pending. Without delivery evidence all eight remain pending. Batches of unknown quantity are counted separately. In the [model and examples](../../CnLaw/Semantics/CivilCommercial/Contracts/SaleFruits.lean), pending denotes an evidentiary limit, not a statutory defect. The model excludes deposit in lieu of performance and risk of damage or loss.
+
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
