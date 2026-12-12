@@ -2286,6 +2286,10 @@ In one relevant market, shares of 35%, 31% and 9% add up to exactly three quarte
 
 A new offence committed on the last day still requires revocation, adjudication and combination under Article 69 even if discovered later. An unadjudicated offence committed before pronouncement and discovered that day takes the same route. A serious breach of a judicial prohibition alone requires revocation and execution of the original sentence. A non-serious breach alone does not trigger revocation.
 
+## Is a timely correction abandoned if it arrives a day later?
+
+Use working-day indices. Incomplete materials reach the designated system on day 10 and prevent an eligibility assessment. The authority lists all corrections in a written notice on day 15. The applicant receives it on day 17. A verified submission on day 27 is timely even if the authority receives it on day 28. Renewed review ends on day 33. If nothing has been submitted by day 28 and there is no good cause, abandonment is deemed and recorded. An extension granted for good cause through day 29 keeps day 28 within time. This example covers designated online filings from 1 July 2026. [Administrative Reconsideration Law, Arts. 30, 31 and 88](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html) · [Implementing Regulations, Arts. 28 and 77](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4949299.html)
+
 ## Must a major administrative reconsideration case still be heard if the applicant refuses to attend?
 
 Under ordinary procedure, a hearing is mandatory if the case is major, difficult or complex. Suppose the applicant in a major case received notice and refuses to attend without justification. Article 51(2) of the Administrative Reconsideration Law deems the hearing right waived. Article 6 of the Ministry of Justice measures on ordinary reconsideration hearings requires the institution to proceed in absentia. The refusal leaves the duty under Article 50(1) intact.

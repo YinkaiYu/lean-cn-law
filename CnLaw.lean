@@ -161,6 +161,7 @@ import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.DisciplinePay
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.DisciplineTransition
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Probation
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.SingleDiscipline
+import CnLaw.Semantics.Administrative.Reconsideration.Correction
 import CnLaw.Semantics.Administrative.Reconsideration.Fine
 import CnLaw.Semantics.Administrative.Reconsideration.Hearing
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration

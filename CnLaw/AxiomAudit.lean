@@ -4610,6 +4610,27 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ReconsiderationFine.exception_effect_iff
 #print axioms CnLaw.Semantics.ReconsiderationFine.one_fen
 
+-- 核验行政复议补正通知、申请人补正期限与收件后再审查
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.sources_live
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.paper_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.trigger_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.accept_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.must_identify
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.notice_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.notice_edge
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.bad_extension_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.ordinary
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.notice_defect
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.reversed_receipt
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.abandonment_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.receipt_starts_review
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.last_day_in_transit
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.submitted_never_automatically_abandoned
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.approved_extension
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.deemed_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.deemed_none_iff
+#print axioms CnLaw.Semantics.ReconsiderationCorrection.example_dates
+
 -- Beijing social insurance fund reporting rewards, Article 12.
 #print axioms CnLaw.Semantics.BeijingFundReward.invalid_iff
 #print axioms CnLaw.Semantics.BeijingFundReward.no_loss_iff

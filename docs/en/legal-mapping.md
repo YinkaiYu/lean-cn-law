@@ -4375,6 +4375,19 @@ Assume a valid suspension and verified facts. Each row gives a separate input to
 
 ---
 
+## Online filing, correction and renewed administrative reconsideration review
+
+[Administrative Reconsideration Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html), Arts. 30, 31 and 88 (2023 revision, effective 1 January 2024) and [Implementing Regulations](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4949299.html), Arts. 28 and 77. The [Lean model](../../CnLaw/Semantics/Administrative/Reconsideration/Correction.lean) covers one correction cycle for filings through a designated internet channel **from 1 July 2026**, when the revised regulations took effect. `sources_live` checks statutory paragraph anchors. The regulations were checked separately against the State Council text. Under Art. 88 and [Civil Procedure Law Art. 85](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html), exclude the starting day and count five and ten working days. Holidays, same-day ordering, transit, submission and service dates are resolved externally.
+
+| Authority | Conditions and effect | Theorems |
+|---|---|---|
+| Regulations Art. 28, Law Art. 30 | Initial receipt occurs on arrival in the designated system. The authority cannot demand paper duplicates of compliant online materials. Assess seven admission criteria when determinable. Refusal requires reasons and, where jurisdiction is lacking, identification of the competent authority. | `paper_iff`, `ordinary`, `accept_iff`, `must_identify` |
+| Law Art. 31(1) | Incomplete or unclear materials must also prevent assessment of eligibility. Written notice listing all corrections at once is due within five working days of receipt. Notification and applicant receipt are distinct dates. | `trigger_iff`, `notice_iff`, `notice_edge`, `notice_defect` |
+| Art. 31(2) | Submission is timely through the tenth working day after the applicant receives notice. Good cause preventing timely correction permits a reasonable extension when granted. Failure to correct past the deadline without good cause triggers deemed abandonment and recording. | `bad_extension_iff`, `approved_extension`, `abandonment_iff` |
+| Arts. 31(3) and 30 | Timely submissions in transit await receipt. The authority has a fresh five working days from receipt. Absent express acceptance, failure to decide against admission by expiry entails deemed acceptance from expiry. | `reversed_receipt`, `last_day_in_transit`, `receipt_starts_review`, `deemed_iff`, `deemed_none_iff` |
+
+Progress is checked during the observation day and deemed acceptance at its close. Eligibility and good cause require external findings. Defective notice, uncertain cause, actual late submission and missed extended deadlines require further review. The model infers no automatic abandonment in those cases or deemed acceptance during correction.
+
 ## Ordinary administrative reconsideration hearings (`CnLaw/Semantics/Administrative/Reconsideration/Hearing.lean`)
 
 The [Administrative Reconsideration Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html) (revised 1 September 2023, effective 1 January 2024, national skeleton S036) and the [Ministry of Justice measures on ordinary reconsideration hearings](https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qsfj/fdzdgknr/zcwj/art/2024/art_7b2a9c45b63049f7bb74262274cc147c.html) (司规〔2024〕1号, issued 3 April 2024, effective upon publication under Article 20) supply distinct rules. This check assumes ordinary procedure. It decides neither procedure selection nor the merits and registers no defect.
