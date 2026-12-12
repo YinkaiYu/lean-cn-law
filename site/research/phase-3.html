@@ -714,7 +714,10 @@
 <h3>社保窗口要求两份证明，一份有依据就够了吗？</h3>
 <p>每份都要单独核对。假设甲有适用的行政法规依据，乙只在窗口内部清单上，且已查明确无其他依据。《社会保险经办条例》第31条的核验只标记乙。若乙还没查完，就保留为待查。身份证件不参加这项检查。<a href="#mapping">规则与算例</a></p>
 <h3>社保欠费时，账户余额够不够与是否已经缴足有何区别？</h3>
-<p>责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。</p></section>
+<p>责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。</p>
+<h3>实际施工人可以直接向发包人要钱吗？</h3>
+<p>要看一审案件的受理日。发包人欠付转包人 100 万元，实际施工人对转包人的到期债权是 150 万元。2026 年 6 月 29 日受理的案件适用《建工解释一》第 43 条第 2 款，法院在查明欠付数额后判令发包人在欠付范围内承担责任，可以直接请求 100 万元。6 月 30 日受理的案件适用《建工解释二》第 6 条，向没有合同关系的发包人提出的请求不予支持，直接请求数额为零。到期债权只有 60 万元时，前一日的案件只能请求 60 万元。</p>
+<p>两种规则下都可以依《建工解释二》第 7 条行使代位权。代位权的上限是到期债权与欠付数额中的较小值，不随受理日变化。<a href="#mapping">规则与算例</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -2290,7 +2293,12 @@
 <h3>社保欠费的担保与法院执行申请</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《中华人民共和国社会保险法》</a>（2018 年 12 月 29 日修正施行）第 63 条第 2、3 款对应 <code>CnLaw.Semantics.SocialInsuranceArrears</code>。模型限于第 1 款责令期限已过的用人单位。按同一时点、同一笔费款以分计，应缴额依第 60 条排除依法减免和缓缴未到期的部分，已缴含已实际划拨入账的金额。</p>
 <ul><li>第 2 款后句。账户余额严格少于尚应缴费额时，征收机构可以要求担保、签订延期缴费协议。<code>security_iff</code> 等价地比较已缴额加余额与应缴额。余额门槛本身不决定是否重复要求担保。</li><li>第 3 款。<code>court_iff</code> 核验未足额且确认未提供担保。该款未另列余额不足。征收机构可以申请人民法院扣押、查封、拍卖价值与应缴费额相当的财产，以拍卖所得抵缴。申请还需另核适用程序，包括<a href="https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html" target="_blank" rel="noopener">《行政强制法》第 53、54 条</a>适用时的期限与催告。模型不推断法院准予执行。</li></ul>
-<p><code>balance_boundary</code> 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 <code>none</code>。担保效力由外部核实。依<a href="https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html" target="_blank" rel="noopener">人社部令第 13 号第 21、22 条</a>，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml" target="_blank" rel="noopener">第 46 号令</a>废止。</p></section>
+<p><code>balance_boundary</code> 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 <code>none</code>。担保效力由外部核实。依<a href="https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html" target="_blank" rel="noopener">人社部令第 13 号第 21、22 条</a>，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml" target="_blank" rel="noopener">第 46 号令</a>废止。</p>
+<h3>实际施工人向发包人主张权利的受理日分流</h3>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/construction_contract_interp1.md#L161-L165" target="_blank" rel="noopener">《建工解释一》第 43 条</a>（法释〔2020〕25 号，2021 年 1 月 1 日起施行）第 2 款与<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/construction_contract_interp2.md#L25-L27" target="_blank" rel="noopener">《建工解释二》第 6 条、第 7 条</a>（法释〔2026〕12 号，2026 年 6 月 30 日起施行）对应 <code>CnLaw.Semantics.ConstructionActualBuilderClaim</code>。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/construction_contract_interp2.md#L83-L85" target="_blank" rel="noopener">《建工解释二》第 23 条第 2 款</a>规定，该解释施行后新受理的一审建设工程施工合同纠纷案件适用该解释。模型限于接受转包或者违法分包的单位或者个人，金额以分计，以下均为规则核验。</p>
+<div class="table-scroll"><table><thead><tr><th>一审受理日</th><th>直接请求发包人承担的数额</th><th>代位权路径的上限</th></tr></thead><tbody><tr><td>2026 年 6 月 29 日</td><td>到期债权额与欠付数额中的较小值</td><td>到期债权额与欠付数额中的较小值</td></tr><tr><td>2026 年 6 月 30 日</td><td>0</td><td>到期债权额与欠付数额中的较小值</td></tr></tbody></table></div>
+<ul><li><code>art43_conclusion_for_old_case</code> 与 <code>interp2_conclusion_for_new_case</code> 核验两种受理日下各只有一条解释合资格，<code>regimes_disjoint</code> 核验两条的适用范围不重叠。</li><li><code>direct_cliff_concrete</code> 核验欠付 100 万元时，到期债权 150 万元和 60 万元两种情况下 6 月 29 日与 6 月 30 日的数额。</li><li>代位权的上限依据<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md#L319-L321" target="_blank" rel="noopener">《民法典》第 535 条第 2 款</a>，以债权人的到期债权为限，并以发包人欠付的数额为限。<code>subrogation_cap_independent_of_acceptance_day</code> 核验该上限不因受理日变化。</li><li><code>zero_claim_zero_recovery</code> 与 <code>zero_owed_zero_recovery</code> 核验到期债权或欠付数额为零时，两条路径的数额都为零。</li></ul>
+<p>最高人民法院民一庭负责人就《建工解释二》<a href="https://www.court.gov.cn/zixun/xiangqing/504201.html" target="_blank" rel="noopener">答记者问</a>时说明，《建工解释一》第 43 条与《建工解释二》第 6 条的规定不一致，按第 23 条关于效力的规定，第 43 条不再适用。答记者问不是司法解释，模型以两份解释的条文为依据。模型不处理借用资质的单位或者个人向发包人主张权利、农民工请求先行垫付或者先行清偿、多层转包和多层违法分包、发包人欠付数额的查明，以及代位权的其余成立要件。</p></section>
     </article>
   </main>
 

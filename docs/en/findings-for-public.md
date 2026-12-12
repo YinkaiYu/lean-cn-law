@@ -2273,3 +2273,10 @@ Each request needs its own check. An applicable administrative regulation suppor
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
+
+
+## Can the actual builder claim payment directly from the employer?
+
+It depends on the date on which the court of first instance accepted the case. The employer owes the contractor CNY 1,000,000, and the actual builder has a due claim of CNY 1,500,000 against the contractor. A case accepted on 29 June 2026 is governed by Article 43(2) of Interpretation I on construction contracts. Once the amount of the arrears is established, the employer is liable to the actual builder within those arrears, so CNY 1,000,000 can be claimed directly. A case accepted on 30 June 2026 is governed by Article 6 of Interpretation II. A claim against an employer with whom the builder has no contractual relationship is not supported, so the direct claim is zero. Where the due claim is only CNY 600,000, the earlier case yields CNY 600,000.
+
+Under either rule the builder may exercise the creditor's right of subrogation under Article 7 of Interpretation II. Its ceiling is the smaller of the due claim and the arrears, and it does not change with the acceptance date. [Rule and examples](legal-mapping.md#acceptance-date-split-for-actual-builder-claims-against-the-employer)
