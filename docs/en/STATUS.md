@@ -11,12 +11,13 @@
 <!-- status:start -->
 | Metric | Count | Source |
 |---|---:|---|
-| Current corpus entries (Civil Code books and supplement counted separately) / historical editions | **90 / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
+| Current corpus entries (Civil Code books & supplement separate) / historical editions | **90 (16 national laws, 35 judicial interpretations, 10 admin regulations, 22 departmental/local rules) / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
 | Current numbered articles / paragraphs / items | **4,294 + 7 unnumbered sections / 6,552 / 2,103** | [Structural audit](../../reports/skeleton_audit.json) |
 | Resolved in-corpus article references / historical locations / external targets | **1,163 / 1 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **282 / 2,461** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
-| Registered findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
-| 310-statute national deterministic static audit | **300/310 live laws · 23,257 articles · 137 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
+| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **283 / 2,488** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Registered deep findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
+| 300-statute national deterministic static audit | **300/300 live laws · 23,257 articles · 137 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
+| 300-statute dual-model semantic sweep & blind screening | **300 laws / 854 units · 393 surviving review (148 high-priority, 799 filtered) · 10 newly Lean-proved** | [National semantic audit](../../reports/national_300_semantic_audit/README.md) |
 <!-- status:end -->
 
 ## 2. Recent results
@@ -31,7 +32,7 @@
 | Tax and filing rules | Both statutory income tax schedules are in the corpus. The comprehensive-income rates can be checked bracket by bracket. Article 3 of the beneficial ownership measures has been checked for all declaration-based exemption conditions, including capital of RMB 10 million and one fen above. [Tax schedules](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [Filing exemption](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
 | Editions and legislative competence | Two editions of the Labor Contract Law can be checked by effective date and textual position. The article index covers all 120 articles of the 2023 Legislation Law and identifies the source, applicable rules and matters requiring an authority’s judgment. [Article index](legislation-law.md). [Edition history](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [Legislation Law verification](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
-Find claimable work on the [four-stage roadmap](ROADMAP.md) and current discussions in [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) and [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls). **Priority Stage III calls for contributors**: (1) **M3.3 full 310-statute `Norm` IR batch sweep & gold-standard benchmark** and **M3.2 State Council regulation / SPC-SPP hierarchy scans**; (2) **M3.5 legal-scholar review of departmental packets ([`reports/expert_review_packets/`](../../reports/expert_review_packets/)) and Guiding-Case calibration**; (3) prioritized architectural foundations [#136](https://github.com/lean-cn-law/lean-cn-law/issues/136), [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137), [#138](https://github.com/lean-cn-law/lean-cn-law/issues/138), and [#169](https://github.com/lean-cn-law/lean-cn-law/issues/169).
+Find claimable work on the [four-stage roadmap](ROADMAP.md) and current discussions in [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) and [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls). **Priority Stage III calls for contributors**: (1) **departmental doctrinal review of the 300-statute semantic sweep ([`reports/national_300_semantic_audit/`](../../reports/national_300_semantic_audit/README.md)) and static definition packets ([`reports/expert_review_packets/`](../../reports/expert_review_packets/))**; (2) **M3.5 deep SPC/SPP judicial-interpretation formalization and Guiding-Case / judgment replay calibration ([`scripts/judgments/`](../../scripts/judgments/))**; (3) **M3.6 thematic departmental & cross-province local rule comparisons** and **M3.3–M3.4 full `Norm` IR / Z3 numeric expansion**.
 
 ## 3. Documentation Architecture (Separation of Concerns)
 

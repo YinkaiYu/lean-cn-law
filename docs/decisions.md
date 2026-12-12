@@ -108,3 +108,15 @@ For each counterexample, state the edition, interpretation and factual assumptio
   2. **Minimalist editorial & chart standard**: Public reports and `site/` follow restrained book-like editorial typography—no AIGC stat-card clutter, no titles baked inside chart SVGs, no dense fine-print captions inside figures or prose, zero internal code jargon, self-contained narrative context, and confident direct prose free of redundant defensive disclaimers.
   3. **Defer academic manuscript**: Remove premature `paper/` draft and retain Stage III empirical benchmarks strictly as internal technical reports under `reports/` until full-scale semantic auditing and expert legal review mature.
 - **出处 / Source**：2026-12-12 维护者复盘决策 · [`docs/maintainer-playbook.md`](maintainer-playbook.md)
+
+## 2026-12-12 · 四维纵深路线、全类型漏洞并重与面向公众的 README 定位 / Four-Pillar Depth Roadmap, Balanced Defect Focus & Public-Facing README
+
+- **决定（ZH）**：
+  1. **四维纵深体系正式写入路线图**：在完成全部 300 部现行全国性法律静态体检与多模型语义扫雷的同时，将**① 两高司法解释深度形式化与主法挂载**、**② 指导性案例/人民法院案例库/公开裁判文书的判例回放与反演校准闭环**、以及**③ 部门规章与地方性法规“专题牵引 + 同题跨省对照 + 上位法合法性体检”轨道**全面纳入第三阶段核心演进路线。
+  2. **全类型漏洞一视同仁**：无论是纯逻辑矛盾、跨法条号错位、定义真空、程序死锁，还是算术断崖、罚则轻重倒挂与临界门槛落空，只要是经原文逐字核验与深度复核确认的高价值问题，一律同等重视、推进 Lean 4 证明并纳入专家复核与修法建议队列。
+  3. **面向广泛读者的 README 三维度进度表**：`README.md` / `README_EN.md` 面向最广泛的外部读者，移除 `STATUS.md`、`docs/README.md` 等维护者内部索引入口，改为在顶部直观呈现三项公众进度条——**全国法律体系全网体检覆盖度**、**核心法规深度 Lean 4 建模覆盖度**与**漏洞发现及法学复核进度**。
+- **Decision (EN)**:
+  1. **Four-pillar depth roadmap**: Alongside full-corpus national statute static and semantic scanning, formally elevate (1) deep formalization and main-statute linkage of SPC/SPP judicial interpretations, (2) a systematic Guiding Case / Case Library / judgment replay calibration loop, and (3) a thematic, cross-province comparative track for departmental rules and local regulations auditing compatibility with superior law.
+  2. **Equal rigor across all defect classes**: Treat all confirmed high-value defects equally—whether pure logical contradictions, shifted cross-statute citations, definitional vacuums, procedural deadlocks, or arithmetic cliffs and penalty inversions—advancing every verified case into Lean 4 proofs and expert review queues.
+  3. **Public-facing README with a three-row progress table**: Keep `README.md` / `README_EN.md` tailored to general external readers without cluttering the opening with maintainer-only links (`STATUS.md`, `docs/README.md`), featuring three clear visual progress indicators for national statutory audit coverage, deep Lean 4 formalization coverage, and defect discovery/legal review progress.
+- **出处 / Source**：2026-12-12 维护者路线图决策 · [`AGENTS.md`](../AGENTS.md) · [`docs/ROADMAP.md`](ROADMAP.md)

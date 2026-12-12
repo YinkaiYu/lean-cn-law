@@ -181,7 +181,7 @@ Extract nonempty paragraphs from the official body container and group them by a
 
 ## 3. Adding Statutes & Stage III Batch Pipeline Development
 
-This repository supports two parallel engineering tracks: the **5-step single-statute / deep-rule recipe** and the **Stage III four-layer automated batch pipeline (M3.1–M3.5)**.
+This repository supports two parallel engineering tracks: the **5-step single-statute / deep-rule recipe** and the **Stage III four-layer automated batch pipeline & depth tracks (M3.1–M3.6)**.
 
 ### Track A: Single-Statute or Deep-Rule Formalization (5-Step Recipe)
 
@@ -197,7 +197,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - Run `python scripts/build_site.py` to generate the bilingual Phase-3 report and check the published archives.
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
-### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
+### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.6)
+
+- **Zero-Conflict Registry & Status Sync**: After adding any module under `CnLaw/`, run `python scripts/sync_registry.py --all` to regenerate `CnLaw.lean`, bilingual `STATUS.md`, and README progress tables deterministically rather than hand-editing shared import lists.
 
 For automated batch compilation across national laws, administrative regulations, and SPC/SPP judicial interpretations (see [`ROADMAP.md`](ROADMAP.md)), enforce four architectural rules:
 

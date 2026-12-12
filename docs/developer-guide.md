@@ -181,7 +181,7 @@ python scripts/verify.py
 
 ## 三、新增法规与第三阶段批量流水线开发
 
-本仓库现已同时支持**单部法规专题精雕（5 步 Recipe）**与**第三阶段自动化批量流水线（M3.1–M3.5）**两条并行研发路径：
+本仓库现已同时支持**单部法规专题精雕（5 步 Recipe）**与**第三阶段自动化批量流水线及四轨纵深（M3.1–M3.6）**两条并行研发路径：
 
 ### 路径 A：单部法规或深度专题精雕（5 步 Recipe）
 
@@ -197,7 +197,9 @@ python scripts/verify.py
    - 运行 `python scripts/build_site.py` 生成中英文第三期研究报告并检查已发布归档。
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
-### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
+### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）
+
+- **零冲突注册与状态自动同步**：新增任何 `CnLaw/**/*.lean` 模块后，直接运行 `python scripts/sync_registry.py --all` 自动刷新 `CnLaw.lean`、`docs/STATUS.md`、`docs/en/STATUS.md` 与双语 `README` 进度条，严禁手工调整全局模块 import 排序。
 
 面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 [`docs/ROADMAP.md`](ROADMAP.md)），须遵守四条架构红线：
 

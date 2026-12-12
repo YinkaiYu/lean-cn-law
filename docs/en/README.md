@@ -17,11 +17,11 @@ Central navigation map for the `lean-cn-law` documentation system, layered by st
 - [`docs/external-identifiers.md`](../external-identifiers.md) — Cross-jurisdiction identifiers (`/cn/...`) and `awesome-formal-law` schema alignment.
 
 ## 3. Roadmap & Auto-Synced Status
-- [`ROADMAP.md`](ROADMAP.md) — Four-stage strategic roadmap, M3.1–M3.5 batch milestones, and 15 domain tracks.
+- [`ROADMAP.md`](ROADMAP.md) — Four-stage strategic roadmap, M3.1–M3.6 four-pillar milestones, and claimable review queue.
 - [`STATUS.md`](STATUS.md) — Auto-synced live verification dashboard (regenerated via `python scripts/sync_registry.py --sync-status`).
 
 ## 4. Core Verification Reports & Internal Technical Audits
-- **Internal Technical Reports**: [`reports/national_310_static_audit.md`](../../reports/national_310_static_audit.md) · [`reports/legislative_predictive_power.md`](../../reports/legislative_predictive_power.md) · [`reports/china_law_upstream_errata.md`](../../reports/china_law_upstream_errata.md) · [`reports/expert_review_packets/`](../../reports/expert_review_packets/)
+- **Internal Technical Reports & Review Queues**: [`reports/national_310_static_audit.md`](../../reports/national_310_static_audit.md) · [`reports/national_300_semantic_audit/README.md`](../../reports/national_300_semantic_audit/README.md) · [`reports/legislative_predictive_power.md`](../../reports/legislative_predictive_power.md) · [`reports/china_law_upstream_errata.md`](../../reports/china_law_upstream_errata.md) · [`reports/expert_review_packets/`](../../reports/expert_review_packets/)
 - **Core Verification Reports**: [`findings-for-public.md`](findings-for-public.md) · [`legal-mapping.md`](legal-mapping.md) · [`amendment-proposals.md`](amendment-proposals.md) · [`interpretation-crosscheck.md`](interpretation-crosscheck.md) · [`rule-pairs.md`](rule-pairs.md) · [`audit-log.md`](audit-log.md)
 
 ## 5. Domain Case-Study Notes

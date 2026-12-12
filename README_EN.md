@@ -13,9 +13,17 @@
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now scaling into automated national batch verification. <!-- status-summary:start -->
-Cumulative repository coverage now stands at **90 current corpus entries (plus 2 historical editions), 4,294 numbered articles plus 7 unnumbered sections, 1,163 live in-corpus cross-references plus 1 historical location(s), 282 `.lean` source files, 2,461 kernel-audited public theorems, and 22 cataloged findings (16 classifications retained, 6 under review)**—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law).
-<!-- status-summary:end --> See [Project Status Dashboard](docs/en/STATUS.md) for live metrics, the [Documentation Index](docs/en/README.md) for all manuals, the [Evolution Roadmap](docs/en/ROADMAP.md) for milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for archived Stage II results.
+Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now running system-wide diagnostics across all 300 active PRC national statutes alongside four deep formalization tracks—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law):
+
+<!-- status-summary:start -->
+| Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |
+|---|---|---|
+| **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes (23,257 articles) covered by deterministic static audit & dual-model semantic sweep |
+| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. selected books/excerpts), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,488** zero-`sorry` theorems) |
+| **Findings & Legal Review** | `███████░░░` **73%** (core registry reviewed) | **16** retained & 6 under review out of 22 registered deep findings; **24** Lean-proved static national findings + **10** newly Lean-proved dual-consensus semantic discoveries; **393** blind-screened candidates open for legal-expert review (**148** high-priority, 799 false positives / intentional policy choices filtered upfront) |
+<!-- status-summary:end -->
+
+Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.github.io/en/).
 
 ---
 
@@ -23,7 +31,7 @@ Cumulative repository coverage now stands at **90 current corpus entries (plus 2
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
-- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 3,083 articles + 1 reply / 986 live in-corpus refs); (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and normative authorities in `CnLaw/Kernel/Interpretation.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 1,024 cumulative public theorems.
+- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references, scaled to deterministic diagnostics across all 300 live national statutes; (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and interpretive authority in `CnLaw/Kernel/Interpretation.lean` and `CnLaw/Kernel/InterpretiveAuthority.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across every public theorem in the repository.
 - **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://lean-cn-law.github.io/en/docs/about-lean.html).
 
 ---
@@ -70,9 +78,8 @@ For more machine-verified findings and draft proposals, see the [Phase-2 Researc
 - **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
   - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://lean-cn-law.github.io/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
   - [Phase 2 Research Report (v0.2): *The Civil Code, Commercial and Criminal Law, and Judicial Interpretations*](https://lean-cn-law.github.io/en/research/phase-2.html) (the seven Civil Code books and supplementary provisions, company capital, reorganization, Criminal Law General Provisions, labor and civil judicial interpretations, and reproducible boundary searches)
-- **Roadmap, Status & Governance**:
-  - [Project Status & Active Queue](docs/en/STATUS.md) · [Project Decisions](docs/decisions.md)
-  - [Evolution Roadmap](https://lean-cn-law.github.io/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
+- **Roadmap & Collaboration**:
+  - [Evolution Roadmap & Claimable Queue](https://lean-cn-law.github.io/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
   - [Multi-Round Independent Audit Log](https://lean-cn-law.github.io/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
   - [Contributing Guide](https://lean-cn-law.github.io/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
 

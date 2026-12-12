@@ -65,8 +65,10 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 5. **Standard local verification sequence**:
    ```sh
    python scripts/build_skeleton.py --check
+   python scripts/sync_registry.py --all --check
    python scripts/build_site.py --check
    python scripts/sync_contributors.py --check
+   python scripts/check_department_builds.py
    python scripts/verify.py
    ```
 6. **Post-merge production checks**: After pushing or merging to `main`, confirm all three workflows complete with `success`:
@@ -107,3 +109,14 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
 2. **Live Metrics & Issue Closure**:
    - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
    - Before closing an associated Issue, verify that all promised articles and theorems are landed on `main`, and post a concise thank-you summary in the Issue thread.
+
+---
+
+## 6. Domain-Matched Review Routing & Public-Report Editorial Standards
+
+1. **Route Substantive Legal Triage Only to Legal-Domain Reviewers**:
+   - PRs and Issues involving contested doctrinal readings, hard case-law calibration, or public defect reclassifications must be routed **exclusively to legally trained maintainers/owners (e.g., `@Penryn-wu`, `@taohuang1998th-droid`, `@Nimm0ny`, `@maix00`) and domain scholars**, never to physics/engineering maintainers (such as `@LianghongMo`).
+   - Pure engineering infrastructure PRs, as well as unambiguous statutory models backed by official judicial interpretations that pass consolidated 3-track audit, may be finalized and merged directly by engineering maintainers.
+2. **Public Report & Editorial Visual Restraint**:
+   - **Book-editorial restraint**: Follow the portal's `Noto Serif SC` + `Cormorant Garamond` aesthetic; avoid AIGC-style promo stat cards, never bake titles inside SVG graphics (place titles in `<figcaption>`), and avoid dense fine-print explanatory manuals inside figures or prose (match [`site/figures/labor-severance-cliff.svg`](../../site/figures/labor-severance-cliff.svg)).
+   - **Accessible, confident narrative**: Public reports serve general readers with no codebase context—explain background clearly, avoid internal code jargon and strained analogies, showcase only Lean-4-proved solid conclusions, and omit repetitive defensive boilerplate.

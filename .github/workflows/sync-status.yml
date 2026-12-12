@@ -38,7 +38,7 @@ jobs:
         id: patch
         run: |
           patch="$RUNNER_TEMP/status-sync.patch"
-          git diff --binary -- CnLaw.lean docs/STATUS.md docs/en/STATUS.md README.md README_EN.md > "$patch"
+          git diff --binary -- CnLaw.lean docs/STATUS.md docs/en/STATUS.md README.md README_EN.md site/index.html site/en/index.html > "$patch"
           if [ -s "$patch" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else

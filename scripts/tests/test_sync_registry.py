@@ -74,8 +74,18 @@ class SyncRegistryTests(unittest.TestCase):
     def test_live_repository_metrics_parse_cleanly(self) -> None:
         metrics = sync_registry.collect_live_metrics(ROOT)
         self.assertGreaterEqual(metrics["corpora_count"], 70)
+        self.assertGreaterEqual(metrics["distinct_national_laws"], 15)
         self.assertGreaterEqual(metrics["numbered_articles"], 3500)
         self.assertGreaterEqual(metrics["audited_theorems"], 1700)
+        self.assertEqual(sync_registry.render_progress_bar(1.0), "██████████")
+        self.assertEqual(sync_registry.render_progress_bar(0.0), "░░░░░░░░░░")
+        self.assertEqual(sync_registry.render_progress_bar(0.03), "█░░░░░░░░░")
+        zh_block = sync_registry.render_readme_summary_zh(metrics)
+        en_block = sync_registry.render_readme_summary_en(metrics)
+        self.assertIn("全国法律体系全网体检", zh_block)
+        self.assertIn("漏洞发现与法学复核", zh_block)
+        self.assertIn("National Statute System Audit", en_block)
+        self.assertIn("Findings & Legal Review", en_block)
 
 
 if __name__ == "__main__":

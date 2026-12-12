@@ -1,24 +1,24 @@
 # Code Ownership & Automated Review Routing for lean-cn-law
 # See GOVERNANCE.md and docs/maintainer-playbook.md for review standards.
 
-# Default repository maintainers
-* @YinkaiYu @LianghongMo @crazywoola
+# Default repository maintainers (engineering & workflow triage)
+* @YinkaiYu @crazywoola
 
 # Constitutional & Governance files
-/AGENTS.md @YinkaiYu @LianghongMo @RichardHuang0001
-/GOVERNANCE.md @YinkaiYu @LianghongMo @RichardHuang0001
-/docs/decisions.md @YinkaiYu @LianghongMo @RichardHuang0001
+/AGENTS.md @YinkaiYu @taohuang1998th-droid @crazywoola
+/GOVERNANCE.md @YinkaiYu @taohuang1998th-droid @crazywoola
+/docs/decisions.md @YinkaiYu @taohuang1998th-droid @Penryn-wu
 
 # Core Lean 4 kernel, compiler tooling, and CI infrastructure
-/CnLaw/Kernel/ @YinkaiYu @crazywoola @Penryn-wu
-/scripts/ @YinkaiYu @crazywoola
+/CnLaw/Kernel/ @YinkaiYu @zaenzhang @crazywoola @Penryn-wu
+/scripts/ @YinkaiYu @zaenzhang @crazywoola
 /.github/ @YinkaiYu @crazywoola
 
-# Statutory corpora, legal semantics, and doctrinal reviews
-/corpus/ @YinkaiYu @Penryn-wu @RichardHuang0001
-/CnLaw/Semantics/ @YinkaiYu @LianghongMo @Penryn-wu
-/docs/ @YinkaiYu @LianghongMo @Penryn-wu
+# Statutory corpora, legal semantics, and doctrinal reviews (routed to legal-domain maintainers)
+/corpus/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny
+/CnLaw/Semantics/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @WenjieChenfromChina
+/reports/national_300_semantic_audit/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00
+/docs/ @YinkaiYu @Penryn-wu @taohuang1998th-droid
 
-# Bilingual web portal & research publications
-/site/ @YinkaiYu @LianghongMo
-/paper/ @YinkaiYu @LianghongMo @Penryn-wu
+# Bilingual web portal & public/research reports
+/site/ @YinkaiYu @LianghongMo @crazywoola

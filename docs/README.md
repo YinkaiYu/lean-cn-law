@@ -26,14 +26,15 @@
 
 | 文档 | 定位 |
 |---|---|
-| [`docs/ROADMAP.md`](ROADMAP.md) | 四阶段战略演进蓝图、M3.1–M3.5 批量流水线里程碑与 15 条专题认领赛道 |
+| [`docs/ROADMAP.md`](ROADMAP.md) | 四阶段战略演进蓝图、M3.1–M3.6 四轨纵深里程碑与可认领队列 |
 | [`docs/STATUS.md`](STATUS.md) | **自动同步的实时仪表盘**（由 `scripts/sync_registry.py --sync-status` 生成，勿手改数字） |
 
 ## 四、核心研究报告、内部技术报告与跨法复核记录
 
 | 文档 | 定位 |
 |---|---|
-| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 310 部现行法律首次零大模型确定性静态体检（附[九大部门法专家评审包](../reports/expert_review_packets/)） |
+| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 300 部现行法律零大模型确定性静态体检（附[九大部门法定义评审包](../reports/expert_review_packets/)） |
+| [`reports/national_300_semantic_audit/README.md`](../reports/national_300_semantic_audit/README.md) | **内部技术报告与认领队列**：全国 300 部现行法律双推理模型全量语义扫雷与对抗盲审分部门核查清单 |
 | [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |
 | [`reports/china_law_upstream_errata.md`](../reports/china_law_upstream_errata.md) | 上游 `lexifina/china-law` 310 部对账与勘误清单（已反哺至 `lexifina/china-law#1`） |
 | [`docs/findings-for-public.md`](findings-for-public.md) | 现行登记发现与法学三类定性总表（同步渲染至在线站点） |
@@ -50,4 +51,4 @@
 - **宪法与立法法**：[`legislation-law.md`](legislation-law.md)（2023 年《立法法》120 条逐条索引）、[`legislation-foundations.md`](legislation-foundations.md)、[`legislation-npc.md`](legislation-npc.md)、[`legislation-local.md`](legislation-local.md)、[`legislation-review.md`](legislation-review.md)
 - **民法与商法**：[`civil-judicial-interpretations.md`](civil-judicial-interpretations.md)、[`commercial-rules.md`](commercial-rules.md)（公司法与企业破产法专题）
 - **劳动与社会法**：[`labor-judicial-interpretations.md`](labor-judicial-interpretations.md)
-- **财税法（企业所得税与增值税）**：[`tax-recovery.md`](tax-recovery.md)、[`small-low-profit-cit.md`](small-low-profit-cit.md)、[`domestic-annual-tax-base.md`](domestic-annual-tax-base.md)、[`five-year-loss-carryforward.md`](five-year-loss-carryforward.md)、[`nonresident-equity-installments.md`](nonresident-equity-installments.md)、[`vat-rate-edges.md`](vat-rate-edges.md)、[`vat-domestic-output.md`](vat-domestic-output.md)、[`vat-current-settlement.md`](vat-current-settlement.md)、[`vat-additional-credit.md`](vat-additional-credit.md)、[`vat-credit-transition.md`](vat-credit-transition.md)、[`vat-credit-carryforward.md`](vat-credit-carryforward.md)
+- **财税法（企业所得税与增值税）**：[`tax-recovery.md`](tax-recovery.md)、[`small-low-profit-cit.md`](small-low-profit-cit.md)、[`domestic-annual-tax-base.md`](domestic-annual-tax-base.md)、[`domestic-annual-final-tax.md`](domestic-annual-final-tax.md)、[`domestic-annual-settlement.md`](domestic-annual-settlement.md)、[`domestic-annual-tax-acceptance.md`](domestic-annual-tax-acceptance.md)、[`domestic-annual-tax-rows.md`](domestic-annual-tax-rows.md)、[`five-year-loss-carryforward.md`](five-year-loss-carryforward.md)、[`nonresident-equity-installments.md`](nonresident-equity-installments.md)、[`advertising-carryforward.md`](advertising-carryforward.md)、[`business-entertainment-adjustment.md`](business-entertainment-adjustment.md)、[`production-machine-depreciation.md`](production-machine-depreciation.md)、[`public-benefit-donation.md`](public-benefit-donation.md)、[`wage-and-welfare-adjustment.md`](wage-and-welfare-adjustment.md)、[`vat-rate-edges.md`](vat-rate-edges.md)、[`vat-domestic-output.md`](vat-domestic-output.md)、[`vat-current-settlement.md`](vat-current-settlement.md)、[`vat-additional-credit.md`](vat-additional-credit.md)、[`vat-credit-transition.md`](vat-credit-transition.md)、[`vat-credit-carryforward.md`](vat-credit-carryforward.md)

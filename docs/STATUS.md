@@ -11,12 +11,13 @@
 <!-- status:start -->
 | 指标 | 数值 | 数据源 |
 |---|---:|---|
-| 现行语料条目（民法典分编、附则分列）/ 另存历史版本 | **90 份 / 2 个历史版本** | [语料清单](../corpus/manifest.json) |
+| 现行语料条目（民法典分编、附则分列）/ 另存历史版本 | **90 份（含 16 部全国性法律、35 件司法解释、10 部行政法规、22 件部门规章与地方细则）/ 2 个历史版本** | [语料清单](../corpus/manifest.json) |
 | 现行编号条文 / 款 / 项 | **4,294 条 + 7 处无条号正文节点 / 6,552 款 / 2,103 项** | [结构核验](../reports/skeleton_audit.json) |
 | 库内已解析条号互引 / 历史定位 / 库外 | **1,163 / 1 / 1**（0 编号错误、0 括号失衡、0 未解析体内互引） | [引用证明](../CnLaw/Generated/SkeletonProofs.lean) |
-| Lean 源文件 / 公开定理（零 `sorry` / 零自定义公理） | **282 个 / 2,461 条** | [公理审计](../CnLaw/AxiomAudit.lean) |
-| 登记发现与法学定性 | **22 项（16 项沿用定性、6 项待复核；沿用定性中含 4 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |
-| 310 部全国性法律批量静态体检（零大模型） | **300/310 部现行法 · 23,257 条 · 137 处高信号发现（24 项 Lean 内核证成）** | [全网静态体检报告](../reports/national_310_static_audit.md) |
+| Lean 源文件 / 公开定理（零 `sorry` / 零自定义公理） | **283 个 / 2,488 条** | [公理审计](../CnLaw/AxiomAudit.lean) |
+| 深度精证登记发现与法学定性 | **22 项（16 项沿用定性、6 项待复核；沿用定性中含 4 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |
+| 300 部全国性法律静态体检（零大模型） | **300/300 部现行法 · 23,257 条 · 137 处高信号发现（24 项 Lean 证成）** | [全网静态体检报告](../reports/national_310_static_audit.md) |
+| 300 部全国性法律双模型语义扫雷与盲审 | **300 部 / 854 单元 · 盲审留存 393 项（高优 148 项，已筛除 799 项）· 首批 Lean 新证成 10 项** | [全量语义扫雷总览](../reports/national_300_semantic_audit/README.md) |
 <!-- status:end -->
 
 ## 二、近期交付
@@ -31,7 +32,7 @@
 | 税务与备案 | 个税法两张税率附表已收录，可逐档核对综合所得模型。受益所有人信息管理办法第 3 条已核验全部免报条件，包括资本恰为 1,000 万元与高出 1 分的边界。[税率表](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [承诺免报](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
 | 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。2023 年修正的《立法法》已逐条核对 120 条。可按条查阅法源、规则和需要有权机关认定的事实。[逐条核验表](legislation-law.md)。[版本沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
-可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。**第三阶段优先招募认领**：① **M3.3 310 部法律全量 `Norm` IR 批跑与金标准评测**及 **M3.2 国务院行政法规/两高司法解释批量位阶扫描**；② **M3.5 法学专家评审包联审（[`reports/expert_review_packets/`](../reports/expert_review_packets/)）与指导性案例反演校准**；③ 核心架构深化任务 [#136](https://github.com/lean-cn-law/lean-cn-law/issues/136)、[#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)、[#138](https://github.com/lean-cn-law/lean-cn-law/issues/138)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)。
+可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。**第三阶段优先招募认领**：① **300 部现行法律语义扫雷分部门法学复核（[`reports/national_300_semantic_audit/`](../reports/national_300_semantic_audit/README.md)）与静态定义评审包（[`reports/expert_review_packets/`](../reports/expert_review_packets/)）**；② **M3.5 两高司法解释深度形式化与指导性案例/裁判文书反演校准（[`scripts/judgments/`](../scripts/judgments/)）**；③ **M3.6 高频部门规章与跨省市地方性法规专题对照**及 **M3.3–M3.4 全量 `Norm` IR / Z3 数值断崖扩展**。
 
 第三阶段财税专题：[税款追征期限与十万元边界](tax-recovery.md)。
 

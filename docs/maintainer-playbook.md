@@ -65,8 +65,10 @@
 5. **标准核验命令顺序**：
    ```sh
    python scripts/build_skeleton.py --check
+   python scripts/sync_registry.py --all --check
    python scripts/build_site.py --check
    python scripts/sync_contributors.py --check
+   python scripts/check_department_builds.py
    python scripts/verify.py
    ```
 6. **合入后线上巡检**：合入或推送至 `main` 后，必须跟踪确认三条线上工作流全部 `success`：
@@ -114,7 +116,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 ## 六、角色分工与公众报告极简审美红线
 
 1. **按专业背景移交审查**：
-   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，**仅移交给法学背景维护者/Owner（如 `@Penryn-wu`、`@taohuang1998th-droid`）与部门法专家**，不得派发给物理/工程背景维护者（如 `@LianghongMo` 等）。
+   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，**仅移交给法学背景维护者/Owner（如 `@Penryn-wu`、`@taohuang1998th-droid`、`@Nimm0ny`、`@maix00`）与部门法专家**，不得派发给物理/工程背景维护者（如 `@LianghongMo` 等）。
    - 纯工程基础设施 PR，以及条文明确、有官方司法解释佐证且通过独立三维审查的建模 PR，由工程维护者直接解冲突、验证并合入。
 2. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。
