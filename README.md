@@ -110,7 +110,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law 社区微信群二维码">
 </p>
 
-> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 留言提醒我们刷新）。
+> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 留言提醒我们刷新；学术合作、法学复核或公共联系也可直接致信社区官方邮箱 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)）。
 
 ---
 

@@ -104,7 +104,7 @@ Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone t
   <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code">
 </p>
 
-> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it.
+> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it. For academic collaboration, doctrinal review, or general inquiries, you can also reach us at [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com).
 
 ---
 

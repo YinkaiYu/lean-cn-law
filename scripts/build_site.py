@@ -638,6 +638,7 @@ def render_shell(
             '<a href="../public/index.html">Public Reports</a>'
             '<a href="../research/index.html">Research Reports</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>'
+            '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
@@ -661,6 +662,7 @@ def render_shell(
             '<a href="../public/index.html">公众报告</a>'
             '<a href="../research/index.html">研究报告</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
+            '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
 
