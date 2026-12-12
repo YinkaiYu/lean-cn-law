@@ -935,6 +935,8 @@ In a separate example, two insurers cover the same property, interest and event.
 
 When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
+The administrator must lawfully receive the notice after court acceptance. Unproved order on the same day or a missing objection record leaves the effective date open. [Interpretation II Articles 41 and 42](../../corpus/bankruptcy_interp2.md)
+
 ## Stage III (v0.3) rule checks
 
 ### Economic layoff headcount threshold

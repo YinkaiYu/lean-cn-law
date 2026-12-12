@@ -103,6 +103,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.InsolvencySetoff.barred_claim_cannot_take_effect
 #print axioms CnLaw.Semantics.InsolvencySetoff.administrator_has_separate_procedure
 #print axioms CnLaw.Semantics.InsolvencySetoff.filing_boundary
+#print axioms CnLaw.Semantics.InsolvencySetoff.before_acceptance_cannot_activate
+#print axioms CnLaw.Semantics.InsolvencySetoff.notice_acceptance_example
+#print axioms CnLaw.Semantics.InsolvencySetoff.objection_record_and_judgment
+#print axioms CnLaw.Semantics.InsolvencySetoff.filing_time_and_excuse
 #print axioms CnLaw.Semantics.InsolvencySetoff.month_end_example
 
 #print axioms CnLaw.Semantics.Bankruptcy.investor_alternatives
