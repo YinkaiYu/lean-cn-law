@@ -6258,15 +6258,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 -- CommissionPrice
 #print axioms CnLaw.Semantics.CommissionPrice.trade_symmetry
 #print axioms CnLaw.Semantics.CommissionPrice.special_instruction
-#print axioms CnLaw.Semantics.CommissionPrice.missing_instruction
-#print axioms CnLaw.Semantics.CommissionPrice.missing_price
+#print axioms CnLaw.Semantics.CommissionPrice.pending_instruction
+#print axioms CnLaw.Semantics.CommissionPrice.instruction_independent_of_price
+#print axioms CnLaw.Semantics.CommissionPrice.unverified_price
+#print axioms CnLaw.Semantics.CommissionPrice.adverse_calculation
 #print axioms CnLaw.Semantics.CommissionPrice.payment_threshold
 #print axioms CnLaw.Semantics.CommissionPrice.buy_payment_threshold
 #print axioms CnLaw.Semantics.CommissionPrice.one_fen_short
+#print axioms CnLaw.Semantics.CommissionPrice.shortfall_requires_review
 #print axioms CnLaw.Semantics.CommissionPrice.consent_suffices
-#print axioms CnLaw.Semantics.CommissionPrice.adverse_missing_evidence
+#print axioms CnLaw.Semantics.CommissionPrice.adverse_pending_evidence
 #print axioms CnLaw.Semantics.CommissionPrice.favorable_branches
+#print axioms CnLaw.Semantics.CommissionPrice.at_target
 #print axioms CnLaw.Semantics.CommissionPrice.price_examples
+#print axioms CnLaw.Semantics.CommissionPrice.simultaneous_findings_examples
 
 -- BrokerRemuneration
 #print axioms CnLaw.Semantics.BrokerRemuneration.equal_iff
@@ -6980,3 +6985,41 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.reconciliation_missing_due_or_prepaid_none
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.art11_art12_window_concrete
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.art11_art12_settlement_concrete
+
+-- 《个人所得税法》十项免征清单与减征授权备案守恒（第 4、5 条）
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_ten_exempt_items_conserved
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_item_number_injective
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_only_tenth_item_requires_npc_filing
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_provincial_grounds_authorization
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_state_council_ground_authorization
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_overrides_reduction
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_zero_tax
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_missing_rate_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_missing_term_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_outside_term_standard_tax
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_invalid_rate_over_10000_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_conserved
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_cross_mul_bound
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_zero_rate_no_reduction
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_full_rate_zero_payable
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_art5_exempt_and_filing_concrete
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_calculation_concrete
+
+-- 《民法典》婚姻家庭编离婚家务劳动经济补偿要件、两段路径与资产守恒（第 1088 条）
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_enumerated_duty_partition_conserved
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_each_duty_establishes_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_right_iff
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_not_divorcing_no_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_no_extra_duty_no_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_unrequested_no_duty
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_no_duty_path_and_none
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_precedence_path
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_court_fallback_path
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_unfixed_court_preserves_none
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_court_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_paid_le_obligor_assets
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_both_parties_assets_conserved
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_transfer_symmetry
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_prerequisites_concrete
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_court_conservation_concrete
