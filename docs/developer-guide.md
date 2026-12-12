@@ -238,6 +238,20 @@ python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
 
 运行 `python scripts/build_skeleton.py` 生成 `reports/citation_index.json`，加上 `--check` 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。
 
+#### 批量核对司法解释的上位法登记与正文引用（M3.2）
+
+```sh
+python scripts/authority_evidence.py
+```
+
+命令离线校验语料 SHA-256，复用引用索引的抽取器，向标准输出写入 UTF-8 JSON。按语料 ID 排序的 `interpretations` 为清单 `corpora` 中每部司法解释保留一行。先看原始登记 `parent_law_id`、登记状态 `registration` 和对应快照 `parent`，再看 `citations` 中指向全国性法律的普通引用。
+
+- `relation` 区分登记版本（`registered_edition`）、同法其他语料（`same_law_other_corpus`）、其他法律（`other_law`）与没有可比登记（`no_comparable_parent`）。例如 `civil_code_succession_interp1` 登记的是继承编，引用总则编时只共享法律 ID。`public_institution_service_reply` 有引用，登记仍为空。
+- `source`、`target` 保留版本、摘要、条号、增设号、路径、文件和一基起始行。条号 0 代表无编号正文，空路径代表整条。`words` 为原文片段，`citation_line` 为该款中首次符合条件的引文行。同一对端点的不同引文分别保留。
+- 只收录能从解释施行日的登记记录唯一对应到所收目标版本的条款。历史版本和其他位阶不参与比对。已登记废止的条款、解析失败、只能定位到较宽范围的项或目、紧邻引文的旧版标记及版本不明等情况列入 `excluded`。例如 `traffic_accident_interp1` 施行早于所收道路交通安全法版本，相关条号留待查证。
+
+`review_reasons` 列出登记和引用的复核原因。空引用仅表示本次范围内未定位到符合条件的条款。即使登记与引用相符，`review` 仍为 `pending`。`unverified` 列出尚未核验的授权依据、机关与事项、程序与文号、发布与备案等材料。命令不执行 `CnLaw.Kernel.InterpretiveAuthority` 的授权判断，不能据此认定授权成立或越权。
+
 ---
 
 ### 单独编译合同编和《公司法》
