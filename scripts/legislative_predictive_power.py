@@ -7,10 +7,16 @@ Uses the pinned historical Git timeline of `lexifina/china-law` (`415` statutory
 commits) to evaluate whether PRC national statutes flagged by our deterministic static
 verifiers at an earlier historical anchor date T0 were subsequently amended or repealed
 by the National People's Congress at a higher rate than unflagged statutes over 1-, 3-,
-and 5-year horizons—and tracks exact word-level repair rates of flagged defects!
+and 5-year horizons. Word-level repairs and whole-law repeals are assessed on the
+last version after the anchor through the inclusive "all" cutoff. In examples,
+amended_date is the first change in that window and comparison_version_date is
+the version checked. Neither date necessarily identifies the first repair.
 
 Usage:
   python scripts/legislative_predictive_power.py --mirror <path-to-china-law>
+    Writes the JSON and Markdown reports under reports/.
+  python -m unittest scripts/tests/test_legislative_predictive_power.py
+    Runs offline without writing reports.
 """
 
 from __future__ import annotations
@@ -299,7 +305,7 @@ def evaluate_anchor(
     anchor: str,
     blob_cache: dict[str, str],
 ) -> dict[str, Any]:
-    """Run predictive-power cohort evaluation from historical date `anchor` forward to HEAD."""
+    """Compare the live cohort at `anchor` with versions in (anchor, all cutoff]."""
     anchor_yr = int(anchor[:4])
     horizons = {
         "1y": f"{anchor_yr + 1}{anchor[4:]}",
@@ -316,14 +322,15 @@ def evaluate_anchor(
         if not prior:
             continue
         last_dt, last_sha, _ = prior[-1]
-        later = [c for c in commits if c[0] > anchor]
+        # The timeline is ordered by effective date. Bound it before any tree or blob reads.
+        later = [c for c in commits if anchor < c[0] <= horizons["all"]]
         rm0, arts0 = list_law_blobs_at_commit(mirror, last_sha, law)
         for oid in ([rm0] if rm0 else []) + arts0:
             if oid not in blob_cache:
                 missing_oids.append(oid)
         rm1, arts1 = (None, [])
         if later:
-            rm1, arts1 = list_law_blobs_at_commit(mirror, commits[-1][1], law)
+            rm1, arts1 = list_law_blobs_at_commit(mirror, later[-1][1], law)
             for oid in ([rm1] if rm1 else []) + arts1:
                 if oid not in blob_cache:
                     missing_oids.append(oid)
@@ -370,8 +377,8 @@ def evaluate_anchor(
             "flagged_any": flagged_any,
             "flagged_repealed": sorted(flags_t0["refToInactive"]),
             "flagged_stale": sorted(flags_t0["staleName"]),
-            "amended_after": bool(later),
             "first_later_date": first_later_dt,
+            "comparison_version_date": later[-1][0] if later else None,
             "repealed_by_end": rep_final,
             "repaired_repealed": repaired_repealed,
             "repaired_stale": repaired_stale,
@@ -402,8 +409,8 @@ def evaluate_anchor(
             "fisher_p_one_sided": round(pval, 6),
         }
 
-    # Exact word-level repair rate among amended flagged statutes
-    amended_flagged = [r for r in records if r["flagged_any"] and r["amended_after"]]
+    # Use the same amended cohort as the "all" horizon.
+    amended_flagged = [r for r in records if r["flagged_any"] and r["first_later_date"]]
     total_flagged_tokens_in_amended = sum(len(r["flagged_repealed"]) + len(r["flagged_stale"]) for r in amended_flagged)
     total_repaired_tokens = sum(r["repaired_repealed"] + r["repaired_stale"] for r in amended_flagged)
 
@@ -411,6 +418,7 @@ def evaluate_anchor(
         {
             "law": r["law"],
             "amended_date": r["first_later_date"],
+            "comparison_version_date": r["comparison_version_date"],
             "repealed_by_end": r["repealed_by_end"],
             "flagged_repealed": r["flagged_repealed"],
             "flagged_stale": r["flagged_stale"],
@@ -436,29 +444,14 @@ def evaluate_anchor(
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mirror", type=Path, required=True, help="Path to lexifina/china-law checkout with git history")
-    args = parser.parse_args()
-
-    timeline = build_statute_commit_timeline(args.mirror)
-    blob_cache: dict[str, str] = {}
-    results = {
-        "source_repo": "lexifina/china-law",
-        "total_laws_in_history": len(timeline),
-        "anchors": [evaluate_anchor(args.mirror, timeline, a, blob_cache) for a in ANCHORS],
-    }
-
-    out_json = ROOT / "reports" / "legislative_predictive_power.json"
-    out_json.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-
+def render_markdown(anchors: list[dict[str, Any]]) -> str:
     lines = [
         "# 基于 `lexifina/china-law` 立法史的修法预测力实证回测报告",
         "",
         "> 遵循 [`lexifina/awesome-formal-law/STANDARDS.md`](https://github.com/lexifina/awesome-formal-law/blob/main/STANDARDS.md) 第 5 节「Let the legislature act as referee」评测范式：将确定性静态扫描器回放到历史立法快照，检验被机器标红的法律在 1 年、3 年、5 年后被全国人大修订或废止的比例是否显著高于未标红基线，并追踪被修法律对标红词句的精确修复率。",
         "",
     ]
-    for a in results["anchors"]:
+    for a in anchors:
         rep_stat = a["word_level_repair_in_amended_flagged"]
         lines.extend([
             f"## 历史锚点：`{a['anchor_date']}`（当时现行队列 {a['cohort_live_statutes']} 部：标红 {a['flagged_statutes']} 部 vs 未标红 {a['unflagged_statutes']} 部）",
@@ -475,21 +468,45 @@ def main() -> int:
             )
         lines.extend([
             "",
-            f"- **精确词句修复率**：在后续实际获全国人大修订/废止的 **{rep_stat['amended_flagged_statutes']}** 部标红法律中，原先被机器检出的 **{rep_stat['total_flagged_defect_types']}** 项过时引用/过时机构名称缺陷里，有 **{rep_stat['repaired_or_repealed_defect_types']}** 项（**{rep_stat['repair_rate']*100:.1f}%**）在后续修法中被全国人大直接删除、替换或随整法重编消除。",
+            f"- **精确词句修复率**：截至 `{a['horizons']['all']['cutoff']}`（含当日），"
+            f"共有 **{rep_stat['amended_flagged_statutes']}** 部标红法律获修订或废止。"
+            f"这些法律在锚点日被标红的 **{rep_stat['total_flagged_defect_types']}** 项过时引用或机构名称中，"
+            f"有 **{rep_stat['repaired_or_repealed_defect_types']}** 项（**{rep_stat['repair_rate']*100:.1f}%**）"
+            "在窗口内最后可用的版本中不再检出（含整法废止）。",
             "",
-            "### 典型「机器历史预言 → 全国人大后续修复」实证样例",
+            "### 标红法律的修订与废止样例",
             "",
-            "| 法律名称 | 后续修法/废止日期 | 锚点日被机器标红的过时项 |",
-            "|---|---|---|",
+            "首次修订或废止日按锚点日之后的第一次变动计算。核对版本日期仅标明判断所依据的版本，不能据此推定首次修复时间。",
+            "",
+            "| 法律名称 | 首次修订/废止日 | 核对版本日期 | 锚点日被机器标红的过时项 |",
+            "|---|---|---|---|",
         ])
         for ex in a["repaired_examples"][:10]:
             items = [f"旧法《{x}》" for x in ex["flagged_repealed"]] + [f"旧机构「{x}」" for x in ex["flagged_stale"]]
-            tag = "（随新法废止）" if ex["repealed_by_end"] else "（修订修复）"
-            lines.append(f"| 《{ex['law']}》 | `{ex['amended_date']}` {tag} | {'、'.join(items)} |")
+            tag = "（整法废止）" if ex["repealed_by_end"] else f"（{ex['repaired_count']} 项不再检出）"
+            lines.append(f"| 《{ex['law']}》 | `{ex['amended_date']}` | `{ex['comparison_version_date']}` {tag} | {'、'.join(items)} |")
         lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mirror", type=Path, required=True, help="Path to lexifina/china-law checkout with git history")
+    args = parser.parse_args()
+
+    timeline = build_statute_commit_timeline(args.mirror)
+    blob_cache: dict[str, str] = {}
+    results = {
+        "source_repo": "lexifina/china-law",
+        "total_laws_in_history": len(timeline),
+        "anchors": [evaluate_anchor(args.mirror, timeline, a, blob_cache) for a in ANCHORS],
+    }
+
+    out_json = ROOT / "reports" / "legislative_predictive_power.json"
+    out_json.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     out_md = ROOT / "reports" / "legislative_predictive_power.md"
-    out_md.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    out_md.write_text(render_markdown(results["anchors"]), encoding="utf-8", newline="\n")
     print(json.dumps(results, ensure_ascii=False, indent=2))
     return 0
 
