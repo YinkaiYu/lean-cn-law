@@ -5041,3 +5041,21 @@ Corpus source: `corpus/civil_code_tort.md` (Art. 1230 line 211, Art. 1233 line 2
 | Arts. 1230 & 1233: concrete `decide` examples at 500,000 yuan verifying inverted burden of proof, dual election, full/partial recourse, and `none` preservation | `evaluateEnvironmentalLiability`, `actorPayableFen`, `canVictimClaim`, `tortfeasorRecourseCeilingFen` | `art1230_burden_inversion_concrete`, `art1233_third_party_election_and_recourse_concrete` |
 
 **Scope boundaries:** Not modeled: itemized statutory exemption/mitigation catalogs in special environmental statutes, case-by-case causation appraisal and evidentiary standards, discretionary mitigation percentages, multi-polluter apportionment (Art. 1231), punitive damages (Art. 1232), or ecological restoration liability (Arts. 1234-1235). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `SchoolLiabilityDualTrack`, and `MedicalThreeImmunities`.
+
+---
+
+## Civil Code Three-Tier Animal Damage Liability and Strict Monotonicity (`CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1245-1247, lines 255-259, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1245-1247: three-tier liability taxonomy and rank conservation | `AnimalTier`, `VictimFault`, `LiabilityEffect`, `tierRank`, `liabilitySeverity`, `allAnimalTiers` | `art1245_to_1247_three_tiers_conserved` |
+| Art. 1245: general domesticated animal harm; proven victim intent or gross negligence allows exemption or mitigation | `evaluateAnimalLiability`, `canExempt`, `canMitigate` | `art1245_general_proven_intent_or_gross_exempt_or_mitigated`, `art1245_general_unproven_or_no_fault_strict` |
+| Art. 1246: safety-measure violation; only proven intent allows mitigation (never exemption); gross negligence gets no relief | `evaluateAnimalLiability`, `effectiveReductionFen`, `keeperPayableFen` | `art1246_safety_violation_proven_intent_mitigated_only`, `art1246_safety_violation_gross_negligence_no_relief`, `art1246_mitigated_only_preserves_positive_liability` |
+| Art. 1247: prohibited dangerous animals; unconditional full tort liability | `evaluateAnimalLiability`, `effectiveReductionFen`, `keeperPayableFen` | `art1247_prohibited_dangerous_unconditional_strict`, `art1247_prohibited_full_loss_payable` |
+| Arts. 1245-1247: cross-tier monotonicity, strict separation on proven intent/gross negligence, and collapse on absent proof | `evaluateAnimalLiability`, `tierRank`, `liabilitySeverity` | `art1245_to_1247_tier_monotonicity`, `art1245_to_1247_strict_three_tier_separation_on_proven_intent`, `art1245_to_1246_strict_separation_on_proven_gross`, `art1245_to_1247_unproven_collapses_to_strict` |
+| Arts. 1245-1247: exact fen loss conservation and `Option Nat` none-branch preservation | `AnimalDamageCase`, `effectiveReductionFen`, `keeperPayableFen` | `art1245_to_1247_loss_conservation`, `art1245_to_1247_unspecified_loss_preserved_none` |
+| Arts. 1245-1247: concrete `decide` examples with 100,000 yuan loss across tiers, gross negligence, and `none` cases | `keeperPayableFen` | `art1245_to_1247_three_tiers_intent_concrete`, `art1245_to_1247_gross_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: local/administrative catalogs defining prohibited dangerous animals or safety-measure regulations; evidentiary standards for victim intent or gross negligence; discretionary mitigation ratios; zoo animal liability (Art. 1248); abandoned/escaped animals (Art. 1249); and third-party fault recourse (Art. 1250). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `TrafficCompensationOrder.lean`, and sibling topic `HighAltitudeThrowingLayers` (Art. 1254).
