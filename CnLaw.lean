@@ -272,6 +272,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.VictimChoiceElection
 import CnLaw.Semantics.CivilCommercial.Insurance.Disclosure
 import CnLaw.Semantics.CivilCommercial.Insurance.DoubleInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.LiabilityInsurance
+import CnLaw.Semantics.CivilCommercial.Insurance.MitigationExpense
 import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.EmploymentWork
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource

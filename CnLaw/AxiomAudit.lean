@@ -1705,6 +1705,26 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
 
+-- Insurance Law, Articles 55 and 57 and SPC Interpretation IV, Article 6.
+#print axioms CnLaw.Semantics.MitigationExpense.missing_value
+#print axioms CnLaw.Semantics.MitigationExpense.invalid_iff
+#print axioms CnLaw.Semantics.MitigationExpense.accepted_iff
+#print axioms CnLaw.Semantics.MitigationExpense.positive_denominator
+#print axioms CnLaw.Semantics.MitigationExpense.underinsured
+#print axioms CnLaw.Semantics.MitigationExpense.full_cover
+#print axioms CnLaw.Semantics.MitigationExpense.expenses_pending
+#print axioms CnLaw.Semantics.MitigationExpense.defence_iff
+#print axioms CnLaw.Semantics.MitigationExpense.defence_does_not_reduce
+#print axioms CnLaw.Semantics.MitigationExpense.expenses_capped
+#print axioms CnLaw.Semantics.MitigationExpense.expense_boundary
+#print axioms CnLaw.Semantics.MitigationExpense.exact_total
+#print axioms CnLaw.Semantics.MitigationExpense.separate_limits
+#print axioms CnLaw.Semantics.MitigationExpense.assessed_total_bound
+#print axioms CnLaw.Semantics.MitigationExpense.expense_monotone
+#print axioms CnLaw.Semantics.MitigationExpense.above_one_limit
+#print axioms CnLaw.Semantics.MitigationExpense.both_limits_reached
+#print axioms CnLaw.Semantics.MitigationExpense.no_loss
+
 -- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
 -- Insurance Law (2015 edition), Article 56(2), (4).
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok

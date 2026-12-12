@@ -1373,6 +1373,7 @@ def main : IO Unit := do
   CnLaw.Semantics.EnforcementObjection.demoOutput
   CnLaw.Semantics.InsuranceDisclosure.demoOutput
   CnLaw.Semantics.InsuranceSubrogation.demoOutput
+  CnLaw.Semantics.MitigationExpense.demoOutput
   CnLaw.Semantics.MarketDominance.demoOutput
   CnLaw.Semantics.CivilAdvanceExecution.demoOutput
   CnLaw.Semantics.CriminalProbation.demoOutput
