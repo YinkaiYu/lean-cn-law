@@ -65,10 +65,19 @@ class SyncRegistryTests(unittest.TestCase):
         self.assertEqual(sync_registry.render_progress_bar(0.03), "█░░░░░░░░░")
         zh_block = sync_registry.render_readme_summary_zh(metrics)
         en_block = sync_registry.render_readme_summary_en(metrics)
+        zh_portal = sync_registry.render_portal_progress_html(metrics, lang="zh")
+        en_portal = sync_registry.render_portal_progress_html(metrics, lang="en")
+        self.assertIsNotNone(metrics["national_skeleton"])
+        self.assertIsNotNone(metrics["national_norms"])
+        self.assertGreaterEqual(metrics["national_audited_theorems"], 2000)
         self.assertIn("全国法律体系全网体检", zh_block)
+        self.assertIn("全量法条规范结构化编译", zh_block)
         self.assertIn("漏洞发现与法学复核", zh_block)
         self.assertIn("National Statute System Audit", en_block)
+        self.assertIn("National Structured Norm Compilation", en_block)
         self.assertIn("Findings & Legal Review", en_block)
+        self.assertIn("48,329", zh_portal)
+        self.assertIn("48,329", en_portal)
 
 
 if __name__ == "__main__":

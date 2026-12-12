@@ -131,6 +131,22 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     nat = json.loads(nat_path.read_text(encoding="utf-8")) if nat_path.exists() else None
     sem_path = root / "reports" / "national_300_semantic_audit" / "summary.json"
     sem = json.loads(sem_path.read_text(encoding="utf-8")) if sem_path.exists() else None
+    skel_idx_path = root / "reports" / "national_300_skeleton_index.json"
+    nat_skel = json.loads(skel_idx_path.read_text(encoding="utf-8")) if skel_idx_path.exists() else None
+    norm_cov_path = root / "reports" / "national_300_norm_coverage.json"
+    nat_norms = json.loads(norm_cov_path.read_text(encoding="utf-8")) if norm_cov_path.exists() else None
+    nat_audit_path = root / "CnLawNational" / "AxiomAudit.lean"
+    nat_audited_theorems = 0
+    if nat_audit_path.exists():
+        nat_audit_text = nat_audit_path.read_text(encoding="utf-8")
+        nat_audited_theorems = len(re.findall(r"^\s*#print\s+axioms\s+", nat_audit_text, re.MULTILINE))
+    nat_lean_dir = root / "CnLawNational"
+    nat_lean_files = 0
+    nat_norm_lean_files = 0
+    if nat_lean_dir.exists():
+        nat_lean_files = len(list(nat_lean_dir.rglob("*.lean"))) + (1 if (root / "CnLawNational.lean").exists() else 0)
+        if (nat_lean_dir / "N").exists():
+            nat_norm_lean_files = len(list((nat_lean_dir / "N").rglob("*.lean")))
     sweep_lean_path = root / "CnLaw" / "Semantics" / "NationalSweepDiscoveries.lean"
     sweep_lean_discoveries = 0
     if sweep_lean_path.exists():
@@ -160,6 +176,11 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "retained_defects": retained_defects,
         "national_310": nat,
         "semantic_300": sem,
+        "national_skeleton": nat_skel,
+        "national_norms": nat_norms,
+        "national_lean_files": nat_lean_files,
+        "national_norm_lean_files": nat_norm_lean_files,
+        "national_audited_theorems": nat_audited_theorems,
         "sweep_lean_discoveries": sweep_lean_discoveries,
     }
 
@@ -181,7 +202,7 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         f"| 现行语料条目（民法典分编、附则分列）/ 另存历史版本 | **{m['corpora_count']} 份（含 {m['distinct_national_laws']} 部全国性法律、{m['ji_count']} 件司法解释、{m['admin_reg_count']} 部行政法规、{m['dept_local_count']} 件部门规章与地方细则）/ {m['historical_count']} 个历史版本** | [语料清单](../corpus/manifest.json) |",
         f"| 现行编号条文 / 款 / 项 | **{m['numbered_articles']:,} 条{unnum} / {m['paragraphs']:,} 款 / {m['items']:,} 项** | [结构核验](../reports/skeleton_audit.json) |",
         f"| 库内已解析条号互引 / 历史定位 / 库外 | **{m['resolved_refs']:,} / {m['historical_refs']} / {m['external_refs']}**（0 编号错误、0 括号失衡、0 未解析体内互引） | [引用证明](../CnLaw/Generated/SkeletonProofs.lean) |",
-        f"| Lean 源文件 / 公开定理（零 `sorry` / 零自定义公理） | **{m['lean_files']} 个 / {m['audited_theorems']:,} 条** | [公理审计](../CnLaw/AxiomAudit.lean) |",
+        f"| 核心精证库 Lean 源文件 / 公开定理（`CnLaw`，零 `sorry` / 零自定义公理） | **{m['lean_files']} 个 / {m['audited_theorems']:,} 条** | [公理审计](../CnLaw/AxiomAudit.lean) |",
         f"| 深度精证登记发现与法学定性 | **{m['total_findings']} 项（{m['confirmed_findings']} 项沿用定性、{m['under_review_findings']} 项待复核；沿用定性中含 {m['retained_defects']} 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |",
     ]
     nat = m.get("national_310")
@@ -196,6 +217,20 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         lines.append(
             f"| 300 部全国性法律双模型语义扫雷与盲审 | **{sem.get('live_statutes_scanned', 300)} 部 / {sem.get('coherent_units_scanned', 0)} 单元 · 盲审留存 {sem.get('survived_for_expert_review', 0)} 项（高优 {sem.get('confirmed_high_priority', 0)} 项，已筛除 {dismissed} 项）· 首批 Lean 新证成 {m['sweep_lean_discoveries']} 项** | [全量语义扫雷总览](../reports/national_300_semantic_audit/README.md) |"
         )
+    nskel = m.get("national_skeleton")
+    if nskel:
+        st = nskel.get("totals", {})
+        lines.append(
+            f"| 300 部全国性法律 Layer-1 全量 Lean 4 骨架（`CnLawNational.S`） | **{st.get('live_statutes', 300)}/{st.get('live_statutes', 300)} 部 · {int(st.get('articles_and_bodies', 0)):,} 条/正文单元 · {int(st.get('paragraphs', 0)):,} 款 · {int(st.get('lean_files', 0)):,} 个文件 · {int(st.get('public_theorems', 0)):,} 条定理** | [Layer-1 骨架索引](../CnLawNational/S/Index.lean) |"
+        )
+    nnorm = m.get("national_norms")
+    if nnorm:
+        nt = nnorm.get("totals", {})
+        skel_thms = int((nskel or {}).get("totals", {}).get("public_theorems", 0))
+        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        lines.append(
+            f"| 300 部全国性法律 Layer-2 `Norm` IR 全量 Lean 4 编译（`CnLawNational.N`） | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} 部 · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} 条（{float(nt.get('article_coverage_pct', 0.0)):.2f}%）· {int(nt.get('norms_compiled', 0)):,} 条原文校验规范 · {int(m.get('national_norm_lean_files', 0)):,} 个文件 · {norm_thms:,} 条定理（另导出 {int(nt.get('numeric_penalty_rules', 0)):,} 条数值/罚则、{int(nt.get('norm_tension_candidates', 0)):,} 组张力候选）** | [Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) |"
+        )
     return "\n".join(lines)
 
 
@@ -207,7 +242,7 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         f"| Current corpus entries (Civil Code books & supplement separate) / historical editions | **{m['corpora_count']} ({m['distinct_national_laws']} national laws, {m['ji_count']} judicial interpretations, {m['admin_reg_count']} admin regulations, {m['dept_local_count']} departmental/local rules) / {m['historical_count']} historical editions** | [Corpus manifest](../../corpus/manifest.json) |",
         f"| Current numbered articles / paragraphs / items | **{m['numbered_articles']:,}{unnum} / {m['paragraphs']:,} / {m['items']:,}** | [Structural audit](../../reports/skeleton_audit.json) |",
         f"| Resolved in-corpus article references / historical locations / external targets | **{m['resolved_refs']:,} / {m['historical_refs']} / {m['external_refs']}** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |",
-        f"| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **{m['lean_files']} / {m['audited_theorems']:,}** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |",
+        f"| Core Lean source files / public theorems (`CnLaw`, zero `sorry` / zero custom axioms) | **{m['lean_files']} / {m['audited_theorems']:,}** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |",
         f"| Registered deep findings and legal assessments | **{m['total_findings']} total ({m['confirmed_findings']} classifications retained, {m['under_review_findings']} under review; {m['retained_defects']} retained legislative technical defects)** | [Current summary](../../results/summary.json) |",
     ]
     nat = m.get("national_310")
@@ -222,21 +257,47 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         lines.append(
             f"| 300-statute dual-model semantic sweep & blind screening | **{sem.get('live_statutes_scanned', 300)} laws / {sem.get('coherent_units_scanned', 0)} units · {sem.get('survived_for_expert_review', 0)} surviving review ({sem.get('confirmed_high_priority', 0)} high-priority, {dismissed} filtered) · {m['sweep_lean_discoveries']} newly Lean-proved** | [National semantic audit](../../reports/national_300_semantic_audit/README.md) |"
         )
+    nskel = m.get("national_skeleton")
+    if nskel:
+        st = nskel.get("totals", {})
+        lines.append(
+            f"| 300-statute Layer-1 Lean 4 structural skeleton (`CnLawNational.S`) | **{st.get('live_statutes', 300)}/{st.get('live_statutes', 300)} laws · {int(st.get('articles_and_bodies', 0)):,} articles/bodies · {int(st.get('paragraphs', 0)):,} paragraphs · {int(st.get('lean_files', 0)):,} files · {int(st.get('public_theorems', 0)):,} theorems** | [Layer-1 index](../../CnLawNational/S/Index.lean) |"
+        )
+    nnorm = m.get("national_norms")
+    if nnorm:
+        nt = nnorm.get("totals", {})
+        skel_thms = int((nskel or {}).get("totals", {}).get("public_theorems", 0))
+        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        lines.append(
+            f"| 300-statute Layer-2 `Norm` IR Lean 4 library (`CnLawNational.N`) | **{nt.get('statutes_with_norms', 0)}/{nt.get('statutes_total', 300)} laws · {int(nt.get('articles_covered', 0)):,}/{int(nt.get('articles_non_empty', 0)):,} articles ({float(nt.get('article_coverage_pct', 0.0)):.2f}%) · {int(nt.get('norms_compiled', 0)):,} verbatim-verified norms · {int(m.get('national_norm_lean_files', 0)):,} files · {norm_thms:,} theorems ({int(nt.get('numeric_penalty_rules', 0)):,} numeric/penalty rules & {int(nt.get('norm_tension_candidates', 0)):,} tension pairs exported)** | [Layer-2 coverage report](../../reports/national_300_norm_coverage.md) |"
+        )
     return "\n".join(lines)
 
 
 def render_readme_summary_zh(m: dict[str, Any]) -> str:
     nat = m.get("national_310") or {}
     sem = m.get("semantic_300")
+    nskel = m.get("national_skeleton") or {}
+    nnorm = m.get("national_norms") or {}
     live_laws = int(nat.get("live_laws_scanned", 300))
     total_nat_articles = int(nat.get("total_articles_scanned", 23257))
     static_proved = int(nat.get("fault_counts_by_basis", {}).get("proved", 0))
     sweep_proved = int(m.get("sweep_lean_discoveries", 0))
+    skel_totals = nskel.get("totals", {})
+    skel_thms = int(skel_totals.get("public_theorems", 0))
+    skel_articles = int(skel_totals.get("articles_and_bodies", total_nat_articles))
+    skel_paras = int(skel_totals.get("paragraphs", 0))
 
     deep_nat_ratio = m["distinct_national_laws"] / max(1, live_laws)
     deep_nat_pct = deep_nat_ratio * 100.0
     reviewed_core_ratio = m["confirmed_findings"] / max(1, m["total_findings"])
     triage_bar = f"`{render_progress_bar(reviewed_core_ratio)}` **{reviewed_core_ratio * 100:.0f}%**（核心登记复核）"
+
+    skel_suffix = (
+        f"与 Lean 4 结构骨架编译（{skel_articles:,} 条/正文单元、{skel_paras:,} 款、{skel_thms:,} 条结构定理）"
+        if skel_thms > 0
+        else ""
+    )
 
     if sem:
         sem_laws = int(sem.get("live_statutes_scanned", live_laws))
@@ -246,7 +307,7 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
         dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
         scan_bar = f"`{render_progress_bar(sem_laws / max(1, live_laws))}` **100%**"
         scan_detail = (
-            f"**{sem_laws} / {live_laws} 部**现行全国性法律（{total_nat_articles:,} 条）完成静态体检与双模型语义扫雷"
+            f"**{sem_laws} / {live_laws} 部**现行全国性法律完成静态体检、双模型语义扫雷{skel_suffix}"
         )
         triage_detail = (
             f"核心精证登记 {m['total_findings']} 项（**{m['confirmed_findings']} 项已复核确认**、{m['under_review_findings']} 项复核纠偏中）；"
@@ -256,41 +317,62 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
     else:
         scan_bar = f"`{render_progress_bar(1.0)}` **100%**"
         scan_detail = (
-            f"**{live_laws} / {live_laws} 部**现行全国性法律（{total_nat_articles:,} 条）完成零大模型静态体检，全量双模型语义扫雷收尾中"
+            f"**{live_laws} / {live_laws} 部**现行全国性法律（{total_nat_articles:,} 条）完成零大模型静态体检{skel_suffix}"
         )
         triage_detail = (
             f"核心精证登记 {m['total_findings']} 项（**{m['confirmed_findings']} 项已复核确认**、{m['under_review_findings']} 项复核纠偏中）；"
             f"全网静态体检 Lean 证成 **{static_proved} 项**、语义扫雷首批 Lean 新证成 **{sweep_proved} 项**"
         )
 
+    rows = [
+        "| 覆盖与复核维度 | 直观进度 | 实时核验明细（自动同步） |",
+        "|---|---|---|",
+        f"| **全国法律体系全网体检** | {scan_bar} | {scan_detail} |",
+    ]
+
+    if nnorm:
+        nt = nnorm.get("totals", {})
+        norm_pct = float(nt.get("article_coverage_pct", 0.0))
+        norm_bar = f"`{render_progress_bar(norm_pct / 100.0)}` **{norm_pct:.1f}%**"
+        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_detail = (
+            f"**{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)} 部**现行全国性法律完成机器可读规范编译，原文逐字校验入库 **{int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} 条（{norm_pct:.2f}%）**、**{int(nt.get('norms_compiled', 0)):,} 条**权责与罚则规范（{norm_thms:,} 条路径定理，另汇总 {int(nt.get('numeric_penalty_rules', 0)):,} 条数值/罚则与 {int(nt.get('norm_tension_candidates', 0)):,} 组张力候选）"
+        )
+        rows.append(f"| **全量法条规范结构化编译** | {norm_bar} | {norm_detail} |")
+
     deep_bar = f"`{render_progress_bar(deep_nat_ratio)}` **{deep_nat_pct:.1f}%**（全国法律）"
     deep_detail = (
-        f"已逐字入库并深度建模 **{m['distinct_national_laws']} / {live_laws} 部**全国性法律（含部分分编或节录），另配套收录 **{m['ji_count']} 件**司法解释、**{m['admin_reg_count']} 部**行政法规与 **{m['dept_local_count']} 件**部门规章/地方细则（共 **{m['corpora_count']} 份语料、{m['numbered_articles']:,} 条、{m['audited_theorems']:,} 条**零 `sorry` 公开定理）"
+        f"已逐字入库并深度建模 **{m['distinct_national_laws']} / {live_laws} 部**全国性法律（含《民法典》全 1,260 条等核心法典），另配套收录 **{m['ji_count']} 件**司法解释、**{m['admin_reg_count']} 部**行政法规与 **{m['dept_local_count']} 件**部门规章/地方细则（共 **{m['corpora_count']} 份语料、{m['numbered_articles']:,} 条、{m['audited_theorems']:,} 条**零 `sorry` 深度定理）"
     )
-
-    return "\n".join(
-        [
-            "| 覆盖与复核维度 | 直观进度 | 实时核验明细（自动同步） |",
-            "|---|---|---|",
-            f"| **全国法律体系全网体检** | {scan_bar} | {scan_detail} |",
-            f"| **核心法规深度 Lean 4 建模** | {deep_bar} | {deep_detail} |",
-            f"| **漏洞发现与法学复核** | {triage_bar} | {triage_detail} |",
-        ]
-    )
+    rows.append(f"| **核心法规深度 Lean 4 建模** | {deep_bar} | {deep_detail} |")
+    rows.append(f"| **漏洞发现与法学复核** | {triage_bar} | {triage_detail} |")
+    return "\n".join(rows)
 
 
 def render_readme_summary_en(m: dict[str, Any]) -> str:
     nat = m.get("national_310") or {}
     sem = m.get("semantic_300")
+    nskel = m.get("national_skeleton") or {}
+    nnorm = m.get("national_norms") or {}
     live_laws = int(nat.get("live_laws_scanned", 300))
     total_nat_articles = int(nat.get("total_articles_scanned", 23257))
     static_proved = int(nat.get("fault_counts_by_basis", {}).get("proved", 0))
     sweep_proved = int(m.get("sweep_lean_discoveries", 0))
+    skel_totals = nskel.get("totals", {})
+    skel_thms = int(skel_totals.get("public_theorems", 0))
+    skel_articles = int(skel_totals.get("articles_and_bodies", total_nat_articles))
+    skel_paras = int(skel_totals.get("paragraphs", 0))
 
     deep_nat_ratio = m["distinct_national_laws"] / max(1, live_laws)
     deep_nat_pct = deep_nat_ratio * 100.0
     reviewed_core_ratio = m["confirmed_findings"] / max(1, m["total_findings"])
     triage_bar = f"`{render_progress_bar(reviewed_core_ratio)}` **{reviewed_core_ratio * 100:.0f}%** (core registry reviewed)"
+
+    skel_suffix = (
+        f", and Layer-1 Lean 4 skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+        if skel_thms > 0
+        else ""
+    )
 
     if sem:
         sem_laws = int(sem.get("live_statutes_scanned", live_laws))
@@ -300,7 +382,7 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
         scan_bar = f"`{render_progress_bar(sem_laws / max(1, live_laws))}` **100%**"
         scan_detail = (
-            f"**{sem_laws} / {live_laws}** live PRC national statutes ({total_nat_articles:,} articles) covered by deterministic static audit & dual-model semantic sweep"
+            f"**{sem_laws} / {live_laws}** live PRC national statutes covered by deterministic static audit, dual-model semantic sweep{skel_suffix}"
         )
         triage_detail = (
             f"**{m['confirmed_findings']}** retained & {m['under_review_findings']} under review out of {m['total_findings']} registered deep findings; "
@@ -310,145 +392,143 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
     else:
         scan_bar = f"`{render_progress_bar(1.0)}` **100%**"
         scan_detail = (
-            f"**{live_laws} / {live_laws}** live PRC national statutes ({total_nat_articles:,} articles) passed zero-LLM static audit; full semantic sweep finishing"
+            f"**{live_laws} / {live_laws}** live PRC national statutes ({total_nat_articles:,} articles) passed zero-LLM static audit{skel_suffix}"
         )
         triage_detail = (
             f"**{m['confirmed_findings']}** retained & {m['under_review_findings']} under review out of {m['total_findings']} registered deep findings; "
             f"**{static_proved}** Lean-proved static national findings + **{sweep_proved}** newly Lean-proved semantic discoveries"
         )
 
+    rows = [
+        "| Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |",
+        "|---|---|---|",
+        f"| **National Statute System Audit** | {scan_bar} | {scan_detail} |",
+    ]
+
+    if nnorm:
+        nt = nnorm.get("totals", {})
+        norm_pct = float(nt.get("article_coverage_pct", 0.0))
+        norm_bar = f"`{render_progress_bar(norm_pct / 100.0)}` **{norm_pct:.1f}%**"
+        norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+        norm_detail = (
+            f"**{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)}** live national laws compiled into verbatim-checked Lean 4 Hohfeldian norms: **{int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} articles ({norm_pct:.2f}%)**, **{int(nt.get('norms_compiled', 0)):,}** norms ({norm_thms:,} path/count theorems, exporting {int(nt.get('numeric_penalty_rules', 0)):,} numeric/penalty rules & {int(nt.get('norm_tension_candidates', 0)):,} tension pairs)"
+        )
+        rows.append(f"| **National Structured Norm Compilation** | {norm_bar} | {norm_detail} |")
+
     deep_bar = f"`{render_progress_bar(deep_nat_ratio)}` **{deep_nat_pct:.1f}%** (national laws)"
     deep_detail = (
-        f"**{m['distinct_national_laws']} / {live_laws}** national statutes formalized verbatim (incl. selected books/excerpts), paired with **{m['ji_count']}** judicial interpretations, **{m['admin_reg_count']}** administrative regulations, and **{m['dept_local_count']}** departmental/local rules (**{m['corpora_count']}** corpus entries, **{m['numbered_articles']:,}** articles, **{m['audited_theorems']:,}** zero-`sorry` theorems)"
+        f"**{m['distinct_national_laws']} / {live_laws}** national statutes formalized verbatim (incl. all 1,260 Civil Code articles), paired with **{m['ji_count']}** judicial interpretations, **{m['admin_reg_count']}** administrative regulations, and **{m['dept_local_count']}** departmental/local rules (**{m['corpora_count']}** corpus entries, **{m['numbered_articles']:,}** articles, **{m['audited_theorems']:,}** zero-`sorry` deep theorems)"
     )
-
-    return "\n".join(
-        [
-            "| Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |",
-            "|---|---|---|",
-            f"| **National Statute System Audit** | {scan_bar} | {scan_detail} |",
-            f"| **Deep Lean 4 Formalization** | {deep_bar} | {deep_detail} |",
-            f"| **Findings & Legal Review** | {triage_bar} | {triage_detail} |",
-        ]
-    )
+    rows.append(f"| **Deep Lean 4 Formalization** | {deep_bar} | {deep_detail} |")
+    rows.append(f"| **Findings & Legal Review** | {triage_bar} | {triage_detail} |")
+    return "\n".join(rows)
 
 
 def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
     """Render minimalist hairline progress rows for site/index.html & site/en/index.html (zero cards)."""
     nat = m.get("national_310") or {}
     sem = m.get("semantic_300")
+    nskel = m.get("national_skeleton") or {}
+    nnorm = m.get("national_norms") or {}
     live_laws = int(nat.get("live_laws_scanned", 300))
     total_nat_articles = int(nat.get("total_articles_scanned", 23257))
     static_proved = int(nat.get("fault_counts_by_basis", {}).get("proved", 0))
     sweep_proved = int(m.get("sweep_lean_discoveries", 0))
+    skel_totals = nskel.get("totals", {})
+    skel_thms = int(skel_totals.get("public_theorems", 0))
+    skel_articles = int(skel_totals.get("articles_and_bodies", total_nat_articles))
+    skel_paras = int(skel_totals.get("paragraphs", 0))
 
     deep_pct = round((m["distinct_national_laws"] / max(1, live_laws)) * 100.0, 1)
     deep_width = max(4.0, min(100.0, deep_pct))
     core_pct = int(round((m["confirmed_findings"] / max(1, m["total_findings"])) * 100))
 
-    if sem:
-        sem_laws = int(sem.get("live_statutes_scanned", live_laws))
-        survived = int(sem.get("survived_for_expert_review", 0))
-        high_pri = int(sem.get("confirmed_high_priority", 0))
-        vc = sem.get("stage3_verdict_counts", {})
-        dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
-        if lang == "zh":
-            rows = [
-                (
-                    "全国法律体系全网体检",
-                    "100%",
-                    100,
-                    "",
-                    f"{sem_laws} / {live_laws} 部现行全国性法律（{total_nat_articles:,} 条）完成静态体检与双模型语义扫雷",
-                ),
-                (
-                    "核心法规深度 Lean 4 建模",
-                    f"{deep_pct:.1f}%",
-                    deep_width,
-                    "is-teal",
-                    f"逐字建模 {m['distinct_national_laws']} / {live_laws} 部全国性法律（含部分分编/节录），另含 {m['ji_count']} 件司法解释、{m['admin_reg_count']} 部行政法规与 {m['dept_local_count']} 件部门/地方规则（共 {m['audited_theorems']:,} 条公开定理）",
-                ),
-                (
-                    "漏洞发现与法学复核",
-                    f"{core_pct}%",
-                    core_pct,
-                    "is-crimson",
-                    f"核心登记 {m['confirmed_findings']}/{m['total_findings']} 项已复核确认（{m['under_review_findings']} 项纠偏中），全网静态与语义首批 Lean 证成 {static_proved} + {sweep_proved} 项；盲审留存 {survived} 项候选中含高优硬瑕疵 {high_pri} 项（已筛除 {dismissed} 项假阳性/留白）",
-                ),
-            ]
+    rows: list[tuple[str, str, float, str, str]] = []
+
+    if lang == "zh":
+        skel_note = (
+            f"与 Lean 4 结构骨架编译（{skel_articles:,} 条/正文单元、{skel_paras:,} 款、{skel_thms:,} 条结构定理）"
+            if skel_thms > 0
+            else ""
+        )
+        if sem:
+            sem_laws = int(sem.get("live_statutes_scanned", live_laws))
+            survived = int(sem.get("survived_for_expert_review", 0))
+            high_pri = int(sem.get("confirmed_high_priority", 0))
+            vc = sem.get("stage3_verdict_counts", {})
+            dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
+            scan_detail = f"{sem_laws} / {live_laws} 部现行全国性法律完成静态体检、双模型语义扫雷{skel_note}"
+            triage_detail = f"核心登记 {m['confirmed_findings']}/{m['total_findings']} 项已复核确认（{m['under_review_findings']} 项纠偏中），全网静态与语义首批 Lean 证成 {static_proved} + {sweep_proved} 项；盲审留存 {survived} 项候选中含高优硬瑕疵 {high_pri} 项（已筛除 {dismissed} 项假阳性/留白）"
         else:
-            rows = [
+            scan_detail = f"{live_laws} / {live_laws} 部现行全国性法律（{total_nat_articles:,} 条）完成静态体检{skel_note}"
+            triage_detail = f"核心登记 {m['confirmed_findings']}/{m['total_findings']} 项已复核确认（{m['under_review_findings']} 项纠偏中），全网静态与语义首批 Lean 证成 {static_proved} + {sweep_proved} 项"
+
+        rows.append(("全国法律体系全网体检", "100%", 100, "", scan_detail))
+        if nnorm:
+            nt = nnorm.get("totals", {})
+            norm_pct = float(nt.get("article_coverage_pct", 0.0))
+            norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+            rows.append(
                 (
-                    "National Statute System Audit",
-                    "100%",
-                    100,
-                    "",
-                    f"{sem_laws} / {live_laws} live PRC national laws ({total_nat_articles:,} articles) completed static diagnostics and dual-model semantic sweep",
-                ),
-                (
-                    "Deep Lean 4 Formalization",
-                    f"{deep_pct:.1f}%",
-                    deep_width,
+                    "全量法条规范结构化编译",
+                    f"{norm_pct:.1f}%",
+                    round(norm_pct, 1),
                     "is-teal",
-                    f"{m['distinct_national_laws']} / {live_laws} national laws formalized verbatim (incl. selected books/excerpts) alongside {m['ji_count']} judicial interpretations, {m['admin_reg_count']} administrative regulations, and {m['dept_local_count']} departmental/local rules ({m['audited_theorems']:,} audited theorems)",
-                ),
-                (
-                    "Findings &amp; Legal Review",
-                    f"{core_pct}%",
-                    core_pct,
-                    "is-crimson",
-                    f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} dual-consensus semantic Lean proofs; {survived} blind-screened candidates open for expert triage ({high_pri} high-priority, {dismissed} filtered)",
-                ),
-            ]
+                    f"{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)} 部现行全国性法律完成原文逐字校验规范编译，入库 {int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} 条（{norm_pct:.2f}%）、{int(nt.get('norms_compiled', 0)):,} 条权责与罚则规范（{norm_thms:,} 条路径定理）",
+                )
+            )
+        rows.append(
+            (
+                "核心法规深度 Lean 4 建模",
+                f"{deep_pct:.1f}%",
+                deep_width,
+                "is-teal",
+                f"逐字建模 {m['distinct_national_laws']} / {live_laws} 部全国性法律（含《民法典》全 1,260 条等核心法典），另含 {m['ji_count']} 件司法解释、{m['admin_reg_count']} 部行政法规与 {m['dept_local_count']} 件部门/地方规则（共 {m['audited_theorems']:,} 条深度公开定理）",
+            )
+        )
+        rows.append(("漏洞发现与法学复核", f"{core_pct}%", core_pct, "is-crimson", triage_detail))
     else:
-        if lang == "zh":
-            rows = [
-                (
-                    "全国法律体系全网体检",
-                    "100%",
-                    100,
-                    "",
-                    f"{live_laws} / {live_laws} 部现行全国性法律（{total_nat_articles:,} 条）完成静态体检，双模型语义扫雷收尾中",
-                ),
-                (
-                    "核心法规深度 Lean 4 建模",
-                    f"{deep_pct:.1f}%",
-                    deep_width,
-                    "is-teal",
-                    f"逐字建模 {m['distinct_national_laws']} / {live_laws} 部全国性法律（含部分分编/节录），另含 {m['ji_count']} 件司法解释、{m['admin_reg_count']} 部行政法规与 {m['dept_local_count']} 件部门/地方规则（共 {m['audited_theorems']:,} 条公开定理）",
-                ),
-                (
-                    "漏洞发现与法学复核",
-                    f"{core_pct}%",
-                    core_pct,
-                    "is-crimson",
-                    f"核心登记 {m['confirmed_findings']}/{m['total_findings']} 项已复核确认（{m['under_review_findings']} 项纠偏中），全网静态与语义首批 Lean 证成 {static_proved} + {sweep_proved} 项",
-                ),
-            ]
+        skel_note = (
+            f", and Layer-1 Lean 4 skeleton compilation ({skel_articles:,} articles/bodies, {skel_paras:,} paragraphs, {skel_thms:,} structural theorems)"
+            if skel_thms > 0
+            else ""
+        )
+        if sem:
+            sem_laws = int(sem.get("live_statutes_scanned", live_laws))
+            survived = int(sem.get("survived_for_expert_review", 0))
+            high_pri = int(sem.get("confirmed_high_priority", 0))
+            vc = sem.get("stage3_verdict_counts", {})
+            dismissed = int(vc.get("DISPROVED_FALSE_POSITIVE", 0)) + int(vc.get("CONSTRUCTIVE_LEAVE", 0))
+            scan_detail = f"{sem_laws} / {live_laws} live PRC national laws completed static diagnostics, dual-model semantic sweep{skel_note}"
+            triage_detail = f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} dual-consensus semantic Lean proofs; {survived} blind-screened candidates open for expert triage ({high_pri} high-priority, {dismissed} filtered)"
         else:
-            rows = [
+            scan_detail = f"{live_laws} / {live_laws} live PRC national laws ({total_nat_articles:,} articles) completed static diagnostics{skel_note}"
+            triage_detail = f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} semantic Lean proofs"
+
+        rows.append(("National Statute System Audit", "100%", 100, "", scan_detail))
+        if nnorm:
+            nt = nnorm.get("totals", {})
+            norm_pct = float(nt.get("article_coverage_pct", 0.0))
+            norm_thms = max(0, int(m.get("national_audited_theorems", 0)) - skel_thms)
+            rows.append(
                 (
-                    "National Statute System Audit",
-                    "100%",
-                    100,
-                    "",
-                    f"{live_laws} / {live_laws} live PRC national laws ({total_nat_articles:,} articles) completed static diagnostics; semantic sweep finishing",
-                ),
-                (
-                    "Deep Lean 4 Formalization",
-                    f"{deep_pct:.1f}%",
-                    deep_width,
+                    "National Structured Norm Compilation",
+                    f"{norm_pct:.1f}%",
+                    round(norm_pct, 1),
                     "is-teal",
-                    f"{m['distinct_national_laws']} / {live_laws} national laws formalized verbatim (incl. selected books/excerpts) alongside {m['ji_count']} judicial interpretations, {m['admin_reg_count']} administrative regulations, and {m['dept_local_count']} departmental/local rules ({m['audited_theorems']:,} audited theorems)",
-                ),
-                (
-                    "Findings &amp; Legal Review",
-                    f"{core_pct}%",
-                    core_pct,
-                    "is-crimson",
-                    f"{m['confirmed_findings']}/{m['total_findings']} registered deep findings retained ({m['under_review_findings']} under review), plus {static_proved} static + {sweep_proved} semantic Lean proofs",
-                ),
-            ]
+                    f"{nt.get('statutes_with_norms', 0)} / {nt.get('statutes_total', live_laws)} live national laws compiled into verbatim-checked Lean 4 Hohfeldian norms: {int(nt.get('articles_covered', 0)):,} / {int(nt.get('articles_non_empty', 0)):,} articles ({norm_pct:.2f}%), {int(nt.get('norms_compiled', 0)):,} norms ({norm_thms:,} path/count theorems)",
+                )
+            )
+        rows.append(
+            (
+                "Deep Lean 4 Formalization",
+                f"{deep_pct:.1f}%",
+                deep_width,
+                "is-teal",
+                f"{m['distinct_national_laws']} / {live_laws} national laws formalized verbatim (incl. all 1,260 Civil Code articles) alongside {m['ji_count']} judicial interpretations, {m['admin_reg_count']} administrative regulations, and {m['dept_local_count']} departmental/local rules ({m['audited_theorems']:,} deep audited theorems)",
+            )
+        )
+        rows.append(("Findings &amp; Legal Review", f"{core_pct}%", core_pct, "is-crimson", triage_detail))
 
     out = ['      <div class="progress-ledger">']
     for label, pct_label, width_num, cls, detail in rows:
