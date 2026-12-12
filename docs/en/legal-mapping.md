@@ -5456,3 +5456,17 @@ Corpus source: `corpus/enterprise_bankruptcy_law.md` (Art. 5, lines 19-21, quote
 | Art. 5: concrete `decide` examples covering extraterritorial effect and foreign ruling recognition | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
 
 **Scope boundaries:** Not modeled: factual review of foreign insolvency proceedings, judicial policy standards for reciprocity, or service of judicial assistance documents. Non-overlapping and complementary to `Bankruptcy/Basic.lean`, `Procedure.lean`, `ReorganizationPlan.lean`, and `Compromise.lean`.
+
+---
+
+## Individual Income Tax Law Annual Reconciliation Windows and Conservation (`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`)
+
+Corpus source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 11-12: taxpayer reconciliation scope, comprehensive (Mar 1-Jun 30) and business (through Mar 31) filing windows, and `none` preservation | `MonthDay`, `isValidMonthDay`, `IncomeReconciliationType`, `requiresReconciliation`, `inComprehensiveWindow`, `inBusinessWindow` | `art11_nonresident_no_reconciliation`, `art12_business_always_requires_reconciliation`, `art11_comprehensive_window_iff`, `art11_comprehensive_missing_date_none`, `art11_comprehensive_invalid_date_none`, `art12_business_window_iff`, `art12_business_missing_date_none`, `art12_business_window_subsumes_march` |
+| Arts. 11-12: exact refund-supplement conservation, mutual exclusion, underpaid/overpaid/balanced branches, and missing-input `none` preservation | `SettlementInput`, `SettlementDirection`, `supplementFen`, `refundFen`, `evalSettlementAmount` | `reconciliation_tax_balance_conserved`, `reconciliation_supplement_refund_exclusive`, `reconciliation_underpaid_yields_supplement`, `reconciliation_overpaid_yields_refund`, `reconciliation_exact_prepaid_balanced`, `reconciliation_missing_due_or_prepaid_none` |
+| Arts. 11-12: concrete `decide` examples for calendar windows and settlement balances | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
+
+**Scope boundaries:** Annual tax due and prepaid tax are external assessed inputs (fen); rate brackets, annual bonus rules, itemized deductions, departmental filing waivers, and holiday deadline extensions are not modeled. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.

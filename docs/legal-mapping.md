@@ -5480,3 +5480,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 5 条：域外效力与外国破产裁判承认执行具体算例 | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
 
 **建模边界：**本模块不建模外国破产程序事实审查细则、互惠关系认定的司法政策演变与具体司法协助文书送达程序。与既有 `Bankruptcy/Basic.lean`、`Procedure.lean`、`ReorganizationPlan.lean`、`Compromise.lean` 等国内破产模块条文不重叠、分工互补。
+
+---
+
+## 《个人所得税法》年度汇算清缴窗口与补退税守恒（`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`）
+
+语料依据：`corpus/income_tax_law.md`（第十一条、第十二条，第 143–150 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 11、12 条：纳税主体汇算义务区分、综合所得（3 月 1 日至 6 月 30 日）与经营所得（3 月 31 日前）法定窗口及 `none` 保留 | `MonthDay`, `isValidMonthDay`, `IncomeReconciliationType`, `requiresReconciliation`, `inComprehensiveWindow`, `inBusinessWindow` | `art11_nonresident_no_reconciliation`, `art12_business_always_requires_reconciliation`, `art11_comprehensive_window_iff`, `art11_comprehensive_missing_date_none`, `art11_comprehensive_invalid_date_none`, `art12_business_window_iff`, `art12_business_missing_date_none`, `art12_business_window_subsumes_march` |
+| 第 11、12 条：多退少补精确守恒、补退互斥、少缴/多缴/等额三态及缺失核定 `none` 保留 | `SettlementInput`, `SettlementDirection`, `supplementFen`, `refundFen`, `evalSettlementAmount` | `reconciliation_tax_balance_conserved`, `reconciliation_supplement_refund_exclusive`, `reconciliation_underpaid_yields_supplement`, `reconciliation_overpaid_yields_refund`, `reconciliation_exact_prepaid_balanced`, `reconciliation_missing_due_or_prepaid_none` |
+| 第 11、12 条：平闰年窗口两侧与 12,000 元应纳税额补退具体算例 | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
+
+**建模边界：**年度应纳税额与已预缴税额作为外部核定输入（分），不重复建模七级税率表、年终奖单独计税、专项附加扣除及部门规章汇算豁免标准，亦不建模法定节假日末日顺延调整。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
