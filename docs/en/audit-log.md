@@ -338,7 +338,7 @@ An independent read-only review compared Articles 51, 53, 57 and 67–70 of the 
 
 ## LLC contribution shortfalls at formation
 
-Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
 
 ## Phase 3 · Suspension, resumption and termination of administrative enforcement
 
