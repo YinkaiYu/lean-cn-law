@@ -305,11 +305,20 @@ end Outer
         self.assertIn("8 major legal branches", en_block)
 
         for zh_pub in (zh_block, zh_portal):
-            for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "sorry", "Layer-1", "Layer-2"):
+            for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "定理", "sorry", "Hohfeldian", "Layer-1", "Layer-2"):
                 self.assertNotIn(jargon, zh_pub)
         for en_pub in (en_block, en_portal):
-            for jargon in ("corpus entries", "Hohfeldian", "zero-`sorry`", "path/count theorems", "structural theorems", "Layer-1", "Layer-2"):
-                self.assertNotIn(jargon, en_pub)
+            en_lower = en_pub.lower()
+            for jargon in ("corpus", "module", "theorem", "sorry", "hohfeldian", "layer-1", "layer-2"):
+                self.assertNotIn(jargon, en_lower)
+
+        self.assertIsNotNone(metrics["national_z3"])
+        self.assertEqual(metrics["z3_lean_topics"], 10)
+        self.assertEqual(metrics["z3_lean_theorems"], 38)
+        self.assertIn("36 项", zh_block)
+        self.assertIn("22 处", zh_portal)
+        self.assertIn("36** numeric/boundary issues", en_block)
+        self.assertIn("22 provisions mathematically proved", en_portal)
 
         norms_str = f"{metrics['national_norms']['totals']['norms_compiled']:,}"
         checks_str = f"{metrics['audited_theorems']:,}"
@@ -331,6 +340,12 @@ end Outer
         en_no_sem = sync_registry.render_readme_summary_en(no_sem)
         self.assertNotIn("盲审后仍有", zh_no_sem)
         self.assertNotIn("blind-screened candidates", en_no_sem)
+
+        no_z3 = dict(base, national_z3=None)
+        self.assertNotIn("NationalZ3Discoveries", sync_registry.render_status_table_zh(no_z3))
+        self.assertNotIn("NationalZ3Discoveries", sync_registry.render_status_table_en(no_z3))
+        self.assertNotIn("Z3 数值边界求解", sync_registry.render_readme_summary_zh(no_z3))
+        self.assertNotIn("Z3 solver", sync_registry.render_readme_summary_en(no_z3))
 
         no_norms = dict(base, national_norms=None)
         zh_no_norms = sync_registry.render_readme_summary_zh(no_norms)

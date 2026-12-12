@@ -1,0 +1,7 @@
+---
+
+### Civil Code Article 957: two commission-agent deposit routes
+
+The [model](../../../../CnLaw/Semantics/CivilCommercial/Contracts/CommissionDeposit.lean) and [mapping](../../mapping/civil-commercial/commission-deposit-1532.md) verify Article 957 as effective from 1 January 2021. Paragraph 1 requires an agreed purchase followed by a relevant demand and continuing unjustified refusal of receipt. Paragraph 2 requires inability to sell or withdrawal of sale, a relevant demand, and an item neither retrieved nor properly disposed of. Retrieval and disposition are alternative ways to handle the item; completing either blocks that continuing route. Either sale ground suffices independently. Paragraph 2 does not acquire paragraph 1's separate justification requirement.
+
+The 25 public theorems include eligibility equivalences, absent-demand and completed-handling exclusions, three positive inhabitants, and distinctions between missing evidence, conflicting facts and reserved legal evaluation. A synthetic replay covers 40 qualification cases and 3 effect boundaries. Demand effectiveness and chronology, justification and proper disposition are external findings; there is no fixed time or monetary threshold. The result evaluates only this article's conditions and leaves deposit establishment and discharge unassessed. No legislative defect is claimed. [Official text](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) · [#1532](https://github.com/lean-cn-law/lean-cn-law/issues/1532)

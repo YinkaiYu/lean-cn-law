@@ -1,0 +1,5 @@
+## How long does the next party have if notice is posted on the last day?
+
+The holder receives proof of dishonour on day 10 and posts a complete written notice to the agreed address with a day 13 postmark. The predecessor receives it on day 14. With no extensions, the holder is on time and the predecessor must notify the preceding party in writing by day 17. Posting on day 14 instead would leave recourse available if the other requirements are met. On a CNY 100,000 bill, verified single losses of CNY 60,000 and 120,000 caused by delay yield compensation of CNY 60,000 and 100,000 respectively. An unverified loss remains unknown.
+
+An accepted bill missing its acceptance date takes the final day of the three-day period. A blank guarantee date takes the issue date. An extra payment date on a cheque cannot postpone presentation. The same condition has no effect on the bill in a full endorsement to one person, counts as refusal in acceptance and leaves guarantee liability intact. See the [mapping](../../mapping/civil-commercial/bill-acts-1250.md) for Articles 33, 41–43, 45–48, 66–67 and 89–91 of the Negotiable Instruments Law.
