@@ -4517,6 +4517,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.new_crime_now
 #print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.single_minor
 
+-- Government Procurement Law Arts. 38(1) and 40(1); Ministry of Finance Order No. 74 Arts. 3 and 7.
+#print axioms CnLaw.Semantics.ProcurementPanel.expert_ratio_iff
+#print axioms CnLaw.Semantics.ProcurementPanel.expert_ratio_boundary
+#print axioms CnLaw.Semantics.ProcurementPanel.minimum_experts_leaves_representative_seat
+#print axioms CnLaw.Semantics.ProcurementPanel.pending_scope
+#print axioms CnLaw.Semantics.ProcurementPanel.outside_scope
+#print axioms CnLaw.Semantics.ProcurementPanel.missing_counts
+#print axioms CnLaw.Semantics.ProcurementPanel.invalid_counts_iff
+#print axioms CnLaw.Semantics.ProcurementPanel.pending_threshold_iff
+#print axioms CnLaw.Semantics.ProcurementPanel.checked_iff
+#print axioms CnLaw.Semantics.ProcurementPanel.passes_iff
+#print axioms CnLaw.Semantics.ProcurementPanel.same_numerical_rule
+#print axioms CnLaw.Semantics.ProcurementPanel.goods_examples
+
 -- Juvenile records, Criminal Procedure Law Art. 286 and Criminal Law Art. 100.
 #print axioms CnLaw.Semantics.JuvenileRecord.criminal_sources
 #print axioms CnLaw.Semantics.JuvenileRecord.rejected_iff

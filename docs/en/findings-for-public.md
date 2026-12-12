@@ -1759,6 +1759,10 @@ Assume a final sentence of imprisonment for one offence. At exactly 60 months th
 
 With a 61-month sentence or an age of 18 at the offence, neither protection applies. The person must report truthfully. The recruiter's access still requires separate analysis. These are separate sentencing scenarios, with no retrial. Reaching adulthood by judgment makes no difference. This check confirms a statutory threshold.
 
+## Seats on Government Procurement Negotiation and Inquiry Panels
+
+For ordinary goods procurement, three members with two experts pass all three numerical tests under the ordinary rule and fall short when the five-seat minimum applies. A five-member panel needs at least four experts. On a six-member panel, four experts meet the two-thirds threshold but the total must be odd. [Provisions, proofs and scope](legal-mapping.md#seats-on-government-procurement-negotiation-and-inquiry-panels)
+
 ## What changes from age 17 to 18 with the same partial impairment?
 
 Under Articles 30–31 of the Administrative Penalty Law (2021 revision), consider a person with an intellectual disability whose ability to recognize their conduct was partly impaired but whose control was intact at the time of the violation. Assume all other penalty prerequisites are met and no special rules or independent grounds apply. At 17, a lighter or mitigated penalty is mandatory. Discretion under Article 31 cannot displace Article 30. At 18, the same relief is discretionary under these articles. Complete loss of control rules out a penalty at either age. Anyone under 14 is also exempt. This verifies a reading of the two rules together.

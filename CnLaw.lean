@@ -339,6 +339,7 @@ import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.PreActionPreservation
 import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.ProbationOverrun
+import CnLaw.Semantics.ProcurementPanel
 import CnLaw.Semantics.ProductionMachineDepreciation
 import CnLaw.Semantics.PublicBenefitDonation
 import CnLaw.Semantics.PublicInstitutionDiscipline

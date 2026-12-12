@@ -332,6 +332,19 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
 
+open CnLaw.Semantics.ProcurementPanel in
+private def showProcurementPanel : IO Unit := do
+  let scope : Scope := .confirmed .inquiryForGoods
+  let display := fun (threshold : Threshold) (counts : Counts) =>
+    match assess scope (some threshold) (some counts) with
+    | .checked checks =>
+      s!"人数达标 {checks.meetsMinimum}，总数为单数 {checks.odd}，比例达标 {checks.meetsExpertRatio}"
+    | result => reprStr result
+  IO.println "《政府采购法》第38、40条及财政部令第74号第7条：普通货物询价小组席位"
+  IO.println s!"    - 3 人含 2 名专家，一般档：{display .below ⟨3, 2, 1⟩}，提高档：{display .reached ⟨3, 2, 1⟩}"
+  IO.println s!"    - 提高档 5 人含 3 名专家：{display .reached ⟨5, 3, 2⟩}，含 4 名：{display .reached ⟨5, 4, 1⟩}"
+  IO.println s!"    - 提高档 6 人含 4 名专家：{display .reached ⟨6, 4, 2⟩}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   CnLaw.Semantics.MedicalAdvance.demoOutput
@@ -925,4 +938,5 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+  showProcurementPanel
   IO.println "======================================================================"
