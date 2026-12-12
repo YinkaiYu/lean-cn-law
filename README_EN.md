@@ -19,7 +19,7 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 | Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |
 |---|---|---|
 | **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes (23,257 articles) covered by deterministic static audit & dual-model semantic sweep |
-| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. selected books/excerpts), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,528** zero-`sorry` theorems) |
+| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. selected books/excerpts), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,541** zero-`sorry` theorems) |
 | **Findings & Legal Review** | `███████░░░` **73%** (core registry reviewed) | **16** retained & 6 under review out of 22 registered deep findings; **24** Lean-proved static national findings + **10** newly Lean-proved dual-consensus semantic discoveries; **393** blind-screened candidates open for legal-expert review (**148** high-priority, 799 false positives / intentional policy choices filtered upfront) |
 <!-- status-summary:end -->
 
