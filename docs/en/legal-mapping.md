@@ -7238,3 +7238,18 @@ External official statute source: Civil Procedure Law of the PRC (2023 Amendment
 | Art. 68: concrete `decide` examples for deadline extensions and overdue sanction branches | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
 
 **Scope boundaries:** Models only the statutory procedural branches of Art. 68; does not model substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Judicial Confirmation of Mediation Agreements (`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 205-206 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 205: three mediation origins conservation and injective court routing | `MediationOrigin`, `CompetentCourt`, `allMediationOrigins`, `routeCompetentCourt` | `art205_three_origins_conserved`, `art205_route_competent_court_injective` |
+| Arts. 205, 85: 30-day window start-day exclusion, boundary endpoints, and `Option Nat` missing-date preservation | `confirmationWindowDays`, `confirmationDeadlineDay`, `withinConfirmationWindow`, `evalApplicationAdmissibility` | `art205_window_length_is_30`, `art205_start_day_excluded`, `art205_next_day_included`, `art205_day_30_included`, `art205_day_31_excluded`, `art205_missing_effective_day_returns_none`, `art205_missing_application_day_returns_none` |
+| Art. 205: joint application, jurisdiction check, and full admissibility | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
+| Art. 206 & concrete examples: enforcement upon valid ruling, remedies upon dismissal, and concrete `decide` examples | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
+
+**Scope boundaries:** Not modeled: substantive legality or voluntariness review of the mediation agreement, qualification of lawfully established mediation organizations, jurisdictional objection procedures, same-day filing exceptions, or statutory holiday end-day adjustments.

@@ -523,6 +523,7 @@ import CnLaw.Semantics.Procedural.CivilProcedure.JointAdmission
 import CnLaw.Semantics.Procedural.CivilProcedure.LeaseExecution
 import CnLaw.Semantics.Procedural.CivilProcedure.LostBillNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmation
+import CnLaw.Semantics.Procedural.CivilProcedure.MediationConfirmationProcedure
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineJudicialAuction
 import CnLaw.Semantics.Procedural.CivilProcedure.PaymentOrderClaims
 import CnLaw.Semantics.Procedural.CivilProcedure.PreActionPreservation
