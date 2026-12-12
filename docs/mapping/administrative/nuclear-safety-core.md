@@ -1,0 +1,16 @@
+## 《核安全法》许可证期限、主体定义与反馈义务专题（CnLaw/Semantics/Administrative/NuclearSafety/NuclearSafetyCore.lean）
+
+语料与全法盘点：本专题为《核安全法》专题深核，认领 [#1249](https://github.com/lean-cn-law/lean-cn-law/issues/1249)。《中华人民共和国核安全法》2018-01-01 施行，编号 `cn_04_066`，共 94 条/181 款；仓内 Layer-1 骨架（94 条全部成节）与 Layer-2 Norm IR（181 款全部成项）已全量（见 `CnLawNational/S/Administrative/S066.lean` 与 `CnLawNational/N/Administrative/S066/`，来源锚点 `lexifina/china-law@8cfb75cfc5`，文本以全国人大法律数据库为准），本模块为逐条精证首批（15 条公开定理）。本法不在 `corpus/*.md` 主 90 部语料之列，循 `NationalSweepDiscoveries` 先例，以全国人大法律数据库与仓内 S066/N-S066 为来源。全法盘点概要：数值/罚则目录 23 行（`results/national_300_norms/numeric_penalty_catalog.jsonl` 中 `law_id = cn_04_066`）、张力候选 6 组（同目录 `norm_tension_candidates.jsonl`）已导出，待后续按章深核；原则、组织与裁量条款标注不深核（开放纹理留有权机关）。本专题只深核其中 3 组核心留存候选：`863abda24d76`（第 27–28 条，`CONFIRMED_HIGH`，严重度中，双模型一致）、`eca9ced0b90d`（第 79/90/93 条，`CONFIRMED_HIGH`，严重度高，单模型来源）、`eca0a7ae4cb5`（第 66/75–77 条，`PLAUSIBLE_NEEDS_EXPERT`，`interpretiveGap`，双模型一致）。同条款集在本仓库语义扫雷中另有 `4f6a519031f4`（第 79/90/93 条）被判 `DISPROVED_FALSE_POSITIVE`，理由是本专题范围之外仍有《放射性污染防治法》等行政处罚、《民法典》高度危险责任与第 91 条刑责兜底；本专题只就本法罚则内部建模，不否认该争点。
+
+| 法定条款项 / 问题组 | 建模符号 | 证明定理 |
+|---|---|---|
+| A 组·第 27–28 条许可证期限与续期窗口：现行续期截止为设计寿期（月）减 60 月（`L − 60`），设计寿期 36 月时截止为 −24 月（发证前）、60 月时为 0 月、600 月时为 540 月；续期窗口可行当且仅当设计寿期至少 60 月，截止为 `none` 当且仅当不在适用范围内（`inScope=false`），与窗口可行性（寿期≥60月）独立 | `LicenceFacts`, `renewalDeadlineMonth`, `renewalWindowFeasible`, `renewalDeadline` | `art28_deadline_before_issuance_of_short_life`, `art28_feasible_iff_at_least_60`, `art28_cliff_concrete`, `art28_renewalDeadline_none_iff`, `art28_renewalDeadline_some_iff` |
+| A 组补丁·续期截止 `max(12, L − 60)`：设计寿期 36 月时补丁截止为 12 月（不早于发证），设计寿期至少 72 月时与现行公式一致，设计寿期至少 12 月时补丁截止不越过有效期（不晚于寿期届满） | `LicenceFacts`, `patchedRenewalDeadlineMonth` | `art28_patched_not_before_issuance`, `art28_patched_agrees_long_life`, `art28_patched_within_validity` |
+| B 组·第 93 条定义与第 79 条罚则：验收元组〈境内=true、申请/持有许可=false、能经营运行=true、无证建造运行=true〉下行为人不是核设施营运单位，第 79 条不罚；同一事实下持证者则受第 79 条处罚。第 85 条对照：未经许可持有核材料直接以行为人处罚，不依赖营运单位定义 | `OperatorFacts`, `isNuclearOperator`, `art79Punishable`, `art85DirectPenalty` | `art93_never_applied_not_operator`, `art79_punishable_iff`, `art79_operator_gap_concrete`, `art79_never_applied_not_punishable` |
+| C 组·第 66 条反馈义务与第 75–77 条罚则覆盖：已征求意见（`consulted=true`）但未反馈（`feedback=false`）时不合规，且第 75/77 条罚则不覆盖；罚则覆盖必不合规，反之不成立（存在不合规但罚则未覆盖的缺口） | `art66Compliant`, `art75Art77PenaltyCovers` | `art66_compliant_iff`, `art66_feedback_gap`, `art66_penalty_implies_noncompliant` |
+
+**建模边界：**设计寿期与有效期的核定、许可证申请/持有与发证时点、境内与经营运行能力、无证建造运行、已征求利益相关方意见及反馈形式与时点的事实认定均属外部事实，不在本模块建模。本模块不新增 `SEMANTIC_FAULTS` 记录，候选结论待复核后另行决定登记；其余数值/罚则条款待后续按章推进。
+
+**前提核查（A 组）：**本组悬崖只在存在设计寿期短于 60 个月的持证核设施时成立。我国核动力厂设计寿期实务为 30–60 年（「华龙一号」设计寿命 60 年），研究堆与放射性废物处理、贮存设施亦以十年计，`L < 60` 月属高度边缘、可能不可实现的情景，反例设施类型为假设而非已获规范确认的类型。故 A 组应读作「条件式开放问题」：若配套规范设有设计寿期下限使 `L ≥ 60` 恒成立，则悬崖不可实现、本组不构成立法瑕疵。该前提未经外部规范核实，暂维持 `legislativeDefect` 候选标注，不作确认缺陷主张。
+
+**前提核查（B 组）：**本组结论限于本法罚则内部。官本另有两处主体中立的「未经许可」罚则——第 83 条第（一）项（为核设施提供核安全设备设计、制造、安装或无损检验服务）与第 86 条第（一）项（从事放射性废物处理、贮存、处置活动），二者条首均以「有下列情形之一的」直接开列、不附加「核设施营运单位」主语；唯独第 79 条第（一）项被限定在第 79 条条首的主语之内，而第 93 条第 4 款的定义又以「申请或者持有」许可证为前提。该对照组说明立法者对同类行为通常不加主体限定，第 79 条加主语后与定义不衔接才是异常。本法之外的兜底（《放射性污染防治法》等行政处罚、《民法典》高度危险责任、第 91 条刑责）不在本模块判定范围。
