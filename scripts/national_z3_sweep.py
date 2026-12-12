@@ -51,7 +51,14 @@ except ImportError:  # pragma: no cover - guarded for environments without z3
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from legal_numeric_parse import CN_INT_N, CN_N, comparison_patterns, parse_cn_number  # noqa: E402
+from legal_numeric_parse import (  # noqa: E402
+    CN_DIG,
+    CN_INT_N,
+    CN_N,
+    CN_UNIT,
+    comparison_patterns,
+    parse_cn_number,
+)
 
 
 PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
@@ -98,8 +105,13 @@ CSV_COLUMNS = [
 
 
 YUAN_U = r"(?:亿元|万元|千元|百元|十元|元)"
-AMT_RE = rf"({CN_N})({YUAN_U})"
-RATE_TOK = rf"(?:百分之{CN_N}|千分之{CN_N}|万分之{CN_N}|{CN_N}倍|{CN_N}%)"
+# Keep punctuation in source spans. Only normalize a fully matched grouped numeral.
+GROUPED_N = r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?"
+FINE_N = rf"(?:{GROUPED_N}|{CN_N})"
+# A rejected range must not be reinterpreted from inside either numeric token.
+FINE_START = r"(?<![一二三四五六七八九十百千万亿两零〇0-9点.])(?<![0-9],)"
+AMT_RE = rf"{FINE_START}({FINE_N})({YUAN_U})"
+RATE_TOK = rf"{FINE_START}(?:百分之{FINE_N}|千分之{FINE_N}|万分之{FINE_N}|{FINE_N}倍|{FINE_N}%)"
 FRAC_RE = rf"(?:({CN_INT_N})分之({CN_INT_N})|({CN_INT_N})倍)"
 
 # Known benchmarks already Lean-proved in CnLaw/Findings/NationalSweepDiscoveries.lean
@@ -234,11 +246,16 @@ def canonical_finding_id(seed: str) -> str:
     return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:12]
 
 
+def _parse_fine_number(text: str) -> Fraction | None:
+    """Normalize fully grouped numerals only for the fine scanner."""
+    if re.fullmatch(GROUPED_N, text.strip()):
+        text = text.replace(",", "")
+    return parse_cn_number(text)
 
 
 def parse_yuan_fen(num_str: str, unit_str: str) -> int | None:
     """Convert a statutory RMB expression into exact integer fen (1 yuan = 100 fen)."""
-    val = parse_cn_number(num_str)
+    val = _parse_fine_number(num_str)
     if val is None:
         return None
     mult_map = {
@@ -261,16 +278,16 @@ def parse_yuan_fen(num_str: str, unit_str: str) -> int | None:
 def parse_rate_token(tok: str) -> Fraction | None:
     """Parse multiplier/percentage/permille tokens into an exact rational Fraction."""
     patterns = (
-        (rf"百分之({CN_N})", 100),
-        (rf"千分之({CN_N})", 1000),
-        (rf"万分之({CN_N})", 10000),
-        (rf"({CN_N})%", 100),
-        (rf"({CN_N})倍", 1),
+        (rf"百分之({FINE_N})", 100),
+        (rf"千分之({FINE_N})", 1000),
+        (rf"万分之({FINE_N})", 10000),
+        (rf"({FINE_N})%", 100),
+        (rf"({FINE_N})倍", 1),
     )
     for pat, denom in patterns:
         m = re.fullmatch(pat, tok)
         if m:
-            v = parse_cn_number(m.group(1))
+            v = _parse_fine_number(m.group(1))
             return v / denom if v is not None else None
     return None
 
@@ -287,6 +304,12 @@ def parse_fraction_groups(den_str: str | None, num_str: str | None, mult_str: st
     return None
 
 
+def _yuan_decimal(fen: int) -> str:
+    yuan, cents = divmod(abs(fen), 100)
+    sign = "-" if fen < 0 else ""
+    return f"{sign}{yuan:,}.{cents:02d}元"
+
+
 def format_yuan_zh(fen: int) -> str:
     """Format exact integer fen cleanly in Chinese yuan units."""
     if fen % 10000000000 == 0 and fen >= 10000000000:
@@ -295,7 +318,7 @@ def format_yuan_zh(fen: int) -> str:
         return f"{fen // 1000000}万元"
     if fen % 100 == 0:
         return f"{fen // 100:,}元"
-    return f"{fen / 100:,.2f}元"
+    return _yuan_decimal(fen)
 
 
 def format_frac_yuan_zh(fen_frac: Fraction) -> str:
@@ -303,9 +326,8 @@ def format_frac_yuan_zh(fen_frac: Fraction) -> str:
     if fen_frac.denominator == 1:
         return format_yuan_zh(int(fen_frac.numerator))
     yuan = fen_frac / 100
-    if yuan.denominator == 1:
-        return f"{yuan.numerator:,}元"
-    return f"{float(yuan):,.2f}元（精确值 {yuan.numerator}/{yuan.denominator} 元）"
+    # Round ties to even only for display. The exact witness stays in the suffix.
+    return f"{_yuan_decimal(round(fen_frac))}（精确值 {yuan.numerator}/{yuan.denominator} 元）"
 
 
 def format_rate_zh(rate: Fraction) -> str:
@@ -625,14 +647,28 @@ def z3_solve_deadline_order_clash(submit_days: int, objection_days: int) -> dict
 # ---------------------------------------------------------------------------
 
 
+def _is_fine_fragment(text: str, start: int) -> bool:
+    """Reject suffixes of malformed grouped numbers and orphaned upper bounds."""
+    left = text[:start].rstrip()
+    if left.endswith(","):
+        previous = left.rstrip(", \t\r\n")[-1:]
+        if previous.isdigit() or previous in CN_DIG or previous in CN_UNIT:
+            return True
+    return left.rstrip("，,、 \t\r\n").endswith(("以上", "至"))
+
+
 def extract_prop_fines(text: str) -> list[tuple[Fraction, Fraction, int, int, str]]:
     out: list[tuple[Fraction, Fraction, int, int, str]] = []
     for m in re.finditer(rf"({RATE_TOK})(?:以上|至)({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         lo = parse_rate_token(m.group(1))
         hi = parse_rate_token(m.group(2))
         if lo is not None and hi is not None:
             out.append((lo, hi, m.start(), m.end(), m.group(0)))
-    for m in re.finditer(rf"(?<!以上)(?<!至)({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+    for m in re.finditer(rf"({RATE_TOK})(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         if any(a <= m.start() < b for _, _, a, b, _ in out):
             continue
         v = parse_rate_token(m.group(1))
@@ -645,11 +681,15 @@ def extract_prop_fines(text: str) -> list[tuple[Fraction, Fraction, int, int, st
 def extract_fixed_fines(text: str) -> list[tuple[int, int, int, int, str]]:
     out: list[tuple[int, int, int, int, str]] = []
     for m in re.finditer(rf"{AMT_RE}(?:以上|至){AMT_RE}(?:以下)?(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         lo = parse_yuan_fen(m.group(1), m.group(2))
         hi = parse_yuan_fen(m.group(3), m.group(4))
         if lo is not None and hi is not None:
             out.append((lo, hi, m.start(), m.end(), m.group(0)))
-    for m in re.finditer(rf"(?<!以上)(?<!至){AMT_RE}以下(?:的)?(?:罚款|罚金)", text):
+    for m in re.finditer(rf"{AMT_RE}以下(?:的)?(?:罚款|罚金)", text):
+        if _is_fine_fragment(text, m.start()):
+            continue
         if any(a <= m.start() < b for _, _, a, b, _ in out):
             continue
         hi = parse_yuan_fen(m.group(1), m.group(2))
@@ -765,8 +805,18 @@ def scan_class_a_sentence(sent: str) -> tuple[list[dict[str, Any]], int, int]:
         pc = _clause_context(sent, ps, p_raw)
 
         m_lt = re.search(rf"(?:不足|不满|低于|未达到){AMT_RE}", fc)
-        m_le = re.search(rf"(?:在|额|得|值|入|款|价){AMT_RE}以下", fc) or re.search(
-            rf"{AMT_RE}以下(?:的)?[，,]", fc
+        m_le_candidates = [
+            m
+            for pattern in (
+                rf"(?:在|额|得|值|入|款|价){AMT_RE}以下",
+                rf"{AMT_RE}以下(?:的)?[，,]",
+            )
+            for m in re.finditer(pattern, fc)
+            if not _is_fine_fragment(fc, m.start(1))
+        ]
+        m_le_fen = next(
+            (v for m in m_le_candidates if (v := parse_yuan_fen(m.group(1), m.group(2))) is not None),
+            None,
         )
 
         mode: str | None = None
@@ -777,9 +827,10 @@ def scan_class_a_sentence(sent: str) -> tuple[list[dict[str, Any]], int, int]:
             thr_fen = parse_yuan_fen(m_lt.group(1), m_lt.group(2))
             mode = "threshold_lt"
             subkind = "threshold_ceiling_inversion"
-        elif m_le:
+        elif m_le_candidates:
             # Handle inclusive `<= X` separately: only check strictly above X (overlap handled in Class C)
-            thr_fen = parse_yuan_fen(m_le.group(1), m_le.group(2))
+            # If every candidate is invalid, do not infer a different penalty mode.
+            thr_fen = m_le_fen
             if thr_fen is not None:
                 res_le = z3_solve_penalty_inversion(
                     mode="threshold_lt",
