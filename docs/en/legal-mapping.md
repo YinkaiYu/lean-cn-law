@@ -844,6 +844,13 @@ This check covers ordinary shareholders where both boards exist and corporate ac
 
 The [security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), Arts. 12 and 36, addresses corporate authority and classification of credit support. Ambiguous undertakings are excluded. Internal recourse under Art. 51 of the [general contract provisions interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) (effective 5 December 2023) is assessed separately.
 
+## Balance after a waiver of debt
+
+Civil Code, effective 1 January 2021, Articles 557(1)(4) and 575. The inputs describe one existing monetary debt between one creditor and one debtor. The waiver has been duly communicated and its intent and amount established. The caller supplies the finding about refusal within the reasonable period. Article 575 uses a case-specific period, and the balance calculation requires no day count. Joint and several debts under Article 520(2), ancillary rights and receipt under Article 137 call for separate assessment. [Official text](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) · [Repository corpus](../../corpus/civil_code_contracts.md)
+
+- A confirmed timely refusal preserves the debt (`timely_refusal`). If there is confirmed to be no timely refusal, the balance falls by the waived amount (`no_timely_refusal`). Under `settle_none_iff`, a pending finding, zero waiver amount or amount above the debt requires review.
+- The balance and amount released add up to the original debt (`balance_conserved`). A waiver of the entire positive debt with no timely refusal leaves zero outstanding (`full_release_iff`). A waiver for one fen less than the positive debt leaves one fen (`one_fen_remains`). [Lean proofs](../../CnLaw/Semantics/CivilCommercial/Contracts/DebtWaiver.lean)
+
 ## Recourse and shortfall sharing among joint and several debtors
 
 [Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021), Articles 519 and 520(1). [JointDebtRecourse](../../CnLaw/Semantics/CivilCommercial/Contracts/JointDebtRecourse.lean) uses rational yuan. The caller establishes joint and several liability and assigns each distinct debtor one position. One debtor alone pays in full. The designated co-debtor can pay in full or cannot contribute at all. All others can contribute. The calculation assumes no defenses and no prejudice to the creditor.

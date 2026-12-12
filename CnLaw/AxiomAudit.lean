@@ -149,6 +149,15 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.DebtAssumption.surety_tracks_original
 #print axioms CnLaw.Semantics.DebtAssumption.ten_wan_four_wan
 
+#print axioms CnLaw.Semantics.DebtWaiver.sources_exist
+#print axioms CnLaw.Semantics.DebtWaiver.settle_none_iff
+#print axioms CnLaw.Semantics.DebtWaiver.timely_refusal
+#print axioms CnLaw.Semantics.DebtWaiver.no_timely_refusal
+#print axioms CnLaw.Semantics.DebtWaiver.balance_conserved
+#print axioms CnLaw.Semantics.DebtWaiver.full_release_iff
+#print axioms CnLaw.Semantics.DebtWaiver.one_fen_remains
+#print axioms CnLaw.Semantics.DebtWaiver.acceptance_example
+
 -- Enterprise Bankruptcy Law, Articles 118 and 119.
 #print axioms CnLaw.Semantics.Bankruptcy.Deposit.collectible_iff
 #print axioms CnLaw.Semantics.Bankruptcy.Deposit.pending_iff

@@ -844,6 +844,13 @@
 
 [担保制度解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（2021年1月1日起施行）第12、36条涉及公司加入效力与增信文件定性，难以确定是保证还是加入的承诺不输入本模型。[合同编通则解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)（2023年12月5日起施行）第51条的内部追偿另行判断。
 
+## 免除债务后还需偿还多少
+
+《民法典》（2021 年 1 月 1 日起施行）第 557 条第 1 款第（四）项和第 575 条。限一名债权人与一名债务人之间的一笔既存金钱债务。调用前确认免除意思和金额范围明确、表示已依法到达。调用者给出对合理期限内是否拒绝的认定。第 575 条使用个案合理期限，模型计算最终余额时无需设定天数。第 520 条第 2 款的连带债务、从权利及第 137 条的到达认定属于另行核查的事项。[官方全文](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) · [仓内语料](../corpus/civil_code_contracts.md)
+
+- 已认定期限内拒绝，余额等于原债务（`timely_refusal`）。已认定未在期限内拒绝，余额扣除免除额（`no_timely_refusal`）。认定尚待完成、免除额为零或超出已知债额时，`settle_none_iff` 证明模型须返回待核。
+- `balance_conserved` 证明余额与实际免除额之和等于原债额。正额债务全额获免且未被及时拒绝时，余额为零（`full_release_iff`）。免除额比原债额少一分时，尚余一分（`one_fen_remains`）。[Lean 证明](../CnLaw/Semantics/CivilCommercial/Contracts/DebtWaiver.lean)
+
 ## 连带债务的内部追偿与缺口分担
 
 [《民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行）第519条、第520条第1款。[JointDebtRecourse](../CnLaw/Semantics/CivilCommercial/Contracts/JointDebtRecourse.lean) 以有理数元计算。调用者须先确认连带关系及各人身份，每人占一个位置。清偿人独自全额履行，指定被追偿人能全付或完全不能履行，其余人均能分担。仅在无抗辩且不损害债权人利益时计算。

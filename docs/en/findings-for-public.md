@@ -1228,6 +1228,10 @@ A shareholder has held exactly 1% of a company limited by shares for 180 consecu
 
 A third party offers to assume RMB 40,000. Intent is clear and no special agreement or course of dealing applies. Under Civil Code Art. 551, silence throughout a reasonable period after a request for consent leaves the original debtor solely liable for RMB 100,000. Under Art. 552, an accession agreement with notice or a direct declaration to the creditor allows recovery of RMB 40,000 from either debtor under the same silence. Only the original debtor owes the other RMB 60,000. Timely express refusal blocks accession. Once the third party pays RMB 40,000, only RMB 60,000 remains. This verifies two distinct rules and makes no finding of a defect. [Lean](../../CnLaw/Semantics/CivilCommercial/Contracts/DebtAssumption.lean)
 
+## What remains of the debt if the debtor refuses a RMB 4,000 waiver?
+
+Assume a RMB 10,000 debt and duly communicated waiver of RMB 4,000. Under Civil Code Article 575, a refusal within the reasonable period leaves RMB 10,000 due. Once the absence of a timely refusal is established, the balance is RMB 6,000. The model leaves open cases pending a finding about the period or the refusal. A full waiver with no timely refusal leaves a zero balance. [Lean examples](../../CnLaw/Semantics/CivilCommercial/Contracts/DebtWaiver.lean)
+
 ## Why does A share C’s shortfall after paying the creditor in full?
 
 A, B and C have internal shares of 2∶3∶5. A alone pays one million yuan. If both co-debtors can pay, A recovers 300,000 from B and 500,000 from C, bearing 200,000 yuan. If C cannot contribute at all, splitting the 500,000 shortfall in A and B’s original ratio of 2∶3 adds 200,000 for A and 300,000 for B. A bears 400,000 net and B pays A 600,000 yuan this round. This bounded check of Civil Code Articles 519 and 520(1) assumes no defenses and no prejudice to the creditor. [Lean example](../../CnLaw/Semantics/CivilCommercial/Contracts/JointDebtRecourse.lean)

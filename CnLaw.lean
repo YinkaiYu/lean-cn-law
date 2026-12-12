@@ -207,6 +207,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.DamageMitigationSplit
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtAllocation
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssignmentNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssumption
+import CnLaw.Semantics.CivilCommercial.Contracts.DebtWaiver
 import CnLaw.Semantics.CivilCommercial.Contracts.Deposit
 import CnLaw.Semantics.CivilCommercial.Contracts.FactoringSurplus
 import CnLaw.Semantics.CivilCommercial.Contracts.FirstPurchaseRightLease
