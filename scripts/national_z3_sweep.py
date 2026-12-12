@@ -51,6 +51,9 @@ except ImportError:  # pragma: no cover - guarded for environments without z3
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from legal_numeric_parse import CN_INT_N, CN_N, comparison_patterns, parse_cn_number  # noqa: E402
+
+
 PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 AS_OF_DATE = "2026-12-12"
 GITHUB_MIRROR_BLOB_BASE = f"https://github.com/lexifina/china-law/blob/{PINNED_COMMIT}"
@@ -93,14 +96,7 @@ CSV_COLUMNS = [
     "as_of",
 ]
 
-CN_DIG = {
-    "零": 0, "〇": 0, "一": 1, "二": 2, "两": 2,
-    "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
-}
-CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
 
-CN_N = r"[一二三四五六七八九十百千万亿两零〇0-9]+(?:\.[0-9]+|点[零一二三四五六七八九]+)?"
-CN_INT_N = r"[一二三四五六七八九十百千万亿两零〇0-9]+"
 YUAN_U = r"(?:亿元|万元|千元|百元|十元|元)"
 AMT_RE = rf"({CN_N})({YUAN_U})"
 RATE_TOK = rf"(?:百分之{CN_N}|千分之{CN_N}|万分之{CN_N}|{CN_N}倍|{CN_N}%)"
@@ -238,50 +234,6 @@ def canonical_finding_id(seed: str) -> str:
     return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:12]
 
 
-def parse_cn_number(text: str) -> Fraction | None:
-    """Parse Chinese or Arabic integer/decimal numerals into an exact Fraction."""
-    s = text.strip()
-    if not s:
-        return None
-    if re.fullmatch(r"\d+(?:\.\d+)?", s):
-        return Fraction(s)
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)(十|百|千|万|亿)", s)
-    if m:
-        return Fraction(m.group(1)) * CN_UNIT[m.group(2)]
-    if "点" in s:
-        left, right = s.split("点", 1)
-        left_val = parse_cn_number(left)
-        if left_val is None or not right:
-            return None
-        digits = "".join(str(CN_DIG[ch]) for ch in right if ch in CN_DIG)
-        if len(digits) != len(right):
-            return None
-        return left_val + Fraction(int(digits), 10 ** len(digits))
-    total = 0
-    section = 0
-    num = 0
-    seen = False
-    for ch in s:
-        if ch in CN_DIG:
-            num = CN_DIG[ch]
-            seen = True
-        elif ch in ("十", "百", "千"):
-            if num == 0 and ch == "十":
-                num = 1
-            section += num * CN_UNIT[ch]
-            num = 0
-            seen = True
-        elif ch in ("万", "亿"):
-            section += num
-            if section == 0:
-                section = 1
-            total += section * CN_UNIT[ch]
-            section = 0
-            num = 0
-            seen = True
-        else:
-            return None
-    return Fraction(total + section + num) if seen else None
 
 
 def parse_yuan_fen(num_str: str, unit_str: str) -> int | None:
@@ -1373,15 +1325,7 @@ def run_national_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
             return ("day", v)
         return (u, v)
 
-    comp_patterns = (
-        (rf"(?<!不)(?<!不得)(?:超过|高于|多于|大于){val_re}", ">"),
-        (rf"(?<!不)(?<!不得)(?:低于|少于|不满|不足|未满|未达到|小于){val_re}", "<"),
-        (rf"(?:达到|满|年满|已满){val_re}(?:以上)?", ">="),
-        (rf"{val_re}以上", ">="),
-        (rf"{val_re}(?:以下|以内)", "<="),
-        (rf"(?:不超过|不得超过|不高于|不多于){val_re}", "<="),
-        (rf"(?:不少于|不得少于|不低于|不小于){val_re}", ">="),
-    )
+    comp_patterns = comparison_patterns(val_re)
 
     for s in statutes:
         meta = idx_map[s.short_title]
