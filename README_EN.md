@@ -16,11 +16,11 @@ LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory 
 Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now running system-wide diagnostics across all 300 active PRC national statutes alongside four deep formalization tracks—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law):
 
 <!-- status-summary:start -->
-| Coverage & Review Dimension | Progress | Live Verified Snapshot (Auto-Synced) |
+| Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
-| **National Statute System Audit** | `██████████` **100%** | **300 / 300** live PRC national statutes (23,257 articles) covered by deterministic static audit & dual-model semantic sweep |
-| **Deep Lean 4 Formalization** | `█░░░░░░░░░` **5.3%** (national laws) | **16 / 300** national statutes formalized verbatim (incl. selected books/excerpts), paired with **35** judicial interpretations, **10** administrative regulations, and **22** departmental/local rules (**90** corpus entries, **4,294** articles, **2,507** zero-`sorry` theorems) |
-| **Findings & Legal Review** | `███████░░░` **73%** (core registry reviewed) | **16** retained & 6 under review out of 22 registered deep findings; **24** Lean-proved static national findings + **10** newly Lean-proved dual-consensus semantic discoveries; **393** blind-screened candidates open for legal-expert review (**148** high-priority, 799 false positives / intentional policy choices filtered upfront) |
+| **300 National Laws: Baseline Formalization** | `██████████` **100.0%** | All **300 / 300** active PRC national laws completed **100%** structural baseline checks and **100.00%** rule formalization (**23,256 / 23,257** articles, **48,546** rights, duties, and penalty rules) |
+| **In-Depth Statute-by-Statute Verification** | `█░░░░░░░░░` **5.3%** (national laws) | Covering all **8 major legal branches**: **104** laws & regulations, **4,880** articles, and **7,623** machine-verified rule logic checks (**16 / 300** national laws, **36** judicial interpretations, **14** administrative regulations, and **38** departmental & local rules) |
+| **Legal Issues Found & Expert Verification** | `███████░░░` **73%** (core reviewed) | **16 / 22** deep-audit items reviewed (6 under review); **34** issues mathematically proved across the 300-law static & semantic audits; **36** numeric/boundary issues found by the Z3 solver (**22** provisions mathematically proved, including **6** exclusive discoveries); **393** blind-screened candidates await legal-expert review (**148** high-priority), with **799** false alarms and intentional legislative discretion already filtered out |
 <!-- status-summary:end -->
 
 Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](docs/en/ROADMAP.md) or browse the [Online Portal](https://lean-cn-law.github.io/en/).
@@ -40,10 +40,10 @@ Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](d
 
 In plain terms, we translate the rigid rules of active PRC statutes into machine-checkable logic so a theorem prover can do four things:
 
-- **Health-check the statute book**: Automatically verify article numbering, catch broken or outdated cross-references across laws and judicial interpretations, and check whether lower-level rules conflict with higher-level laws.
-- **Uncover hidden traps**: Check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to catch procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
-- **Test draft amendments before they take effect**: Mathematically verify whether a proposed statutory change or judicial interpretation truly fixes the problem without breaking settled cases.
-- **Build a reliable rule layer for Legal AI**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a foundation that never miscalculates or invents citations.
+- **Health-check the statute book & uncover hidden traps (Near-Term Flagship Output)**: Automatically verify article numbering, catch stale cross-references and hierarchy conflicts, and check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to expose procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
+- **Test draft amendments before they take effect (Legislative Pre-Flight)**: Mathematically verify whether a proposed statutory amendment or judicial interpretation truly eliminates a defect without breaking settled cases.
+- **Build a zero-hallucination deterministic rule kernel for Legal AI (Mid-Term Public Foundation)**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a verifiable rule backbone that never miscalculates, drops statutory provisos, or invents citations.
+- **Power a separate derivative ecosystem of lawyer & public tools (Stage IV Sub-Repos)**: Practical practitioner and citizen tools—such as MCP servers, workflow skills, and interactive calculators—are incubated in separate derivative repositories under the `lean-cn-law` organization (e.g., `lean-cn-law/legal-mcp`) consuming this verified kernel, keeping the main repository strictly pure and research-grade.
 
 ### A Real Example: Unsecured Creditors Unanimously Vote "No," Yet a Bankruptcy Resolution Passes at "150%"
 
@@ -59,7 +59,7 @@ Suppose all five eligible creditors attend a vote on a property realization plan
 - **Reading A (count all affirmative voters in the numerator)**: Headcount is 3/5 (> 50%), and affirmative claims are 15M ÷ 10M = **150% ≥ 50%**, so the resolution **passes**—with zero unsecured creditor support and a ratio absurdly exceeding 100%.
 - **Reading B (restrict the numerator to unsecured claims)**: The numerator drops to 0 and the resolution **fails**—stripping secured creditors of all claim-amount weight even though Article 59(3) grants them voting rights.
 
-Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/Bankruptcy.lean#L377) · [2026 Draft verification](CnLaw/Semantics/BankruptcyDraft20260828.lean#L22)):
+Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean#L390) · [2026 Draft verification](CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean#L36)):
 
 - **Exact logical divergence**: Proved that the two readings yield opposite outcomes on the same ballot (`art64_secured_voter_amount_divergence`).
 - **Draft fix verified with zero regression**: Draft Article 81 aligns the denominator with total claims eligible to vote on that motion; Lean 4 proves the ratio can never exceed 100% (`art64_patched_ratio_le_one`) and agrees identically with both readings of the 2006 Act whenever no secured creditors vote (`art64_patched_agrees_when_no_secured`).
@@ -89,13 +89,13 @@ For more machine-verified findings and draft proposals, see the [Phase-2 Researc
 
 ## 4. How to Contribute
 
-Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
+Legal scholars, lawmakers, practitioners, and interested readers can contribute in three ways (see the [3-Minute No-Code Lawyer Guide](CONTRIBUTING_EN.md) for full details):
 
-1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md), [Legal Review Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md), or [New Statute Proposal Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md).
-2. **Contribute via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
+1. **Zero-Coding Doctrinal Review or Lead Submission (3 Minutes)**: Pick any item in the [`legal-review` queue](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and leave a plain-language legal comment, or submit via our [Statutory Defect Lead Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml), [Legal Review Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml), or [Statute Track Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml). Claim work on the [GitHub Projects Board](https://github.com/orgs/lean-cn-law/projects/1) and discuss architecture in [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions).
+2. **Contribute Batched Formalizations via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or legal insight in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a PR.
+Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, CONTRIBUTING_EN.md, and docs/en/ROADMAP.md first. Check the GitHub Projects board to avoid duplicate claims, propose one high-value doctrinal review or batched statute/chapter formalization, confirm the legal reading and applicable judicial interpretations with me first, then place modules under CnLaw/Semantics/<Dept>/ and sharded mappings under docs/mapping/<dept>/ (without hand-editing global generated files), pass all --check-topic and verify.py checks, and open a focused topic PR.
 ```
 
 3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
@@ -147,7 +147,27 @@ Yes—very naturally. The hierarchy of laws set out in China's *Legislation Law*
 
 **Q6: Can I contribute if I don't know Lean or coding—or if I don't have a legal background?**
 
-Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can paste the prompt in Section 4 into your AI assistant to make your first contribution.
+Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can follow our [3-Minute No-Code Participation Guide](CONTRIBUTING_EN.md) or paste the prompt in Section 4 into your AI assistant to make your first contribution.
+
+**Q7: Legal expert systems in the 1980s largely failed. How is this project fundamentally different?**
+
+Last century's legal expert systems ran into three structural walls: hand-coding statutes took years and could never keep up with amendments, brittle case-by-case `if-else` trees broke on edge cases, and ambitious attempts to automate judicial value judgments collided with legal open texture. Today's architecture differs on all three fronts:
+
+- **Batch LLM compilation behind fail-closed gates**: Large language models compile structured drafts across hundreds of statutes in days instead of years, while deterministic fail-closed gates (valid structural path, verbatim statutory quote, and indexed citation closure) automatically reject hallucinations before anything reaches the proof layer.
+- **Universal theorem proving instead of case-by-case branching**: Lean 4 proves universal mathematical properties over all valid inputs rather than patching individual `if-else` scenarios, exposing counterexamples hidden in narrow numerical or procedural crevices.
+- **Explicit reservation of open texture for human judges**: Evaluative standards ("serious circumstances", "reasonable period") stay explicit human inputs by design—the prover checks formulas, deadlines, priority waterfalls, and cross-statute logic without ever trying to replace judges.
+
+**Q8: Why use Lean 4 instead of writing plain Python scripts?**
+
+Plain Python scripts only run finite test samples: even ten thousand test cases can miss a cliff hiding at an unexpected salary, shareholding, or voting threshold. Lean 4 provides three guarantees that ordinary scripts cannot:
+
+- **Universal proofs over infinitely many inputs**: Lean 4 proves that an amendment patch eliminates severance or tax cliffs for *every* possible wage, tenure, equity split, or vote count—and proves discrete integer-ratio impossibility results (such as *Election Law* Article 31 differential candidate-ratio boundaries) across all natural numbers.
+- **Static cross-statute citation closure**: Every internal and cross-statute reference across the corpus is verified at compile time rather than relying on whichever execution path a test suite happens to visit.
+- **Type-level separation of binding vs. non-binding authority**: Statutes, administrative regulations, judicial interpretations, and non-binding commentary carry distinct authority types in the kernel, preventing lower rules or scholarly notes from silently overriding binding statutory law.
+
+**Q9: Isn't legal practice mostly about human execution, evidence, and judicial discretion? What practical value does statutory formalization bring?**
+
+Statutory formalization never replaces judicial discretion, advocacy, or human enforcement. Instead, it gives lawyers, legislators, and Legal AI a **zero-hallucination deterministic rule kernel** for the rigid backbone of the law. Standalone LLMs routinely give contradictory answers on the same statute, drop statutory provisos, miscalculate tax or severance formulas, or fabricate article numbers. Grounding legal tools in a theorem-prover-verified kernel eliminates those failures whenever checking claims, limitation periods, priority waterfalls, or statutory calculations. Over the longer horizon, formalizing evidence law, burdens of proof, and factual uncertainty through formal epistemology also opens an exciting research frontier.
 
 ---
 
@@ -158,6 +178,12 @@ This project is co-built equally by the open-source community. We sincerely than
 <!-- contributors:start -->
 <table>
   <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/Acfufu">
+        <img src="https://avatars.githubusercontent.com/u/73582072?u=8ff21e4368d09c9a2f83e36b59b9cc31b9cb0627&amp;v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
+        <sub><b>@Acfufu</b></sub>
+      </a>
+    </td>
     <td align="center" width="145">
       <a href="https://github.com/alan-yahya">
         <img src="https://avatars.githubusercontent.com/u/67372285?v=4&amp;s=96" width="64" height="64" alt="alan-yahya" /><br />
@@ -182,14 +208,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Athanasy-uni</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/ChenfaZheng">
         <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
         <sub><b>@ChenfaZheng</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
@@ -203,9 +229,41 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/GarrisonDivision">
+        <img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="64" height="64" alt="GarrisonDivision" /><br />
+        <sub><b>@GarrisonDivision</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/HDH666">
+        <img src="https://avatars.githubusercontent.com/u/64251988?v=4&amp;s=96" width="64" height="64" alt="HDH666" /><br />
+        <sub><b>@HDH666</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/jiashenggu">
         <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
         <sub><b>@jiashenggu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/King-ty">
+        <img src="https://avatars.githubusercontent.com/u/56447783?v=4&amp;s=96" width="64" height="64" alt="King-ty" /><br />
+        <sub><b>@King-ty</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/laazy">
+        <img src="https://avatars.githubusercontent.com/u/27678339?v=4&amp;s=96" width="64" height="64" alt="laazy" /><br />
+        <sub><b>@laazy</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/LaugHan">
+        <img src="https://avatars.githubusercontent.com/u/41116918?v=4&amp;s=96" width="64" height="64" alt="LaugHan" /><br />
+        <sub><b>@LaugHan</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -214,14 +272,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@LianghongMo</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Luminous50">
         <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
         <sub><b>@Luminous50</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
@@ -246,14 +304,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Nimm0ny</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Penryn-wu">
         <img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="64" height="64" alt="Penryn-wu" /><br />
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
@@ -267,11 +325,19 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/ripple-zhu">
+        <img src="https://avatars.githubusercontent.com/u/367739163?v=4&amp;s=96" width="64" height="64" alt="ripple-zhu" /><br />
+        <sub><b>@ripple-zhu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/scruple2026">
         <img src="https://avatars.githubusercontent.com/u/281195729?v=4&amp;s=96" width="64" height="64" alt="scruple2026" /><br />
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
@@ -284,14 +350,26 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
         <sub><b>@tongkeliu</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Trut2110">
+        <img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="64" height="64" alt="Trut2110" /><br />
+        <sub><b>@Trut2110</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/w1ndz321">
+        <img src="https://avatars.githubusercontent.com/u/106135010?v=4&amp;s=96" width="64" height="64" alt="w1ndz321" /><br />
+        <sub><b>@w1ndz321</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
@@ -316,14 +394,14 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@YinkaiYu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zaenzhang">
         <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
         <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
