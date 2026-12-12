@@ -1,4 +1,5 @@
 import CnLaw
+import CnLaw.Semantics.Economic.Taxation.AnnualSettlementThreshold
 
 open CnLaw
 open CnLaw.Generated
@@ -1464,6 +1465,7 @@ def main : IO Unit := do
   CnLaw.Semantics.AutomatedDecision.demoOutput
   showPensionOverpaymentRecovery
   showPersonalPensionTax
+  CnLaw.Semantics.AnnualSettlementThreshold.demoOutput
   printLaborInspectionPeriod
   showBeijingFlexiblePension
   showBeijingPensionAdjustment
