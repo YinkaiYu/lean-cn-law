@@ -1,0 +1,78 @@
+{
+  "schema": "cnlaw.norm.annotation-manifest.v1",
+  "as_of": "2025-09-01",
+  "positions": [
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 1,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 2,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 3,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 4,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 10,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 14,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 39,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    },
+    {
+      "corpus": "labor_contract_law",
+      "sha256": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+      "article": 40,
+      "suffix": 0,
+      "path": [
+        1
+      ]
+    }
+  ]
+}
