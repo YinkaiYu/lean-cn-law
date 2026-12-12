@@ -180,7 +180,7 @@ This project is co-built equally by the open-source community. We sincerely than
   <tr>
     <td align="center" width="145">
       <a href="https://github.com/Acfufu">
-        <img src="https://avatars.githubusercontent.com/u/73582072?u=8ff21e4368d09c9a2f83e36b59b9cc31b9cb0627&amp;v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
+        <img src="https://avatars.githubusercontent.com/u/73582072?v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
         <sub><b>@Acfufu</b></sub>
       </a>
     </td>
