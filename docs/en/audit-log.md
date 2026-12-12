@@ -185,6 +185,8 @@ Review checked four statutory exclusions, per-order confirmation, necessary insp
 
 Review distinguished the petition and acceptance dates, the objection period, administrator initiation and shareholder debts. The statutory three-month period uses calendar months. `VERDICT: CONVERGED`. [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
+Review replayed receipt on day 9 before acceptance on day 10. The revised checks distinguish lawful receipt, the two knowledge bars, evidence of objections and filing, last-day closing time and a final judgment. [PR #258](https://github.com/lean-cn-law/lean-cn-law/pull/258)
+
 ## Enterprise bankruptcy · joint verification of two SPC interpretations
 
 [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) and [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) led to pinning all 48 articles of Interpretation II as amended in 2020 and the 16 articles on cases pending when the 2006 Act took effect. Article 24(3) explicitly addresses claims formed by returning abnormal income: the model distinguishes the income categories and checks the Article 113(3) wage reference and the amount eligible as ordinary debt. Transitional Article 15 is restricted to executive wages in the specified pending cases. Article 10 supplies two special avoidance reference dates. The model reuses the original statutory window and checks the chosen date, the supported period and the uncertainty branches. Below-reference returned wages, other ordinary wage arrears and conduct on or after the reference date remain outside these particular proofs. [Provision-to-proof mapping](legal-mapping.md)

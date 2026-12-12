@@ -998,7 +998,7 @@ private def showCoreReport : IO Unit := do
   if let some delivery := deposited then
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
   IO.println ""
-  IO.println s!"破产抵销：债权人通知于第 100 日到达，法院第 150 日驳回无效请求，生效日为 {repr (CnLaw.Semantics.InsolvencySetoff.effectiveness 100 (some 190) (.dismissed 150))}。"
+  IO.println s!"破产抵销：第 90 日受理，管理人第 100 日收到通知，法院第 150 日驳回抵销无效请求，结果为 {repr (CnLaw.Semantics.InsolvencySetoff.effectiveness ⟨some 90, some 100, .unknown⟩ (some 190) .unreviewed (some (.dismissed 150)))}。"
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let records := CnLaw.Semantics.OwnersBallots.renewalParcels
   for (label, rule) in [("东莞未回票不计参与", CnLaw.Semantics.OwnersBallots.LocalRule.dongguan),
