@@ -6041,3 +6041,11 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_iff
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_concrete
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exempt_independent_of_period_agreement
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.met_iff
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.barred_iff
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.none_iff
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.other_key
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.unrelated_batch
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.insert_other
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.duplicate
+#print axioms CnLaw.Semantics.VatPreferenceSeparateAccounting.allocation_insufficient

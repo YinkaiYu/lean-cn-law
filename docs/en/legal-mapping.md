@@ -4678,3 +4678,8 @@ Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197
 | Art. 196-197 connection: the exemption is unaffected by a period agreement | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
 
 **Scope boundaries:** Not modeled: the case-by-case factual determination of infringement, obstruction, or danger; the registration effect and identification of real rights and registered movable rights; the amount and payment period of child support, maintenance, or family support; the specific content of the other statutes referenced by Art. 196(4); and the culpa in contrahendo or restitution consequences after an agreement is voided. This module does not repeat `CivilTimeLimits.lean`'s Arts. 188, 192, 195(1), or 199; the statutory period length is supplied using `CivilTimeLimits.lean`'s calendar convention (Art. 201 next-day start, closed interval), and this module only verifies the Art. 197 invalidity of agreements. Complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement).
+
+
+### Article 26: separate sales accounting for preference projects
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html). Check independent evidence by taxpayer, year, period and project. Confirmed failure affects only the corresponding project; missing or duplicate evidence yields no decision. Do not determine underlying eligibility or tax amount. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatPreferenceSeparateAccounting.lean)
