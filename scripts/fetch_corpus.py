@@ -1820,6 +1820,7 @@ SPECS.extend([
     ),
     CorpusSpec(
         id="online_judicial_auction",
+        department="Procedural",
         local_file="online_judicial_auction.md",
         lawrefbook_path="",
         china_law_path="",
@@ -1837,7 +1838,6 @@ SPECS.extend([
             expected_text_sha256="863fe47faedefdf10d0861a2748f81794f5c1b340d7c2782ef16b7ac794e4a13",
         ),
         document_number="法释〔2016〕18号",
-        department="Procedural",
     ),
     CorpusSpec(
         id="bankruptcy_pending_cases",
@@ -2179,6 +2179,18 @@ def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
             return out.decode("utf-8"), blob_url
 
 
+def official_markdown_header(spec: CorpusSpec) -> str:
+    """Canonical text before the body separator for a registered official edition."""
+    if spec.official_source is None:
+        raise ValueError(f"{spec.id}: no registered official source")
+    return (
+        f"# {spec.title_zh}\n\n"
+        f"来源：{spec.official_source.url}\n\n"
+        f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
+        f"生效日期：{spec.effective_date}。\n\n"
+    )
+
+
 def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
     entry = {
         "id": spec.id,
@@ -2196,14 +2208,14 @@ def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
         "parent_law_id": spec.parent_law_id,
         **checksums,
     }
+    if spec.department is not None:
+        entry["department"] = spec.department
     if spec.id == "income_tax_law":
         entry["schedule_source_url"] = SCHEDULE_SOURCE.url
     if spec.id == retirement_appendices.CORPUS_ID:
         entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
     if spec.document_number:
         entry["document_number"] = spec.document_number
-    if spec.department:
-        entry["department"] = spec.department
     if spec.historical_edition_of:
         entry["historical_edition_of"] = spec.historical_edition_of
     if spec.corpus_format != "single_md":
@@ -2260,13 +2272,7 @@ def main() -> None:
             else:
                 body = fetch_official_text(spec.official_source)
             source_url = spec.official_source.url
-            text = (
-                f"# {spec.title_zh}\n\n"
-                f"来源：{source_url}\n\n"
-                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
-                f"生效日期：{spec.effective_date}。\n\n"
-                f"<!-- INFO END -->\n\n{body}"
-            )
+            text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
         else:
             text, source_url = fetch_raw_text(spec.lawrefbook_path)
         if spec.id == "income_tax_law":
@@ -2356,13 +2362,7 @@ def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None,
         else:
             body = fetch_official_text(spec.official_source)
         source_url = spec.official_source.url
-        text = (
-            f"# {spec.title_zh}\n\n"
-            f"来源：{source_url}\n\n"
-            f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
-            f"生效日期：{spec.effective_date}。\n\n"
-            f"<!-- INFO END -->\n\n{body}"
-        )
+        text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
     else:
         text, source_url = fetch_raw_text(spec.lawrefbook_path)
     if spec.id == "income_tax_law":
