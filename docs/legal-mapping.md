@@ -6975,6 +6975,25 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 `passes` 每次检查一个争议项。`reasons_never_pass` 排除单争理由。`operative_iff` 与 `mediation_iff` 仅保留判决、裁定主文或调解书处理民事权利义务的结果，排除身份内容及特别、督促、公示催告、破产等非讼程序。对生效裁判另排除第 57 条代表人诉讼未参加登记的权利人、第 58 条公益诉讼中相关行为的受害人。这里按第 295 条第 3、4 项的“生效裁判”限于判决、裁定理解，未据此推断调解书当然可诉。
 
 仅核对所列条件。解释第 301 条第 2 款规定的执行异议被驳回后应走再审的情形在输入范围外。模型不决定第 291 条立案或第 298 条实体处理，不认定立法缺陷。
+
+---
+
+## 全国 300 部现行法律 M3.4 Z3 数值与边界求解的 10 大新证成专题
+
+2026 年 12 月面向全国 300 部现行有效法律（23,258 条/正文单元、37,894 款，锁定 `lexifina/china-law@8cfb75cfc5`，结合 Layer-2 导出的 6,937 条数值/罚则规则与 2,079 组张力候选）运行确定性 Z3 `4.15.4` 数值与边界自动求解引擎，以 **5/5（100.0%）** 基准召回率复现既有数值缺陷并检出 **36 项**高置信问题（含 6 项此前双推理模型扫雷漏检的【Z3 独家】新发现）。对其中的 **10 大全新非重复专题（覆盖 22 处具体条款，零重合于 `NationalSweepDiscoveries.lean` 的 10 项基准）** 建立纯 Lean 4.36.0 模型、反例见证、全称倒挂/无解/冲突区间刻画与单调/无冲突修法补丁证明（共 **38 条**公开定理，全部纳入 `CnLaw/AxiomAudit.lean` 纯内核公理审计）。[Lean 模型](../CnLaw/Findings/NationalZ3Discoveries.lean) · [全网 Z3 求解报告](../reports/national_300_z3_audit.md) · [机读发现表](../results/national_300_z3/z3_findings.json) · [求解引擎](../scripts/national_z3_sweep.py)
+
+| 涉及法律与条款 | 问题类型与核验内容 | Lean 公开定理（`CnLaw.Semantics.NationalZ3Discoveries.*`） |
+|---|---|---|
+| 【Z3 独家】《地方各级人民代表大会和地方各级人民政府组织法》（2022 修正）第 27 条第 1 款 × 第 29 条第 3 款 | 常务委员会委员差额比例 `[1/10, 1/5]`（第 29 条第 3 款另行选举强制适用且无小名额例外）在应选 `1–4` 名时自然数域严格无解；全称刻画可解当且仅当 `seats ≥ 5`，补齐 1–4 人差额 1 人补丁后恒有解。 | `localOrg_art27_art29_small_seats_unsat`、`localOrg_art27_art29_solvable_iff`、`localOrg_art27_art29_patched_always_solvable` |
+| 《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》（2021 修正）第 19 条第 2 款 | 军人代表大会换届选举差额比例 `[1/5, 1/2]` 在应选 1 名代表时自然数域严格无解（第 30 条第 2 款仅修补“另行选举”）；对照应选 2 名唯一解 `3`，补齐单名额 2 名候选人补丁后恒有解。 | `plaElection_art19_one_seat_unsat`、`plaElection_art19_two_seats_unique`、`plaElection_art19_patched_always_solvable` |
+| 《商业银行法》（2015 修正）第 73 条第 2 款、第 79 条第 1 款 | 违法所得 49,999 元罚款上限 50 万元，刚满 50,000 元按 5 倍上限反腰斩至 25 万元（`[5 万元, 10 万元)` 全区间倒挂）；分界调至 10 万元与低档上限对齐 25 万元两套补丁均全称单调不降。 | `commercialBank_art73_art79_ceiling_inversion_witness`、`commercialBank_art73_art79_inversion_band`、`commercialBank_art73_art79_patchA_monotone`、`commercialBank_art73_art79_patchB_monotone` |
+| 《矿产资源法》（2024 修订，2025-07-01 施行）第 67 条第 1 款 | 采矿权人无证开采市场价值 99,999 元罚款上限 50 万元，刚满 100,000 元按 3 倍反降至 30 万元（`[10 万元, 50/3 万元)` 全区间倒挂）；取 `max 50万元 (3v)` 补丁全称单调不降。 | `mineral_art67_ceiling_inversion_witness`、`mineral_art67_inversion_band`、`mineral_art67_patched_monotone` |
+| 《野生动物保护法》（2022 修订，2023-05-01 施行）第 55 条第 1 款 | 非法交易服务违法所得 4,999 元上限 10 万元，刚满 5,000 元按 10 倍上限反腰斩至 5 万元（`[5,000 元, 10,000 元)` 全区间倒挂）；分界调至 10,000 元补丁全称单调不降。 | `wildlife_art55_ceiling_inversion_witness`、`wildlife_art55_inversion_band`、`wildlife_art55_patched_monotone` |
+| 《公司法》（2023 修订，2024-07-01 施行）第 252 条 | 虚假出资/未按期出资“情节严重”（5%–15%）相对一般情形（5 万–20 万元）在 `< 400/3 万元` 上限倒挂、`< 100 万元` 下限倒挂、`< 100/3 万元` 出现加重档上限低于轻档下限的全区间倒挂；增设一般档保底补丁后全称保序。 | `company_art252_complete_interval_inversion_witness`、`company_art252_inversion_bands`、`company_art252_patched_order_preserving` |
+| 《证券法》（2019 修订，2020-03-01 施行）第 181 条第 1 款 | 欺诈发行“已经发行证券”（募资 10%–100%）相对“尚未发行证券”（200 万–2,000 万元）在 `< 2,000 万元` 双倒挂、`< 200 万元` 全区间倒挂（对照同条第 2 款已有 2,000 万元兜底）；对齐第 2 款补齐保底后全称单调保序。 | `securities_art181_complete_interval_inversion_witness`、`securities_art181_inversion_bands`、`securities_art181_patched_monotone` |
+| 《反垄断法》（2022 修正）第 56 条第 1 款、第 58 条、第 62 条（兼验第 63 条加重倍数） | 第 58 条有害集中（10% 销售额、无零销售额兜底）在 `[0, 5,000 万元)` 反低于无害集中 500 万元上限（且第 63 条 2–5 倍加重不改变倒挂方向）；第 56 条第 1 款与第 62 条分别在 `(0, 5,000 万)` / `(0, 3,000 万)` / `(0, 5 亿)` 全区间倒挂；统一增设 500 万元兜底后全称单调不降。 | `antimonopoly_art58_harmful_below_harmless_witness`、`antimonopoly_art58_inversion_band_and_art63`、`antimonopoly_art56_zero_and_unimplemented_witness`、`antimonopoly_art62_obstruction_inversion_witness`、`antimonopoly_art62_inversion_band`、`antimonopoly_patched_monotone` |
+| 《公司法》（2023 修订）第 265 条第（二）项 & 《公共文化服务保障法》（2016）第 62 条第 1 款 | 前者对 50% 出资/持股同时使用严格“超过”与“低于”致 50% 控股股东定义真空（改为“不超过”后严格互斥完备）；后者在 5,000 元处同时命中“五千元以上”（必处 2–5 倍）与“五千元以下”（可处 1 万元以下）致边界冲突重叠（低档改为“不足五千元”后互斥且上限单调）。 | `company_art265_exact_fifty_percent_gap`、`company_art265_patched_partition`、`publicCulture_art62_boundary_overlap_at_5000`、`publicCulture_art62_patched_disjoint_and_monotone` |
+| 《公证法》（2017 修正）第 18×24 条、《立法法》（2023 修正）第 13 条、《行政复议法》（2023 修订）第 20 条 × 四部旧法（含 5 处【Z3 独家】） | 分别证明 65 周岁任职资格与免职边界重叠、授权期限 `1–5` 个月时届满前 6 个月报告无自然数解，以及《烟草专卖法》第 41 条、《进出境动植物检疫法》第 44 条、《注册会计师法》（2014 固定镜像）第 11/13/41 条与《矿山安全法》第 45 条共 6 处 15 日旧法复议期在第 16–60 日与《行政复议法》60 日底线直接冲突；配套补丁全称无冲突。 | `notary_art18_art24_age_65_overlap`、`notary_art18_art24_patched_disjoint_and_exhaustive`、`legislation_art13_short_auth_report_unsat`、`legislation_art13_patched_always_solvable`、`reconsideration_15day_clashes_with_art20`、`reconsideration_patched_consistent` |
 <!-- mapping-shards:end -->
 
 ---
@@ -6990,3 +7009,275 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 23–24 条：明知缺陷二倍惩罚性赔偿上限、跨地多医院择高标准与具体算例 | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
 
 **正交与建模边界：**与第四批 `MedicalThreeImmunities.lean`（《民法典》第 1224 条免责）正交；不建模诊疗过错事实鉴定、第 13–15 条鉴定人出庭质证程序及具体损害额评估。
+
+---
+
+## 《食品安全法》价款十倍或损失三倍惩罚性赔偿（`CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodSafetyTenfold.lean`）
+
+外部官本依据：《中华人民共和国食品安全法（2025修正）》（全国人大常委会2025年9月12日公布，2025年12月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 148 条第 1–2 款逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 148 条第 2 款：生产者无过错责任、经营者明知要件与无害标签瑕疵但书 | `DefendantRole`, `punitiveTriggered` | `art148_producer_strict_liability`, `art148_seller_without_knowledge_no_punitive`, `art148_harmless_label_defect_excluded`, `art148_compliant_food_no_liability`, `art148_harmless_label_keeps_actual_loss` |
+| 第 148 条第 2 款：价款十倍/损失三倍、千元保底守恒与择优比较 | `minPunitiveFloorFen`, `rawPunitiveFen`, `floorSupplementFen`, `increasedCompensationFen`, `optimalIncreasedFen` | `art148_floor_at_least_1000_yuan`, `art148_floor_supplement_conserved`, `art148_tenfold_at_least_100_yuan_no_floor_topup`, `art148_tenfold_below_100_yuan_hits_floor`, `art148_threefold_above_floor_no_topup`, `art148_threefold_below_floor_hits_floor`, `art148_optimal_dominates_all_three` |
+| 第 148 条第 1–2 款：与实际损失并行守恒、`Option Nat` 非归零及具体算例 | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
+
+**正交与建模边界：**与既有 `ConsumerProtection/Fraud.lean`（《消费者权益保护法》第 55 条退一赔三）正交；不建模标签说明书是否影响食品安全的事实认定与生活消费需要裁量。
+
+---
+
+## 《建设工程质量保证金管理办法》预留上限与返还期限（`CnLaw/Semantics/CivilCommercial/Contracts/ContractorPaymentRetention.lean`）
+
+外部官本依据：《建设工程质量保证金管理办法（2017修订）》（建质〔2017〕138号，2017年7月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 2 条第 3 款、第 6、7、8、11 条逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 2 条第 3 款、第 6 条：缺陷责任期 1 年默认与 2 年上限、禁止与履约保证金及其他担保重复预留 | `effectiveDefectMonths`, `retentionPermitted` | `art2_effective_defect_months_le_24`, `art2_unstipulated_defaults_to_12_months`, `art6_pre_completion_performance_bond_forbids_retention`, `art6_alternative_guarantee_forbids_retention`, `art6_post_completion_without_alt_permits_retention` |
+| 第 7 条：3% 交叉相乘上限、合规与超额拆解守恒及银行保函同口径 | `withinThreePercentCap`, `legalRetentionCentiFen`, `excessRetentionCentiFen` | `art7_retention_split_conserved`, `art7_within_cap_iff_zero_excess`, `art7_bank_guarantee_same_cap_as_cash` |
+| 第 8 条、第 11 条：发包人原因 90 天自动起算、14 天核实与催告 14 天视同认可及具体算例 | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
+
+**正交与建模边界：**与既有 `ConstructionPricePriority.lean`、`ConstructionTerminationPrice.lean` 正交；不建模工程缺陷成因鉴定、维修费用评估及法定节假日顺延。
+
+---
+
+## 《票据法》票据权利时效与利益返还请求权（`CnLaw/Semantics/CivilCommercial/Bills/BillLimitationPeriods.lean`）
+
+外部官本依据：《中华人民共和国票据法（2004）》（中华人民共和国主席令第 22 号，2004-08-28 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第十七条至第十八条正式原文逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 17 条：四项五档票据权利时效月数、平年整日近似与递减序关系 | `BillRightCategory`, `limitationMonths`, `limitationDaysApprox`, `allBillRightCategories` | `art17_five_categories_months_and_days`, `art17_limitation_hierarchy` |
+| 第 17 条：起算日排除、次日起算、届满当日有效、届满次日消灭及 `Option Nat` 缺失保留 | `BillLimitationInput`, `BillLimitationStatus`, `evalBillLimitation` | `art17_missing_start_returns_none`, `art17_missing_exercise_returns_none`, `art17_start_day_excluded`, `art17_next_day_timely`, `art17_expiry_day_timely`, `art17_after_expiry_extinguished`, `art17_period_partition` |
+| 第 18 条：票面金额支付守恒、丧失票据权利衔接利益返还请求权及主体/余额排除 | `RestitutionClaimInput`, `RestitutionOutcome`, `unpaidBillAmountFen`, `evalRestitutionClaim` | `art18_payment_conservation`, `art18_missing_face_returns_none`, `art18_active_bill_right_no_restitution`, `art18_expired_right_triggers_restitution`, `art18_defective_record_triggers_restitution`, `art18_fully_paid_no_restitution`, `art18_non_drawer_acceptor_no_restitution` |
+| 第 17–18 条：五档时效与利益返还联动具体算例 | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
+
+**建模边界：**本模块不建模票据签章形式要件与基础交易关系，亦不建模时效中止、中断与跨月跨年具体公历日数换算。与既有 `LostBillNotice.lean` 及 `CivilTimeLimits.lean` 条文不重叠、分工互补。
+
+---
+
+## 《存款保险条例》偿付限额与 7 个工作日偿付（`CnLaw/Semantics/Economic/Finance/DepositInsuranceCap.lean`）
+
+外部官本依据：《存款保险条例（2015）》（国务院令第 660 号，2015-05-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第四条、第五条与第十九条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：被保险存款范围（人民币与外币）及同业、高管与其他除外情形 | `DepositCategory`, `isInsuredDepositCategory`, `accountInsuredAmountFen` | `art4_rmb_and_fx_insured`, `art4_excluded_categories_not_insured`, `art4_art5_excluded_account_zero_contribution` |
+| 第 5 条：50 万元（50,000,000 分）限额合并计算、超额清算守恒、同顺位代位债权与缺失清单保留 | `statutoryMaxCapFen`, `aggregateInsuredBalanceFen`, `computeStatutoryRepayment`, `evalDepositInsuranceClaim` | `art5_payout_and_excess_conserved`, `art5_payout_bounded_by_cap`, `art5_within_cap_full_payout`, `art5_above_cap_capped_and_excess_pos`, `art5_subrogation_equals_payout`, `art5_subrogation_and_excess_conserved`, `art5_missing_accounts_returns_none` |
+| 第 19 条：四类偿付触发情形、7 个工作日（自次日起算）期限及 `Option Nat` 缺失分支 | `RepaymentTriggerEvent`, `allRepaymentTriggers`, `evalRepaymentTimeliness` | `art19_four_trigger_events`, `art19_missing_date_returns_none`, `art19_start_workday_excluded`, `art19_day7_timely`, `art19_day8_overdue` |
+| 第 4、5、19 条：50 万元差 1 分具体算例与 7 个工作日偿付具体算例 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
+
+**建模边界：**本模块不建模保费费率与风险处置方案选择，亦不建模外币汇率折算、第 5 条第 4 款社保基金与住房公积金另行偿付办法及投保机构清算实际清偿率。与既有 `Bankruptcy/Deposit.lean` 及 `Insurance/Subrogation.lean` 条文不重叠、分工互补。
+
+---
+
+## 《城市维护建设税法》计税依据、进口不征收与三档税率（`CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean`）
+
+外部官本依据：《中华人民共和国城市维护建设税法（2020）》（中华人民共和国主席令第 51 号，2021-09-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第二条至第五条逐字引用）。教育费附加（3%）与地方教育附加（2%）未纳入本次逐字官本，明示排除于法定主模型之外，仅提供外置附征参数接口。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：市区 7%、县城或镇 5%、其他地区 1% 三档税率总数与严格递增性 | `TaxpayerLocationTier`, `statutoryRatePct`, `allLocationTiers` | `art4_three_rate_tiers`, `art4_rate_tier_monotonicity` |
+| 第 2 条：实际缴纳两税扣除留抵退税守恒、退税超额归零与主税 `Option Nat` 缺失保留 | `domesticTaxBaseFen`, `UmctInput`, `evalUmct` | `art2_missing_main_tax_returns_none`, `art2_tax_base_conservation`, `art2_excess_refund_zeroes_base` |
+| 第 3 条：进口货物及境外向境内销售劳务、服务、无形资产不征收城市维护建设税 | `TaxSourceKind`, `isSubjectToUmct`, `evalUmct` | `art3_import_and_crossborder_exempt` |
+| 第 5 条：应纳税额精确整数除法守恒、整元交叉相乘、档次与计税依据单调性及档次比例关系 | `computeTaxFen`, `computeTaxRemainderFen` | `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base`, `art4_art5_tier_ratio_cross_multiply` |
+| 外置附征接口与第 2–5 条具体算例 | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
+
+**建模边界：**本模块不建模增值税与消费税主税计算，亦不建模第 4 条第 2 款省级纳税人所在地具体认定、第 6 条国务院专项减免以及未纳入本次逐字官本的教育费附加与地方教育附加法定规则。与既有 `VatGeneralMainline.lean`、`VatCreditCarryforward.lean` 及 `TaxRecovery.lean` 条文不重叠、分工互补。
+
+---
+
+## 《城镇土地使用税暂行条例》四档税额幅度与起缴时点（`CnLaw/Semantics/Economic/Taxation/UrbanLandUseTaxBrackets.lean`）
+
+外部官本依据：《中华人民共和国城镇土地使用税暂行条例》（国务院令第 709 号，2019-03-02 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第三条、第四条、第五条第三款与第九条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 3–4 条：四档每平方米年税额（分）、20 倍上下限比例不变量、严格递增与年税额界限 | `CityBracket`, `minAnnualRateFen`, `maxAnnualRateFen`, `evalAnnualLandUseTaxFen` | `art4_four_brackets_exact_fen`, `art4_max_is_twenty_times_min`, `art4_bracket_strict_monotonicity`, `art3_missing_area_returns_none`, `art3_art4_annual_tax_bounded` |
+| 第 5 条第 3 款：经济落后地区降低不超过最低税额 30% 的精确交叉相乘等价性与超限拒绝 | `underdevelopedFloorRateFen`, `reductionWithin30Pct`, `isValidApplicableRate` | `art5_underdeveloped_floor_exact_fen`, `art5_reduction_bound_iff_floor`, `art5_unapproved_cannot_go_below_min`, `art5_exceeding_30pct_reduction_rejected` |
+| 第 9 条：新征收耕地满 1 年（12 个月）与非耕地次月（+1 个月）起缴及 `Option Nat` 缺失分支 | `ExpropriatedLandKind`, `startDelayMonths`, `evalNewLandCommencement` | `art9_missing_month_returns_none`, `art9_arable_land_start_month`, `art9_non_arable_land_start_month`, `art9_arable_vs_non_arable_gap` |
+| 第 3、4、5、9 条：大城市 105 分/104 分与新征耕地/非耕地起缴具体算例 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
+
+**建模边界：**本模块不建模地方具体土地等级划分，亦不建模第 5 条第 3 款后段经济发达地区报财政部批准提高税额、第 6 条法定免税用地、第 7 条困难减免及第 8 条分期缴纳期限。与既有 `LandAppreciationTail.lean` 条文不重叠、分工互补。
+
+---
+
+## 《房产税暂行条例（2011 修订）》税率、计税依据与免税房产（`CnLaw/Semantics/Economic/Taxation/PropertyTaxRates.lean`）
+
+外部官本依据：《中华人民共和国房产税暂行条例（2011 修订）》（国发〔1986〕90 号发布，国务院令第 588 号修订，2011-01-08 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3–5 条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5 条：五类法定免税房产编号互斥与免税归零 | `ExemptCategory`, `exemptCategoryNumber`, `allExemptCategories`, `evalPropertyTaxHundredThousandthFen` | `art5_five_exempt_categories_conserved`, `art5_exempt_category_number_injective`, `art5_exempt_property_zero_tax` |
+| 第 3 条：10%–30% 减除幅度范围、余值守恒、单调性及缺失/越界返回 `none` | `isValidDeductionPct`, `residualHundredthFen`, `deductedHundredthFen`, `TaxBasis` | `art3_valid_deduction_pct_bounds`, `art3_residual_plus_deducted_conserved`, `art3_residual_monotone_in_deduction`, `art3_missing_original_returns_none`, `art3_invalid_deduction_pct_returns_none`, `art3_missing_rent_returns_none` |
+| 第 4 条：从价 1.2% 与从租 12% 精确计算、10 倍关系、0.84%–1.08% 上下界与单调性 | `taxFromResidualTenThousandthFen`, `taxFromRentTenThousandthFen`, `taxFromOriginalHundredThousandthFen` | `art4_rent_rate_is_ten_times_residual_rate`, `art4_from_original_ten_percent_upper_bound`, `art4_from_original_thirty_percent_lower_bound`, `art4_exact_conversion_for_yuan_original`, `art3_art4_taxable_nonneg_monotone` |
+| 第 3–5 条：从价、从租、越界与免税具体算例 | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
+
+**建模边界：**减除比例在 10%–30% 区间作为省级外置参数，不建模地方具体减除幅度、无原值时税务机关参考同类房产核定、财政部个案免税批准及第 6 条困难减免审批。
+
+---
+
+## 《土地增值税暂行条例（2011 修订）》四级超率累进税率与普通标准住宅免征（`CnLaw/Semantics/Economic/Taxation/LandAppreciationSuperRate.lean`）
+
+外部官本依据：《中华人民共和国土地增值税暂行条例（2011 修订）》（国务院令第 138 号发布，国务院令第 588 号修订，2011-01-08 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 4、7、8 条逐字引用）。与既有 `Taxation/LandAppreciationTail.lean` 正交互补；共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：增值额计算与扣除/增值额收入守恒 | `appreciationFen` | `art4_appreciation_zero_when_no_gain`, `art4_revenue_partition_conserved` |
+| 第 7 条：四级超率累进逐级分段累加与速算扣除等价性、上界及税后净增值单调不减 | `bracket1DoubleFen`..`bracket4DoubleFen`, `segmentedTaxTwoHundredthFen`, `quickDeductionTaxHundredthFen`, `netAppreciationHundredthFen` | `art7_four_brackets_partition_conserved`, `art7_segmented_eq_quick_deduction`, `art7_segmented_always_even`, `art7_tax_le_sixty_percent_gain`, `art7_tax_monotone_in_gain`, `art7_net_appreciation_monotone_when_taxable` |
+| 第 8 条：普通标准住宅 20% 免征、越过 20% 全额计税反向下降及国家建设征收免征 | `TransferCategory`, `LandAppreciationInput`, `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_missing_or_zero_deduction_returns_none`, `art8_ordinary_residential_exempt_le_20pct`, `art8_state_expropriation_exempt`, `art8_ordinary_residential_above_20pct_full_tax`, `art8_ordinary_residential_nonmonotone_exists` |
+| 第 4、7、8 条：四级分段、20% 对比与征收免征具体算例 | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
+
+**建模边界：**与既有 `Taxation/LandAppreciationTail.lean`（清算后普通住宅尾盘按季土增税）正交；不建模第 6 条扣除项目明细归集与第 9 条房地产评估价格核定。
+
+---
+
+## 《印花税法》证券单边征收、计税依据、一证多目与申报期限（`CnLaw/Semantics/Economic/Taxation/StampTaxSchedules.lean`）
+
+外部官本依据：《中华人民共和国印花税法》（中华人民共和国主席令第 89 号，2021-06-10 发布，2022-07-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3、5、8–11、16 条逐字引用）。共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 3、5、8 条：四类计税依据、证券单边征收、合同/书据不含列明增值税与营业账簿合计 | `TaxBaseCategory`, `SecuritiesPartyRole`, `contractOrDeedTaxBase`, `businessBookTaxBase`, `evalSecuritiesStampTax` | `art5_four_categories_conserved`, `art3_securities_transferee_zero_tax`, `art3_securities_transferor_taxed`, `art5_contract_excludes_stated_vat`, `art5_deed_excludes_stated_vat`, `art5_missing_amount_returns_none`, `art5_business_book_base_sum` |
+| 第 9–11 条：一证多目分列不超过从高计税、多方分别计税守恒与营业账簿增量计税 | `ScheduleItem`, `separateItemsTax`, `combinedHighestRateTax`, `multipartyTaxSum`, `businessBookIncrementalTax` | `art11_business_book_incremental_zero_if_no_increase`, `art11_business_book_incremental_conserved`, `art9_separate_listing_le_highest_rate`, `art10_multiparty_tax_sum_conserved` |
+| 第 16 条：按季/按年/按次 15 日与证券按周 5 日申报解缴期限（次日起算闭区间） | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
+| 第 3、5、8–11、16 条：计税与申报期限具体算例 | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
+
+**建模边界：**具体税目税率数值由附表确定并外置为十万分率参数，不建模凭证性质归类、第 6–7 条无价格核定、第 12 条免税凭证及节假日顺延。
+
+---
+
+## 研发费用税前加计扣除政策（`CnLaw/Semantics/Economic/Taxation/RdSuperDeduction.lean`）
+
+外部官本依据：财政部、税务总局公告 2023 年第 7 号（2023-03-26 发布，2023-01-01 起执行）、财税〔2015〕119 号、财税〔2018〕64 号（均经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核心条文逐字引用）。共 18 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 2023 年第 7 号公告第一条：费用化 100% 加计扣除、资本化 200% 摊销与同额等价 | `RdAccountingTreatment`, `totalPreTaxDeductionFen`, `extraSuperDeductionFen` | `announcement7_expense_super_deduction_100pct`, `announcement7_intangible_amortization_200pct`, `announcement7_equal_base_same_total_deduction` |
+| 财税〔2015〕119 号第一条（一）6：其他相关费用 10% 上限（`1/9` 分精确计算）、限内全额计入与超限恰达 10% | `otherExpenseEligibleNinthFen`, `totalEligibleRdNinthFen` | `notice119_other_expense_cap_never_exceeds_10pct`, `notice119_other_expense_within_limit_full_inclusion`, `notice119_other_expense_above_limit_exact_10pct` |
+| 财税〔2015〕119 号第二条 1：境内委托研发 80% 计入委托方、受托方归零与杜绝双重加计 | `EntrustmentRole`, `domesticEntrustmentEligibleHundredthFen` | `notice119_domestic_entrustment_80pct_and_trustee_zero`, `notice119_domestic_entrustment_strictly_below_full` |
+| 财税〔2018〕64 号第一条、第六条：境外机构 80% 与境内 2/3 双重上限、单调性及境外个人排除 | `OverseasCounterparty`, `overseasEntrustmentEligibleThreeHundredthFen` | `notice64_overseas_institution_within_both_caps`, `notice64_overseas_individual_always_zero`, `notice64_overseas_zero_domestic_blocks_overseas`, `notice64_overseas_monotone_in_actual_and_domestic` |
+| 财税〔2015〕119 号第三条 2、第四条、第五条 1：七类负面行业、查账征收、分别核算与 `Option Nat` 缺失保留 | `ExcludedIndustry`, `RdEnterpriseQualification`, `evalExtraSuperDeductionFen` | `negative_list_seven_industries_conserved`, `negative_list_industry_injective`, `notice119_ineligible_enterprise_zero`, `notice119_missing_expense_returns_none` |
+| 全套政策具体算例（`decide`） | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
+
+**建模边界：**不建模负面清单行业主营业务收入 50% 判定细则、集成电路/工业母机等 120%/220% 专项政策、关联交易定价调整及技术合同登记程序。
+
+---
+
+## 《契税法（2020）》幅度税率、计税依据、法定免税与登记前退税（`CnLaw/Semantics/Economic/Taxation/DeedTaxRateBand.lean`）
+
+外部官本依据：《中华人民共和国契税法（2020）》（中华人民共和国主席令第 52 号，2020-08-11 发布，2021-09-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3–6、12 条逐字引用）。共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 6 条：六项法定免征契税情形编号互斥与免税归零 | `DeedExemptionCategory`, `exemptionNumber`, `allExemptions`, `evalDeedTaxTenThousandthFen` | `art6_six_exempt_categories_conserved`, `art6_exempt_category_number_injective`, `art6_statutory_exempt_zero_tax` |
+| 第 3、5 条：3%–5% 幅度税率检验、越界返回 `none`、上下界与双单调性 | `isValidRateBps`, `computeDeedTaxTenThousandthFen` | `art3_valid_rate_band_iff`, `art3_invalid_rate_returns_none`, `art5_tax_within_three_to_five_percent_band`, `art5_tax_monotone_in_base_and_rate` |
+| 第 4 条：成交价格、互换差额对称/等值归零及未核定价格返回 `none` | `DeedBasisInput`, `exchangePriceDiff`, `deedTaxBaseFen` | `art4_sale_base_conserved`, `art4_exchange_diff_symmetric`, `art4_exchange_equal_price_zero_base`, `art4_missing_assessed_price_returns_none` |
+| 第 12 条：登记前四类合同失效全额退税与登记后/有效/缺失分支 | `ContractInvalidationGround`, `RefundClaimInput`, `evalPreRegistrationRefundFen` | `art12_four_invalidation_grounds_conserved`, `art12_refund_before_registration_full`, `art12_no_refund_after_registration_or_valid_contract` |
+| 第 3–6、12 条：计税与登记前退税具体算例 | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
+
+**建模边界：**适用税率在 3%–5% 区间内作为省级外置参数，不建模地方差别税率、价格明显偏低核定与减免审批。
+
+---
+
+## 《中华人民共和国车船税法（2019）》纳税义务、法定免税与按月折算（`CnLaw/Semantics/Economic/Taxation/VehicleVesselTax.lean`）
+
+外部官本依据：《中华人民共和国车船税法（2019）》（中华人民共和国主席令第 29 号，2019-04-23 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/vehicle_vessel_tax_law.txt`）。本专题为现行规则正面核验（19 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1–2 条：纳税人范围、车船税额制定机关分流与幅度区间参数化校验 | `TaxAssetKind`, `RateSettingAuthority`, `AnnualTaxBracket`, `isWithinAnnualBracket` | `art2_authority_by_asset_kind`, `art2_bracket_valid_iff`, `art1_outside_scope_zero_tax`, `art2_out_of_bracket_returns_none` |
+| 第 3 条：五类法定免税车船项号单射、总数守恒与免税零额 | `StatutoryExemptionCategory`, `exemptionItemNumber`, `allStatutoryExemptions` | `art3_five_exemptions_conserved`, `art3_exemption_number_injective`, `art3_exempt_asset_zero_tax` |
+| 第 8 条：取得当月起算、按月折算精确十二分之几守恒、单调性与缺失月份 `none` 保留 | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
+| 第 6 条及全案具体算例：交强险保险机构代收代缴义务与 48,000 分年额具体算例 | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
+
+**建模边界：**具体税目税额幅度由附表及省级政府确定并外置为参数，不建模第四条节能与新能源车船减免目录认定及第五条地方定期减免。
+
+---
+
+## 《中华人民共和国民事诉讼法（2023 修正）》第一审判决与裁定上诉期间（`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/civil_procedure_law.txt`）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 171 条：一审判决 15 日、一审裁定 10 日上诉期间与第 11–15 日分流 | `FirstInstanceDocumentKind`, `statutoryAppealDays` | `art171_judgment_days_eq_15`, `art171_ruling_days_eq_10`, `art171_judgment_minus_ruling_eq_5`, `art171_days_11_to_15_judgment_timely_ruling_expired` |
+| 第 85 条第 2 款：始日不计入、次日起算、届满当日包含与次日逾期、缺失日期 `none` 保留 | `isWithinAppealPeriod`, `evalAppealTimeliness` | `art85_missing_service_day_returns_none`, `art85_missing_filing_day_returns_none`, `art85_start_day_excluded`, `art85_next_day_included`, `art85_last_day_included`, `art85_day_after_deadline_expired` |
+| 第 85 条第 3–4 款：法定休假日顺延、天数守恒与交邮在途时间不计入 | `baseDeadline`, `effectiveDeadline`, `evalAppealTimeliness` | `art85_effective_deadline_ge_base`, `art85_window_length_conserved`, `art85_holiday_extension_cures_base_deadline`, `art85_mailing_excludes_transit_time` |
+| 第 171、85 条：综合具体算例 | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
+
+**建模边界：**与既有 `CivilProcedure/AppealPanel.lean`（第 41–43 条合议庭组成）正交；不建模涉外 30 日上诉期与送达效力争议。
+
+---
+
+## 《中华人民共和国民事诉讼法（2023 修正）》申请再审期限与审查期（`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/civil_procedure_law.txt`）。条号勘误：申请再审六个月期限在 2023 修正版为第 216 条（非第 212 条）。本专题为现行规则正面核验（16 条公开定理）。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 216 条：四类特殊事由项号 `[1,3,12,13]`、双起算点、180 日近似期限与缺失日期 `none` 保留 | `SpecialKnowledgeGround`, `retrialStartDay`, `evalRetrialApplication` | `art216_four_special_grounds_conserved`, `art216_special_ground_number_injective`, `art216_missing_start_day_returns_none`, `art216_missing_application_day_returns_none`, `art216_general_start_day_excluded`, `art216_general_next_day_timely`, `art216_general_deadline_and_after`, `art216_special_ground_uses_knowledge_day` |
+| 第 212、213 条：调解书再审要件与解除婚姻关系裁判绝对禁止再审 | `EffectiveInstrumentKind`, `evalRetrialApplication` | `art213_divorce_always_barred`, `art212_mediation_requires_statutory_defect`, `art212_mediation_timely_with_defect` |
+| 第 215 条：三个月审查期限（90 日近似）与院长批准延长 | `RetrialReviewInput`, `evalRetrialReviewPeriod` | `art215_missing_review_dates_returns_none`, `art215_review_start_and_deadline`, `art215_president_extension_extends_review` |
+| 第 212、213、215、216 条：综合具体算例 | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
+
+**建模边界：**不建模第二百一十一条各项再审事由实体成立与否、第二百一十四条送达与答辩程序及管辖法院层级选择。
+
+---
+
+## 《中华人民共和国仲裁法（2025 修订）》撤销仲裁裁决（`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`）
+
+外部官本依据：《中华人民共和国仲裁法（2025 修订）》（中华人民共和国主席令第 54 号，2026-03-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/arbitration_law.txt`）。重大新法变动：条号调整为第 71–74、77 条，申请撤销期限由六个月缩短为三个月（第 72 条）。本专题为现行规则正面核验（17 条公开定理）。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 71 条：六项法定撤销事由计数守恒、合议庭核实与违背公共利益撤销 | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| 第 72 条：三个月申请撤销期限（90 日近似）、新旧法对比与缺失日期 `none` 保留 | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| 第 73、74、77 条：两个月审理期限、重新仲裁三态与执行程序三态联动 | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| 第 71–74、77 条：综合具体算例 | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**建模边界：**不建模第七十一条撤销事由事实认定、第七十六条不予执行与第八十三条涉外仲裁裁决撤销。
+
+---
+
+## 《民事诉讼法（2023 修正）》送达方式、送达日期与公告送达期间（`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 88–91、95 条，逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 88–91、95 条：五类国内送达方式编号守恒、互斥性与直接送达五类签收主体 | `ServiceMethod`, `serviceMethodNumber`, `allServiceMethods`, `DirectRecipientKind`, `allDirectRecipientKinds` | `art88_95_five_service_methods_conserved`, `art88_95_service_method_number_injective`, `art88_five_direct_recipients_conserved` |
+| 第 88、91 条：直接送达回证签收日、邮寄送达回执收件日及 `Option Nat` 缺失保留 | `ServiceInput`, `ServiceStatus`, `evalService` | `art88_direct_service_uses_receipt_sign_day`, `art88_direct_missing_date_returns_none`, `art91_postal_service_uses_receipt_day` |
+| 第 89–90 条：留置送达拒收前提与两种方式、电子送达同意/可确认收悉要件及纸质文书义务 | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
+| 第 95 条与具体算例：公告送达前提、30 日期间未满/届满判定与五类方式具体算例 | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
+
+**建模边界：**不建模送达地址确认书及涉外公告送达 60 日期间（第 283 条）；不建模「受送达人下落不明」「用本节规定的其他方式无法送达」「能够确认其收悉」的个案事实认定及法定休假日末日顺延（个案适用的末日调整须另行核定）。
+
+---
+
+## 《民事诉讼法（2023 修正）》举证期限、延期申请与逾期提供证据程序分支（`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 68 条，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 68 条：逾期说明理由三类状态编号守恒与互斥 | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| 第 68 条：初始举证期限、期限内延期单调性、逾期申请无效与 `Option Nat` 缺失保留 | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| 第 68 条：逾期责令说明理由前置、理由成立免罚、不予采纳与采纳并训诫/罚款互斥分流 | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| 第 68 条：举证期限延长与逾期处置全分支具体算例 | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**建模边界：**仅建模第 68 条法定程序分支，不建模证据能力与证明力实体审查；不建模「确有困难」「适当延长」「理由成立」「不同情形」及具体训诫/罚款幅度的个案裁量，亦不建模司法解释中举证期限具体天数或失权细则。
+
+---
+
+## 《民事诉讼法（2023 修正）》调解协议司法确认申请期间、管辖路由与裁定救济（`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 205–206 条，逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 205 条：三类调解来源与管辖法院路由守恒及单射互斥 | `MediationOrigin`, `CompetentCourt`, `allMediationOrigins`, `routeCompetentCourt` | `art205_three_origins_conserved`, `art205_route_competent_court_injective` |
+| 第 205 条、第 85 条：三十日申请期间次日起算、首尾四时点与 `Option Nat` 缺失保留 | `confirmationWindowDays`, `confirmationDeadlineDay`, `withinConfirmationWindow`, `evalApplicationAdmissibility` | `art205_window_length_is_30`, `art205_start_day_excluded`, `art205_next_day_included`, `art205_day_30_included`, `art205_day_31_excluded`, `art205_missing_effective_day_returns_none`, `art205_missing_application_day_returns_none` |
+| 第 205 条：双方共同申请、管辖校验与四要件齐备受理 | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
+| 第 206 条与具体算例：裁定有效强制执行、裁定驳回变更/另诉救济及具体算例 | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
+
+**建模边界：**不建模调解协议实质合法性与自愿性事实审查；不建模「依法设立的调解组织」资质认定、管辖权异议程序、调解协议生效当日即时递交的实务宽限以及法定休假日末日顺延（个案适用的末日调整须另行核定）。
