@@ -2219,10 +2219,19 @@ def check_committed_outputs() -> list[str]:
 
     raw_json = OUT_JSON.read_bytes()
     if raw_json.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw_json:
-        errors.append("z3_findings.json must be UTF-8 (no BOM) with LF line endings")
-    payload = json.loads(raw_json.decode("utf-8"))
-    summary = payload.get("summary", {})
-    findings = payload.get("findings", [])
+        return ["z3_findings.json must be UTF-8 (no BOM) with LF line endings"]
+    try:
+        payload = json.loads(raw_json.decode("utf-8"))
+    except (ValueError, RecursionError) as exc:
+        return [f"Invalid z3_findings.json: {exc}"]
+    if not isinstance(payload, dict):
+        return ["z3_findings.json must contain a JSON object"]
+    summary = payload.get("summary")
+    findings = payload.get("findings")
+    if not isinstance(summary, dict):
+        return ["z3_findings.json summary must be an object"]
+    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+        return ["z3_findings.json findings must be an array of objects"]
 
     if summary.get("live_statutes_scanned") != 300:
         errors.append(f"Expected 300 live statutes scanned, got {summary.get('live_statutes_scanned')}")
@@ -2230,12 +2239,20 @@ def check_committed_outputs() -> list[str]:
         errors.append("summary.total_findings does not match len(findings)")
 
     # Verify CSV matches JSON row-for-row
+    for index, finding in enumerate(findings):
+        if not isinstance(finding.get("in_semantic_audit"), bool):
+            return [f"z3_findings.json findings[{index}].in_semantic_audit must be a boolean"]
     expected_csv = render_csv_text(findings)
     actual_csv_bytes = OUT_CSV.read_bytes()
     if actual_csv_bytes.startswith(b"\xef\xbb\xbf") or b"\r\n" in actual_csv_bytes:
         errors.append("z3_findings.csv must be UTF-8 (no BOM) with LF line endings")
-    if actual_csv_bytes.decode("utf-8") != expected_csv:
-        errors.append("z3_findings.csv is out of sync with z3_findings.json")
+    try:
+        actual_csv = actual_csv_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        errors.append(f"Invalid UTF-8 in z3_findings.csv: {exc}")
+    else:
+        if actual_csv != expected_csv:
+            errors.append("z3_findings.csv is out of sync with z3_findings.json")
 
     # Verify unique IDs, valid schema fields, and non-empty verbatim quotes
     seen_ids: set[str] = set()
@@ -2246,17 +2263,23 @@ def check_committed_outputs() -> list[str]:
         "class_d_age_period_limitation",
     }
     valid_taxonomies = {"legislativeDefect", "interpretiveGap", "constructiveLeave"}
+    present_classes: set[str] = set()
     for f in findings:
         fid = f.get("id", "")
-        if not re.fullmatch(r"[0-9a-f]{12}", fid):
+        if not isinstance(fid, str) or not re.fullmatch(r"[0-9a-f]{12}", fid):
             errors.append(f"Invalid finding id: {fid!r}")
-        if fid in seen_ids:
+        elif fid in seen_ids:
             errors.append(f"Duplicate finding id: {fid}")
-        seen_ids.add(fid)
-        if f.get("defect_class") not in valid_classes:
-            errors.append(f"Invalid defect_class for {fid}: {f.get('defect_class')!r}")
-        if f.get("taxonomy") not in valid_taxonomies:
-            errors.append(f"Invalid taxonomy for {fid}: {f.get('taxonomy')!r}")
+        else:
+            seen_ids.add(fid)
+        defect_class = f.get("defect_class")
+        if isinstance(defect_class, str) and defect_class in valid_classes:
+            present_classes.add(defect_class)
+        else:
+            errors.append(f"Invalid defect_class for {fid}: {defect_class!r}")
+        taxonomy = f.get("taxonomy")
+        if not isinstance(taxonomy, str) or taxonomy not in valid_taxonomies:
+            errors.append(f"Invalid taxonomy for {fid}: {taxonomy!r}")
         if not f.get("words") or len(str(f["words"])) < 8:
             errors.append(f"Missing or too-short verbatim words for {fid}")
         if not str(f.get("official_url", "")).startswith(GITHUB_MIRROR_BLOB_BASE):
@@ -2267,19 +2290,31 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Invalid z3_witness JSON for {fid}: {exc}")
 
     # Verify all 4 classes present and benchmark recall == 100%
-    present_classes = {f["defect_class"] for f in findings}
     if present_classes != valid_classes:
         errors.append(f"Missing defect classes: {sorted(valid_classes - present_classes)}")
-    rec = summary.get("benchmark_recall", {})
-    if rec.get("reproduced") != rec.get("expected") or not rec.get("expected"):
+    rec = summary.get("benchmark_recall")
+    if not isinstance(rec, dict) or rec.get("reproduced") != rec.get("expected") or not rec.get("expected"):
         errors.append(f"Benchmark recall incomplete: {rec}")
 
-    # Verify report UTF-8 LF and references key files
+    # Compare raw bytes so encoding and line-ending changes cannot be normalized away.
     rep_bytes = OUT_REPORT.read_bytes()
     if rep_bytes.startswith(b"\xef\xbb\xbf") or b"\r\n" in rep_bytes:
         errors.append("national_300_z3_audit.md must be UTF-8 (no BOM) with LF line endings")
     if not rep_bytes.endswith(b"\n"):
         errors.append("national_300_z3_audit.md must end with trailing newline")
+    try:
+        rep_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        errors.append(f"Invalid UTF-8 in national_300_z3_audit.md: {exc}")
+    try:
+        expected_report = render_report_md(payload).encode("utf-8")
+    except KeyError as exc:
+        errors.append(f"Cannot render national_300_z3_audit.md from z3_findings.json: missing key {exc}")
+    except (ArithmeticError, AttributeError, RecursionError, TypeError, ValueError) as exc:
+        errors.append(f"Cannot render national_300_z3_audit.md from z3_findings.json: {exc}")
+    else:
+        if rep_bytes != expected_report:
+            errors.append("national_300_z3_audit.md is out of sync with z3_findings.json")
 
     return errors
 
