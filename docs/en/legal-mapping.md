@@ -528,6 +528,13 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Article 7 of the Interim Provisions on Wage Payment during consecutive days off
+
+[Ministry text, p. 2](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2) (劳部发〔1994〕489号, issued 6 December 1994, effective 1 January 1995) · [Corpus](../../corpus/wage_payment.md#L27) · [Lean](../../CnLaw/Semantics/WagePayday.lean)
+
+- Under the first two sentences, wages are due on the date agreed by both parties if it is a working day (`agreed_workday`). A holiday or rest day requires earlier payment (`advance`). Given a verified calendar and a known agreed date, `due_iff` proves that `dueDate` returns a date exactly when it is a working day with a positive ordinal on or before the agreed date and every subsequent day through that date is a confirmed holiday or rest day (`Nearest`).
+- Positive consecutive calendar-day ordinals span month boundaries. Calendar provenance, applicability and consistency require external verification. `isWorkday` marks scheduled make-up workdays true and holidays or rest days false. An invalid or unverified calendar, a missing or zero agreed date, an unknown day encountered during the search or failure to reach a working day leaves the result pending (`pending_iff`, `zero_date`, `missing_day`). Payment frequency and actual performance are outside the model.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.
@@ -909,6 +916,265 @@ For a record due for deletion but still held, while mandatory retention remains 
 
 [Personal information compliance audit guidelines](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm), XVI(6), also check these restrictions. Article 24 of the [Network Data Security Management Regulations](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm) provides for deletion or anonymization in specific network contexts. The model does not generalize that alternative to consent withdrawal. This is a rule verification only.
 
+## Online settlement and expenses advanced during an investigation
+
+Article 30(2) of the [Regulation on Supervision and Administration of the Use of Healthcare Security Funds](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm) (State Council Order 735, effective 1 May 2021) is read with Articles 18–19 of the [Implementing Rules](https://www.nhsa.gov.cn/attach/0/d36d1c63551841f9bd94b01c52c5d068.pdf#page=8) (NHSA Order 7, effective 1 April 2026). The model covers investigations of insured individuals under those Rules. The healthcare security authority may request suspension when it suspects fund fraud and the individual refuses to cooperate. Refusal is assessed externally under Article 18. Article 30(1) requires approval by the head of the healthcare security authority for the measure against designated providers. Article 30(2) imposes no such condition for insured individuals.
+
+[Lean](../../CnLaw/Semantics/MedicalFundInvestigation.lean) uses facts at the time of the expense in the same investigation. Assuming the agency executes a valid request, `suspension_iff` determines when the agency suspends online settlement of the fund share. Cooperation ends this measure. Other grounds for suspension are separate. Earlier bills incurred during suspension remain payable in full up front. A pending finding stays open and confirmed fraud goes to Article 41. On clearance, manual reimbursement follows Article 20(2) of the [Regulation on Social Insurance Administration](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) (State Council Order 765, effective 1 December 2023). Document review and benefit assessment are external. In fen, `manual_claim_iff` accepts assessed amounts from zero through the full bill. `none_iff` excludes expenses outside this suspension and amounts above the bill.
+
+## Bank guarantees in lieu of wage deposits
+
+[Article 32 of the Regulation on Ensuring Wage Payments to Migrant Workers](../../corpus/migrant_worker_wage_payment_regulation.md#L141-L145) permits substitution by a financial institution’s guarantee. Under the [Provisions on Migrant Workers’ Wage Deposits in Construction](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) (人社部发〔2021〕65号, effective 1 November 2021), Article 15(1) sets the required deposit as the minimum face amount. Article 17 requires validity of at least one year and at least the contract term.
+
+The [model](../../CnLaw/Semantics/WageBankGuarantee.lean) covers bank guarantees chosen by Article 2 general contractors, including specialist firms contracting directly with the developer. Under Article 29 the new rules and local measures apply to projects started after commencement and ongoing projects without a deposit yet. Grandfathered deposits and guarantees under earlier local policies, exemptions, Article 27 applications by analogy and unresolved scope return `none`. Determine the deposit externally after rates, caps and relief under Articles 11–13 and 28.
+
+`assess` takes known amounts in fen and terms expressible exactly in whole months. Never substitute zero for missing data. A zero deposit requirement or contract term returns `none` (`none_iff`). A zero offer on either dimension leaves its full minimum outstanding. `meets_iff` characterizes both thresholds and `repair_iff` proves that surplus on either cannot offset a deficit on the other. Check separately custody of the original under Article 15(2), beneficiary and guarantee type under Article 16, and Article 17 continuous coverage during construction and the local human resources authority’s reminder one month before expiry to replace or extend the guarantee if work remains unfinished.
+
+## Pay during a work or production stoppage in Shenzhen
+
+[Shenzhen Regulation on Employee Wage Payment, Art. 28, Municipal People’s Congress Standing Committee Announcement No. 205](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html). The fourth amendment took effect on promulgation on 5 December 2025. The module comment in `CnLaw/Semantics/ShenzhenStoppage.lean` reproduces the Chinese provision. This check covers one article without importing the entire regulation.
+
+- `none_iff` requires confirmed Art. 2 coverage (excluding civil servants and equivalent personnel), a cause unrelated to the employee, no resumption of work or production and no release from the employment relationship. Both the cycle length and the day number counting from the first day of stoppage must be positive. Exclusion gives no permission to withhold pay. Employee fault and the occupational injury exception under Art. 29 require separate assessment.
+- `normal_iff` proves that normal-hours pay applies exactly while the day number exceeds neither the externally determined cycle length nor 30 days. Arts. 4 and 58(1) define normal-hours pay and hours.
+- `after_limit` and `allowance_iff` distinguish employees given no work (assuming no separate labour provided) from those assigned work. The allowance runs until work or production resumes or the employment relationship is dissolved. With an assignment, payment under a new mutually agreed standard is permitted when labour has been provided and new terms agreed. Other assignments require further assessment. The model leaves validity, wage amounts and partial-day allocation open.
+- The allowance floor is 80% of Shenzhen’s minimum wage. For a full month under the full-time monthly standard in Art. 37, let m be the monthly minimum wage in fen. `floor_none_iff` rejects zero. `floor_exact` and `payment_iff` prove that payment of x whole fen meets the allowance floor exactly when 5x ≥ 4m. The smallest payment is ⌈4m/5⌉. One fen less falls short. Rounding follows from the payment unit.
+
+## Shenzhen Employee Wage Payment Regulations, Article 26 · Rest after reaching normal hours
+
+[Shenzhen Municipal People’s Congress Standing Committee Announcement No. 205 and fourth revision](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (amendment effective on promulgation, 5 December 2025). Inputs to `CnLaw.Semantics.ShenzhenRestPay.assess` include externally established Article 2 coverage (excluding civil servants, personnel managed by reference to civil service rules and others exempted), lawful use of comprehensive working hours, classification as rest and normal working time under Article 58(1). Continued work under Article 19 and wage amounts are assessed separately.
+
+- `invalid_iff` requires splitting rest at cycle boundaries. Half-open intervals use a common integer unit from the cycle start. The model rejects zero normal time, normal time exceeding cycle length, actual work exceeding elapsed time, empty or reversed intervals and intervals outside the cycle.
+- `duty_iff` and `noConclusion_iff` characterize both outcomes for valid records. The caller supplies `worked` as actual time worked in this cycle before rest, excluding earlier cycles and later work. The model does not process attendance records. For covered employees under this regime, `threshold` distinguishes one unit short from reaching or exceeding the threshold.
+
+## Membership threshold under Article 11(1) of the Trade Union Law
+
+[PRC Trade Union Law](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (amended 24 December 2021, effective 1 January 2022), first sentence of Article 11(1) → [TradeUnionCommittee](../../CnLaw/Semantics/TradeUnionCommittee.lean). For an employer under Article 3, `regime` uses that employer’s union membership. At 25 or more members a primary trade union committee is required. Below 25, `listedOption` checks three alternatives. Members may form a separate committee, form a joint committee with members from at least two distinct units in total (including their own), or elect one organizer to coordinate members’ activities. A false result means the proposal falls outside these listed options and implies no prohibition.
+
+The model assumes all members count toward the reported workforce. Zero members or more members than workers yield `none` in `regime` as a scope restriction. Elections and candidate restrictions under Article 10, arrangements for women workers in the second sentence of Article 11(1), and approval by the next higher union under Article 12 require separate checks.
+
+## Monthly payroll for trade union contributions
+
+Under Articles 3 and 43(1)(i)–(ii) of the [Trade Union Law and amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (2021 amendment effective 1 January 2022), enterprises, public institutions, government organs and social organizations in China with a union contribute 2% of all employees’ monthly wages. Members’ dues are separate. The narrower lists for pre-tax treatment in paragraph 2 and payment orders in Article 44 do not restrict this base.
+
+Article 4(2) of the [SPC interpretation](https://www.court.gov.cn/zixun/xiangqing/282621.html) (2020 amendment effective 1 January 2021) cites former Article 42(1)(ii), now Article 43(1)(ii). Employee coverage and total wages are determined externally under the relevant national authorities’ standards. Member and nonmember wages in fen cover the entire payroll of one employer for one month without overlap.
+
+The [Lean model](../../CnLaw/Semantics/TradeUnionFunds.lean) returns `none` without a union and leaves preparatory funds open. For an established union, `account_iff` gives the amount due and nonnegative shortfall in hundredths of a fen. By `dues_separate`, changing dues affects neither. `payment_boundary` checks exact coverage and payroll increases of one and fifty fen. Settlement rounding, local collection and refunds are outside scope.
+
+## Licensing and filing for commercial HR services
+
+[Interim Regulations on the Human Resources Market](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html), State Council Order 700, effective 1 October 2018, Arts. 18 and 42, read with [Provisions on the Administration of Human Resources Service Agencies](https://credit.mot.gov.cn/zhengcefagui/202408/t20240807_4146994.html), Ministry of Human Resources and Social Security Order 50, effective 1 August 2023, Arts. 5, 9, 21 and 39. The [Lean model](../../CnLaw/Semantics/HumanResourceServices.lean) checks each actual activity of a commercial provider separately. It neither finds facts nor combines penalties.
+
+- Arts. 18(1) and 42(1). Job placement requires an HR service licence even when advertised as information publication. Unlicensed placement entails closure or an order to stop placement. Under this paragraph, positive unlawful gains also trigger confiscation of those gains and a CNY 10,000–50,000 fine. With zero gains only the alternative measures apply (`placement_gains`, `placement_threshold`).
+- Arts. 18(2) and 42(2). The six listed services cover collecting and publishing labour supply and demand information, employment and entrepreneurship guidance, HR management consulting, assessment, training and outsourced HR services. File with the human resources and social security authority at the provider’s domicile within 15 days of starting business. An outstanding filing after the deadline triggers an order to correct. Refusal to comply triggers a CNY 5,000–10,000 fine (`correction_iff`, `refusal_fine_iff`). Both ranges include their endpoints and use integer fen (`fine_ranges`, `fine_edges`).
+- Inputs cover timely or still outstanding filings. The day number is determined externally. Day zero and refusal attributed to this default before the period expires are invalid (`invalid_iff`). Liability after a late filing, general mitigation or exemptions and written reports under Arts. 20–21 are outside scope. Labour dispatch under Art. 18(3) and overseas labour cooperation under Art. 9(3) of the Provisions follow separate rules.
+
+## Further placement after the public-service post subsidy expires
+
+The Ministry of Finance and the Ministry of Human Resources and Social Security dated the [Measures for the Administration of Employment Subsidy Funds (Cai She 〔2026〕 No. 1)](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) 9 January 2026. The page lists 19 January as the publication date. Article 26 provides for effectiveness upon publication and simultaneous repeal of Cai She 〔2023〕 No. 181. Article 25 covers central expenditure through the end of 2030, with continuation subject to evaluation. The model uses the official text directly and assumes this version applies.
+
+| Provision | Checks in CnLaw/Semantics/PublicPost.lean |
+|---|---|
+| Article 7(ii), post subsidy term | `extension_iff` and `ordinary_iff` use age at initial assessment and positive, month-aligned intervals. With fewer than 60 months to statutory retirement, extension to retirement is possible within five years. At exactly 60 months or more, the ceiling is 36 months. |
+| Same item, scope | `Group` distinguishes older workers with employment difficulties, such workers from households with no employed members, persons with severe disabilities, other recognized cases and those outside the scope. Prior employment difficulty status, actual post subsidy expiry, continuing difficulty finding work through other channels and procedural compliance are established externally. |
+| Same item, count | `changes_iff`, `reset_both`, `no_prior_or_capped`, `no_third` and `household_example` verify that only a qualifying actual placement after exactly one placement resets both month counters and preserves the initial assessment. Zero or at least two prior placements leave the record unchanged. |
+| Articles 9 and 10 | `blocked_iff` checks externally established duplicate benefits for an individual or entity under unemployment insurance for the same project, payment to staff on the authorized establishment of government organs or public institutions, or any of the eight prohibited outlays in Article 10(1). Under `recipient_use`, how an individual or entity uses funds lawfully received does not affect this disbursement check. |
+
+Provincial standards and procedures under Articles 9 and 24 require separate review. The local minimum wage guides the post subsidy rate. The model determines no amounts, actual approved terms, independent insurance subsidy ceiling or individual payment entitlement. It makes no defect finding.
+
+## Release from discipline and restoration of pay in public institutions
+
+[Provisions on disciplinary sanctions for public institution staff](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), 人社部发〔2023〕58号, issued on 6 November 2023 and effective upon publication under Art. 45. [InstitutionDisciplinePay](../../CnLaw/Semantics/InstitutionDisciplinePay.lean) covers non-managerial staff under Art. 2 once this edition applies. Under Art. 42, reviews and appeals of cases closed before commencement follow the former rules. For pending cases, check the rules at the time of conduct and the exceptions for conduct no longer covered or treated more leniently. Check application by analogy and sector rules separately under Arts. 40–41.
+
+- Art. 32(1)–(2). Expiry of the actual term is an input. `release_iff` excludes dismissal, an unexpired term, lack of repentance or further misconduct during the term. `release_effects` distinguishes the general rules, no reinstatement of the former post, staff grade or pay after demotion, and no reinstatement of the former pay step when neither post nor staff grade could be lowered and the pay step was cut instead.
+- Arts. 35–37. Review and appeal do not stay enforcement or by themselves justify a heavier sanction. `revocation_iff` checks unclear facts and insufficient evidence as one ground, a procedural breach affecting fairness, or excess or abuse of authority. Revoke and decide anew or order the original unit to decide anew. `change_iff` checks misapplication of laws, regulations or rules, misjudged circumstances or an improper sanction. Change the decision or order the original unit to change it. The tests are independent and leave priority open.
+- Art. 38(1)–(2). `treatment_iff` distinguishes adjustment from restoration by actual outcome and need. Where restoration is needed, assign a corresponding post and staff grade based on the former ones, restore corresponding pay and rehabilitate the person’s reputation within the original announcement’s audience. `compensation_exact`, `compensation_positive_iff` and `compensation_zero_iff` test compensation for lost pay upon revocation or reduction. `compensation_without_adjustment` proves that losses remain compensable even when no adjustment or restoration is needed. `demotion_review` compares release with revocation. Assessed loss in fen is supplied externally. Pay scales and property remedies are outside scope.
+
+## Criminal Law Articles 65, 66 and 99 and the parole bar
+
+In `CnLaw.Semantics.CriminalRecidivism`, `general_iff` characterizes general recidivism. `parole_window` and `five_year_boundary` establish the start at parole expiry and the inclusive five-year limit. `listed_pair` covers all combinations of the three categories for intentional adult offenses. `unresolved_iff` identifies cases reserved for review and `parole_bar` connects the result to Article 81. See `docs/en/criminal-recidivism.md` for time units and sources.
+
+## Supplementary filing and completed distributions in liquidation
+
+`CnLaw/Semantics/SupplementaryFiling.lean` checks express rules in the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007). It makes no finding of a legislative defect.
+
+| Provisions | Executable rules and proofs |
+|---|---|
+| Arts. 45, 48(1)–(2), 56 | `filing_iff` and `excluded_iff` characterize entry and exclusion. Only a positive ordinary claim requiring filing with the administrator and never previously filed qualifies. Listed exempt employee claims are outside scope. The court sets a period of 30 days to three months inclusive from the acceptance notice. Filing must follow expiry and precede the final distribution. The filer bears all examination and confirmation costs. |
+| Arts. 56–58 | `history_isolated` and `settlement_effect` preserve every prior payment in order. The filer's cumulative receipt equals the next payment alone. `confirmed_only` bounds positive direct payments by a confirmed amount. `invalid_confirmation_iff` and `settlement_blocked_iff` exclude ineligible filings and invalid confirmation data (zero or more than claimed). |
+| Arts. 113(2), 116–119 | `next_bounded` reuses `Bankruptcy.proRataFen` to cap aggregate payments at the ordinary pool. `two_rounds` checks month end, two distributions and exclusion after final distribution. |
+
+The calendar assumes no holiday extension and uses the corresponding day three months later or the last day of a shorter month. Distribution records determine same-day ordering. The announcement alone does not establish final distribution. Compliant papers, review outcomes and actual costs are external facts. See also [SPC Bankruptcy Interpretation III, Art. 6](https://www.court.gov.cn/zixun/xiangqing/148662.html) on registration and examination. Pending and rejected claims receive zero direct payment here. Neither this calculation nor the procedural restriction in Art. 56(2) establishes extinction of the underlying claim.
+
+The calculation covers the next round only. Other inputs are confirmed ordinary claim bases under the plan for this round. The pool excludes senior payments and required deposits. Settlement rejects zero entries among other claim bases. An empty base yields zero directly (`empty_basis`). Payments round down to fen. `one_fen_iff` characterizes when the filer receives at least one fen. Remainders, deposits for conditional, uncollected or litigated or arbitrated claims, additional distributions and transitional cases are outside scope.
+
+## Two claims concerning a restriction on transfer of mortgaged property
+
+[PRC Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) (adopted 28 May 2020), Article 406(1), allows the parties to agree otherwise. Transfer alone leaves the mortgage intact. Article 43(1) and (2) of the [Supreme People's Court Interpretation on the Application of the Civil Code's Security System](https://www.court.gov.cn/zixun/xiangqing/282721.html) (Fa Shi [2020] No. 28) address unregistered and registered restrictions respectively. Both instruments took effect on 1 January 2021. `source_paragraphs_live` checks the status of these three paragraphs in the corpus.
+
+The [model](../../CnLaw/Semantics/MortgageTransfer.lean) assumes that the mortgagor breached a prohibition or restriction during the mortgage term, delivery or transfer registration was completed as applicable, and no other ground of invalidity exists. Registration of the restriction is a separate fact. `outside_iff` characterizes when a missing prerequisite yields `none`. `scope_witness` supplies in-scope inputs for every combination of registration, proof and payment.
+
+- `contract_iff` shows that breach alone never supports the mortgagee's request to invalidate the transfer contract.
+- For an unregistered restriction, the mortgagee's claim that the transfer has no effect on title fails absent proof that the transferee knew of the restriction (`unregistered_iff`). Proof of knowledge triggers the paragraph 1 exception without establishing success (`knowledge_exception_iff`).
+- For a registered restriction, the claim succeeds if the transferee made no payment for the debtor or the mortgage survived payment (`support_iff`). If that payment extinguished the mortgage, paragraph 2 no longer supports the claim (`payment_exception_iff`). `registration_switch_iff` identifies exactly when registering the restriction alone changes denial to support while leaving the contract outcome unchanged.
+
+The applicable edition, evidence and causal effect of payment require external assessment. The model omits notice and proceeds under Article 406(2) and the separate contractual liability remedy supported by Article 43(1).
+
+## Objections to enforcement conduct and exclusion of an asset
+
+The [Lean model](../../CnLaw/Semantics/EnforcementObjection.lean) covers one written objection during enforcement from 24 July 2025, assuming standing and ordinary jurisdiction without transfers or mixed claims.
+
+- [Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 revision, effective 1 January 2024), Arts. 236 and 238. A party or interested person challenges conduct before the court responsible for enforcement. An outsider objects to enforcement against an asset. The 15 days for review run from receipt. The ten days for reconsideration and 15 days for suit run from service of the ruling. Under Arts. 85–86 the event is day zero and the last day counts. Holiday adjustments, postal transit and extensions are outside scope.
+- [SPC Provisions on Enforcement Objections and Reconsideration](https://www.court.gov.cn/fabu/xiangqing/282661.html) (2020 revision, effective 1 January 2021), Arts. 17 and 24. Full success revokes the act and partial success modifies it. Where neither is possible the court declares the extent of success. For an asset, externally verified entitlement, lawful and genuine rights and sufficient exclusionary effect jointly entail suspension only as to that asset. Unfounded objections of either kind are rejected.
+- [SPC Interpretation on Enforcement Objection Suits](https://www.court.gov.cn/zixun/xiangqing/471731.html) (Fa Shi [2025] No. 10, effective 24 July 2025), Art. 1. The court responsible for the asset at filing reviews the objection. The enforcement court issuing the ruling must accept a qualifying suit. Under Art. 6 of the preceding Provisions the outsider must object before enforcement against the asset ends, or before the proceedings end if a party acquired it. After refusal to accept a late objection the outsider may assert rights separately. The model leaves challenges to that refusal open.
+- [SPC Interpretation on the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision, effective 10 April 2022), Arts. 302–304 and 307. Assuming general filing conditions and a clear claim unrelated to the original decision, the outsider seeks exclusion after rejection and the enforcement applicant seeks continuation after suspension. The model leaves out the notice directing the enforcement debtor to sue separately under Art. 307 and any overlap with third-party revocation actions. Earlier article numbers are mapped by substance.
+
+`suit_iff` checks the claim, ruling and deadline. `no_exchange` excludes substitution and `gap_iff` characterizes days 11–15. Alleged error in the original judgment or ruling points to trial supervision without deciding retrial eligibility or timing. Acceptance, unresolved grounds and mismatched claims yield no route.
+
+## Two grounds of platform liability under Article 38 of the E-Commerce Law
+
+[PRC E-Commerce Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html), adopted 31 August 2018 and effective 1 January 2019 under Article 89, Articles 2, 9, 37 and 38. National corpus cn_05_052 records Article 38(1) and (2) as S052 items i_50 and i_51. The executable model is `CnLaw.Semantics.ECommercePlatform.assess`.
+
+Use `thirdParty` only for covered domestic transactions with a merchant on the platform and no special liability rule. Financial products and services and excluded online content services fall under `outsideAct`. For actual or labelled self-operation, or indications sufficient to mislead consumers into believing the platform operates the business, examine seller or service provider liability (`sellerRole`). Refer special cases to the applicable rule (`specialRule`). These three exclusions return `none`, leaving liability open. See [SPC Provisions on Online Consumer Disputes (I)](https://www.court.gov.cn/zixun/xiangqing/348031.html), effective 15 March 2022, Articles 4, 15, 16 and 18. Articles 15 and 18 give separate grounds for joint and several liability in specified food licensing or online catering cases. Article 16 applies the knowledge and failure-to-act rule.
+
+- Paragraph 1. Assess noncompliance with personal or property safety requirements and other infringements of lawful consumer rights separately. Joint and several liability with the merchant follows under this paragraph exactly when the platform knew or should have known of either violation and failed to take necessary measures. The measures must address the violations the platform knew or should have known about. Action on unrelated matters does not count. Taking the necessary measures closes only this ground.
+- Paragraph 2. The goods or services concern consumer life or health and a failure to review merchant qualifications or safeguard consumers caused consumer harm. Each duty distinguishes no breach, breach without causal harm and breach causing harm. Both breaches can contribute. Corresponding liability leaves its form and shares open.
+
+Inputs are established findings for one transaction. Insufficient evidence cannot establish absence of actual and constructive knowledge. Even for life or health transactions, `independent` proves that either, both or neither ground can apply. `second_only_iff` characterizes all paragraph 2 only cases. Concurrent grounds do not imply double recovery. Article 83 administrative liability is outside the model.
+
+## Beijing individual contributions to employees’ basic pension insurance
+
+[Beijing notice 京人社发〔2026〕7号](https://www.beijing.gov.cn/zhengce/zhengcefagui/202608/t20260821_4831679.html), section II including points 1 and 2, was issued by the municipal human resources and social security, medical security and tax authorities on 20 August 2026 and published on 21 August. The [corpus](../../corpus/beijing_social_insurance_bases_2026.md) uses 1 July as the start of the contribution period. The notice gives no expiry date. Confirm separately that this edition governs the month.
+
+[Social Insurance Law](../../corpus/social_insurance_law.md) art. 7(2) assigns local administrative responsibility. Arts. 10(2) and 12(3) govern individual participation and contributions under national rules. Section III of [State Council Decision No. 38 of 2005](../../corpus/employee_pension_decision.md) sets the 20% rate. Section III of the [2019 plan under General Office Notice No. 13](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html) governs base selection. Beijing publishes the local limits and its [official explanation](https://www.beijing.gov.cn/zhengce/zcjd/202608/t20260821_4831683.html) confirms the rate within the interval.
+
+In [BeijingFlexiblePension](../../CnLaw/Semantics/BeijingFlexiblePension.lean), `scope_complete` checks Beijing coverage, month, edition and route. Individuals must either have their personal file held by a social insurance agency such as a municipal or district public human resources service centre, or enrol through a subdistrict or township service centre. Both routes require employees’ basic pension and unemployment insurance. Under `pending_iff`, missing facts or malformed months await review. Known exclusions are separate. Theorems `valid_iff` and `invalid_iff` check CNY 7,270 through 36,348 inclusive. The input is in fen and the monthly pension contribution in fifths of a fen, with no assumed rounding. Unemployment premiums, arrears and retirement benefits are outside scope.
+
+## Hiring under age 16 and the arts and sports exception
+
+[Provisions on the Prohibition of Child Labor](https://xzfg.moj.gov.cn/front/law/detail?LawID=604) (State Council Order No. 364, effective 1 December 2002) · [Official text](../../corpus/child_labor_prohibition.md) · [ChildLaborHiring.assess](../../CnLaw/Semantics/ChildLaborHiring.lean)
+
+- Article 2(1). The model assumes hiring by a covered employer. Unknown age at hiring requires review. From the 16th birthday, this check is out of scope (`age_unknown`, `age_at_least_sixteen`).
+- [Article 15(2) of the Labor Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html) (as amended in 2018) separately identifies special craft employers. For a person under 16, a confirmed or possible special craft employer requires separate review under the applicable national rules (`special_craft_review`).
+- Article 13(1), first sentence. For a person under 16, once special craft status has been ruled out, hiring is prohibited if any of three conditions is known to fail. The employer must be an arts or sports organization, the role must be that of a professional artist or athlete, and a parent or other guardian must consent. These facts are assessed externally (`underage_prohibited_iff`).
+- Article 13(1), second sentence. Once the exception applies, the employer must protect both physical and mental health and the right to compulsory education. A known failure of either duty is reported separately (`compliant_iff`, `safeguards_breached_iff`). At each stage, missing facts require review if no condition at that stage is known to fail (`underage_pending_iff`). See `restaurant_and_athlete` for the comparison.
+
+The model excludes job placement, self-employment, detailed hiring procedures, educational practice and training under Article 13(2), and penalties.
+
+## Scheduling outdoor work in the open air during hot weather
+
+[Administrative Measures for Heatstroke Prevention and Cooling](../../corpus/heat_prevention_measures.md), Art. 8(1) and Arts. 24–25. The model uses the [signature date](https://rsj.wuhan.gov.cn/wechat/zcfg/202012/t20201215_1557988.html) of joint notice 安监总安健〔2012〕89号, 29 June 2012, for commencement on issuance. [Official text](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html) · [2016 implementation notice](https://www.mem.gov.cn/gk/gwgg/201606/t20160608_241540.shtml) · [OutdoorHeat](../../CnLaw/Semantics/OutdoorHeat.lean)
+
+For employers within Art. 2, use the daily maximum forecast issued that day by a meteorological station under a prefecture-level or higher meteorological authority, in integer tenths of a degree Celsius. Urgent action required for personal and property safety and the public interest is a separate exception. An unresolved exception or, in ordinary cases, an unverified source, date or temperature requires review (`exception_iff`, `pending_iff`). Art. 24 includes each lower endpoint and excludes each upper endpoint.
+
+| Art. 8(1) | Daily maximum | Duty per worker per day | Theorems |
+|---|---|---|---|
+| Below threshold | < 35°C | No trigger under this item | `below_iff` |
+| Point 3 | [35, 37)°C | Shorten continuous work through shift rotation or similar measures and assign no overtime | `shorten_iff`, `rotation_requirements` |
+| Point 2 | [37, 40)°C | At most six hours in total, observe national limits on continuous work and avoid the hottest three-hour period | `limited_iff`, `limited_requirements` |
+| Point 1 | ≥ 40°C | Stop open-air work for the day | `stop_iff`, `stop_requires_zero` |
+
+`meetsItem` assumes a verified forecast and no exception. It counts seconds and requires external checks of continuous work and the peak period. Special protections for particular workers, overtime pay and local heat allowances are outside scope.
+
+## Deadline for processing a basic pension application
+
+[Article 18](../../corpus/social_insurance_administration_article_18.md), second sentence, of the [Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, effective 1 December 2023) anchors the period to the agency’s receipt of the application. [PensionDeadline.check](../../CnLaw/Semantics/PensionDeadline.lean) checks only timely completion for applications covered by this provision. Eligibility and payment dates are outside its scope.
+
+The calendar must cover each consecutive date from receipt through the day before completion. An externally verified rule determines whether the receipt date counts (`receipt_rule`). Only working days count, including rescheduled workdays (`nonwork_ignored`). Completion is timely if fewer than 20 working days have elapsed before that date and overdue otherwise (`deadline_iff`, `twentieth`, `twenty_first`). Missing dates, counting rule or verified calendar, reversed dates and calendar length mismatches require review (`pending_iff`).
+
+## Monthly deductions for economic loss under Article 16 of the Interim Provisions on Wage Payment
+
+[Ministry text](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5) (劳部发〔1994〕489号, issued 6 December 1994, effective 1 January 1995) · [Corpus](../../corpus/wage_payment.md) · [Lean](../../CnLaw/Semantics/WageLossDeduction.lean)
+
+- `assess` uses integer fen. Missing evidence of loss to the employer caused by the worker, the employment contract basis, monthly wages, the applicable local monthly minimum or the confirmed outstanding balance leaves the result pending. A zero minimum also requires review (`pending_iff`). With complete valid inputs, failure of either factual prerequisite means zero deductible under this article (`assessed`).
+- `cap` takes the least of the balance, one fifth of wages rounded down to whole fen by model convention, and the positive excess over the minimum. For wages at or above the minimum, `within_cap_iff` characterizes all permissible amounts. One extra fen breaches a limit (`one_fen_over`). See `zero_iff` and `one_fen_room` for the lower boundaries.
+- `payment_spec` proves the payment floor at the cap. If wages already fall short, the deduction is zero and the top-up does not reduce the debt. Only this monthly aggregate is modeled. Liability, wage base, local rate selection, other withholding and later months require separate assessment.
+
+## Attendance and approval for draft collective contracts
+
+[Article 36(2)](../../corpus/collective_contract_rules.md#L263) of the [Provisions on Collective Contracts](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388371.html) (Ministry of Labor and Social Security Order No. 22, effective 1 May 2004) covers both general and special drafts. Assume agreement and submission under paragraph 1. Both thresholds use the full number of representatives at a congress or the entire workforce for an employee vote. We read 以上 inclusively, so exactly half suffices for approval. [Civil Code Article 1259](../../corpus/civil_code_supplementary.md) illustrates civil-law usage only.
+
+[CollectiveContractVote](../../CnLaw/Semantics/CollectiveContractVote.lean) proves in `passes_iff` and `fails_iff` that valid counts for the same vote must meet both `3 × present ≥ 2 × total` and `2 × yes ≥ total`. Under `review_iff`, missing facts, a zero total, attendance above the total or more approvals than attendees require review. Other applicable rules, signatures and contract effectiveness are separate questions.
+
+## Verifying basic pension eligibility and stopping payment
+
+[Article 26](../../corpus/social_insurance_handling_article_26.md) of the [Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, effective 1 December 2023) covers social insurance benefits. The [Lean model](../../CnLaw/Semantics/PensionVerification.lean) tracks one retiree’s basic pension. It evaluates each stage separately.
+
+- Paragraph 1 requires the agency to verify eligibility. The input covers all methods used in this round. If at least one was used and all were inconclusive, the agency may entrust verification to the employer or a third-party institution. An empty record or a missing result with no positive confirmation leaves this question open (`delegation_iff`, `delegation_pending_iff`).
+- Under paragraph 2, sentence 1, the agency must investigate suspected loss of eligibility followed by continued receipt of benefits. Both conditions matter (`investigation_iff`). Article 26 gives no express authority to suspend payments during investigation or demand additional documents from the individual.
+- Under paragraph 2, sentence 2, payment stops when the investigation confirms ineligibility. A missing or pending finding leaves that determination open (`stop_iff`, `stop_pending_iff`). This does not establish a duty to continue payment. Other grounds for stopping payment are outside the model.
+
+## Individual income tax on quarterly retirement annuities
+
+[Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), Part IV, first paragraph, and [Part IX](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html), effective 1 January 2019. Only Part IV is pinned locally. The [monthly schedule attached to the notice](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html) was checked separately. IX(4) repealed III(1) and III(3) of [Caishui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html). Adjustments for previously taxed contributions under III(2) require separate review.
+
+[RetirementAnnuity.assess](../../CnLaw/Semantics/RetirementAnnuity.lean) covers periodic enterprise and occupational annuities under this version. Missing plan, statutory retirement age status, eligibility for full taxation under the notice and No. 103, period or amount yields pending review (`pending_iff`). Known ineligibility with complete facts is outside scope. The period type excludes lump sums under the second paragraph. Qualifying receipts are taxed separately in full and excluded from comprehensive income (`separate_full`).
+
+Inputs are in fen. Monthly receipts use the annex. Quarterly receipts use one third to select the monthly band and deduct three monthly quick deductions in total. For annual receipts, `annual_table` checks whole fen against [IIT Law Schedule I](../../corpus/income_tax_law.md). Tax is exact in hundredths of a fen before filing adjustments. `quarterly_comparison` covers all amounts and `quarter_boundary` tests one fen above CNY 9,000.
+
+## Shenzhen bonus calculation when employment ends
+
+Article 14(2) of the Shenzhen Regulations on Payment of Employee Wages. The fourth amendment passed on 30 October 2025, received approval on 4 December and took effect upon promulgation on 5 December (Standing Committee Announcement No. 205). It left Article 14 unchanged. This check covers that edition only. The gazette webpage is dated 26 January 2026.
+
+- Verify Shenzhen coverage, an employment relationship and wage status under Articles 2–3. Exclusions include civil servants, personnel managed as civil servants and one-off compensation for ending employment. Entitlement to the bonus must be established separately. Employment must end by rescission or termination before the monthly, quarterly or year-end bonus payment cycle ends. A completed cycle awaiting payment falls outside this paragraph. Article 13 addresses payment dates separately.
+- Check the employment contract, collective agreement and lawfully adopted enterprise rules in order. Each input is an assessed amount in whole fen, confirmed absence of a relevant term, or an unresolved question. Validity, conflicts and performance assessments are external facts. An explicit zero takes priority. Unresolved facts at the controlling level stop the calculation. No result does not imply zero pay (`assess_none_iff`).
+- Only if all three sources are silent does `actual_time_iff` allow proration. Multiply the full-cycle amount in fen by actual work time divided by full-cycle work time in the same units. The denominator must be positive. Work may range from zero to the full workload. Cycle expiry is checked separately. The paragraph specifies neither time units nor fractional-fen rounding. The model preserves exact fractions.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
+## When do Shanghai resident pension payments stop after death?
+
+[Shanghai Municipal Government Document No. 18 of 2023](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html) was issued on 30 December 2023. Article 28 sets the term from 1 May 2024 through 30 April 2029 inclusive. The death date selects the edition. `stopped` compares calendar months and applies from the first month after death, including across years. It returns `none` outside the term or without confirmed Shanghai resident pension recipient status. Enrollment alone is insufficient.
+
+For [Article 16](../../corpus/shanghai_resident_pension_measures.md#L91), paragraphs 1 and 2, `funding_iff` proves the family allowance, both equal shares and their sum in integer fen. The household registration district is established externally. Under paragraph 3, the municipal human resources and finance bureaus jointly propose adjustments for municipal government approval and publication. Without confirmation that the original rate applies, the model withholds amounts while retaining the independent stop test.
+
+[Shanghai Human Resources and Social Security Document No. 4 of 2024](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html) has the same term under section XIII. Section VIII(2) covers deregistration by the family. For VIII(3), `recoveryClear` fails even with one fen outstanding. Under XI(3) the municipality transfers funds centrally and the district settles its share the following year. This rule check concerns final cost allocation and excludes payment completion, elections across schemes, account inheritance and other grounds for stopping benefits. It records no defect. [Lean](../../CnLaw/Semantics/ShanghaiResidentPensionDeath.lean)
+
+## Shanghai resident pensions when household registration moves across provincial borders
+
+[Shanghai Measures for Basic Pension Insurance for Urban and Rural Residents](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html), 沪府规〔2023〕18号, Arts. 18 and 28, effective 1 May 2024 through 30 April 2029. The [model](../../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean) takes confirmed facts about participants in this scheme. During the contribution period, a change of household registration requiring an interprovincial transfer permits an application at the destination (`application_iff`). Once benefits are being received in accordance with the rules, the relationship stays put regardless of any move (`noTransfer_iff`). Outside the window or with insufficient facts, `none` leaves the question open (`outside_iff`). Non-receipt alone does not establish the contribution stage.
+
+[沪人社规〔2024〕4号, VII(1)–(2)](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html) treats district changes separately and provides for review of transfers into Shanghai. [人社部发〔2019〕84号, Arts. 40–43](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250930_4214790.html) distinguishes application, review, interest settlement and receipt of funds. For a completed transfer, `effect_iff` carries the entire settled balance in one lump sum and adds only verified, non-overlapping whole years of continued contributions under destination rules. `noEffect_iff` covers pending cases. No eligibility inference follows from a zero balance. Art. 19 coordination across schemes is outside scope.
+
+## Public institutions and contracts through retirement
+
+[Article 14](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) of the Regulations on Personnel Management in Public Institutions (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) · [Chinese text](../../corpus/public_institution_personnel_article_14.md) · [Lean](../../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+
+For staff covered by this provision, `required_iff` requires at least 120 months of continuous service at the same institution, fewer than 120 months until the applicable statutory retirement age, and the staff member’s request for a contract through retirement. Both intervals must be exact whole months at the same date. Service continuity and statutory age are established externally. At or beyond that age, `outside_iff` returns the case to separate assessment under the retirement rules (see Article 36).
+
+`not_triggered_iff` concerns Article 14 alone. The separate 25-year alternative in the [2002 trial scheme](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_jsgz/jsgz_xzgl/xzgl_zgks/201303/t20130315_148715.html) is absent from Article 14. Its applicability is left open. The model does not address subsequent termination under Articles 15–19.
+
+## Do 15 consecutive or 30 cumulative working days of unauthorized absence suffice?
+
+Article 15 of the [Regulations on Personnel Management of Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) sets strict thresholds. The consecutive test first passes at 16 working days and the cumulative test at 31 working days within one year. Either permits the institution to consider terminating the appointment contract. Under Article 19, the personnel relationship ends upon lawful rescission or termination of the contract.
+
+`PublicInstitutionAbsence.assess` takes the longest established absence and the cumulative absence within one year, both in working days. The one-year limit applies only to the cumulative test. The calendar, classification of absences, continuity and dates of the period require separate verification. Use `fromRuns` only for distinct, separated spells wholly contained in that period with no relevant spell omitted. Two spells of 15 days total 30 and pass neither test. A separate additional day passes only the cumulative test. Extending the second spell by one day passes both.
+
+The model assumes Article 15 applies. Section VI of the [trial opinions circulated under Guo Ban Fa (2002) No. 35](https://zfgb.fujian.gov.cn/6924) lists separate 10- and 20-day thresholds and protections against termination. The model uses only Article 15 and leaves special protections, procedure and other grounds for separate review.
+
+## Unsatisfactory annual assessments and termination by public institutions
+
+The Regulations on Personnel Management of Public Institutions were adopted on 26 February 2014, promulgated by [State Council Order No. 652](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) on 25 April 2014 and took effect on 1 July 2014. [Article 16](../../corpus/public_institution_article_16.md) permits the institution to terminate the employment contract. Article 21 distinguishes assessment types. See also [the staff assessment rules](https://rst.fujian.gov.cn/zw/zxwj/rsbwj/202310/t20231023_6280549.htm) (MOHRSS [2023] No. 6), Articles 29–31. Article 30(5) confirms both routes. The final paragraph prevents a second demotion and does not waive notice.
+
+`consecutive` counts consecutive annual unsatisfactory ratings ending in the assessment year at issue. A year without that rating resets the count to zero. A basically satisfactory rating, an ungraded year and an unsatisfactory end-of-term assessment do not count. A single year requires established disagreement with reassignment. Two or more consecutive years suffice regardless of agreement. Both routes require at least 30 days of verified advance written notice from the institution to the employee. The contractual exception in Article 17 concerns termination by the employee.
+
+In [Lean](../../CnLaw/Semantics/InstitutionAssessment.lean), `satisfied_iff` characterizes both routes and `withheld_iff` covers cases left undecided. Use `cleared` only when Article 16 applies, the facts are established and other bars have been ruled out. Check separately, for example, whether medical treatment protections in Section VI of [the opinions forwarded by State Council General Office Document No. 35 of 2002](https://zfgb.fujian.gov.cn/6924) apply. Excluded and unresolved cases return `none`. Assessment validity, service, day counting and the legal effect of termination are outside the model.
+
+## Investigation deadline after a labor inspection case is filed
+
+[Regulation on Labor and Social Security Inspection](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128), Article 17 (State Council Order No. 423, promulgated 1 November 2004, effective 1 December 2004), and [implementing provisions](https://www.huining.gov.cn/xxgk/bmxxgk/rlzyhshbzj/ysqgk/sqzn/lzyj/zcfg/art/2024/art_456fdb148d8a487fa17bc5fdaaaf2e6f.html) (2022 revision), Article 30. The input counts working days from filing to completion of the investigation. Calendar conversion, applicable exclusions and extension facts require separate verification. Article 37 of the implementing provisions sets a separate deadline for the subsequent decision.
+
+In [Lean](../../CnLaw/Semantics/LaborInspectionInvestigation.lean), `within_sixty` covers counts from 0 through 60. Zero means no countable working day has elapsed. By `extension_window`, completion on working days 61 through 90 is timely exactly when the case is complex, the head of the labor and social security administrative department approved the extension, and the department actually extended the period by 30 working days. `beyond_ninety` covers all later working days.
+
+## Lump-sum disability compensation in illegal employment
+
+[MOHRSS Order No. 9](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229574474654247.pdf), promulgated on 31 December 2010, took effect on 1 January 2011 and repealed the 2003 measures on that date (Art. 9). The model assumes this edition applies.
+
+Articles 2 and 3 cover employees of units lacking a business licence, required registration or filing, or whose licence, registration or filing has been lawfully revoked. A child disabled as a result of the employer’s use of child labour qualifies independently of those unit conditions. Both routes require accidental injury or occupational disease and a grade assessed by the labour capacity appraisal committee of the city divided into districts where the unit is located. Death falls under Art. 6.
+
+Article 5 uses the prior year's average annual employee wage in the work injury insurance pooling area where the unit is located. Grades 1 through 10 multiply it by 16, 14, 12, 10, 8, 6, 4, 3, 2 and 1 respectively. An employee of an unlicensed unit assessed at grade 8 after an accident receives CNY 300000 on a CNY 100000 annual base. The broader compensation under Art. 3 also includes treatment-period expenses calculated separately under Art. 4. The unit pays the appraisal fee.
+
+`CnLaw.Semantics.IllegalEmploymentCompensation.awardFen` computes in fen. Excluded cases, death, a missing or invalid assessed grade and a missing or zero base yield `none` (no calculation for this component). Rejecting zero is an input safeguard. Universal proofs cover all ten amounts and their strict decrease as the grade number rises for any positive base.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
@@ -992,6 +1258,14 @@ Before any fund advance on the same batch of items, record the original assessme
 
 In the acceptance example, the injury is recognized, a qualifying application has been received, and the assessed fund items total CNY 6,000. Full employer payment within the notice period means the fund does not pay again. If nothing has been paid by expiry and none is paid by the time of the first advance, the fund must advance CNY 6,000. Only upon actual disbursement must the agency order the employer to repay CNY 6,000 within ten days. If the verified shortfall for those same items is one fen, only one fen is advanced after expiry. See `acceptance_examples` and `one_fen_shortfall`.
 
+## Evidence and processing time for vocational training subsidies
+
+[The Regulations on Social Insurance Administration (State Council Order No. 765)](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) were adopted on 21 July 2023, promulgated on 16 August and effective from 1 December 2023. Article 24(2) covers medical insurance contributions. Paragraph 3 applies here to an individual claiming a vocational training or similar subsidy within the social insurance system. Article 31 requires a legal, regulatory or State Council decision basis for requiring evidence beyond identification. Under [Article 7 of the online government services provisions](https://xzfg.moj.gov.cn/front/law/detail?LawID=445), the agency may not require separate submission of information it can obtain through data sharing online.
+
+Each field tracks one certificate relied on for the claim, including evidence lawfully retrieved. `supplied` counts pending, rejected and verified submissions. The agency must review the evidence. `verified` requires at least one positive review of an occupational qualification or vocational skill level certificate. Swapping the two fields preserves both checks. A pending review alone leaves the positive check unsatisfied without deciding the claim.
+
+The agency has ten working days from receipt to complete processing. `timing` takes counts from the applicable calendar independently of review. Before receipt the clock has not started. Completion at count zero or on day ten is timely. An application still pending at the close of day ten is overdue. Completion on day eleven is late. `verifiedAndTimely` combines positive evidence and timely completion. This check does not calculate holidays, determine the effect of supplemental filings, decide eligibility or set a payment date. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+
 ## Unemployment benefit duration after reemployment and subsequent job loss
 
 | Provision | Rule checked | Lean definitions and theorems |
@@ -1065,6 +1339,16 @@ Each ground in Article 1064(2) can be proven, unproven after completed review, o
 
 `joint_business_evidence_pending_boundary` holds the underlying loan fixed. One spouse borrowed in their own name during marriage beyond daily household needs. With review of joint life and common intent completed without proof, establishing joint business use moves the classification from pending to supported. `art34_ground_controls` proves that either established Article 34 exclusion controls across all Article 1064 branches, including pending evidence. Unresolved findings on daily household needs or Article 34 also remain open. The model covers joint-debt classification. The underlying debt's validity and actual payment liability require separate findings. [Lean model](../../CnLaw/Semantics/SpousalJointDebt.lean) · [Issue #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
 
+## Assets outside the scope of a marital property agreement
+
+During marriage, A earns CNY 80,000 in wages, receives CNY 30,000 in personal injury compensation and inherits CNY 50,000 under a will designating A alone. Without an agreement, the wages are joint property and the other two items total CNY 80,000 in A’s separate property. If a valid written agreement makes only wages separate, joint property falls to zero and A’s separate property totals CNY 160,000. An unclear wage clause leaves the wages joint under the statutory rules.
+
+[The Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021), Article 1065(1)–(2), permits a mix of separate and joint ownership. The model applies clear written terms binding both spouses to each independent portion. Absent or unclear terms trigger Articles 1062(1)(i), (iv) and 1063(i)–(iii) for that portion. Wages, bonuses, remuneration for services and ordinary inheritances and gifts acquired during marriage are joint. Property designated for one spouse alone by will or gift contract, premarital property and damages or compensation for personal injury belong to the respective spouse.
+
+Only ownership between spouses is assessed. The acquirer, source and validity of terms must be established. Items must have unique identifiers and be disjoint and uncommingled. Special cases such as parental contributions to home purchases, external debts and division on divorce are excluded. See the Marriage and Family [Interpretation I](https://www.court.gov.cn/zixun/xiangqing/282071.html), Articles 29 and 31 (effective 1 January 2021), and [Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html), Article 8 (effective 1 February 2025).
+
+In the [Lean model](../../CnLaw/Semantics/SpousalProperty.lean), `conservation` proves that joint property and each spouse’s separate property sum to the row total in fen for any list. It does not detect duplicates. `other_item` and `unaffected_totals` prove that changing the term for one identifier preserves every other classification and the totals for any list excluding that identifier.
+
 ## Work injury caused by a third party
 
 Article 8 of SPC Interpretation [2014] No. 9, effective 1 September 2014, concerns an employee injured through a third party and proceedings brought by that employee or a close relative. The functions take the cause of the injury, procedural history and evidence of payment as inputs. [SPC publication](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [Archived text](../../corpus/work_injury_admin_interp.md) · [Model and proofs](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
@@ -1098,6 +1382,19 @@ Article 3 of the Regulations on Paid Annual Leave for Employees (State Council O
 `five_day_band_split` covers every switch date in a 365-day year with continuous employment, one employer change, and a constant five-day band. The two whole-day allocations add up to five if the former employment lasted 73, 146, 219 or 292 calendar days. All other splits yield four. If the employee spent 151 calendar days with the former employer and already took two days off, zero days are payable as untaken leave on termination. The remaining 214 days yield two days at the new employer, for four days actually taken if these two days are scheduled and taken. Actual leave depends on the scheduling and leave records. [Acceptance case #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
 Ministry Office Letter No. 149 of 2009 explains continuity of employment across employers and cumulative service. Wuhu's official guidance and the Beilun arbitration example published by China Employment explain eligibility and proration. The materials reviewed on 11 December 2026 did not identify a rule for carrying fractional days between employers in the same year. The proof records the one-day arithmetic difference. Any entitlement to additional leave or payment and the legal classification of the difference remain for review. [Ministry letter republished by Jiangsu](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html) · [Wuhu guidance](https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html) · [China Employment example](https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml)
+
+## Shanghai long-term care insurance participation and benefits
+
+Article 26 of the [Shanghai Long-Term Care Insurance Pilot Measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html) (沪府办规〔2025〕19号, issued on 27 December 2025) covers 1 January 2026 through 31 December 2027 inclusive. The [Lean model](../../CnLaw/Semantics/ShanghaiLongTermCare.lean) uses verified facts as of the same date. Both years are complete calendar years, so `evaluate` checks the year alone and returns `none` outside this edition (`in_version`, `outside_version_iff`).
+
+| Provision | Rule checked | Theorems |
+|---|---|---|
+| Art. 3(1)–(2) | All Shanghai employee medical insurance participants (Category I) must join long-term care insurance. Among Shanghai urban and rural resident medical insurance participants, those aged 60 or above (Category II) must join. All others fall outside Article 3. | `participation_iff`, `under_sixty` |
+| Art. 8, para. 3 | Category I requires age 60 or above and completion of the prescribed basic pension claim formalities. Category II already meets the age test. This identifies who should apply for a needs assessment. | `application_iff` |
+| Art. 13, para. 1 | The same personal conditions apply, plus actual long-term care insurance enrollment and a valid assessment at level 2 through 6. Article 3 alone cannot establish registration and contribution facts under Article 5. | `eligibility_iff`, `not_enrolled`, `scheme_comparison`, `boundary_pair` |
+| Art. 13, para. 1, assessment | Missing, expired or superseded assessments and grades outside the inclusive range cannot support eligibility. | `assessment_iff`, `expired`, `grade_bounds` |
+
+Assessment status is verified externally. Under sections VII, VIII and XII of [沪医保规〔2026〕3号](https://ybj.sh.gov.cn/cmsres/82/82d2d4801aff4efaa053be8d042fd039/02dff682c07d24e95f0cd0fd438075bc.pdf) (15 May 2026 through 14 May 2028), applicants should submit a written request for an end-of-term assessment to the community affairs service center within the 60 days before expiry. Applying for an end-of-term assessment while the original conclusion is valid extends its validity and continues existing benefits. Existing benefits continue during a status assessment. The old conclusion lapses when the new one takes effect. Use `extended` for lawful continuation and assess a replacement separately. The model neither applies these rules retroactively nor infers expiry from the original end date. Service conditions under Articles 14–16 and payment exclusions under Article 18 require separate checks.
 
 ## Basic pension benefit location after cross-province employment
 
@@ -1413,6 +1710,14 @@ Inputs use consecutive Gregorian day ordinals. The first chargeable day, the ann
 
 Both acceptance examples begin employment on 2026-06-01 with no exception. Signing on 2026-08-05 sets the period to 2026-07-01 through 2026-08-04. With no work on August 1–2 and actual work on August 3–4, the result is 1 full month and 2 actual workdays (`august_fifth_example`). If still unsigned on 2027-06-01, the period covers 11 full months from July 2026 through May 2027. From 2027-06-01 an open-ended contract is deemed to exist, the worker may still request a written contract, and no further double wages accrue on this basis (`anniversary_example`).
 
+## Enterprise annuity plan termination and follow-up duties
+
+[Articles 12 and 13 of the Enterprise Annuity Measures](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=4) apply here to an effective enterprise plan under joint Order No. 36 of the Ministry of Human Resources and Social Security and the Ministry of Finance, issued December 18, 2017 and effective February 1, 2018. Article 32 repealed the Trial Measures on that date and allowed one year to amend inconsistent existing plans. Assess each amendment or termination separately. [Pinned text](../../corpus/enterprise_annuity_measures.md) · [Lean proofs](../../CnLaw/Semantics/EnterpriseAnnuityTermination.lean) · [Issue #640](https://github.com/lean-cn-law/lean-cn-law/issues/640)
+
+- **Termination**. Article 12(2) requires force majeure or another qualifying cause to make performance impossible. The assessment of force majeure and causation is external. Other qualifying causes under item (2), impossibility caused by lawful dissolution or similar circumstances under item (1), and an agreed termination condition being met under item (3) each suffice independently. See `occurrence_alone` and `terminates_iff`.
+- **Reporting and notice**. The enterprise must report to the human resources and social security authority within 10 days after amendment or termination and notify the trustee. Inputs are legally assessed day offsets, with zero for the same day after the event. Calendar rules and extensions are external. The first report is timely through day 10 and late from day 11. An outstanding report is pending while day 10 is still open and overdue from day 11. The model tracks notice separately without judging its timeliness. See `filed_boundary`, `outstanding_boundary` and `late_despite_notice`.
+- **Liquidation and accounts**. Amendment alone does not trigger the second sentence of Article 13. After termination the enterprise must liquidate the fund under national rules and handle accounts under Chapter IV. The reporting deadline does not govern these checks. Under Article 20(2), credited employer contributions and returns vest fully. Under Article 23 a retained account in a collective plan initiated by a corporate trustee temporarily holds the original personal account. If an enterprise annuity council was trustee, the enterprise and the employee side select a corporate trustee through consultation. Separately, under [Article 68 of the Enterprise Annuity Fund Management Measures](https://rst.fj.gov.cn/fw/xzqlyx/bssxyj/201912/t20191212_5149222.htm), when a single plan ends the trustee organizes a liquidation group, which files its liquidation report within three months after completing liquidation. Article 70 specifies transfer to a retained account in a collective plan initiated by the original corporate trustee when a single plan ends. If a council was trustee, the enterprise and employees select a corporate trustee through consultation. The model replaces incoming Article 12 tags with the current determination while preserving independent vesting grounds (`vesting_ground_iff`). It takes compliance with liquidation and Chapter IV as separate assessed facts. See `amendment_only`, `termination_duties` and `termination_full_vesting`.
+
 ## Which employee social insurance records may an employer query?
 
 Under Article 15(3) of the [Measures for the Administration of Individual Social Insurance Rights Records](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html) ([Ministry Order No. 14](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229562915427822.pdf), issued June 29, 2011, effective July 1, 2011), a participating employer with valid documentary proof may query the agency free of charge. The [Lean model](../../CnLaw/Semantics/EmployerInsuranceQuery.lean) distinguishes two requests.
@@ -1494,6 +1799,16 @@ The inputs are assessed completed months of service, a schedule whose steps fall
 Related administration rules checked through December 11, 2026 include Art. 69 of the Enterprise Annuity Fund Management Measures on enterprise annuity transfers and collective-plan reserve accounts. Part VI and item (4) of Part VII of Ren She Bu Gui [2017] No. 1, together with Arts. 10, 15 and 16 of Ren She Ting Fa [2017] No. 7, separately address transfers between enterprise and occupational annuities and their administration. Arts. 4, 6 and 7 of Ren She Ting Han [2026] No. 89 cover confirmation of the vested share and transfer amount, transferable components, and disputes. Art. 11 refers enterprise-to-occupational transfers and vice versa to the 2017 rules. No. 89 applies from January 1, 2027. The model does not apply its procedures early. [Fund Management Measures](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=26) · [2017 Notice No. 1](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html) · [2017 Procedures No. 7](https://jlsi.jl.gov.cn/zcfgjjd/jgsydwylbx/201703/t20170315_7254213.html) · [2026 Procedures No. 89](https://rsj.panjin.gov.cn/2026_07/27_08/content-569698.html)
 
 This is a check of existing rules, not a reported legislative defect.
+
+## Employee seats on an enterprise annuity council
+
+[Measures for Enterprise Annuities](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html), Order No. 36 of 18 December 2017, Articles 5 and 26(1). The check covers an enterprise that establishes a council as trustee. Corporate trustees, application by reference under Article 31 and the one-year adjustment of existing inconsistent plans under Article 32 fall outside it. The Measures took effect on 1 February 2018 and repealed the 2004 trial measures that day.
+
+Under [Articles 16–18 of the fund management measures](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=5) (Order No. 11, revised in 2015), employee representatives and outside professionals on the council are democratically elected. The enterprise appoints its own representatives. Selection and qualifications are assumed verified. We read the fraction as a share of the entire membership. Count each member once in one of the three roles, excluding non-member advisers and staff. Attendance and resolution voting under Article 20 are separate.
+
+Both employer and employee representatives must be present on the roster. Outside members are optional. For a fixed size N, the minimum is ⌈N/3⌉. For every N ≥ 2 it is attainable and one fewer fails. Adding one outside member to a compliant council causes failure exactly when employees held exactly one third of the original seats.
+
+Four employer representatives, three employee representatives and two outside professionals serving as members fill nine seats. Three employee representatives meet the minimum exactly. Adding a third outside member raises the minimum to four for ten seats. At ten seats, a split of 4, 4 and 2 meets the rule. [Art. 26(1)](../../corpus/enterprise_annuity_measures.md#L133) · [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
 
 ## Enterprise annuity withdrawals under Articles 24 and 25
 
@@ -1603,6 +1918,17 @@ Counting begins on the following day. A final statutory holiday shifts the closi
 
 Scope boundary: non-overlapping with the Article 214(3) 25% reserve-capitalization retention floor in `CompanyLaw.lean`; presupposes positive registered capital, audited financial statements, and external verification of the eligible capital-reserve pool under MOF Notice *Cai Zi* [2025] No. 101; corporate resolution procedures, creditor notice/footnote disclosures, Article 210(4) profit-sharing ratios, and Article 211/226 remedies are evaluated separately; adds no new entries to `SEMANTIC_FAULTS`.
 
+## Measures for the Investment Management of Basic Pension Insurance Funds, Articles 29 and 44
+
+[State Council document Guofa No. 48 of 2015](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) took effect on issuance, 17 August 2015, under Article 72. The [corpus](../../corpus/pension_fund_investment.md) contains the full Measures. The [model](../../CnLaw/Semantics/PensionFundReserves.lean) covers entrusted investment of the funds defined in Article 2.
+
+| Provision | Rule | Lean checks |
+|---|---|---|
+| Article 29 | The investment manager sets aside 20% of management fees collected in the current period to cover losses on entrusted assets. Actual fees are inputs. The model does not derive fee rates under Articles 42–43. | `manager_rate`, `manager_zero_iff` |
+| Article 44(1) | The trustee sets aside 1% of annual net income to cover pension fund investment losses. It may stop when 20 times its current reserve balance equals or exceeds net asset value. Continued accrual remains available. | `accrue_always`, `stop_iff`, `denied_iff`, `first_eligible_fen`, `independent_at_threshold` |
+
+Inputs are in fen, with positive net asset value and nonnegative annual net income. Outputs are in hundredths of a fen. An unavailable stop returns `none`, distinct from `some 0` for accrual on zero income. This rule check excludes loss years, rounding, partial accrual when crossing the threshold within a period, and investment, accounting and ownership under Article 44(2).
+
 ## Occupational annuities for government agencies and public institutions, Articles 4, 6 and 7
 
 The General Office of the State Council issued the Measures as Guobanfa [2015] No. 18 on 27 March 2015. The Ministry of Finance published them on 6 April 2015. Article 16 specifies 1 October 2014 as the effective date. The pinned corpus contains all 17 articles, and the generated skeleton is `CnLaw.Generated.OccupationalAnnuityMeasures`. [Ministry of Finance text](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [Pinned corpus](../../corpus/occupational_annuity_measures.md) · [Lean model](../../CnLaw/Semantics/OccupationalAnnuity.lean) · [Issue #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
@@ -1630,6 +1956,14 @@ Under the Measures for Occupational Annuities of Government Agencies and Public 
 | Can the election change? | The same method stands. A switch in either direction is barred from the moment of election, including before payment begins and after three months of account payments. | `same_method`, `change_denied_iff`, `before_first_payment`, `after_three_months` |
 
 The model assumes any recorded election was validly made by the individual. It excludes benefit calculations, contract interpretation, identification of heirs and items (2) and (3). This check records no defect.
+
+## Occupational annuities on moving to an enterprise
+
+[Guobanfa (2015) No. 18](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm), issued on 27 March 2015, took effect on 1 October 2014 under Article 16. [Article 8](../../corpus/occupational_annuity_measures.md) first permits portability, then specifies the outcome. An established occupational or enterprise annuity scheme at the new employer triggers transfer (`transfer_iff`). The original manager continues to manage the account during further study, military service or unemployment, or if the new employer operates neither scheme (`retention_iff`). Unresolved facts yield no decision (`unresolved_iff`).
+
+[Section VI of Renshebugui (2017) No. 1](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html) and [Articles 5, 10–11, 15 and 17 of Renshetingfa (2017) No. 7](https://jlsi.jl.gov.cn/zcfgjjd/qyzgylbx/201703/t20170315_7261965.html) distinguish account treatment from fund movements. For a move to an enterprise with a scheme, the former insured unit or the participant applies. Any required supplementary credits and cash funding precede the transfer of redeemed funds to the enterprise annuity custody account. Retention does not waive the applicable credits or funding. Certain moves between public units within one province transfer only the relationship. [Renshetinghan (2026) No. 89, Articles 11 and 13](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106448) refers cross-scheme transfers to the 2017 rules and takes effect on 1 January 2027.
+
+The [model](../../CnLaw/Semantics/OccupationalAnnuityTransfer.lean) tracks the entire assessed balance in integer fen (`balance_preserved`, `zero_and_one_fen`). It does not determine eligibility, calculate returns or simulate settlement. At 8,000,000 fen, `enterprise_example` checks transfer to an enterprise scheme and retention where neither scheme operates. [Issue #593](https://github.com/lean-cn-law/lean-cn-law/issues/593)
 
 ## Articles 5–7 of the Interim Measures for Linking Urban and Rural Pension Insurance Systems
 
@@ -2040,6 +2374,22 @@ The [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) t
 
 Under [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 30 (paras. 1, 2 and 4) and art. 38 and the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 43, inputs are a verified domestic liability date from 2026 onward and an applicable full Gregorian month or quarter already determined by the competent authority. Output is the period endpoints and the unadjusted fifteenth day after it. The model does not determine the basis or liability date, and excludes customs, per-transaction and short cycles, unusual transition periods, holiday extensions and actual filing deadlines. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
 
+## Public institution discipline across calendar years
+
+[Rules on Disciplinary Sanctions for Public Institution Staff](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), HRSS No. 58 of 2023, issued 6 November 2023 and effective upon release under Article 45. This check covers Articles 2, 4–7 and 43. [Lean model](../../CnLaw/Semantics/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
+
+Assume one sanction governed by this edition. When an appointing authority or public institution disciplines staff performing management duties, Chapters II and III of the Law on Administrative Discipline for Public Officials govern the substance. These Rules still govern procedure and appeals. A technical post alone cannot rule out management duties. Dismissal ends the personnel relationship on the effective date, so the model returns only that date (`management_route`, `dismissal_ends`).
+
+| Sanction | Article 5 term | Annual assessment under Article 6(1) | Article 7 during the term |
+|---|---|---|---|
+| Warning | 6 months | Participate in the decision year, ineligible for Excellent | No bar under this article |
+| Demerit | 12 months | Participate in the decision year with comments only and no rating | Both barred |
+| Reduction in post grade | 24 months | Participate in the decision year and the following year with comments only and no rating | Both barred |
+
+The two activities are professional title review and occupational skill grading for service workers. Article 43 includes demerit itself at the threshold (`term_lengths`, `warning_effect`, `comments_only_iff`, `barred_iff`). The decision takes effect and the term starts on the day it is made. For the last two sanctions the bar starts that day and excludes earlier dates. For later queries it runs until, but excludes, the verified first day outside the term. A missing date or one on or before the decision leaves later queries pending (`decision_day`, `pending_iff`). For reference, `anniversary` adds calendar months and clips to month end if needed. The example assumes verification of that date as the first day outside the term.
+
+`next_year_demerit` and `december_example` separate the assessment year from the participation date. Absence of a restriction guarantees neither a rating nor eligibility. Check absences and unresolved investigations under [Assessment Rules, Articles 41–43](https://chinajob.mohrss.gov.cn/h5/c/2023-03-01/370681.shtml) and application conditions under [Interim Rules on Professional Title Review, Article 13](https://rbj.jiyuan.gov.cn/14194/14381/14392/t823625.html) separately. This rule check excludes appointments, pay, combined sanctions, release, analogous application to government service workers, sector rules and transitional cases (Articles 6(2)–(3), 8, 32 and 40–42).
+
 ## Economic layoff headcount and procedure
 
 The model checks only Article 41(1) of the Labor Contract Law as amended in 2012 (the amended edition took effect on 1 July 2013). It pins the paragraph and items (1)–(4) to the existing corpus and does not infer a statutory ground from case facts. Confirmation means that all facts required by at least one item have been verified. Item (3), for example, requires that the need to reduce staff persists after the labor contracts have been modified. Verified absence of all four grounds is distinct from an unresolved assessment. [Pinned corpus](../../corpus/labor_contract_law.md) · [Official SAMR text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [MOFCOM edition record](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=4545)
@@ -2111,6 +2461,16 @@ The caller establishes the start, the ordinary one-year deadline under the gover
 
 Articles 4 and 5 of the Measures for Work Injury Recognition restate the two filing routes. Paragraph 8 of the Ministry's Opinions (II) sets out further administrative guidance on excluding delays. Paragraph 10 of Opinions (III) addresses verification of the employment relationship at intake and referral to arbitration or litigation if the relationship is disputed and difficult to establish. It does not prescribe how to count overlapping periods in this example. This is an arithmetic check of an existing rule and records no legislative defect. [Measures for Work Injury Recognition](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [Opinions (II)](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [Explanation of Opinions (III)](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
 
+## Shanghai resident pensions and the collective contribution ceiling
+
+Under [Shanghai’s Measures for Basic Pension Insurance for Urban and Rural Residents](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html) (沪府规〔2023〕18号, issued 30 December 2023, effective 1 May 2024 through 30 April 2029 under Art. 28), Art. 7 caps collective contributions and other financial assistance at the highest contribution tier. Art. 9 leaves the schedule to separate publication. Art. 10 credits the full individual contribution, district contribution subsidy, collective contribution and assistance from other social and economic organizations, charities and individuals.
+
+[The model](../../CnLaw/Semantics/ShanghaiCollectiveCredit.lean) covers an ordinary annual payment by one confirmed participant, with at most one collective contribution and no other assistance that year. The processing date must fall within the validity period. The highest tier, chosen contribution and assessed district subsidy are external inputs in integer fen. All must be positive and the chosen tier cannot exceed the highest. The model excludes arrears, payments on behalf of participants, basic pension benefits and interest. See [Shanghai Notice 4 of 2024, III, IV(5) and VI(2)](../../corpus/shanghai_resident_pension_implementation.md).
+
+Once those conditions hold, excess aid is flagged even before processing. A positive amount within the ceiling requires confirmation of the applicable decision procedure (a democratic decision at a villagers’ or collective members’ meeting for village aid) and payment formalities at the designated agency. Otherwise the case falls outside the model. Zero means no aid. The ceiling applies only to aid. The three amounts are added in full before interest. No conclusion follows about repeated payments or the disposition of excess amounts.
+
+With a hypothetical ceiling of CNY 5,000, a personal payment of 800 and a district subsidy of 200, aid of 5,000 adds 6,000 in total. Both 5,000.01 and 5,001 exceed the ceiling. Under [Shanghai Notice 5 of 2024, I](../../corpus/shanghai_resident_pension_subsidy.md), the corresponding calculation is 800 + 270 + 7,300 = 8,370. [Issue #648](https://github.com/lean-cn-law/lean-cn-law/issues/648)
+
 ## Suspension and resumption of Shanghai resident pensions
 
 [Shanghai Notice No. 4 of 2024](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html), Part V, item (5), maps to path `[5, 5]` in the [unnumbered text](../../corpus/shanghai_resident_pension_implementation.md#L55). Part XIII sets the validity period from 1 May 2024 through 30 April 2029. `corpus_window` checks both endpoints and the adjacent days. Applicability of this version, coverage under the Shanghai scheme and the order of same-day events require external confirmation.
@@ -2171,6 +2531,20 @@ Article 27 of the interim measures attached to [CBIRC Notice No. 16 of 2022](htt
 In the [Lean model](../../CnLaw/Semantics/PersonalPensionInheritance.lean), `closure_iff` checks completed transfer and completed withdrawal separately under Article 16. For one transaction on a consistent settlement basis, it compares amounts due and settled in fen for cash and product rights separately, counting redemption proceeds only once. The legal basis, applicable tax and other formalities and outstanding rights beyond recorded amounts (including zero-valued products) require external verification. An unknown route, zero initial total or excess in either category calls for review. A zero current balance alone cannot establish completion. A shortfall of one fen or an unmet remaining condition keeps closure pending. The model leaves identification of heirs, shares and liquidation methods open.
 
 With the heir identified, the card cancelled upon death and bank review complete, RMB 20,000 has reached the account designated by the heir. Product rights worth RMB 30,000 remain. By `cash_only_pending`, the transfer is incomplete. Once all remaining rights have lawfully been transferred and the other conditions verified, the bank closes the funds account.
+
+## Opening and linking the first personal pension funds account
+
+Article 6 of the [Personal Pension Implementation Measures](https://jdjc.mof.gov.cn/fgzd/202211/t20221109_3850485.htm) (No. 70 of 2022, issued and effective on 26 October 2022 under Article 51) covers the platform account recording identity and linking to basic pension insurance. Article 7 covers the separate bank funds account. Under [Notice No. 87 of 2024, part I(1)–(2)](https://www.csrc.gov.cn/csrc/c100028/c7524086/content.shtml), this check covers participants applying directly to a bank for their first new funds account since nationwide implementation on 15 December 2024.
+
+| Provision | Verified facts and sequence | Lean theorems |
+|---|---|---|
+| Arts. 3(2), 19 item (1), 22 and 24 | The worker participates in basic pension insurance for urban employees or urban and rural residents in China. The authorized bank has connected to both the information and financial industry platforms and passed acceptance testing. The applicant supplies valid identity documents and other required materials. The bank checks insurance status and uniqueness of both accounts in real time and reports the relevant information. All other opening requirements are met. | `ready_iff`, `failed_checks` |
+| Arts. 6, 7 and 23 paras. 2–3 | With no platform account, the bank may check an enrollment certificate, individual rights record or similar evidence issued by the social insurance agency. Once the platform opens the account on the bank’s submission, the bank opens the funds account and links it to that same platform account. If a single platform account already exists, the bank verifies it through the platform, opens the funds account and links it to the verified account. | `fresh_iff`, `existing_iff` |
+| Arts. 7 and 19 item (1) | Any positive number of prior funds accounts rules out a parallel opening. Multiple platform accounts also fail the check. | `parallel_excluded`, `multiple_excluded` |
+
+For example, an otherwise eligible worker covered by the residents’ scheme starts with neither account and passes via the evidence route with a link to platform account 7. With platform account 7 and one funds account already open, verifying 7 cannot justify a parallel second funds account. Any identifier can replace 7 (`resident_boundary`).
+
+`conforms` checks the order of key events for one application. Opening and linking may occur in one transaction. Checking documents does not replace platform verification. Submission alone is insufficient. Participants can open platform accounts through national online services or banks, with other sales institutions able to assist through banks. The model treats counter and electronic channels alike and excludes designation, bank changes and withdrawals. It establishes neither mandatory acceptance nor a legislative defect. [Lean model](../../CnLaw/Semantics/PersonalPensionOpening.lean) · [Issue #774](https://github.com/lean-cn-law/lean-cn-law/issues/774)
 
 ## Personal pension withdrawals on the medical-expense ground
 
@@ -2269,6 +2643,33 @@ The model covers a single ordinary award of known type. Unmarked and mixed award
 
 Finality, the proper court, the outcome of a single application and identity of grounds are established externally. The model leaves a concurrent worker lawsuit to Article 21 and review of other grounds and evidence for refusing enforcement to Article 24.
 
+## Contributions after personal pension withdrawal
+
+Section IV of the [Notice on Personal Pension Withdrawals](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html) (MOHRSS No. 39 of 2025, issued July 13, effective September 1, 2025) distinguishes two cases. Section I lists the grounds and section III governs verification and account status. The original ground for withdrawal cannot be inferred from current age alone.
+
+| Provision | Rule checked | Lean theorems |
+|---|---|---|
+| IV, first paragraph and I(1) | After withdrawal on reaching the age for receiving a basic pension, withdrawal status persists through any sequence of contributions and reviews. | `age_permanent` |
+| IV, second paragraph and I(2)–(6) | For all other grounds, a new contribution to the participant’s own personal pension funds account restores contribution status. Zero represents no payment. One fen suffices. | `reset_iff`, `zero_unchanged`, `one_fen` |
+| III and IV, second paragraph | Further payments leave the account in contribution status. Returning to withdrawal status requires fresh verification of a qualifying ground, possibly a different one. Pending review and confirmed absence of grounds are distinct inputs. | `saving_contribution`, `reentry_iff`, `no_carry_over`, `allowance_example` |
+
+The administering agency supplies the original ground and the new review outcome. This model checks the express rule from the effective date onward. It does not decide whether a contribution can be accepted, whether payments continue without a new contribution, or how funds are transferred. [Corpus](../../corpus/personal_pension_withdrawal_notice.md) · [Lean model](../../CnLaw/Semantics/PersonalPensionRecontribution.lean) · [Issue #570](https://github.com/lean-cn-law/lean-cn-law/issues/570)
+
+## Split Opinions in a Three-Member Labor Arbitration Tribunal
+
+[Labor Dispute Mediation and Arbitration Law](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml), Arts. 31, 45 and 46 (promulgated December 29, 2007, effective May 1, 2008). The [case-handling rules](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) and [organization rules](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356203.shtml) are MOHRSS Orders 33 and 34, both effective July 1, 2017. Articles 52–53 of Order 33 repeat the voting, recording and signature rules.
+
+The model assumes a lawfully constituted tribunal with a presiding arbitrator and two other members. Simple cases may have a sole arbitrator. Selecting the procedure and checking composition are outside the model (Order 33, Arts. 56–57, 62 and 65, and Order 34, Arts. 13 and 15). All three final opinions on one issue differ at most in the amount payable. Zero fen means no payment. Equal amounts alone cannot establish agreement on other issues.
+
+| Proposals in CNY, presiding arbitrator first | Award | Minutes and signatures on the written award |
+|---|---|---|
+| 10,000 / 20,000 / 20,000 | 20,000 by majority | Record the presiding arbitrator’s proposal of 10,000 even if the presiding arbitrator signs. Either signature choice is permitted for that seat. |
+| 10,000 / 20,000 / 30,000 | 10,000 by the presiding arbitrator’s opinion | Both other members may sign or decline. The model retains both dissenting amounts separately. |
+
+Article 45 expressly requires recording the minority opinion. When all three differ, the fallback sentence selects the award. The model leaves the precise recording duty in that case open and grants no exemption. Under Article 46, each agreeing member must sign and the commission’s seal remains mandatory. The signature choice concerns the written award only. The model does not assess the validity of the document.
+
+[Lean proofs](../../CnLaw/Semantics/LaborArbitrationPanel.lean) cover every pair, unanimity, three distinct opinions, individual signatures and majorities for zero or one fen. [Issue #727](https://github.com/lean-cn-law/lean-cn-law/issues/727)
+
 ## Per-Item Amount Cap for Final Labor Arbitration Awards
 
 The Labor Dispute Mediation and Arbitration Law was promulgated by Presidential Order No. 80 and took effect on May 1, 2008. This contribution reuses the existing corpus. MOHRSS Order No. 33 was promulgated on May 8, 2017, and took effect on July 1, 2017, repealing Order No. 2 on that date. All 81 articles of Order No. 33 are included, using the Shanghai human resources bureau's official reprint cross-checked against the ministry's China Employment Network reprint. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [Arbitration rules corpus](../../corpus/labor_arbitration_case_rules.md) · [Shanghai reprint](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Ministry reprint](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)
@@ -2320,6 +2721,30 @@ Article 8 of SPC Interpretation No. 12 of 2026, effective June 30, 2026, confirm
 [Article 34](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) of the Work Injury Insurance Regulations, as amended by State Council Order No. 586 effective 1 January 2011, has [two paragraphs](../../corpus/work_injury_regulation_article_34.md). Under paragraph 1, once a worker with an established work injury has been assigned a disability grade and the work capacity appraisal committee has confirmed the need for daily care, the work injury insurance fund pays monthly. Under paragraph 2 the rate depends on the extent of inability to care for oneself. Complete, substantial and partial inability respectively yield 50%, 40% and 30% of the previous year's average monthly employee wage in the pooling area. At RMB 9,000 this gives RMB 4,500, 3,600 and 2,700 per month.
 
 The [model](../../CnLaw/Semantics/WorkInjuryLivingCare.lean) leaves the amount pending without affirmative evidence of either prerequisite, a care level or a wage. It also flags a zero wage for data review. Wages enter in fen and amounts retain tenths of a fen without imposing a rounding rule. The amount cannot decrease as care needs or wages rise, holding the other input fixed or increasing it. [Issue #501](https://github.com/lean-cn-law/lean-cn-law/issues/501)
+
+## Two lump sums on leaving employment after a work injury in Guangdong
+
+The [Guangdong Work Injury Insurance Regulation](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html) was amended on 21 May 2019. The [amendment](https://www.gdpc.gov.cn/gdrdw/attachment/0/16/16897/167218.pdf#page=23) took effect on 1 July 2019. The model assumes this version applies, ordinary coverage and contributions are confirmed, no Article 38 suspension applies and the exit facts are established.
+
+- Under Article 31, workers in grades 5–6 must themselves request dissolution or termination of the employment relationship. Under Article 32, paragraph 2, the labour or appointment contract must end or the employment relationship must be lawfully dissolved. This second route covers grades 7–10 and excludes receipt of basic pension insurance benefits or death. Those exclusions are tested only on that route.
+- The fund pays the lump-sum work injury medical subsidy and the employer pays the lump-sum disability employment subsidy. Work injury insurance relations end. In order from grade 5 through 10, the corresponding pairs of months are 10/50, 8/40, 6/25, 4/15, 2/8 and 1/4. The separate disability benefit under Article 32, paragraph 1 is outside scope.
+- Article 64, paragraph 1, item 1 and paragraph 2, together with Article 33, require two calculations. For each twelve-month window, before the accident or occupational disease at this employer and before departure, divide total contributory wages by actual contribution months. Bound each average at 60% and 300% of the applicable prior year's provincial monthly average wage. If the average for the city where the employer is located (prefecture level or above) exceeds the provincial average, use the city average. Both payments use the higher adjusted figure.
+
+The periods, reference years and facts require external verification. Months outside 1–12, a zero total or either benchmark at zero block calculation. Amounts are rational fen without a rounding convention. A missing result leaves entitlement unresolved. Arrears, catch-up contributions and underreporting under Articles 55–56 require separate review. [Lean](../../CnLaw/Semantics/GuangdongInjuryExit.lean) · [#820](https://github.com/lean-cn-law/lean-cn-law/issues/820)
+
+## Lump-sum disability grants for work injuries at grades 7–10
+
+The [Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=610), amended by State Council Order No. 586 effective 1 January 2011, map to `CnLaw.Semantics.WorkInjuryDisabilityGrant` at Article 37 item (1) `[1, 1]` and Article 64 paragraph 2 `[2]`. The work injury and grade must be established externally. Under `month_schedule`, the fund pays 13, 11, 9 or 7 months of the statutory wage for grades 7, 8, 9 or 10 respectively. Medical and employment subsidies under item (2) are outside scope.
+
+`assess` takes the grade, the average monthly contribution wage w over the 12 months before the accident or occupational disease, and the pooling area's average monthly employee wage a. Wages are in fen. Missing facts or zero wages trigger review (`pending_iff`, with zero treated as a data validation flag). In fifths of a fen, `baseFifths` computes min(15a, max(3a, 5w)) before multiplication by the month count, without rounding. `floor_grant`, `middle_grant` and `capped_grant` include equality at both thresholds. At fixed grade and area average, the grant never decreases as w rises (`wage_monotone`). At fixed positive wages, a lower grade number yields a strictly higher grant (`grade_strict`).
+
+## Panel size and time to issue a work capacity assessment
+
+[Article 25](../../corpus/work_injury_regulation_article_25.md) of the [Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), amended by State Council Order No. 586 effective 1 January 2011, governs the municipal committee in a city divided into districts. Paragraph 1 requires a random draw of three or five relevant experts from its own pool. Only the distinct headcount is tested. The panel gives an opinion. Paragraph 2 times the committee’s conclusion from receipt of the application, independently of the opinion and service dates.
+
+For cases under the [Measures for the Administration of Work Capacity Assessments](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html) (Order No. 55, effective 1 July 2025), Articles 10–12 and 14 inform the inputs. Assume complete materials at receipt and no deemed withdrawal or termination. Article 10 addresses complex conditions involving many medical specialties. Necessity and actual exercise of the 30-day extension must both be established. Enter any verified postponement for a rescheduled examination under Article 12 separately, where the examinee cannot attend on time for cause and the committee agrees to the change.
+
+With no postponement, day 60 passes. Days 61–90 pass only with both extension facts, fail if either is disproved and otherwise remain pending. Day 91 fails. A verified postponement shifts both limits equally. Use zero for confirmed absence of postponement and an unknown period for missing or reversed dates or uncertain postponement. Unknown headcount leaves only that check pending. Four experts on day 55 fail the size check alone. This is a rule check with no defect claim. [Model and proofs](../../CnLaw/Semantics/WorkInjuryAssessment.lean)
 
 ## Retirement benefit supplement for workers with grade 1–4 work injuries
 
@@ -2418,6 +2843,30 @@ An invalid date or missing date or location requires review. A confirmed locatio
 
 [Lean](../../CnLaw/Semantics/ShanghaiAwayDevice.lean)
 
+## Who may receive wages in Shenzhen
+
+The fourth amendment to the [Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) took effect on promulgation on 5 December 2025. The original commencement date was 1 December 2004 (Article 60). The [Article 16 model](../../CnLaw/Semantics/ShenzhenWageRecipient.lean) assumes that this edition applies, the parties fall within Article 2 (excluding civil servants and those managed as such, among others), and the payment qualifies as wages under Article 3.
+
+- Paragraphs 1 and 2 designate the employee as recipient. For bank disbursement, `bank_iff` checks that the account holder is the employee.
+- Paragraph 3, sentences 1 and 2, cover the employee’s signature on the payroll when collecting cash personally (`personal_cash`) and authority to collect by proxy (`proxy_iff`). The employee must be unable to collect in person for some reason and must provide written authorization naming the collector. Oral authority alone counts as no written authority (`no_written_authority`). The theorem `cash_only_iff` compares collection with credit to that person’s own account. It leaves receipt formalities for proxies outside the check.
+- The final sentence of paragraph 3 separately checks whether the collector after death is an heir or legatee (`after_death_iff`). These statuses require independent verification. Prior authorization alone cannot establish them. Shares and banking procedures after death are outside scope.
+
+## Shanghai long-term care insurance by care setting
+
+Under Article 26 of [Shanghai’s revised pilot measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html) (沪府办规〔2025〕19号, issued 27 December 2025), the effective period runs from 1 January 2026 through 31 December 2027 inclusive. Use the calendar year of service. Article 17 allows the municipal healthcare security bureau and other departments to adjust benefits subject to municipal government approval and publication. Confirm separately that the original terms still apply on the service date.
+
+| Article | Setting | Assessment grades | Original weekly schedule | Fund share |
+|---|---|---|---|---|
+| 14 | Home visits | 2–6 | 3 visits for grades 2–3, 5 for grade 4, 7 for grades 5–6, one hour each | 90% |
+| 15 | Community day care | 2–4 | 3 days for grades 2–3, 5 for grade 4 | 85% |
+| 16 | Residential elder care | 2–6 | Separate admission rules for basic-needs facilities | 85% |
+
+The [Lean model](../../CnLaw/Semantics/ShanghaiCarePayment.lean) checks the grade and fund share for each charge. Inputs separately record Article 13 entitlement, a valid assessment at service, Shanghai provider designation and service compliance. Establish the fee base under the agreed payment standard and split charges with different liabilities first. The schedule provides context. The model leaves unit prices, service quotas, extra hours or cash for continuous home care at grades 5–6, and residential admission to separate review.
+
+Under Article 18, any one or more of four grounds excludes payment. These cover amounts payable by the work injury insurance fund, a third party or public health funding, and charges classified as incurred outside the territory (境外). A zero fund share leaves ultimate liability open. For other charges Article 19 requires the Shanghai designated provider to record covered charges, the fund to pay its share and the individual to pay the balance. The individual bears noncompliant service costs at designated providers. The model returns `none` outside the period, under adjusted terms or, absent an exclusion, outside this local provider route. Article 23 Yangtze River Delta settlement requires separate review.
+
+`positive_iff` and `zero_iff` distinguish positive payment, a zero base, failed conditions and statutory exclusions. Under `split_exact` the covered shares sum to the base. Input is in whole fen and output in hundredths of a fen. One fen yields 90 or 85 units without assuming a rounding rule. [Issue #750](https://github.com/lean-cn-law/lean-cn-law/issues/750)
+
 ## Calculation and rounding of Shanghai enterprise employee transitional pensions
 
 The Shanghai Municipal Human Resources and Social Security Bureau issued administrative normative document Hu Ren She Gui [2026] No. 16 on July 24, 2026. Part VI of State Council Decision Guo Fa [2005] No. 38 directs provincial-level governments to develop specific transition measures. This model does not extend Shanghai's formula elsewhere. The pinned corpus contains the main text through Part V, excluding the basic pension annex. In the unnumbered body node, paths `[1]` to `[5]` refer to the five printed parts, not to statutory articles. [Municipal publication](https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100) · [Bureau publication](https://rsj.sh.gov.cn/tshbx_17729/20260813/t0035_1443100.html) · [State Council decision](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5193739/content.html) · [Pinned text](../../corpus/shanghai_enterprise_pension_notice.md) · [Lean model](../../CnLaw/Semantics/ShanghaiTransitionalPension.lean) · [Issue #362](https://github.com/lean-cn-law/lean-cn-law/issues/362)
@@ -2446,6 +2895,60 @@ State Council Document Guo Fa [2005] No. 38 was issued and took effect on 3 Dece
 | Missing approved age or balance, non-whole ages, and out-of-range ages return needs verification. No truncation, rounding, interpolation or extrapolation is applied. | `monthlyStandard_none_iff` |
 
 For the same RMB 139,000 balance, age 60 gives a divisor of 139 months and RMB 1,000 per month. Age 62 gives a divisor of 125 months and RMB 1,112 per month. Both cases are checked by `same_balance_examples`. The caller verifies schedule applicability and approved age. The model does not determine retirement eligibility or timing under the gradual or flexible retirement arrangements in force from 1 January 2025, compute basic or transitional pension components, or determine the duration of payments. It does not characterize an unresolved case as a defect. [Gradual retirement decision](../../corpus/gradual_retirement_decision.md) · [Payment months are not benefit duration](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean model](../../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
+
+## Objections and applications to enforce individual payment claims
+
+[PRC Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 revision, [effective 1 January 2024](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)) and the [Supreme People's Court Interpretation on the Application of the PRC Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision, [effective 10 April 2022](https://www.court.gov.cn/zixun/xiangqing/353731.html)). The [Lean model](../../CnLaw/Semantics/PaymentOrderClaims.lean) covers a served order on one application against one debtor under the same debt relationship. Separability limits the model. Interpretation Art. 433 separately addresses multiple debtors.
+
+| Authority | Inputs and effects | Theorems |
+|---|---|---|
+| Law Arts. 85–86, 227(2)–(3) | Day zero starts upon receipt. Counting begins the next day and includes day 15. Supply verified extra days for holidays and approved extensions and the legally relevant filing day accounting for postal transit. Application requires an observation day after the last day. | `last_day`, `late`, `before_expiry` |
+| Interpretation Arts. 431, 436–437 | A debtor's suit in another court, oral objection or late filing cannot replace a timely written objection. Inability to pay or requests to defer or change payment alone do not affect the validity of the payment order when the debt itself is undisputed. The court dismisses unsuccessful objections. Record withdrawals allowed before the ruling. | `ineffective`, `neutral_prepend` |
+| Law Art. 228(1), Interpretation Arts. 432, 435 | Formal review addresses inadmissibility, rejection of the application, mandatory termination or the court’s reasonable doubt about issuance conditions. Supply the court's ground and termination ruling per claim. Only a sustained timely written objection causes lapse for that claim. | `other_claims`, `lapsed_iff` |
+| Law Art. 227(3) with the above provisions | After expiry, the creditor may apply on unpaid claims without sustained or pending objections. Among unpaid claims after expiry with review complete, these are exactly the complement of lapsed claims. | `may_apply_iff`, `complement`, `empty`, `two_claims` |
+
+Supply a complete snapshot, splitting documents by claim and updating each entry to its latest review status. Keep unresolved objections pending, including uncertainty over whether the debtor seeks only more time. Exclude order-wide grounds under Art. 430 (including the creditor suing on the same relationship), acceptance of a separate guarantee suit under Art. 434, revocation under Art. 441 and other general barriers. Assume other enforcement requirements hold. The model omits the enforcement filing period, enforcement outcomes and conversion to litigation under Law Art. 228(2), including the applicant's right to decline.
+
+## Maternity leave for difficult deliveries and multiple births
+
+Article 7(1) of the *Special Provisions on Labor Protection of Female Employees* (State Council Order No. 619, promulgated and effective April 28, 2012). [Official text](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [Corpus](../../corpus/women_workers_protection.md#L29) · [Lean model](../../CnLaw/Semantics/MaternityLeave.lean)
+
+The model assumes coverage, delivery difficulty and the number of infants in one delivery are established. It applies the two increases independently and adds both when both conditions hold.
+
+| Rule | Theorems |
+|---|---|
+| A singleton birth without difficulty gives 98 days. A difficult delivery adds 15 days once. Each infant after the first adds another 15 days. | `singleton`, `difficult_adds_fifteen`, `additional_infant`, `twins` |
+| Taking 0 to 15 days before delivery reduces only the base balance. Days taken plus days remaining equal the total. | `prenatal_within_base`, `prenatal_conservation` |
+| `totalDays` returns no result only for zero infants. `remainingDays` also excludes prenatal allocations above 15 days. These inputs are outside the calculation. | `total_none_iff`, `remaining_none_iff` |
+
+The model excludes miscarriage leave under paragraph 2, local extensions and maternity allowances.
+
+## Processing deadlines for maternity expenses and maternity allowance
+
+[Article 20 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, adopted 21 July 2023, promulgated 16 August and effective 1 December 2023). [All three paragraphs](../../corpus/social_insurance_handling_article_20.md) · [Lean model](../../CnLaw/Semantics/MaternityDeadline.lean)
+
+Paragraph 1 provides for direct settlement of the fund’s share after review. The model excludes this route. Paragraph 2 also covers personal medical expenses. Here we consider only individuals seeking manual reimbursement of maternity medical expenses in special circumstances. The agency must review receipts, itemized costs, diagnostic certificates and medical records and finish processing within 30 working days. Under paragraph 3, the agency reviews medical records for individuals covered by maternity insurance who claim maternity allowance. The limit is 10 working days.
+
+Both periods run from the agency’s receipt of the application. This check assumes complete documents supplied or lawfully retrieved. The applicable version, inclusion of the receipt date and working calendar are external inputs. For a pending application, `overdue` counts only working days already over at observation. Reaching the limit means the application is overdue, even on a rest day immediately after the deadline. Unconfirmed scope, documents or counts yield `none`. The model makes no assumption that supplementing documents restarts the period.
+
+## Restoring a wage deposit or replacing a bank guarantee after use
+
+The [Provisions on Wage Guarantees for Migrant Workers in Construction](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) (人社部发〔2021〕65号, issued 17 August 2021, effective 1 November 2021) are recorded in `corpus/construction_wage_guarantee.md` (Articles 1–29). Under Articles 2 and 27–29 the model covers new projects under the new regime and ongoing projects without a deposit at commencement of the rules. Prior local rules continue to govern existing deposits and guarantees lodged under them. Application by analogy to other sectors, construction guarantee companies’ guarantees and construction guarantee insurance, and local implementation rules require separate review.
+
+`CnLaw.Semantics.WageGuarantee.assess` checks the general contractor’s Article 20 duty following actual payment under Article 19. The bank has a separate five-working-day payment period from receipt of notice. Records cover a single draw and at most one replacement through at least the deadline. Working days are counted externally, with zero permitted for immediate performance. Amounts are in fen. Legacy cases, zero or excessive draws, zero-value replacements and delivery before issuance yield `none`. Missing performance denotes confirmed nonperformance by the deadline.
+
+- `cash_iff` assumes an initially full deposit and no other principal movements. Cumulative payments at first restoration (or at the deadline if still short) must restore the required principal within ten working days. The model does not assess the legality of excess deposits.
+- `bank_iff` requires delivery within ten working days with identical scope and amount. Scope equivalence is verified externally. The Article 15 initial minimum cannot substitute for equality. `residual_fails` rules out the remaining balance after any partial draw. Separately, `superseded_iff` tracks immediate lapse upon confirmed issuance, leaving qualification of defective instruments and other grounds for lapse outside the model.
+
+## Futures hedging by basic pension insurance funds
+
+The State Council issued the Measures for Investment Management of Basic Pension Insurance Funds (Guo Fa [2015] No. 48) on 17 August 2015. Article 72 makes that date the effective date. The caller verifies that this version applies, including any adjustments under Article 39, and that the domestic trades fall under Articles 2 and 34. [Ministry of Finance](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) · [National Council for Social Security Fund](https://www.ssf.gov.cn/portal/zcfg/nbgzzd/webinfo/2021/12/1640743468474484.htm) · [Article 38](../../corpus/pension_fund_investment.md#L245) · [Lean](../../CnLaw/Semantics/PensionFutures.lean)
+
+For stock index and Treasury bond futures, verify exclusive hedging purpose and compliance with the China Financial Futures Exchange hedging rules independently, even if no short position remains at the close. Both facts come from external review. For each trading day, supply the closing value of outstanding short contracts and the book value of the corresponding hedged assets in integer fen. Matching, aggregation and valuation are external. The model neither nets across days or unrelated assets nor imports the passive excess adjustment period from Article 37.
+
+`cap` accepts equality and rejects even one extra fen for either product (`equality_and_one_fen`). A zero book value permits only a zero short value. Missing amounts or unverified matching leave the cap pending. `assess` passes only when all three checks pass. Any confirmed failure suffices. Otherwise an unresolved check leaves the result pending (`assess_pass_iff`, `assess_fail_iff`, `assess_pending_iff`).
+
+With a hedged item carried at RMB 1,000,000, short stock index futures worth RMB 1,000,000 at the close meet the cap. One more yuan exceeds it. A purely speculative trade worth RMB 900,000 passes the amount test but fails the purpose test under Article 38 of the Measures for Investment Management of Basic Pension Insurance Funds. (`stock_index_examples`)
 
 ## Breastfeeding work schedules and time for multiple births
 
@@ -3313,6 +3816,767 @@ Multiple acts spanning age 18, resentencing on retrial, omitted and new offences
 | Limits of both articles | For other adults outside Article 31 or with both capacities intact outside the lucid interval branch, these articles leave the outcome open | `noRule_iff` |
 
 The articles do not expressly order overlapping grounds. The model tests exemptions before severity and subjects the lucid interval rule to age limits. `age_capacity_boundaries` checks ages 13, 14, 17 and 18. Orders to guardians concerning discipline, supervision and treatment, and the precise penalty are outside scope.
+
+## Non-compete clauses that never take effect and clauses that are partly invalid
+
+[Article 13(1)–(2)](../../corpus/labor_dispute_interp2.md#L71-L73) of the [SPC Labor Disputes Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html) (Fa Shi [2025] No. 12, effective 1 September 2025) maps to [LaborNoncompete.support](../../CnLaw/Semantics/LaborNoncompete.lean). The parties agreed to a non-compete clause, the interpretation applies and the facts have been established.
+
+- Paragraph 1 (`nonEffect_iff`) covers a worker seeking confirmation that the clause never took effect. The worker must have had neither knowledge of nor access to the employer’s trade secrets or IP-related confidential matters. Access to the latter alone rules out this branch.
+- Paragraph 2 (`invalidityOfExcess_iff`, `only_excess`) applies where the worker knew of or had access to either category and seeks partial invalidity. The assessment of scope, territory, duration and other terms against the information involved is external. The model tests each portion and supports the claim only for the part found disproportionate.
+
+The model accepts both requests as inputs at the same time. `noConclusion_iff` covers missing requests and portions within reasonable limits, among other cases. It implies neither dismissal nor validity of the remainder. Months record the agreed term. The model leaves statutory time limits, compensation and liability for breach open.
+
+## Settlement before an employer cancels social insurance registration
+
+[Article 10 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, promulgated 16 August 2023, effective 1 December 2023) matches the [central government text](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html). The [Lean model](../../CnLaw/Semantics/SocialRegistration.lean) checks the two sentences separately.
+
+- The agency has ten working days from receipt to complete processing for both employers and individuals applying to change or cancel registration. The externally determined count starts on receipt and does not restart on settlement. Before receipt the clock has yet to start. `within_limit` and `past_limit` distinguish pending applications from completed ones. `deadline_boundary` proves that completion on working day 10 is timely and on day 11 is late.
+- Only employers cancelling registration must first clear overdue contributions, late fees and fines under the second sentence. `cleared_iff` and `outstanding_iff` use the three established balances immediately before cancellation in whole nonnegative fen. All three must be zero. Even one fen outstanding in any category fails the check. A remaining fine of CNY 100 (10,000 fen) alone suffices. `outsideScope_iff` excludes individual cancellations and both kinds of change.
+
+[Social Insurance Law Article 57(2)](../../corpus/social_insurance_law.md#L277) separately sets a deadline for the employer. The [2025 revised enterprise deregistration guide](https://www.fuzhou.gov.cn/zgfzzt/shfgfgg/18zb/ns/yszc/202605/t20260527_5326982.htm) also requires settlement of all three balances in the ordinary procedure. The one-stop procedure additionally considers unpaid wages and unresolved social insurance disputes, among other matters. The model does not determine amounts owed, receipt or eligibility for joint processing. Neither timely completion nor zero balances establish approval.
+
+## Migrant workers’ wage arrears before a merger or division
+
+Article 21 of the Regulations on Ensuring Wage Payments to Migrant Workers, promulgated by State Council Order No. 724 on December 30, 2019, effective May 1, 2020. [Official text](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) · [Corpus](../../corpus/migrant_worker_wage_payment_regulation.md#L85) · [Lean model](../../CnLaw/Semantics/MigrantWageSuccession.lean)
+
+For a merger or division known to fall under Article 21, `assess` checks one proposal for one worker and one debt. Amounts are in integer fen. An unknown amount requires review. Zero means no arrears. For any positive amount, including one fen, the following rules apply.
+
+- The proposed employer may pay the full amount only if the worker has agreed in writing to this arrangement and that employer succeeds to the original employer’s rights and obligations after the merger or division (`successor_may_clear_iff`).
+- If either condition is known to fail, the original employer must settle the arrears in full in accordance with law before the merger or division takes effect (`clear_before_iff`). An oral agreement alone or unilateral written notice is insufficient.
+- If neither condition has been ruled out and at least one remains unknown, the proposal requires review (`needs_review_iff`).
+
+For CNY 30,000 (3,000,000 fen) in arrears, an oral agreement alone fails even if the new company is a confirmed successor. With the worker’s written agreement, that successor may pay. The model determines neither actual payment nor ultimate liability for unpaid debt after the transaction.
+
+## Applying to close a dedicated migrant worker wage account after completion
+
+[Article 27(2)](../../corpus/migrant_worker_wage_payment_regulation.md#L111) of the [Regulation on Ensuring Payment of Wages to Migrant Workers](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) (State Council Order No. 724, effective 1 May 2020) covers applications by the general contractor. [WageAccountClosure](../../CnLaw/Semantics/WageAccountClosure.lean) assumes verified facts for a single project with its own account. Arrears are measured in fen. The input counts verified full days of the contractor’s public notice that the project owes no migrant worker wages. The regulatory threshold requires completion, zero arrears and at least 30 days of notice (`mayApply_iff`). Incomplete work, one fen outstanding or only 29 days each defeats this route.
+
+Where Article 4 of the [Interim Measures on Dedicated Migrant Worker Wage Accounts in Construction](https://www.nra.gov.cn/jglz/gcjg/fggz/202204/t20220405_292230.shtml) applies (MOHRSS et al., No. 53 of 2021, effective upon issuance under Article 35), two further distinctions matter.
+
+- Article 9 requires an undertaking of no arrears to both the local human resources and social security authority and the relevant construction industry authority at the project location. Article 10 bars application to the bank while an arrears case is being handled, a worker is seeking labor arbitration or bringing suit over wage payment, or other wage arrears exist. The total includes other arrears. `checksPass_iff` checks the threshold, undertaking and bars together without assuming a filing sequence.
+- Under Article 9 the bank removes the special designation on notice from the account regulator and follows the closure procedure. Given completed closure as an external fact, `allocation_iff` assigns the entire balance to the general contractor. Before closure the model leaves ownership undetermined and infers no withdrawal right. The Article 28 waiver of written record filing in qualifying areas is separate from the undertaking.
+
+This rule check excludes contractor or bank changes, shared accounts, local implementing rules and evidentiary findings.
+
+## Two monthly increases to Shanghai’s basic resident pension
+
+[Shanghai Measures for Basic Pension Insurance for Urban and Rural Residents](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html), Hu Fu Gui [2023] No. 18, Article 13(1)–(2), maps to [ShanghaiResidentPensionIncrease](../../CnLaw/Semantics/ShanghaiResidentPensionIncrease.lean). Article 28 covers calculation dates from 2024-05-01 through 2029-04-30 inclusive.
+
+- Article 11 allows qualifying recipients under transitional rules to receive benefits without contributions. The model takes confirmed current receipt under the Measures as an input. It does not infer eligibility from 15 contribution years. Section V of the [implementation notice](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html), Hu Ren She Gui [2024] No. 4, covers exclusions, applications, suspension and resumption. The imprisonment suspension excludes community corrections. Under IX(3), qualifying female workers under the old rural scheme receive benefits under its rules before age 60. Dates outside the window, no current receipt under the Measures or age below 60 yield `none`.
+- `monthlyFen` takes credited whole contribution years and attained age for the calculation. Conversion of partial years and payment start dates are external. Each full year beyond 15 adds 2,000 fen. Ages below 70, 70–79 and 80 or older add 0, 1,000 and 2,000 fen respectively. The calculation excludes the separately published base rate, general adjustments and the individual account pension.
+- `none_iff`, `some_iff`, `zero_iff` and `never_one_fen` check scope and amount boundaries. In scope, the increase is zero exactly when credited years do not exceed 15 and age is below 70. `year_step`, `age_bands` and `age_step` verify how the components combine and change each year.
+
+## Shenzhen arbitration hearings and paid time for witnesses（`CnLaw/Semantics/ShenzhenWitnessPay.lean`）
+
+[Shenzhen Municipal People’s Congress Standing Committee Announcement No. 205 and the republished Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html). The fourth amendment took effect on 5 December 2025. Article 27 requires employers to treat qualifying time as normal work and pay wages. Item (3) covers people’s assessors participating in trials and witnesses participating in litigation or arbitration.
+
+- Article 2 coverage (`inScope`) is determined externally, including territory, employer, employment relationship and exclusions such as civil servants and personnel managed under equivalent rules. Under Article 58(1), the employer sets normal hours within statutory working hours.
+- `Participation` records actual participation. Use starts and nonnegative durations in whole minutes on one timeline. Split at breaks or role changes and avoid double counting. Minute precision imposes no rounding rule. `deemedPaidMinutes` returns the duration covered by this item alone and leaves wage amounts open.
+- `positive_iff` characterizes coverage, the three activities and a shared minute as jointly necessary and sufficient for a positive result. `excluded`, `observer_only` and `empty_or_disjoint` cover exclusions, observers, empty intervals, touching endpoints and separation. `bounded`, `fully_inside` and `split_normal` verify both upper bounds, full containment and additivity across adjacent work intervals.
+
+## Basic pension fund custody and investment management fees (`CnLaw/Semantics/BasicPensionFees.lean`)
+
+The [Basic Pension Insurance Fund Investment Management Measures](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) (Guo Fa [2015] No. 48) took effect upon issuance on 17 August 2015 under Article 72. Article 41 uses the net value of assets under custody and Article 42 uses that of assets under investment management. `asIssued` sets the respective ceilings at 1/2000 and 1/200. Article 43 allows competent departments of the State Council to adjust rates. `Rates` accepts two externally verified applicable ceilings.
+
+Each net value and rate must remain constant throughout the year. `withinCaps_iff` proves that each fee in fen times its positive denominator must be at most the corresponding net value in fen times the numerator. `cap` gives the greatest whole number of fen satisfying this inequality. A zero net value or rate yields a zero cap. By `rejected_iff`, savings on one fee cannot offset an excess on the other. This consequence of the separate limits makes no claim about accrual on changing balances, rounding policy or legislative defects.
+
+
+## Trade union funds and enforcement of payment orders
+
+[Trade Union Law Art. 44](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) ([2021 amendment effective 1 January 2022](https://rsj.beijing.gov.cn/xxgk/zfxxgk/fdzdgk/xgfggk/202203/P020220314506700776368.pdf)) corresponds to national extraction `S006.i_78`. The [Lean model](../../CnLaw/Semantics/UnionPaymentOrder.lean) checks two applications concerning the same contribution due.
+
+1. `orderBasis_iff` checks the statutory basis for either the grassroots union or a higher-level union to apply independently to the local people’s court when an enterprise, public institution or social organization delays or refuses payment without justification. Justification is assessed externally. Jurisdiction, the possibility of service, absence of other debt disputes and other procedural requirements need separate checks. An application does not guarantee issuance.
+2. `execution_iff` covers only the portion subject to the order. The second clause refers to a union. Its standing as creditor under the order and other enforcement requirements must be verified separately. An absent, ineffective or satisfied order cannot support enforcement. For an outstanding valid order, the fifteen-day period from receipt must have expired, no objection may bar enforcement and the debtor must refuse compliance. Expiry and objection review are external inputs. Pending review does not establish clearance. The model neither reopens the original justification nor predicts the court’s enforcement decision.
+
+[Trade Union Law interpretation](../../corpus/trade_union_law_interp.md) (effective 1 January 2021), Arts. 3–5, cites former Art. 43. Art. 3 specifies the primary people’s court where the respondent is located. Under Art. 4 the court first seeks the respondent’s views after acceptance and issues an order for the undisputed portion if only the amount is disputed. Art. 5 names enterprises and public institutions in its acceptance rule for higher-level unions’ applications or suits. We do not extend that wording to social organizations or exclude separate litigation.
+
+Under [Civil Procedure Law (2023 amendment), Arts. 225–228](https://enipc.court.gov.cn/zh-cn/news/view-6231.html), a written objection upheld after issuance leads to a ruling terminating the payment order procedure and the order lapses automatically. [Civil Procedure Law interpretation (2022 amendment), Arts. 435–436](https://enipc.court.gov.cn/zh-cn/news/view-6228.html) distinguish grounds of objection. Merely claiming inability to pay without disputing the debt does not invalidate the order.
+
+## Dependent children after a work-related death
+
+The [Rules on the Scope of Dependent Relatives of Workers Who Die from Work-Related Causes](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229596537826347.pdf) were promulgated on 23 September 2003 by Ministry of Labour and Social Security Order No. 18 and took effect on 1 January 2004. [Articles 2–7](https://hrss.qingdao.gov.cn/zcfg_47/flfggz_47/202206/t20220613_6133180.shtml) · [Lean proofs](../../CnLaw/Semantics/DependentChild.lean) · [#702](https://github.com/lean-cn-law/lean-cn-law/issues/702)
+
+- **Application**. Use conditions at the worker’s death under [paragraph 8 of Ministry Letter No. 256 (2004)](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5193650/content.html). Article 2 covers children born within or outside marriage (including posthumous children in both groups), adopted children and stepchildren with a relationship of support. Under Article 3(1) and (4), the worker must have provided the child’s main means of subsistence. The child must also be under 18 or have completely lost the capacity to work. Both routes require that support.
+- **Review of an existing recipient**. Under Article 4(1), benefits stop when the child is at least 18 and has not completely lost the capacity to work. Under items (2), (4) and (5), employment, military enlistment, adoption by another person or organisation, and death each suffice independently. Adoption by the deceased worker is distinct from subsequent adoption by others. Item (3) concerns only remarriage of the worker’s spouse.
+
+The model assumes established facts. Article 5 separately suspends benefits during incarceration under sentence and provides for payment at the prescribed rate on release after completion of the sentence if the recipient still qualifies. The competent bodies determine eligibility and assess working capacity under Article 6. The model does not decide continued payment, reinstatement or amounts.
+
+## Union staff transfers, required consent and restoration to the original post
+
+`CnLaw.Semantics.UnionTransfer`
+
+This model covers the [Trade Union Law of the People’s Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) as amended in 2021, effective 1 January 2022. The [Beijing municipal text](https://yjglj.beijing.gov.cn/art/2021/12/24/art_9858_27154.html) also reproduces both paragraphs. The summaries below are unofficial.
+
+#### Article 18(1)
+
+A union chair or vice-chair whose term has yet to expire is protected against arbitrary transfers. A work-related need for transfer requires consent from both the union committee at the same level and the union one level above.
+
+A vice-chair has six months left in office. Only the same-level committee has agreed to a transfer for work needs. **The next higher union’s consent is still missing.** That fact alone cannot establish retaliation. Higher-level consent alone leaves the committee’s consent outstanding. If neither agrees, both consents are missing. Obtaining both settles only the consent question.
+
+`checkTransfer` takes verified facts about office, term status, work needs and both consents. A positive remainder under one whole month is `unexpired 0`. Expiry is `expired`. Protection against arbitrary transfer continues during the term even without a work need. Expired terms and other union staff fall outside this paragraph, leaving overall legality open.
+
+#### Article 52(1)
+
+`remedy` covers union staff regardless of chair or vice-chair status or term. Five findings concern the same incident. They are a violation of this Law, lawful performance of duties, an actual change of post, absence of just cause and retaliation. A confirmed negative defeats this paragraph’s remedy. If no finding is negative and any remains unknown, the outcome is pending. Work needs and lack of just cause are assessed separately. The model neither infers motive nor allocates the burden of proof.
+
+When all five hold, the labour administration orders correction and restoration to the original post. Loss caused by the conduct additionally requires compensation. No such loss means no compensation under this paragraph. Unresolved loss leaves the first two measures intact. The model does not quantify damages.
+
+Excluded are removal from office under Article 18(2), contract extensions and the serious personal fault and statutory retirement age exceptions under Article 19, personal attacks under Article 52(2) and dismissal under Article 53. Articles 2 and 6 of the [Supreme People’s Court interpretation](https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/trade_union_law_interp.md) (amended in 2020, effective 1 January 2021) cite former Articles 18 and 52 on extension and dismissal. Those rules do not govern this transfer analysis.
+
+| Provision | Function | Theorems |
+|---|---|---|
+| 18(1) | `checkTransfer` | `outside_iff`, `protected_term`, `consent_boundaries` |
+| 52(1) | `remedy` | `not_triggered_iff`, `pending_iff`, `restore_iff` |
+| 18(1), 52(1) | `checkTransfer`, `remedy` | `missing_consent_not_enough`, `six_month_case` |
+
+## Two remedies for dismissal for trade union participation (`CnLaw/Semantics/TradeUnionRemedies.lean`)
+
+[Article 53 of the PRC Trade Union Law and the amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (2021 amendment, effective 1 January 2022). The inputs record findings of a violation of the Law, termination of the employment contract and causation. Item (1) covers a worker dismissed for taking part in union activities. Item (2) covers union staff dismissed for performing duties under the Law. Timing alone does not establish causation.
+
+`empty_iff` and `two_iff` check the common requirements and the two grounds. When both requirements and at least one ground hold, the labour administrative department has two alternative orders. Establishing both grounds does not duplicate them. An empty list means only that Article 53 is not triggered.
+
+| Order | Established annual income of CNY 120,000 and remuneration due for the dismissal period of CNY 30,000 |
+| --- | --- |
+| Reinstate and pay remuneration due for the dismissal period | Reinstate and pay CNY 30,000 in back pay |
+| Pay damages of twice the individual's annual income | Pay CNY 240,000 in damages |
+
+`order_iff` checks the exact combinations and `participation_example` replays item (1). Amounts are in fen. `no_joint_order` excludes an order combining back pay and damages even for zero or equal amounts. When both amounts are positive, `no_sum` excludes their sum (here CNY 270,000) as a substitute for either amount.
+
+The model leaves open who chooses and does not compute a total judicial award. Article 6 of the [Supreme People's Court interpretation on applying the Trade Union Law in civil trials](https://www.court.gov.cn/zixun/xiangqing/282621.html) (2020 revision, effective 1 January 2021) cites former Article 52. It addresses rulings at a party's request and also provides for economic compensation under Articles 46 and 47 of the Labour Contract Law on the damages route. This compensation is distinct from back pay.
+
+## Shanghai long-term care insurance quarterly funding and separate accounts
+
+[Shanghai Long-Term Care Insurance Pilot Measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html) (沪府办规〔2025〕19号, issued on 27 December 2025). `CnLaw/Semantics/ShanghaiLongTermCare.lean` checks this edition directly against the municipal gazette.
+
+- Article 26 runs from 1 January 2026 through 31 December 2027. `outside_window_iff` rejects years outside that interval and quarter numbers outside 1–4.
+- Articles 3 and 6(2). Category I comprises Shanghai employee medical insurance participants. The employee medical insurance pool transfers 0.5% of the aggregate employer contribution base for the quarter. The input is in fen and the transfer in units of 1/200 fen, preserving fractions without a settlement rounding rule.
+- Articles 3 and 6(3). `age_boundary` counts participants aged 60 or older in a verified, deduplicated list of completed ages for Shanghai resident medical insurance that quarter. The resident pool transfers this count times the quarterly per-capita standard. `Standard.approved` requires external confirmation that the standard is slightly below Category I funding per person, was drawn up by the municipal medical insurance and finance bureaus and other competent departments, and received municipal government approval. No discount or age reference date is inferred. Article 6 paragraph 1 allows adjustments, so each quarter takes its own applicable standard.
+- `approved_accounts`, `unconfirmed_accounts` and `zero_boundaries` distinguish confirmed amounts, an unresolved resident standard and arithmetic zeros. Article 7 places the fund in a dedicated social security fiscal account under unified management for earmarked use, with separate accounting by category. `employee_independent` and `resident_independent` prove independence of the inputs. A subaccount shortfall requiring a fiscal subsidy needs separate municipal government approval before implementation (`subsidy_iff`). The model checks this procedural condition and leaves subsidy amounts, benefits and personal contributions outside scope.
+
+## First-time startup subsidy and normal operation
+
+[Employment Subsidy Fund Management Measures, Cai She No. 1 of 2026](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) bears the date 9 January 2026. The Ministry of Finance lists 19 January as the publication date. Article 26 provides for commencement upon publication and simultaneous repeal of Cai She No. 181 of 2023. The end-of-2030 limit in Article 25 concerns central government expenditure, with continuation subject to evaluation. `CnLaw.Semantics.FirstStartupSubsidy` assumes this edition applies to the individual claim.
+
+| Provision | Facts and test | Proofs |
+| --- | --- | --- |
+| Art. 5(2) | First venture as a small or micro enterprise or an individual business, with no prior receipt of this one-off subsidy. Any combination of the following qualifies if at least one applies — graduates within two years of leaving school (including the Art. 5(1) extensions, without a separate unemployment test), people facing employment difficulties and returning rural migrant workers. | `nonTime_iff` |
+| Arts. 5(2), 17 | Elapsed and verified normal operation months share the same registration and assessment dates. Missing periods or operation exceeding elapsed time require review. Valid records require at least 12 completed months of normal operation and all other checks. | `review_iff`, `mayConsider_iff`, `shortOperation`, `firstAnniversary`, `returningFounder_boundary` |
+| Arts. 9–10 | Exclude duplicate unemployment insurance subsidies for the same project, staff on the authorized establishment of government organs or public institutions, and any of the eight prohibited budget items in Art. 10 para. 1. Recipients choose how to use funds already obtained without these Art. 10 restrictions. | `nonTime_iff`, `mayConsider_iff` |
+
+A result of `some true` from `assess` means the claim may be considered. First-time status, group membership, anniversaries and actual operation are verified externally. The model neither sums interrupted periods nor assumes a fixed day count per year. Provincial standards and implementing measures under Arts. 9 and 24, amounts and final awards remain outside scope.
+
+## Training subsidies and certificates for a first skills assessment pass in the same trade
+
+[Measures for the Administration of Employment Subsidy Funds](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm), Ministry of Finance and Ministry of Human Resources and Social Security, Cai She [2026] No. 1. The notice is dated 9 January 2026 and the ministry page lists 19 January as the publication date. Article 26 provides for commencement upon publication and simultaneous repeal of Cai She [2023] No. 181. The end-of-2030 limit in Article 25 concerns central government expenditure, with continuation subject to evaluation. Use the [model](../../CnLaw/Semantics/EmploymentTraining.lean) only after confirming that this version applies.
+
+A registered unemployed urban resident falls within the five groups. Assume the resident completes qualifying employment skills training, earns only a training completion certificate and faces neither payment bar below. With two prior vocational training subsidies the resident meets the tested training conditions. After three, the certificate still qualifies but a fourth payment is barred. Even on a first assessment pass in that trade, this certificate alone fails the assessment requirement. Run `lake exe cnlaw-audit` to reproduce the three results (true / false / false).
+
+- Article 6(I), point 1 covers employment skills and entrepreneurship training. Enter only verified listed certificates earned after this training. Vocational qualification, vocational skill level, special vocational ability and training completion certificates all count. The cumulative total is per person. Establish which prior payments count separately (`training_iff`, `training_cap`).
+- Point 4 checks the current pass, absence of an earlier pass in the same occupation or trade and certificates earned through this assessment. The first three kinds qualify. A completion certificate alone is excluded and does not disqualify other valid evidence. Passes in other trades do not affect this test. The result leaves open how assessment subsidies count towards training totals (`assessment_iff`, `completion_only`, `other_trade_irrelevant`).
+- Under Articles 9 and 10, check each claim for duplicate receipt with an unemployment insurance subsidy for the same project and for a staffed establishment post in a government organ or public institution. Either bars payment (`common_exclusions`). Check the eight prohibited expenditure categories separately. Individuals and entities can choose how to use funds lawfully received. This exception concerns only subsequent use.
+
+Both routes require membership in the five groups, established facts and consistent trade identifiers. Empty lists mean confirmed absence. No inference is made for unverified or unlisted certificates. Provincial standards and implementing rules under Articles 9 and 24, possible increases for stable employment, enterprise and project routes and final payment require separate review.
+
+## Four social insurance subsidy routes (`CnLaw/Semantics/EmploymentSubsidy.lean`)
+
+The [Measures for the Administration of Employment Subsidy Funds](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) (Cai She [2026] No. 1) bear the date 9 January 2026. The Ministry of Finance page lists publication on 19 January. Article 26 provides for commencement upon publication and simultaneous repeal of Cai She [2023] No. 181. Article 25 runs the relevant central budget spending through the end of 2030, with continuation subject to evaluation. Applicability in time is checked separately.
+
+| Provision and route | Basis after payment and duration | Universal check |
+|---|---|---|
+| Art. 5(3) point 1, small or micro enterprise hiring | Graduates hired in their graduation year or within two years of leaving school while still unemployed, employment contract of at least 12 months, employer base, up to 12 months | `graduate_hire_iff` |
+| Same point, graduate in flexible employment | Only graduates still unemployed immediately before taking up flexible work within two years of leaving school, up to 2/3 of contributions paid after starting flexible work, up to 24 months | `graduate_flexible_iff` |
+| Point 2, employer hiring a worker with employment difficulties | Employer base, without the enterprise size and one-year contract tests of point 1 | `hardship_hire_iff`, `excluded_shares` |
+| Point 2, worker with employment difficulties in flexible employment | Up to 2/3 of contributions paid after starting flexible work, same initial duration assessment as above | `hardship_flexible_iff`, `over_three_years_iff` |
+
+Article 5(1) includes graduates of advanced worker, preparatory technician and technician classes at technical colleges and vocational programmes at special education institutions. Status, hiring, insurance enrolment and qualifying windows are externally verified. The employer base sums only actual employer payments for basic pension, basic medical and unemployment insurance, excluding personal liabilities and other charges. Provincial standards under Article 9 paragraph 1 remain external. `last_fen` verifies the greatest permissible whole-fen amount by cross multiplication without prescribing local rounding.
+
+`InitialReview` fixes whole months to statutory retirement at the first assessment. Counting only whole months available before retirement, the ordinary limit is the lesser of 36 and the months left. With fewer than 60 months left and an extension granted, the limit is the remaining interval, at most 60 months (`term_bounds`). Partial months and the restart upon repeat placement in public welfare posts under Article 7(2) are outside scope.
+
+`assess` returns `none` for no prior payment, no whole month left or failed conditions (`prior_payment`, `rejected_iff`). For both employers and individuals, `excluded` screens for duplicate unemployment insurance subsidies for the same project under Article 9 paragraph 2, the eight prohibited expenditure categories under Article 10 paragraph 1 and payments to staff on the authorized establishment of government organs or public institutions under paragraph 2. Paragraph 3 lets recipients decide how to use funds already received. That subsequent use is outside the expenditure screen.
+
+## Listing for migrant worker wage arrears and correction before the decision
+
+The original Interim Measures on the List of Parties Subject to Joint Disciplinary Measures for Migrant Worker Wage Arrears (MOHRSS Order No. 45) took effect on 1 January 2022. This model covers only Articles 5–8 as revised by Order No. 59 effective 27 November 2026. [Ministry text reproduced by MOFCOM](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Lean model](../../CnLaw/Semantics/MigrantWageListing.lean) · [Issue #751](https://github.com/lean-cn-law/lean-cn-law/issues/751)
+
+Article 5 requires migrant worker wage arrears, nonpayment past the deadline lawfully ordered by the human resources and social security authority, and at least one of two grounds. Under item (1), withholding or unjustified delay must meet the applicable monetary threshold for the offence of refusing to pay labour remuneration. Under item (2), the violation must have triggered a mass or extreme incident causing serious adverse social impact. Listing covers the employer, its legal representative or principal officer, the supervisor directly in charge and other directly responsible persons.
+
+Suppose an unjustified delay meets the threshold and wages remain unpaid past the ordered deadline. Full payment recognized as correction before the decision leaves the missed deadline intact. Listing remains mandatory without a written credit pledge never to fall behind on migrant worker wages again. If the employer also makes that pledge before the decision, Article 7 permits either listing or omission. A pledge alone leaves listing mandatory. See `delay_at_threshold`, `correction_boundary` and `mustList_iff`.
+
+| Procedure | Checks |
+|---|---|
+| Article 6 | Prior notice covers reasons, legal basis, rights including objection and credit restoration, and Article 7. A party may object within five working days of receiving notice. For timely objections the authority must verify within five working days of receiving the objection and communicate the result. |
+| Article 8 | The authority has 20 working days from expiry of the payment deadline in the order. A complex case with approval by the head of the authority allows 20 more working days. The limit of 40 working days applies only if extended. The written listing decision must include reasons, legal basis, notice of joint measures, conditions and procedure for credit restoration, remedies and other required particulars. It must be delivered or served as prescribed. |
+
+`assess` uses established facts and returns pending when a required stage record is missing. Threshold attainment, causation and nonnegative working-day counts from each starting point are external inputs. `checksPass` separately checks procedure for an actual listing. The model draws no conclusions about the effects of procedural defects, criminal liability or subsequent credit restoration. This is statutory discretion with no defect registered.
+
+## Retaining and correcting social insurance records after a transfer (`CnLaw/Semantics/SocialRecordTransfer.lean`)
+
+[Measures for the Administration of Individual Social Insurance Rights and Interests Records](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html), Ministry of Human Resources and Social Security Order No. 14, issued June 29, 2011, effective July 1, 2011, Articles 10–13 and 16. This rule check compares the same contribution period for one person transferring social insurance upon moving for work.
+
+The original agency sends a 60-month record. The destination shows 59 months. The insured person disputes the record in writing and provides supporting evidence, triggering review. The discrepancy alone does not establish an omission. Once review confirms one missing month, the agency must correct the total to 60. Even after correction, transfer alone cannot justify deleting the original record kept for inspection (`transfer_example`).
+
+| Provision | Checks and proofs |
+|---|---|
+| Art. 10 | The destination must promptly receive and manage the record. After dispatch, the original agency must retain the original for inspection as prescribed. A zero-month record differs from a missing record (`after_transfer`, `deletion_fails`). Timeliness, full retention and the retention period require external verification. |
+| Art. 16 | Either an insured person or an employer can trigger review through the stated objection procedure (`review_iff`). The verified count sets the correction target, including reductions to zero. Pending review, a finding of no error or an unchanged count yields no adjustment under this procedure (`correction_iff`, `no_target_iff`, `omitted_months`, `zero_boundary`). |
+| Arts. 11–12 | Designated staff manage and routinely maintain data, check completeness and compliance, and follow prescribed procedures for corrections and additions. Sole responsibility cannot be outsourced. Outside assistance requires a confidentiality agreement (`staffing_iff`). The agency must maintain a log recording time, content, reason, method and responsible person, among other details. The model checks content against the old and new counts and rejects missing entries (`log_iff`, `no_log`). |
+| Arts. 13 and 31 | Archive written materials involved in collection, storage, maintenance and related steps for inspection. Special national rules govern accounting and other materials where applicable (`archive_iff`). `completed_iff` checks the correction, maintenance, log, written application and remaining materials together. Completeness of the inventory and compliance with special rules require external verification. |
+
+Under the [Regulations on Social Insurance Administration](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html), effective December 1, 2023, Article 16 separately addresses processing deadlines and notification of results or access to status inquiries. Article 31 requires a basis in laws, regulations or State Council decisions for agency demands for proof beyond identity documents. The model covers the route where evidence has been supplied. A mismatch does not authorize refusing review or demanding extra proof. Transfer eligibility, specific deadlines and benefit amounts are outside scope. The model leaves correction on the agency’s own initiative open.
+
+## Prior events and outstanding obligations in medical insurance designation
+
+Article 12 of the [Interim Measures for the Administration of Medical Insurance Designation of Medical Institutions, NHSA Order No. 2](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html), effective 1 February 2021. The table summarizes the rules in `CnLaw.Semantics.MedicalDesignation`.
+
+| Item | Ground for refusing to process an application | Theorem |
+|---|---|---|
+| (3) | Failure to discharge administrative penalty obligations as required by law, independently of any termination | `penalty_independent` |
+| (4) | Less than three years since discovery of an application made by improper means such as deception | `discovery_window` |
+| (5) | Termination for violations of laws or regulations less than three years ago, or administrative penalty obligations still outstanding after three years | `violation_clear` |
+| (6) | Termination for serious breach of the medical insurance agreement less than one year ago, or contractual liability still outstanding after one year | `breach_clear`, `one_to_three` |
+| (7) | A legal representative, principal person in charge or actual controller caused a former designated institution to lose its agreement through serious violations of laws or regulations less than five years ago | `former_institution_window` |
+| (8) | Anyone in those three roles is on the dishonesty list, without a five-year condition | `listing_independent` |
+
+Enter a `Record` for each applicable ground established at application, including overlapping grounds for the same event. Count completed years from discovery for (4) and from the respective termination for (5)–(7). Zero means less than one year. Fact finding, calendar calculations and completeness checks are external. Suspension, expiry without renewal or termination alone cannot establish the required cause (Articles 41–44).
+
+`barred_iff`, `clear_iff` and `empty_clear` cover any triggering record, clearance of all records and a verified empty history. Check items (1), (2) and (9), the one-year bar on reapplication after a second failed assessment under Article 9, and other application requirements separately.
+
+## Time limits for medical institution designation and reassessment
+
+[NHSA Order No. 2 on medical institution designation for healthcare security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) was promulgated on 30 December 2020 and took effect on 1 February 2021 under Article 53. `CnLaw.Semantics.MedicalDesignationIntake` checks only procedural time limits under that text.
+
+| Provision | Inputs and conclusions | Proofs |
+|---|---|---|
+| Arts. 8 and 12 | Check the Article 12 grounds for refusal externally. Otherwise accept immediately even if the contents are incomplete. In that case the agency must request all missing materials in one notice within five working days of receipt. The notice test covers required notices already sent. | `excluded_refused`, `immediate`, `notice_iff` |
+| Art. 9 para. 1 | Subtract the institution’s time supplying materials from elapsed time since acceptance. A deduction exceeding elapsed time returns no result. Exactly three net months meets the limit. | `invalid_iff`, `net_iff`, `timely_iff`, `overdue_iff`, `exact_limit` |
+| Art. 9 para. 2 | Initial failure alone triggers no bar. Reassessment without service or before three months of corrective action from service returns no result. Passing reassessment triggers no bar. Only a second failure calls for the one-year test. | `reassess_iff`, `initial_no_bar`, `premature_iff`, `pass_iff`, `barred_iff`, `expired_iff`, `bar_boundary` |
+
+Working days are verified externally. Use aligned whole months with non-overlapping deductions that allow exact subtraction. Never round partial months. Article 9 paragraph 2 gives no separate start date for the one-year bar. Verify the start externally and confirm that twelve complete months mark one year. Expiry guarantees neither acceptance nor an agreement. Check applicable provincial assessment rules under Article 9 paragraph 3 and local procedures under Article 52 separately. This example makes no finding of legislative defect.
+
+## Housing provident fund withdrawals and simultaneous account closure
+
+[Article 24(1)–(2) of the Regulations on the Management of the Housing Provident Fund](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) is modeled in `CnLaw/Semantics/HousingFundWithdrawal.lean`. The third revision of 10 August 2026 took effect on 20 September 2026 under [State Council Order No. 844](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm).
+
+A retired employee redecorates their own home. A withdrawal for decoration carries no authority under paragraph 2 to close the account at the same time. A withdrawal based on retirement allows the employee to choose closure. The theorem `concurrent_grounds` proves this distinction for all values of the remaining facts.
+
+| Item in paragraph 1 | Basis and conditions for this withdrawal | Closure permitted under paragraph 2 |
+|---|---|---|
+| 1–5 | Respectively, paying rent, buying or building or rebuilding or making major repairs to an owner-occupied home, repaying principal and interest on a home purchase loan, decorating an owner-occupied home, paying property management fees for an owner-occupied home | No |
+| 6 | Either form of retirement (离休 or 退休) | Yes |
+| 7 | Total loss of capacity for work and termination of the employment relationship with the employer | Yes |
+| 8 | Leaving the country to settle abroad | Yes |
+| 9 | Other housing consumption approved by the State Council, supplied as an external fact | No |
+
+`qualifies` checks each item. Theorems `eligible_iff` and `no_ground_iff` establish that any one ground suffices and that eligibility fails exactly when all grounds fail. Theorem `housing_works_iff` covers the four alternatives in item 2. Theorem `mayClose_iff` specifies the exact basis and conditions for closure, and `closure_requires_eligibility` proves that closure permission implies eligibility.
+
+Item 7 requires both conditions (`incapacity_boundary`). Given total incapacity and no other ground, neither permission applies while employment continues. Both apply once employment ends (`sole_incapacity`, `incapacity_witness`). Theorems `decoration_only_basis` and `other_approved_boundary` cover items 4 and 9.
+
+This rule check takes established facts and evaluates one basis at a time for the employee’s own withdrawal. It leaves combined applications, death or declared death under Article 24(3), approval and payment under Article 25, and withdrawal bans for unlawful withdrawals or loans under Article 41 outside the model. Eligibility alone does not establish approval.
+
+## MedicalAgreement — Designated medical institutions
+
+This [Lean model](../../CnLaw/Semantics/MedicalAgreement.lean) covers Articles 42–45 of the [Interim Measures for the Designation of Medical Institutions for Healthcare Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (National Healthcare Security Administration Order No. 2, effective 1 February 2021). It tests Article 43, item 1, the first listed ground for rescission. The other thirteen grounds require separate review.
+
+`history` filters verified, deduplicated records by agreement and term. Update the original suspension record with the correction finding. Do not aggregate counts across agreements. An application alone never counts. Whether an approved voluntary suspension qualifies as an imposed suspension requires prior assessment. Record the suspension even if it does not count. In that case `uncounted_suspension` preserves any failure to correct during suspension. Counting eligibility also leaves simultaneous effects unchanged. Article 45 permits suspension or termination of settlement for noncompliant staff or departments. Both preserve the count and prior correction findings. As `first_suspension` and `next_suspension` show, a single failure suffices, and two or more suspensions suffice regardless of correction.
+
+`simultaneous` takes the action actually performed and applies to each agreement of that institution in another pooling area. Article 44 paragraph 2 requires both the location condition and prefecture level or above. Under Article 42, performance may resume if the term has not been exceeded when suspension ends. Otherwise the agreement expires. Expiry does not trigger simultaneous rescission.
+
+`requestAllowed` checks only Article 44 paragraph 1. Requests for suspension, rescission or nonrenewal require three months’ notice measured in verified calendar months. Public institutions may not initiate the first two. Suspension on request under Article 42 also requires agency consent and should generally last no more than 180 days. For this route, `expiry_iff` checks the general rule for automatic expiry. Exactly 180 days is insufficient. More than 180 days must have elapsed without a request to resume performance. The model does not decide exceptions, establish grounds for mandatory suspension under Article 42 or calculate expenses.
+
+---
+
+## Housing provident fund relief and payment orders (`CnLaw/Semantics/HousingProvidentRelief.lean`)
+
+This check covers current obligations under the [third revision of the Housing Provident Fund Management Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) from 20 September 2026, when [State Council Order No. 844](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4948789.html) took effect. It uses official texts directly and adds no corpus entry or defect finding.
+
+| Provision | Test | Theorems |
+|---|---|---|
+| Art. 20(2) | The employer faces genuine difficulty. Its employee representative congress or union discusses and endorses the request. The centre reviews it and submits it to the committee for approval. For enterprises facing operating difficulties, [Jian Jin (2018) No. 45, item 4](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html) directs the committee to delegate approval to the centre. Check both the delegation and the actual approval. | `approved_iff`, `review_alone`, `unauthorized_centre`, `delegated_deferral` |
+| Arts. 19(1)–(2) and 20 | The employer withholds the employee share monthly and remits both shares to the dedicated account within five days of payroll. A reduced rate leaves a positive amount payable in full. Full deferral postpones payment. Later rate increases or catch-up payments upon economic recovery are outside this calculation. | `reduction_bounds`, `deferral_iff`, `fifth_day` |
+| Art. 40 | For overdue nonpayment or underpayment the centre must order payment within a specified period. Only an outstanding balance after that period opens the stage at which the centre may apply to a court for enforcement. | `order_iff`, `sixth_day_review_only`, `no_application_without_order`, `last_order_day`, `application_iff`, `cured` |
+
+For example, an employer in genuine difficulty obtains union endorsement and centre review alone. Full deferral remains unapproved. With 10,000 fen due and zero paid, day 5 is within time and day 6 calls for an order. The last day allowed by the order is still within time. After expiry, a one-fen shortfall leaves an outstanding balance while full payment clears it.
+
+Each assessment concerns one request covering one month's payment. External findings establish hardship, procedural sequence, delegation, approval period, amounts in whole fen, day counts and validity of the order. The model compares totals only. It does not derive individual wage bases, rates, account postings or holiday adjustments. It leaves past liability after cure, further procedural requirements and court decisions open.
+
+## Rehiring after early retirement and flexible delayed retirement
+
+[Interim Provisions on Protecting the Basic Rights and Interests of Workers Above Statutory Retirement Age](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249960/content.html), joint Order No. 56 of five departments, promulgated 10 May 2026 and effective 1 July 2026. The [Lean model](../../CnLaw/Semantics/RetirementEngagement.lean) checks one engagement on the assessment date and proposes no amendment.
+
+| Article | Rule checked | Theorems |
+|---|---|---|
+| 24 | Negative day offsets precede commencement. Day zero is included. Unverified facts remain pending once in force. | `before_commencement`, `unknown_pending`, `opening_day_examples` |
+| 2(1)–(2) | For domestic hires, the ordinary route requires age strictly above the individual threshold, employer supervision and paid work assigned by that employer. Paragraph 2 separately covers hiring after lawful early retirement without waiting for that age. | `agreement_iff`, `ordinary_at_or_below` |
+| 23 | During lawful flexible delayed retirement, the original relationship follows the Labor Contract Law, the personnel regulations for public institutions or other applicable legislation depending on the employer. No Article 8 event changes this route. | `delay_priority`, `no_effects_iff` |
+| 6–7 | The employer must conclude a written engagement agreement. Mutual consent permits variation. Consent to vary alone does not rescind the agreement. | `writing_iff`, `variation_iff` |
+| 8(1)–(2) | Expiry, completion of the agreed work, occurrence of an agreed termination condition or mutual rescission each suffices to end the engagement. | `termination_iff`, `early_rehire_completion` |
+
+Retirement eligibility, the sequence of retirement and hiring, actual age comparison and agreement facts are externally established. Only examples use whole months. The model checks the duty to use written form without reviewing each required term. When the model returns `none` under Articles 6–8, it leaves open whether the original contract continues. See the [separate model of contract termination during delayed retirement](../../CnLaw/Semantics/DelayedRetirementTermination.lean).
+
+## Retirement and investigations at public institutions (`CnLaw/Semantics/InstitutionRetirement.lean`)
+
+The [Provisions on Disciplinary Sanctions for Staff of Public Institutions](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html) were issued by the CPC Central Committee Organization Department and the Ministry of Human Resources and Social Security on 6 November 2023 (人社部发〔2023〕58号), effective upon issuance under Article 45. Callers must first establish that this version applies, including the Article 42 rules for reviews and appeals in closed cases and for pending cases.
+
+| Articles | Queries and proofs | Scope |
+| --- | --- | --- |
+| 2(2), 26(2) | `retirementBar`, `retirementBar_iff` | While a formally opened investigation is ongoing, the employing institution must not process retirement for the employee under investigation, including staff performing management duties. At preliminary inquiry or after closure, absence of this bar establishes no entitlement to retire. Suspension conditions in Article 26(1) do not qualify paragraph 2. |
+| 2, 14 | `retired`, `management_referral`, `unresolved_and_noSanction`, `investigation_iff` | For management staff, appointing and removing authorities and public institutions apply Chapters II and III of the PRC Law on Administrative Discipline for Public Officials to substantive sanctions. These Provisions still govern procedures and appeals. For other retirees whose conduct before or after retirement warrants a sanction, a case may be opened for investigation and no disciplinary decision is issued. Unresolved facts remain pending. A finding that no sanction is warranted does not trigger Article 14. |
+| 4, 14, 43 | `adjustment_iff`, `below_threshold_iff` | For those non-management retirees, reduction in post grade itself and dismissal both require a corresponding benefit adjustment under applicable rules. A warning or demerit triggers no such duty under Article 14. |
+
+For example, pre-retirement conduct discovered after retirement that warrants a demerit still permits investigation without a disciplinary decision. A reduction in post grade also requires benefit adjustment. The time of conduct is distinct from discovery. The warranted sanction is an external assessment. The model imposes no requirement to determine it before opening a case, does not replace the filing procedure in Article 25(1), and does not determine amounts or other grounds for adjustment.
+
+## Completion period for social insurance fund supervision reports
+
+[Measures for the Administration of Reports on Social Insurance Fund Supervision](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html), MOHRSS Order No. 49, promulgated 17 January 2023 and effective 1 May 2023. These summaries describe `CnLaw.Semantics.FundReportClock`.
+
+- Articles 27(1) and 21(1)(3). Closure requires the department's approval and a qualifying decision, lawful recommendation or transfer, finding of no specified misconduct, or another statutory ground for closure (`close_iff`). Reaching the deadline does not close a file. This refusal ground applies to a repeat report on the same closed matter without a new effective lead (`refuse_iff`). A new effective lead requires separate review and does not guarantee acceptance.
+- Article 23(2). Consolidation is optional while the accepted matter is pending. The clock restarts on the consolidation decision date only when the repeat report provides a new effective lead and consolidation is decided (`restart_iff`, `balance_after_repeat`). Otherwise the original count stands.
+- Article 27(2). The period is 60 working days from acceptance. Enter the total extension actually granted for the current period, with zero for no extension. A positive extension requires complexity, approval by the department head and at most 30 working days. Invalid inputs yield no balance (`invalid_extension_iff`, `limit_bounds`). Zero balance means due and a negative balance means overdue.
+- Article 28. Grounds include a required authoritative interpretation or confirmation, inability to proceed because of missing persons or similar circumstances, termination of the reported entity with succession unresolved preventing further handling, force majeure preventing further handling, a major or difficult and complex case or especially serious consequences necessitating referral for a superior authority's decision, and other lawful grounds requiring suspension. Exclusion requires a qualifying ground, departmental approval and actual suspension. Handling must resume and time runs again on the day the ground ceases, including any delay in resumption (`full_charge`, `resume`, `merged_resume`).
+
+Supply verified facts and consecutive, non-overlapping working-day intervals split at events such as consolidation, suspension and cessation of the ground. Only the original file is tracked. Without a repeat report start at acceptance with zero counted days and both flags false. The model assumes no automatic carryover of extensions across a restart and excludes special Article 26 assignments or transfers and administrative penalty periods. For any prior count, `fifteen_left` proves that 45 counted working days after restart followed by ten lawfully suspended working days leave 15 working days without extension.
+
+## Small claims, finality at first instance and mandatory exit
+
+[SmallClaims.lean](../../CnLaw/Semantics/SmallClaims.lean) independently implements the rules indexed by national Norm items i_265–267 and i_270–271 in `Procedural.S003`. It applies Articles 165, 166 and 169 of the [Civil Procedure Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) (fifth amendment in 2023, effective 1 January 2024) and Articles 271–273 and 278–279 of the [Supreme People's Court interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) ([2022 revision](https://www.court.gov.cn/zixun/xiangqing/353731.html), effective 10 April). This verifies a procedural distinction without alleging a defect.
+
+The model covers basic people's courts and their dispatched tribunals. Article 273 separately allows maritime courts to use small claims for maritime and maritime commercial cases, outside this scope. Inputs establish whether the claim seeks payment of money, the facts and respective rights and obligations are clear, the dispute is minor and summary procedure is available (see Articles 256–257 of the interpretation). Any Article 166 bar prevails even with agreement. The bars cover personal relations, determination of property title, a foreign element, required valuation or appraisal, a disputed prelitigation valuation or appraisal, a party of unknown whereabouts, a counterclaim and other unsuitability (`exclusion_priority`).
+
+In fen, A is the amount in dispute and W is the published average annual wage of employed persons for the previous year in the relevant province, autonomous region or municipality directly under the central government. Only before publication does the latest earlier published year apply. The caller verifies region, years and publication status. A missing or zero selected wage prevents classification (`published_first`, `fallback`, `invalid_iff`). A zero claim tests arithmetic only and implies nothing about admissibility.
+
+| Otherwise eligible and W positive | Small claims procedure | W of RMB 100,000 |
+|---|---|---|
+| 2A ≤ W | Applies by law, final at first instance | RMB 50,000 |
+| 2A > W and A ≤ 2W | Requires both parties' agreement, then equally final at first instance | RMB 200,000 |
+| A > 2W | Unavailable even with agreement | RMB 200,000.01 |
+
+`partition` and `outcome` characterize the three mutually exclusive and exhaustive intervals and the effect of agreement in both directions. `cent_boundaries` checks the last whole fen at each limit and the next fen, including odd wages in fen. `tenWan` reproduces the table.
+
+For a pending small claim, `during` returns only the next procedural step. A court finding of unsuitability or a sustained objection requires exit. A counterclaim during proceedings forces exit to other summary rules if available, or transfer by ruling when ordinary procedure is required (`exit_iff`, `counterclaim_exit`). Absent independent grounds for exit, an objection raised before the hearing requires review and, if unfounded, dismissal of the objection by ruling (`objection_review`). Late objections, concurrent rulings, recording oral rulings, dispensing with proof and retrial are outside scope.
+
+## Allocation and collection of Beijing social insurance fund reporting rewards
+
+The official page marks the [Beijing Interim Measures on Rewards for Reporting Social Insurance Fund Violations](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html) (京人社督发〔2022〕50号) as in force. Its metadata lists 30 December 2022 as the implementation date. We follow Article 20, which specifies 1 January 2023 and repeals 京劳社督发〔2008〕101 and 109 on that date. See `CnLaw/Semantics/BeijingFundReward.lean`.
+
+| Articles | Inputs and outcomes | Proofs |
+|---|---|---|
+| 2, 9, 11 | Citizens, legal persons and other social organizations reporting on basic pension, unemployment or work injury funds. Conduct under Articles 5–8 is assessed externally. The eight exclusions span matter and report records. Test personal interests and an alternative complaint route together for each reporter. Exclude matters decided by or already in litigation, arbitration or similar statutory proceedings, and matters whose principal facts and evidence were already known to human resources and social security, discipline inspection and supervision, audit or public security authorities. A prior acceptance or closure requires both lawful and factually sound procedure and conclusions for exclusion. Check each reporter’s supervisory duty on this matter, full civil capacity and specific leads or effective evidence. Require substantiation and closure. | `eligible_iff`, `scope_iff`, `ready_iff`, `duty_blocks` |
+| 10 | Real names are the default. Anonymous reward seekers must volunteer identifying information and valid contact details. Omitting either counts as voluntary waiver. Separate reports follow acceptance order. Joint reports use one approved positive amount in integer fen. | `anonymous_waiver_iff`, `anonymous_iff`, `winner_iff`, `unique_recipient`, `second_accepted_first`, `tied_pair`, `joint_iff`, `joint_none`, `acceptance_example` |
+| 14(3)–(4) | For approved cases, review and contact are due within 5 and 10 working days of closure respectively. The separate 30-working-day claim window starts on receipt of notice. Both valid personal ID and payment instructions are due. Good reason defeats waiver for delay. Express refusal suffices independently. | `agency_remaining`, `waiver_iff`, `no_receipt`, `within_window`, `justified_delay` |
+
+Allocation assumes one matter and at least two distinct, qualifying reporters. Joint reports share leads and ignore individual mailing and acceptance times. An empty list or absent amount leaves allocation unresolved. We infer no tie-break, succession for mixed eligibility or equal split. Working-day indices are supplied externally under applicable rules. Absence of waiver does not guarantee payment. Article 12 pricing and Article 14 assessment, referral, record filing and disbursement remain outside the model.
+
+## Criminal Procedure Law, Articles 55, 56 and 60
+
+[Criminal Procedure Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) (revision effective 26 October 2018, national skeleton `cn_09_001`) · [SPC Interpretation](https://www.court.gov.cn/zixun/xiangqing/286491.html) (Fa Shi [2021] No. 1, effective 1 March 2021) · [CriminalEvidence.lean](../../CnLaw/Semantics/CriminalEvidence.lean)
+
+- Articles 56(1) and 60 and Interpretation Articles 123–126 and 137. After inquiry the court excludes a suspect’s or defendant’s confession, witness testimony or a victim’s statement if it confirms or cannot rule out the relevant illegal method (`statement_excluded_iff`). The court first applies Article 124 to identical repeated confessions influenced by torture. Its two exceptions concern renewed questioning after replacement of investigators and questioning during arrest review, prosecution review or trial. Required warnings, voluntariness and other statutory conditions must be checked in each case.
+- A procedural violation in collecting physical or documentary evidence that may seriously impair judicial fairness requires correction or a reasonable explanation. If neither is possible, exclusion follows (`exhibit_excluded_iff`). Use `unresolvedExhibit` when the court still cannot rule out the Article 56 exclusion ground after inquiry. Pending inquiries and remedies are outside the inputs. Article 56(2) also covers investigation and prosecution review. This model addresses the basis for judgment only.
+- Both paragraphs of Article 55. Inputs concern one defendant and the proposed basis for judgment after separate review of other admissibility issues. In `passes_iff` at least one item other than a confession must survive. The court assesses the remaining record for proof of all facts relevant to conviction and sentencing, verification of all evidence relied on through statutory procedures, and elimination of reasonable doubt on the whole record. Evidence categories alone convey no probative weight. By `excluded_batch_irrelevant`, inserting any excluded batch anywhere leaves the result unchanged.
+
+## Homebuyers seeking exclusion from enforcement and return of the balance
+
+[Supreme People's Court interpretation on actions contesting enforcement](https://www.court.gov.cn/zixun/xiangqing/471731.html) (Fa Shi [2025] No. 10, Articles 11 and 23, effective 24 July 2025). The following maps the rule to `CnLaw/Semantics/HousingConsumer.lean`.
+
+The model assumes the interpretation applies and the court can reach the merits of a non-party's action as a consumer seeking exclusion from enforcement. Inputs represent proven facts, event order and integer fen. Enforcement must target a newly built commercial housing unit registered to the developer against which enforcement is sought. Before seizure the buyer must have signed a lawful, valid written sale contract with the developer or other relevant party. The home must meet the family's residential needs.
+
+| Provision | Boundary checked |
+|---|---|
+| Paragraph 1 | `support_iff` covers priority claims for construction payments, mortgages and ordinary monetary claims alike. Full payment before seizure needs no further payment (`full_payment`). A positive partial payment must comply with the contract. The balance must reach the court for enforcement after seizure and before the close of first-instance oral argument. |
+| Paragraph 1, item 2 | `timely_total_iff` and `single_top_up` check multiple receipts and a single receipt. Only the balance delivered to the court for enforcement counts. Every positive receipt must fall strictly inside the window. Any shortfall fails this paragraph (`shortfall`). |
+| Paragraph 2 | `transfer_iff` requires a request that the judgment debtor complete title transfer registration and satisfaction of paragraph 1. |
+| Paragraph 3 | `return_iff` takes a judgment dismissing the non-party's claims as an independent input. The balance actually delivered for enforcement must be returned promptly, excluding pre-seizure payments. No fixed number of days is assumed. |
+
+`invalid_account` reserves zero prices and overpayments for reconciliation. No amount is output without a positive balance to return, a dismissal judgment and coherent accounts. Failure under paragraph 1 does not imply dismissal. Other grounds, including Article 12 claims following contract termination and Article 13 payment of the principal debt, are outside scope.
+
+## Company Law Article 163 and cumulative financial assistance
+
+[Article 163(1)–(2), 2023 revision](../../corpus/company_law.md#L937) (effective 1 July 2024) maps to [CompanyAssistance.lean](../../CnLaw/Semantics/CompanyAssistance.lean). The model covers a joint-stock company assisting another person to acquire shares in the company or its parent. It excludes employee share ownership plans and director recusals.
+
+| Check | Theorems |
+|---|---|
+| Company interests and either a shareholders' resolution or approval by at least two thirds of all directors on an authorized board | `ready_iff`, `board_iff` |
+| Running checks and the aggregate cap for fixed positive issued share capital without reversals | `check_iff`, `installments_iff` |
+| Zero capital or excessive opening balance, zero entries, the last available fen and the seven-director example | `invalid_opening`, `zero_grant`, `last_fen`, `seven_directors` |
+
+## Knowledge and outer limits for direct administrative actions
+
+[Lean model](../../CnLaw/Semantics/DirectAdminFiling.lean) · [Issue #885](https://github.com/lean-cn-law/lean-cn-law/issues/885). This rule check covers cases governed by the 2026 interpretation.
+
+| Source and version | Filing period in the model |
+|---|---|
+| [Administrative Litigation Law, amended in 2017](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html), Arts. 46 and 48 | With correct notice, the ordinary period for direct filing is six months. A separate five- or twenty-year limit runs from the act. Excluded time and extensions require separate review. |
+| [SPC interpretation of the Administrative Litigation Law, effective 8 February 2018](https://www.court.gov.cn/zixun/xiangqing/80342.html), Arts. 64(1) and 65 | For omitted notice, the model retains the special start at knowledge of the filing period, applies the six months in Art. 46 and imposes a one-year cap. Late knowledge of the contents remains subject to the limit running from the act. |
+| [SPC interpretation on administrative filing periods, Fa Shi (2026) No. 3](https://www.court.gov.cn/zixun/xiangqing/498801.html), Arts. 2, 3 and 11 | From 1 May 2026 this interpretation controls inconsistencies. The ordinary six months and the one-year cap start on the later of knowledge of the contents and of the implementing authority. Twenty years applies only to suits directly challenging the creation, modification, transfer or extinction of ownership, usufructuary rights or security rights in immovables caused by the act. |
+
+Knowledge includes constructive knowledge as determined externally for each claimant. Assume an act effective externally when made and open to direct challenge. With omitted notice, the claimant learns of the period between the joint start and filing inclusive, or demonstrably neither knows nor ought to know it through filing. Only the annual and outer limits apply in the latter case. Missing evidence cannot establish continued ignorance.
+
+`anchor_eq_max` proves the joint start. Under `correct_iff`, `omitted_iff` and `unaware_iff`, timeliness is equivalent to meeting every applicable limit. `annual_binds` and `outer_binds` give conditions under which each cap controls. `last_day`, `past_deadline` and `knowledge_too_late` cover inclusion of the last day, expiry and the outer bar despite late knowledge. Art. 48 of the 2018 interpretation excludes the starting day and moves a holiday deadline to the first day after the holiday. The model excludes cases needing that adjustment. Gregorian anniversaries clip to month end when necessary. Comparisons use integer days.
+
+`timely` checks time alone. Set `eligible = false` for unresolved facts, transitional cases, special periods, reconsideration, inaction, correction or impersonation in marriage registration, erroneous notice, Art. 48 exclusions or extensions, holiday adjustments or submission-time issues (see also Arts. 4–10 of the new interpretation). This or invalid chronology yields `none` by `unresolved_iff`. Other filing conditions remain open.
+
+## Separate shareholder resolution exemptions in a parent–subsidiary absorption
+
+[Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), `corpus/company_law.md` lines 1183–1193. See `CnLaw/Semantics/CompanyAbsorption.lean`.
+
+| Provision | Inputs and result | Proofs |
+|---|---|---|
+| Art. 218 and Art. 219(1)–(2) | The parent survives and the partially owned subsidiary dissolves. Holdings and totals use the same units. Price and parent net assets are in fen. All four exemption combinations are possible | `recombine`, `all_combinations` |
+| Art. 219(1) | Ownership of at least 90% triggers subsidiary eligibility, notice to other shareholders and their right to request a purchase at a reasonable price | `stake_step`, `minority_iff` |
+| Art. 219(2) | Price at most 10% of parent net assets, subject to the articles of association. With 90% ownership, CNY 10 million in net assets and no override, both qualify at CNY 1 million. One yuan more leaves only the subsidiary eligible | `charter_exception`, `last_fen`, `one_fen_step`, `both_limits`, `add_price`, `example_yuan` |
+| Art. 219(3) and Art. 220 | Check board approval for each party omitting a shareholder resolution, and creditor notification and publication for both | `omission_iff`, `resolution_taken`, `both_skipped`, `creditors_both` |
+
+The parent relationship is established. Both companies have positive net assets, a shareholders' meeting and a board. No special rules intervene. Types exclude zero, full or excess holdings, zero price and nonpositive parent net assets. The charter override is externally established. `protection` lists Art. 219(1) safeguards without assessing price fairness or other claims. `procedures` takes verified timely notice (within ten days) and publication (within thirty days) from each party's resolution as inputs. Calendar calculations, the merger agreement, balance sheets, asset inventories and the period for creditors to demand repayment or security remain outside the check.
+
+## Defendant’s extension and supplementary evidence in administrative litigation (`CnLaw/Semantics/AdminLitigationEvidence.lean`)
+
+This rule check covers the combined rules from 8 February 2018. Article 34(1) of the [Administrative Litigation Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) (second amendment, 27 June 2017) places the burden on the defendant and requires production of the normative documents relied upon. The model addresses individual items of evidence. Articles 34 and 163 of the [SPC Interpretation](https://www.court.gov.cn/fabu/xiangqing/80342.html) (2018 No. 1) displace the inconsistent ten-day periods in Article 1 of the [SPC Evidence Provisions](https://ipc.court.gov.cn/zh-cn/news/view-398.html) (2002 No. 21).
+
+| Provision | Executable rule and proofs |
+| --- | --- |
+| Law Art. 36(1), Interpretation Art. 34 | `available_iff` requires prior collection by the time of the act, inability to produce for good cause such as force majeure, written application to the court within fifteen days of receipt of the complaint copy and judicial permission. `application_cutoff`, `no_written_request` and `excluded` delimit access to this extension. |
+| Law Art. 34(2), Interpretation Art. 34 | `timely_iff` and `day15_day16` count from cessation of the cause. `late_like_omitted` and `absent_iff` equate omission with unjustified delay, subject to both affected lawful interests and production by that third party. |
+| Law Arts. 35 and 36(2), Evidence Provisions Art. 2 | `extension_independent` covers both collectors and all three sources. `supplement_iff` and `separate_grants` cover new reasons or evidence from the plaintiff or third party, corresponding evidence at first instance and every combination of permissions. |
+
+Elapsed days are natural numbers after procedural calendar adjustments, with zero on the event date. Chronology and findings are inputs. The Interpretation states the late-production consequence directly. The model preserves the statutory third-party exception and flags a further asserted justification for review (`further_grounds`) without automatic renewal. Failure to qualify for this extension does not imply lateness. Ordinary deadlines, evidentiary weight and case outcomes are outside scope. No defect is claimed.
+
+## Preparation, attempt and voluntary discontinuation
+
+[Criminal Law, Articles 22–24](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 29 December 2023, Amendment XII effective 1 March 2024) are modeled in [CriminalInchoate.lean](../../CnLaw/Semantics/CriminalInchoate.lean). Assume a single uncompleted intentional offense. The court determines commencement, the reason for stopping, voluntariness, causal effectiveness of prevention and harm. Mere intent falls outside the model.
+
+| Circumstances during the offense | Form | Consequence under that article alone |
+|---|---|---|
+| Preparing tools or creating conditions for the offense before execution, interrupted by an external cause beyond the actor’s will | Preparation | May impose lighter or mitigated punishment or grant exemption by comparison with the completed offense |
+| Execution began but failed for reasons beyond the actor’s will | Attempt | May impose lighter or mitigated punishment by comparison with the completed offense |
+| Voluntary abandonment or voluntary and effective prevention of the result | Discontinuation | Must exempt if no harm was caused and must mitigate if harm was caused |
+
+Article 22 paragraph 1 defines preparatory conduct. Restricting the first row by cause is a modeling choice to distinguish final forms. Voluntary abandonment during preparation can also qualify as discontinuation. Four classification equivalences cover the three rows and unresolved causes. Unresolved mixed causes leave both outputs pending. Trying to prevent the result alone does not establish effectiveness. Unknown harm after discontinuation leaves only the penalty question pending (`pending_iff`).
+
+`optional_relief_iff` checks each discretionary measure. The court may decline leniency. Under `mandatory_relief_iff`, `discontinuation_rules` and `harm_changes_rule_iff`, only discontinuation changes its penalty rule when harm switches between absent and present. Offense-specific liability thresholds (e.g. Article 12 of the [judicial interpretation on theft](https://www.court.gov.cn/fabu/xiangqing/5228.html)), joint offenses, other sentencing grounds and the final sentence require separate assessment.
+
+## Ordinary substitute performance and immediate removal
+
+[China’s Administrative Compulsion Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html) was adopted on 30 June 2011 and took effect on 1 January 2012 under Article 71. In `CnLaw/Semantics/SubstitutePerformance.lean`, `sources_live` checks the locations and recorded status in national skeleton S057.
+
+| Provision | Inputs and proofs |
+| --- | --- |
+| Art. 50 | `proceed_iff` requires a lawful order to remove an obstruction, restore the original state or perform a comparable obligation, continued default after the deadline and demand, and actual or prospective danger to traffic safety, pollution or natural resource damage resulting from default. Only the authority or a third party with no interest may perform. |
+| Art. 51(1)(1)–(2) and Art. 69 | `Decision.complete` checks prior service, party name, address, reasons, legal basis, method, time, subject matter, estimated cost and performer. `incomplete_decision` and `no_reminder` exclude omissions. `third_workday` and `holiday_invariant` cover the transition from two to three working days and insertion of a statutory holiday. `stop_iff` gives performance priority. `ordinary_witness` shows a passing case. |
+| Art. 52 | `immediate_iff` covers roads, river channels, navigation channels or public places and spills, obstructions or pollutants. Immediate removal must be necessary and the party unable to clear the material. See `refusal_insufficient` and `road_spill`. After execution, `duties_discharged_iff` independently checks immediate subsequent notice and lawful handling when the party was absent. |
+
+Facts are assumed established. The model uses a minimum lead of three working days. The counting interval, adjusted work schedule and day classifications are supplied externally. The ordinary check ends before execution. It does not assess Article 51 supervision, signatures or seals, costs and exceptions, or lawful methods. No blanket waiver of other requirements follows for immediate removal.
+
+## Candidates for domestic investment of the National Social Security Fund
+
+[Order No. 117 of the Ministry of Finance and the Ministry of Human Resources and Social Security](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), signed on 27 November 2026, Arts. 2 and 59. [NssfAdmission](../../CnLaw/Semantics/NssfAdmission.lean) screens candidates for the Council’s domestic investments using a validated calendar date (YYYYMMDD), verified amounts in fen and completed years. It returns `none` before 1 January 2027. On that date this version takes effect and the interim measures under Order No. 12 are repealed. The model makes no assessment under the earlier rules.
+
+- Arts. 23 and 25 require a professional investment management institution with independent legal personality, domestic registration, regulatory approval for establishment and qualifications such as fund or asset management. Paid-in capital must reach RMB 100 million, net assets RMB 1 billion and domestic securities investment management experience five years. Management must be prudent, operations compliant, and asset management performance and financial condition good.
+- Arts. 31 and 33 cover commercial banks and other financial institutions. They require RMB 8 billion in paid-in capital, professional custody capability, sufficient dedicated staff familiar with custody, extensive custody experience, safe and efficient clearing and delivery, and good IT service and support. By `custodian_independent`, changing only net assets and years of securities investment management leaves custody screening unchanged.
+- Arts. 25(4)–(5) and 33(3)–(4) both require good reputation, no major violations in the last five years, no major administrative penalty from financial regulators, sound corporate governance, risk management and internal controls. The penalty condition is assessed separately under the applicable interpretation without assuming a lookback period. By `compliance_veto`, failure of either compliance condition rules out both roles.
+
+`outside_iff`, `pass_iff`, `fail_iff` and `pending_iff` characterize all outcomes. Once effective, any confirmed failure defeats eligibility. Otherwise unresolved facts keep the result pending until all requirements are confirmed. Actual entrustment and contractual performance under Arts. 23 and 31 are outside the application prerequisites. Arts. 24 and 32 separately require publication of recruitment information, expert review with sufficient independent members by reference to government procurement rules, a vote on recommendations, a collective Council decision and publication of the result. The model neither infers appointment nor checks contracting, filing or mutual independence under Arts. 12 and 13.
+
+## Requesting partition and choosing the method (Civil Code Arts. 303–304)
+
+[Official Civil Code of the People's Republic of China](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021), checked against `corpus/civil_code_property.md`. The table maps `CnLaw/Semantics/CoOwnershipPartition.lean`, which reuses `CoOwnershipPreemption.CoOwnershipKind`.
+
+| Provision | Decision on a unilateral request | Theorems |
+|---|---|---|
+| Art. 303 | A binding agreement against partition to preserve co-ownership requires a serious reason necessitating partition for an exception. With no agreement or unclear terms, a co-owner by shares may request partition at any time. A joint co-owner needs either loss of the basis for joint ownership or a serious reason necessitating partition. | `request_iff`, `binding_iff`, `unclear_eq_absent` |
+| Fixed-term example under Art. 303 | `fixedTerm` counts full contractual years elapsed since the start. The general rule applies at zero duration or upon expiry, assuming no further agreement. | `fixedTerm_request_iff` |
+| Arts. 303 and 304(1) | Ineligibility ends this path. For an eligible request, talks on the method may be pending, successful or unsuccessful. Only failed talks trigger the statutory fallback. | `blocked_iff`, `pending_iff`, `agreed_iff`, `fallback_iff` |
+| Art. 304(1) | Under the fallback, divisible property must be partitioned in kind if doing so preserves value. Difficulty of division or diminution in value requires division of the monetary equivalent or the proceeds of auction or sale. | `inKind_iff`, `proceeds_iff`, `fixedTerm_inKind_iff`, `duringTerm_diminution` |
+
+The agreement's effect, serious need, basis of co-ownership, divisibility and loss of value are external findings. Divisibility is classified as either divisible or difficult to divide. Special rules, consensual partition by a separate agreement, the specific means of conversion to money and allocation ratios are outside scope. Art. 303 requires compensation for harm caused to other co-owners by partition. Art. 304(2) requires the other co-owners to share losses from defects in property received on partition. Both consequences are outside the model and neither is a prerequisite for requesting partition or choosing a method.
+
+## Public notice for lost bills and claims after expiry
+
+The [Lean module](../../CnLaw/Semantics/LostBillNotice.lean) applies Arts. 85 and 229–233 of the [Civil Procedure Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) (2023 amendment effective 1 January 2024) and Arts. 442 and 446–450 of the [SPC interpretation](https://www.court.gov.cn/zixun/xiangqing/353651.html) (revision effective 10 April 2022). Art. 448 cites former Art. 228 paras. 2–3, now Art. 232 paras. 2–3.
+
+| Rule and facts | Executable decision and proofs |
+|---|---|
+| Art. 229 and interpretation Art. 442. Only the last lawful holder before theft, loss or destruction of an endorsable bill is covered. Other statutory matters remain outside scope | `inScope` and `outside_iff` also exclude premature expiry and request deadlines on or before expiry |
+| Art. 230 and interpretation Art. 447. Count consecutive days starting the day after publication. Take the later of publication plus 60 and payment due date plus 15 | `meets_both_iff`, `least_expiry`, `sixty_days_exact_iff` and `payment_controls_iff` establish equivalence, minimality and the day 45 crossover |
+| Art. 232 and interpretation Arts. 448–449. Notify both sides for production and inspection, reject a mismatch, terminate on a valid matching claim. Applicant or claimant may sue | `assess`, `inspection_and_mismatch`, `valid_claim`, `late_claim_preempts_judgment`, `day71` |
+| Art. 233 and interpretation Art. 450. Where nobody claimed or rejection left no pending claim, use actual expiry and the one-month request period | Private helper `unopposed`, `no_automatic_judgment`, `request_window`. Judgment here denotes the required next step, without assuming rendition or publication |
+
+Arts. 25, 27 and 32 of the [SPC rules on bill disputes](https://cicc.court.gov.cn/html/1/218/62/84/12842.html) (2020 revision) confirm standing, applications after the presentment period and both limits. Assume lawful acceptance and publication and a known payment date. Supply actual expiry and the resulting request deadline after external calendar-month, holiday, mailing and extension checks under Arts. 85–86. The demo uses day 101 without fixing a month's length. Verify procedural status, same-day event order and timely valid requests externally. Use `ended` if proceedings have terminated for failure to apply in time. `before_notice` and `closed_cases` separate events before publication, after termination and after judgment. The model leaves payment suspension and transfers under Art. 231, the pledge and discount exception under Art. 33 of the bill rules and post-judgment litigation under Art. 234 outside its conclusions.
+
+## Voting and judicial recognition of a bankruptcy compromise
+
+[Enterprise Bankruptcy Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html), adopted 27 August 2006 and effective 1 June 2007, Arts. 59, 61(1)(7) and 97–99. [Corpus](../../corpus/enterprise_bankruptcy_law.md) · [Lean model](../../CnLaw/Semantics/BankruptcyCompromise.lean)
+
+Three eligible creditors each hold an unsecured claim of CNY 200,000. All attend and two vote in favor. A fourth creditor with a fully secured claim of CNY 800,000 retains priority and attends to oppose the agreement. That creditor has no vote on this motion. Two votes exceed half of three, and CNY 400,000 is exactly two thirds of CNY 600,000. The motion passes. Adding an absent unsecured creditor owed just one fen pushes the share below the threshold (`boundary_result`, `absent_fen_tips_vote`).
+
+- Arts. 59, 61 and 97. The complete roll consolidates claims into one row per creditor in positive integer fen. It covers lawfully filed, determined claims that are either unsecured or fully secured by specific assets of the debtor with priority retained. Attendance includes valid proxies. The exception for provisional court valuation, partial security, mixed claims and waiver of priority are outside scope. By `secured_insert`, adding such a secured creditor anywhere leaves the vote unchanged. The headcount covers eligible attendees while the amount denominator includes all unsecured claims (`passes_iff`, `total_eq_unsecured`). Exactly half the votes fails. At exactly two thirds by value, headcount decides. Insufficient value in attendance defeats even unanimous support among attendees.
+- Arts. 98 and 99. The vote has taken place. Judicial review status is supplied externally. After passage, a pending ruling leaves review open. Recognition by court order entails termination of the compromise proceedings and public announcement. If the vote fails or the court refuses recognition after passage, the court must order termination of the proceedings and declare the debtor bankrupt (`passage_alone`, `recognition_iff`, `bankruptcy_iff`). The model covers procedural outcomes only and omits the administrator’s handover and reporting duties.
+
+## Insurance nondisclosure, termination deadlines and premium refunds
+
+[PRC Insurance Law, Article 16, third amendment of 24 April 2015](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) and [SPC Insurance Law Interpretation II, Articles 5–8, revised in 2020](https://cicc.court.gov.cn/html/1/380/385/12841.html). The model covers ordinary commercial insurance contracts concluded on or after 1 January 2021 to which these texts apply. The inquiry must concern the subject matter insured or the insured person. See `CnLaw/Semantics/InsuranceDisclosure.lean`.
+
+| Provision | Inputs and consequences | Theorems |
+|---|---|---|
+| Article 16(1), (2), (6) and Interpretation Articles 5–7 | `grounds` requires intentional or grossly negligent nondisclosure of a fact known to the applicant at contracting, within the inquiry and material to acceptance or a higher rate. The insurer bears the burden on disputed scope and content. A catch-all question on the application must contain specifics. Prior knowledge at contracting or continued collection of premiums after the insurer knew or should have known of the omission following formation bars this route | `excluded`, `available_iff` |
+| Paragraphs 3 and 6 | `Timing` counts thirty days from actual knowledge of the ground and two years from formation. Using `CivilTimeLimits.afterCutoff`, day counting starts the following day. Supply any extension in days for the short period, the adjusted two-year deadline and whether each applicable closing time has passed. The cutoff itself is inclusive. Payment for an insured event is express after two years or where the insurer already knew at contracting | `either_expired`, `day30_31`, `payment` |
+| Paragraphs 4, 5 and 7 and Interpretation Article 8 | `assess` distinguishes exercise, direct denial without exercise and a separate agreement on both denial and continuation. Express payment duties under paragraphs 3 and 6 are flagged first. Agreement validity requires separate review. Following effective termination, intent permits denial and retention. Gross negligence requires serious impact on occurrence for denial with a refund | `direct_denial`, `keep_iff`, `refund_iff`, `no_serious_impact`, `year_one` |
+
+Each evaluation concerns one omission, the first exercise or direct denial and a covered event preceding it. Other requirements such as effective notice are assumed satisfied. Gross negligence without serious impact yields only termination if otherwise available. An unsupported denial decides neither other defenses nor refunds. Special age misstatements, other grounds and transitional cases are outside scope.
+
+## Property insurance subrogation and the family member exception
+
+[Insurance Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html), third amendment effective 24 April 2015, Articles 60–62. See `CnLaw/Semantics/InsuranceSubrogation.lean`. The model covers non-marine property insurance where a third party damages the insured property, causes the insured event and bears full liability for a single quantified loss. It assumes established status, intent and liability, with no prior waiver, other defence or special agreement.
+
+- Article 60(1)–(3). All amounts are in fen. Prior third-party compensation cannot exceed the loss. Subtract it to obtain the outstanding balance. The insurer may make a corresponding deduction. We use actual payment without deducting twice. For ordinary parties, `claims` caps subrogation at the lesser of payment and balance. The insured retains the balance less payment, floored at zero. Excess payment tests the cap only, without assessing its legality. `limits`, `ordinary_partition` and `payment_shift` prove both caps, non-overlap and the effect of an increase in payment.
+- Article 61(2). Under `waiver_iff`, this paragraph voids the insured’s waiver of the claim against the third party when payment has already occurred and the insurer has not consented. Other cases carry no inference of validity. Pre-payment waiver under paragraph 1 and deductions or repayment for impairment under paragraph 3 are outside scope.
+- Article 62. `protected_claims` and `intentional_claims` cover family members and constituent members of the insured. The bar applies unless the member intentionally caused the event. It does not increase the uninsured balance.
+- [SPC Insurance Law Interpretation IV](https://cicc.court.gov.cn/html/1/218/62/84/12841.html) (2020 revision effective 1 January 2021), Articles 7–11, inform the scope. The model assumes an existing underlying claim and excludes special policyholder cases, pre-contract waiver, later third-party payments and their timing relative to notice, failure to assist and repayment.
+
+## Anti-Monopoly Law Article 24, presumption of dominance (`CnLaw/Semantics/MarketDominance.lean`)
+
+The [2022 revision](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_f0fae9eb3a684fc39e84d89eabfc2caa.html) applies from 1 August 2022 under the [amending decision](https://wb.flk.npc.gov.cn/flfg/PDF/5098a04f5a264b2cbe3084ac3157a3a4.pdf). See Economic S041 in the national library, `s_24` and `i_34` through `i_36`.
+
+- `assess` evaluates one specified group in input order. External verification establishes one relevant market, accurate shares and no double counting. Distinct undertakings may have equal shares. Missing verification, a zero denominator, a numerator sum exceeding the denominator or a group outside the range of one to three yields `none` (`invalid_iff`).
+- For paragraph 1, items 1–3, `reaches` uses cross multiplication with a common denominator. The inclusive thresholds are 1/2, 2/3 and 3/4 respectively (`single`, `pair`, `triple`). Under paragraph 2, `jointMember` excludes only members below 1/10 (`tenth_included`). If a qualifying pair has one such member, the other qualifies alone (`pair_survivor`). In a qualifying triple, the original total still counts even if the remaining pair falls short of 2/3 (`triple_only`, `examples`).
+- Under paragraph 3, `mustNotFind` bars a finding of dominance when the presumption was available and applied and evidence establishes the undertaking lacks dominance. A false result leaves the question of dominance open (`rebuttal_iff`).
+
+Evidence assessment is external. Article 34 of the [Supreme People's Court interpretation on civil monopoly disputes](https://www.court.gov.cn/zixun/xiangqing/435721.html), effective 1 July 2024, allows rebuttal of joint dominance by showing either a lack of consistent conduct alongside substantial competition among the undertakings or effective competitive constraints from outsiders on the group as a whole. The model leaves those facts and the multifactor assessment under Article 23 of the Law and Article 13 of the [SAMR provisions on abuse of dominance](https://ipc.court.gov.cn/zh-cn/news/view-6251.html) to the decision maker.
+
+### Necessity and monetary limits on advance execution in civil proceedings
+
+Articles 109–111 of the [Civil Procedure Law (2023 amendment effective 1 January 2024)](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) and Article 169 of the [Supreme People's Court Interpretation on the Application of the Civil Procedure Law (2022 amendment effective 10 April 2022)](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) govern this model of ordinary civil proceedings. `CnLaw.Semantics.CivilAdvanceExecution` checks a single divisible monetary claim in whole fen.
+
+- **Articles 109 and 110(1) and Interpretation Article 169**　`prerequisites_iff` requires a party's application. The court may act only after case acceptance and before final judgment. Claims for support of elders, maintenance, child support, survivor benefits, medical expenses or remuneration for work qualify by category. Other claims require an emergency necessitating advance execution (`other_requires_emergency`). All categories require clear rights and duties, serious harm to the applicant's livelihood or production or business operations without relief, and a respondent capable of performance. Emergency circumstances under Interpretation Article 170, serious impact, capacity and urgent need are separate external assessments.
+- **Article 110(2)**　The court may order security. The model rejects an application on this ground precisely when the applicant fails to furnish security as ordered (`reject_iff`). Both furnishing it as ordered and having no such order satisfy this condition. `unavailable_iff` covers the remaining cases where payment is unavailable, including a zero claim or zero urgent need.
+- **Interpretation Article 169**　For the same claim, with the other conditions satisfied, `permits_iff`, `ceiling_iff` and `ceiling_is_greatest` bound each positive amount by both the sum claimed and the urgent needs of daily life or production or business operations. The lesser amount is attainable at the court's discretion. For medical expenses of RMB 80,000 claimed and RMB 30,000 urgently needed, even one fen above RMB 30,000 exceeds the limit. Reducing the claim to RMB 20,000 lowers the ceiling to RMB 20,000 (`medical_boundary`). No positive award is available if the respondent lacks capacity to perform (`no_capacity`).
+- **Article 111**　For the same advance execution order, assume a dissatisfied party meets the procedural requirements. The first request exhausts that party's single opportunity for reconsideration. The request itself neither stays enforcement nor changes the amount ordered. Independent grounds affecting enforcement are outside the model (`review_none_iff`, `review_once_no_stay`).
+
+This rule check excludes nonmonetary relief, labor arbitration, compensation for property loss if the applicant loses, and the time limits, review outcomes and interested-party procedure covered by Interpretation Articles 171–172.
+
+## Criminal Law Articles 76–77 and revocation of probation (`CnLaw/Semantics/CriminalProbation.lean`)
+
+This rule check covers Articles 76–77 of the [PRC Criminal Law as amended on 29 December 2023](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf) (effective 1 March 2024, pp. 10–12). It makes no finding of legislative defect.
+
+Assume a valid suspension and verified facts. Each row gives a separate input to `assess` for the same final day of probation.
+
+| Facts | Consequence | Universal theorems |
+| --- | --- | --- |
+| A new offence is committed that day and discovered after expiry | Revoke, adjudicate the new offence and combine sentences under Article 69 | `new_iff`, `late_discovery` |
+| An unadjudicated offence committed before pronouncement comes to light that day | Revoke, adjudicate the earlier offence and combine under Article 69 | `omitted_iff`, `last_discovery` |
+| The sole event is a serious breach that day of a prohibition in force under the judgment | Revoke and execute the original sentence | `original_iff`, `last_prohibition` |
+| A non-serious breach during probation is the only event and no other ground applies | Community correction during probation, followed at expiry by non-execution of the original sentence and a public announcement | `minor_like_clear` |
+
+### Inputs and proof limits
+
+- Under Article 73(3), probation begins on the day the judgment becomes final. Supply the verified start and last included instant. Both endpoints count. Natural numbers order instants, including events on the same day. The earlier offence must strictly precede pronouncement and remain unadjudicated at discovery. An earlier offence first discovered after expiry or an act between pronouncement and finality returns `outsideScope` for separate assessment. See `breach_outside_iff` for breaches outside probation.
+- `expired` records whether probation has ended at assessment. Use the clear record and non-serious breach branches only with a complete record and no other ground for revocation. Expiry does not preclude retrospective assessment of a verified new offence committed during probation. Additional penalties remain enforceable under Article 72(3).
+- Article 77(2) covers laws, administrative regulations, probation supervision rules of relevant State Council departments and prohibitions in the judgment. Seriousness is determined externally. Account for the procedures and specific grounds in Articles 542–543 of the [Supreme People's Court interpretation of the Criminal Procedure Law](https://www.court.gov.cn/zixun/xiangqing/286491.html) (effective 1 March 2021). Never split repeated breaches into isolated minor events. Concurrent grounds, revocation proceedings and other sanctions are outside the model.
+- `crime_consequence` rules out merely executing the original sentence for any qualifying offence. After adjudication, `combinedPlan` passes two individual sentences to the existing Article 69 model. For crime inputs, `plan_available_iff` shows that a plan is available exactly when the applicable timing and adjudication tests hold and both sentences pass that model's checks. Failure to compute a plan leaves the duty to revoke intact. The court retains sentencing discretion.
+
+---
+
+## Ordinary administrative reconsideration hearings (`CnLaw/Semantics/ReconsiderationHearing.lean`)
+
+The [Administrative Reconsideration Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html) (revised 1 September 2023, effective 1 January 2024, national skeleton S036) and the [Ministry of Justice measures on ordinary reconsideration hearings](https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qsfj/fdzdgknr/zcwj/art/2024/art_7b2a9c45b63049f7bb74262274cc147c.html) (司规〔2024〕1号, issued 3 April 2024, effective upon publication under Article 20) supply distinct rules. This check assumes ordinary procedure. It decides neither procedure selection nor the merits and registers no defect.
+
+| Authority | Executable checks and proofs |
+|---|---|
+| Law Art. 50(1)–(2), Measures Arts. 2–3 | `mandatory_iff` gives priority to any major, difficult or complex case. Classification under the listed and residual categories is external. `discretionary_iff` uses the statutory disjunction of institutional necessity and applicant request. Article 3(2) of the Measures specifically addresses a request followed by a finding of necessity. `noGround_iff` means only that this article supplies no ground. |
+| Law Arts. 50(3), 51(1), 88, Measures Arts. 4, 7 | `preparation_iff`, `shortfall` and `major_boundary` check one chair, at least two hearing officers (both roles staffed by reconsideration personnel) and one recorder. Every organized hearing requires written notice to all parties of the time, place and proposed matters at least five working days in advance. A major case with 1/2/1 staff and complete notice five working days ahead passes. One hearing officer or four working days fails. |
+| Law Art. 51(2), Measures Arts. 6, 13, 15 | For an organized hearing with notice to the applicant, `absence_effects` and `refusal_preserves_mandate` distinguish deemed waiver of the hearing right from proceeding in absentia upon unjustified refusal by the applicant. The original duty stands. Absence alone does not establish refusal. Possible suspension for justified inability to arrive on time and unauthorized departure without justification are separate rules outside this test. |
+| Law Art. 51(3), Measures Art. 5 | `personal_attendance` and `substitution_iff` check attendance by the respondent’s head. Inability to attend requires an explanation and delegation to appropriate staff to attend. The Measures also require filing written authorization before the hearing starts. |
+
+The verified lead time excludes statutory holidays. Supplementary time and service rules under Article 88(1), distinct identities, recusal, changes to notice and actual preparation of minutes require separate review.
+
+## Copyright in works created in the course of employment
+
+[Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html), Articles 11(3) and 18 (2020 amendment effective 1 June 2021), and [Implementing Regulations](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999), Articles 11–12 (2013 revision effective 1 March 2013). Article 11 of the Regulations cites former Article 16, renumbered Article 18 by [item 12 of the amendment](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html).
+
+[EmploymentWork.lean](../../CnLaw/Semantics/EmploymentWork.lean) takes established facts as inputs.
+
+- `outside_iff` limits the model to natural persons creating works to perform duties for a legal person or unincorporated organization. It excludes works directed by the organization, expressing its will and created under its responsibility, where the organization is deemed the author.
+- `split_iff` covers three alternative grounds for the author to retain attribution and the organization to hold all other copyright rights. The first requires a qualifying work (engineering or product design drawings, maps, schematic drawings, software and similar works), primary reliance on funds, equipment or materials specifically supplied for creation, and organizational responsibility. The second covers staff of newspaper or periodical publishers, news agencies, radio stations and television stations. The third covers ownership vested in the organization by law, administrative regulation or contract. Rewards are discretionary. The reach of similar categories and any other special rules must be established separately.
+- `ordinary_iff` and `nonordinary` isolate the ordinary case. The author holds copyright and the organization has priority of use within its business scope. The model addresses only third-party licensing by the author. Whether the use matches the organization's mode of use is an external finding.
+- `restriction_iff`, `sharing_iff` and `no_bar_iff` characterize the bar absent consent, sharing proceeds in agreed proportions with consent, and absence of this particular bar. No ratio is presumed. `delivery_to_expiry` and `rights_invariant` check delivery, expiry and unchanged ownership. Input counts completed months since delivery, with 0 including delivery and 24 meaning the two-year period has expired. The final day and cutoff must be established externally. Subtracting calendar month numbers is insufficient.
+
+## Automated marketing choices and the scope of refusal
+
+[Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), adopted 20 August 2021, effective 1 November 2021, Article 24(2)–(3). In `CnLaw.Semantics.AutomatedDecision`, `source_locations` checks the paragraph positions and in-force status of national entries `Economic.S064` (`i_34`, `i_35`).
+
+Applicability under Articles 3 and 72 is assumed. Personal or family affairs of natural persons are excluded and special rules for government statistics and archives are handled separately. Whether the activity meets Article 73(1)(2)'s definition of automated decision-making, how convenient refusal is and whether the impact on individual rights and interests is significant are external findings. Each `Outreach` represents one activity. Assess independent channels separately.
+
+| Check | Rule and proof |
+|---|---|
+| Paragraph 2, `choice` | Either automated information pushes or automated commercial marketing to individuals trigger the check. A concurrent option independent of personal characteristics, a convenient means of refusal or both suffice. Only the absence of both fails. Non-applicability is separate. See `met_iff`, `missing_iff`, `outside_iff`. |
+| Paragraph 3, `rights` | A significant decision made through automated decision-making triggers both the right to request an explanation and the right to refuse a solely automated process. A mixed process still qualifying as automated retains the explanation right, but the current decision falls outside the solely automated category. See `rights_iff`, `major_decision_modes`. |
+| Both paragraphs, `assess` | `choice_independent` and `rights_independent` establish independence in both directions. By `repair_preserves_rights`, adding either safeguard after failure satisfies the choice check while preserving the decision results. |
+
+Paragraph 1 requires separate checks for transparency, fair and impartial outcomes and unreasonable differential treatment. Items IX(4) and (5) of the annex to the [Personal Information Protection Compliance Audit Measures](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm) (effective 1 May 2025) separately address refusal and explanation safeguards for significant decisions and choices for pushes and marketing. For automated pushes by online platform providers, Article 42 of the [Network Data Security Management Regulations](https://cqca.miit.gov.cn/zwgk/zcwj/flfg/art/2026/art_9d4083d322864ee4a9640ab21b20edb8.html) (effective 1 January 2025) separately requires controls including disabling personalized recommendations, refusing pushes and deleting user tags.
+
+---
+
+## Recovery of overpaid basic pension by repayment and offset
+
+Article 46 of the Social Insurance Administration Regulations took effect on 1 December 2023. The administering agency orders the return of excess social insurance benefits. Where lump-sum repayment is difficult, Article 46 permits repayment in instalments under an agreement or offset against later benefits or the balance of an individual account. The pinned corpus contains the whole article, located at paragraph 1, path `[1]`. Article 55 separately addresses fraudulent claims on social insurance funds. A Shanghai administration notice illustrates offsetting the unpaid portion when settling certain benefits. [State Council Order No. 765](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [National administrative regulations database](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) · [Pinned text](../../corpus/social_insurance_administration_article_46.md) · [Shanghai administration notice](https://rsj.sh.gov.cn/tsbjhzsgg_17345/20260928/a4cf7a3fc1bf440fafe20f07ed27bef1.html)
+
+| Provision and verification scope | Model and theorems |
+|---|---|
+| Article 46(1), pinned article and paragraph | `source_article` |
+| The ledger is bound to one debt identifier and reconciles that debt in integer fen. The balance plus posted recoveries equals the assessed overpayment. Both channels share transaction identifiers, each of which can be posted at most once. | `reconcile`, `reconcile_accounting` |
+| Missing debt or complete history and incomplete entries require review. The ledger rejects a mismatched debt, duplicate identifier, zero amount, or amount above the balance. A settled ledger rejects every entry. Even one fen above the balance is rejected. | `missing_facts_pending`, `incomplete_entry_pending`, `post_rejected_iff`, `post_balance_boundary`, `zero_balance_blocks_post` |
+| A CNY 1,800 repayment against CNY 4,800 leaves CNY 3,000. A proposed CNY 3,500 offset is rejected in full. An offset of exactly CNY 3,000 clears the balance. Resubmitting the first transaction is also rejected. | `updated_balance_examples` |
+
+The administering agency supplies the complete history in chronological order, assigns a stable identifier shared across channels for each underlying transaction, and confirms the debt allocation, channel and amount. The model verifies ledger conservation. Permitted sources of offset, instalment rates and amounts, the validity of repayment agreements, and fraud determinations are external inputs or decisions. The balance is an accounting ceiling, and the actual offset amount depends on applicable rules and confirmed facts. [Lean model](../../CnLaw/Semantics/PensionOverpaymentRecovery.lean) · [Tracking issue #462](https://github.com/lean-cn-law/lean-cn-law/issues/462)
+
+## Annual personal pension contribution deduction and separate withdrawal tax
+
+Ministry of Finance and State Taxation Administration Announcement No. 21 of 2024 is dated December 12, 2024. Section I applies the tax preference nationwide from January 1, 2024. The personal pension scheme was rolled out nationwide on December 15, 2024, and Section VI provides that the 36 pilot cities or areas follow this announcement uniformly from its publication date. The pinned corpus contains Section I in full and records the start date of its tax preference. The model maps to path `[1]` under `sec_1`. The caller verifies which rules apply on the relevant dates. [Official announcement](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5237110/content.html) · [Ministry of Finance gazette](https://www.mof.gov.cn/gkml/caizhengwengao/wg2024/wg202412/202503/P020250325406179296724.pdf#page=7) · [Rollout notice No. 87 of 2024](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html) · [Pinned corpus](../../corpus/personal_pension_tax_notice.md#L9)
+
+| Provision | Inputs and result | Theorems |
+|---|---|---|
+| Section I, contributions, with deduction evidence under Section II | Supply the verified deduction base (comprehensive or business income) and the supported total actually paid into the person's personal pension account for one tax year. The deductible amount is the lesser of the total paid and CNY 12,000. Either missing fact leaves the deduction pending. | `contribution_pending_iff`, `contribution_at_or_below_limit`, `contribution_at_or_above_limit`, `contribution_boundaries` |
+| Section I, withdrawals | Supply the verified amount of an approved withdrawal. It is taxed separately at 3%, with zero added to comprehensive income. Without a verified amount the result is pending. The announcement also classifies the tax paid under the wages and salaries item. | `withdrawal_pending_iff`, `withdrawal_separate`, `withdrawal_zero_and_one_fen` |
+
+For a wage earner who paid CNY 8,000 during the year, the deductible amount is CNY 8,000. An approved withdrawal of CNY 10,000 incurs separate tax of CNY 300 and adds zero to comprehensive income. Each stage uses its own facts and can be evaluated when the other is pending. The theorem `acceptance_example` checks both results. Inputs are in whole fen, and the withdrawal tax is expressed exactly in hundredths of one fen. Settlement rounding, evidence and filing procedures, the investment stage, and withdrawal eligibility and timing are outside the model's scope. [Model and proofs](../../CnLaw/Semantics/PersonalPensionTax.lean) · [Issue #463](https://github.com/lean-cn-law/lean-cn-law/issues/463)
+
+## Regulations on Labor Security Inspection, Article 20 · Two-year investigation time bar
+
+State Council Order No. 423 was promulgated on November 1, 2004 and took effect on December 1, 2004. Both paragraphs of Article 20 were checked against the order published by the Beijing municipal government, the State Administration for Market Regulation, and the National Database of Administrative Regulations. The body checksum is pinned to the Beijing publication. [Corpus](../../corpus/labor_inspection_regulation_article_20.md) · [SAMR](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_88c06f0e9d2e4653b74ebd1409854ecd.html) · [National Database](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128)
+
+| Paragraph | Model symbols | Verification |
+|---|---|---|
+| 2 | `startDates` | `oneOff_start`, `continuing_start`, and `unresolved_start`. Time runs from occurrence for a one-off violation and from cessation for a violation found to be continuous or continuing. An unresolved classification, a missing cessation date, or inconsistent dates require review. |
+| 1 | `lastDay`, `assess` | `barred_iff` and `notBarred_on_lastDay`. The time bar applies after expiry only when all three channels have been checked for timely events. Timely discovery by the labor security administration, a report, or a complaint independently prevents the bar. Relevant events during the continuing violation also count. |
+
+The model assumes Article 20 applies and uses the Gregorian calendar baseline. It includes the second anniversary as the last day and uses month-end when the corresponding day is absent. A special rule that could change the deadline requires separate review under the applicable rule. Classification of the conduct and the event history require findings in the individual case. After expiry, the model returns review required if the available facts cannot resolve the time bar. Any known timely event prevents the bar. A known late event rules out earlier events in its channel only if confirmed to be the first. Labor arbitration limitation, other complaint admissibility requirements, and the merits are separate questions. Article 18(1)(1) of the implementing provisions, as amended in 2022, imposes a separate two-year condition for admitting a complaint. For example, timely discovery by the administration prevents the Article 20 bar, while admissibility of a later complaint still requires a separate assessment. [Ministry rule](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020230918620876273277.pdf)
+
+A violation occurs in January 2022 and is first complained of in January 2025. A one-off violation with no earlier discovery or report is barred. A violation found to have continued until December 2024 is within the time limit. [Lean module](../../CnLaw/Semantics/LaborInspectionPeriod.lean)
+
+## Beijing’s 2025 basic pension adjustment for retirees, Part II(3)
+
+The Beijing municipal human resources and social security and finance bureaus issued [京人社养发〔2025〕6号](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250728_4160549.html), a local administrative normative document dated 25 July 2025 and published on 28 July. The model covers only the 2025 adjustment effective from 1 January. [Social Insurance Law, Article 18](../../corpus/social_insurance_law.md) establishes the regular adjustment mechanism. [National Notice 人社部发〔2025〕38号](https://app.www.gov.cn/govdata/gov/202507/10/532540/article.html), Parts III and V, prescribes the approach and requires local plans to be filed with and agreed to by both ministries. Beijing sets the amounts. Central and state organs in Beijing and their affiliated public institutions follow a separate ministerial plan.
+
+The [unnumbered notice](../../corpus/beijing_pension_adjustment_2025.md) includes the continuation on top-ups at path [2, 3]. Eligibility under Parts I and IV is determined externally, including Beijing employee pension insurance coverage, retirement formalities by the 31 December 2024 cutoff and special cases. Input is the original monthly basic pension in integer fen. The calculation excludes items (1), (2) and all other adjustments.
+
+| Rule | `CnLaw.Semantics.BeijingPensionAdjustment2025` |
+|---|---|
+| Add CNY 18 up to and including CNY 7,118 and CNY 3 above it | `beforeTopUp`, `lower_band` |
+| Only upper-band results below CNY 7,136 receive a top-up. Original pensions qualifying for it run from CNY 7,118.01 through 7,132.99 | `adjusted`, `top_up_iff` |
+| The result equals CNY 7,136 exactly for original pensions from CNY 7,118 through 7,133. Above that range add CNY 3. The resulting subtotal is nondecreasing everywhere | `plateau_iff`, `upper_tail`, `adjusted_mono`, `examples` |
+
+## Pension contributions for older unemployment benefit recipients
+
+[Joint Notice No. 76 of 2024](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html) (26 October 2024) · [Corpus](../../corpus/older_unemployed_pension_notice.md) · [Lean module](../../CnLaw/Semantics/OlderUnemployedPension.lean)
+
+| Source | Test | Theorems |
+|---|---|---|
+| Parts I and V | Current benefits include lawful extensions for people still unemployed after exhaustion. Fewer than 12 full months must remain before statutory retirement age. Reaching that age or any statutory ground for stopping benefits ends support. | `extension_parity`, `too_early`, `cessation` |
+| Part II | The person enrolls individually in enterprise employee basic pension insurance and pays where benefits are received. The unemployment insurance fund covers the local minimum contribution for flexible workers. The individual covers the nonnegative excess in fen. | `split_iff`, `conserved`, `at_or_above_minimum`, `zero_payment` |
+| Closing paragraph (indexed as 6[3]) | 1 January 2025 through 31 December 2039 inclusive, tested by contribution year. | `outside_window` |
+
+Pass complete `Facts` to `assess`, or `none` if any key fact is missing. Confirmed nonpayment excludes support. For otherwise eligible cases, a zero minimum or a positive payment below the minimum triggers review as an evidence check (`pending_iff`, `excluded_iff`). Less than one full month remaining is distinct from reaching retirement age. Retirement timing, receipt, statutory grounds for cessation and local rates are external inputs. The model does not determine entitlement to extensions or approval of claims.
+
+## Social insurance registration for foreign workers in China (`CnLaw/Semantics/ForeignWorkerRegistration.lean`)
+
+[Interim Measures for Participation in Social Insurance by Foreigners Employed in China](../../corpus/foreign_worker_insurance.md), as amended by Order No. 54 effective 23 December 2024. The corpus covers Articles 1–12 and excludes the numbering annex. [Ministry text](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020241230654943443262.pdf)
+
+| Provision and verified facts | Registration rule | Lean theorems |
+|---|---|---|
+| Articles 3(1) and 4(1), lawful hire by an organization lawfully registered in China | The employer registers the worker | `domestic_hire` |
+| Articles 3(2) and 4(2), employment contract with an overseas employer followed by assignment to a branch or representative office registered in China | The domestic host registers the worker within the same period | `dispatch`, `representative_office_boundary` |
+| Article 4(1)–(2), within 30 days of processing the employment documents | Same day is 0. Day 30 is timely and day 31 onward is late | `same_day`, `timely_iff`, `late_iff`, `deadline` |
+| Articles 2 and 9, personal scope and bilateral or multilateral agreements | Unverified employment or agreement effect requires review. A verified registration exemption needs no date comparison | `pending_iff`, `exemption` |
+
+`assess` evaluates one registration duty at a time for basic employee pension, basic employee medical, work injury, unemployment or maternity insurance. Supply a verified employment category only for workers within Article 2. Nationality of a contracting state or a partial contribution waiver alone does not establish a registration exemption. Under the ordinary rule, missing confirmation of employment document processing or the actual registration day requires review. The day count is supplied externally. The model leaves calendar computation, holiday extensions, alternative triggers for permanent residents, agency communications under Article 4(3), contribution allocation and sanctions outside its scope.
+
+## Fraudulent social insurance fund expenditure
+
+[Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order 765, effective 1 December 2023), Art. 55 → [SocialInsuranceFundFraud](../../CnLaw/Semantics/SocialInsuranceFundFraud.lean). Classification is supplied under Arts. 60–61, distinguishing handling agencies from providers that have signed service agreements and deliver services. Unestablished fraud by deception, forged evidence or other means, or a zero amount, yields no assessment (`no_result_iff`). For an established positive amount, the human resources and social security or healthcare security department acting within its remit orders full return and imposes a fine. The ordinary range is two to five times the amount obtained, inclusive, in fen (`fine_iff`, `fine_boundaries`).
+
+Under `service_routes` and `suspension_iff`, designated medical institutions and pharmacies must suspend the responsible departments’ fund-related social insurance services for six months to one year, tested in whole months, up to termination by the handling agency. The agency terminates other providers’ agreements. Neither provider clause applies to non-providers. In an established case the competent authority revokes the professional qualification of each responsible leader or directly responsible person who holds one (`revocation_iff`).
+
+[Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html) (2018 amendment), Art. 87 provides for termination for providers. The model establishes no exemption for designated providers and leaves overlap with Art. 40 of the Regulations on Supervision and Administration of the Use of Healthcare Security Funds unresolved. Benefit fraud under Art. 88 of the Law, individual overpayments and other liability under Arts. 46 and 59 of the Social Insurance Administration Regulations are separate. The model does not decide duplicate fines, lighter or reduced penalties or non-imposition under Administrative Penalty Law Arts. 29, 32 and 33.
+
+## Two floors for sick pay in Shenzhen
+
+The fourth amendment to the [Shenzhen Regulations on Payment of Employee Wages](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) was adopted on 30 October 2025, approved on 4 December and promulgated with immediate effect on 5 December. The gazette page is dated 26 January 2026. This model computes only the floor under Article 23 of that edition.
+
+| Provisions | Inputs and limits of ShenzhenSickPay |
+|---|---|
+| Arts. 2, 23 and 24 | Coverage in Shenzhen and the employment relationship are established externally. Exclusions include civil servants and personnel under equivalent management. The employee must stop work for treatment of an illness or non-work injury within the national statutory medical period. Work injuries follow separate insurance rules. |
+| Arts. 4, 35 and 36 | N is the employee's normal working hours wage excluding overtime and special working condition allowances, among other exclusions. M is the applicable municipal minimum wage for the same period. Both are in fen. An agreed base below M or a zero M requires review. |
+| Art. 23 | A result of `none` from `assess` indicates an excluded case or inputs requiring review. It implies no conclusion about entitlement. By `meets_iff`, a payment P in whole fen reaches the floor exactly when 100P ≥ 60N and 100P ≥ 80M. By `one_fen_short`, one fen below the floor violates at least one constraint. |
+
+The floors coincide at 3N = 4M. For hypothetical wages of N = 3,000 yuan and M = 2,500 yuan, the higher of 1,800 and 2,000 yuan is 2,000 yuan. The model omits medical period duration and daily proration. [Article 24 of the Guangdong Wage Payment Regulations](https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/ldgx/content/post_1999223.html) also addresses individual or collective agreements or national rules and an 80% local minimum wage floor. The amount due may be higher.
+
+## Consent for services outside healthcare fund coverage (`CnLaw/Semantics/MedicalFundConsent.lean`)
+
+[Regulation on Supervision and Administration of the Use of Healthcare Security Funds](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm) (State Council Order No. 735, effective 1 May 2021), Articles 15(2) and 39(6). Article 8 of the [implementing rules](https://www.nhsa.gov.cn/art/2026/2/13/art_173_19681.html) (effective 1 April 2026) requires designated providers to implement Articles 14–16.
+
+Given established facts under this version, `requiresConsent` tests whether a designated provider needs consent before supplying an uncovered service. Emergency care, rescue and other recognized special circumstances each qualify for an exception. Under `itemSix_iff`, the provider must also have supplied the service without valid consent at that time from any of the insured person, their close relatives or their guardian. Consent validity and coverage are external determinations. A catalogue label alone cannot establish coverage.
+
+An ordinary outpatient service costing CNY 800 (80,000 fen) supplied outside coverage without consent or special circumstances satisfies Article 39(6). Rescue care does not. The amount makes no difference. Even with consent or an exception, fund payments must remain within scope (`paymentOutsideScope_iff`). The model leaves other medical disclosure and consent duties open and infers neither refusal to correct nor a fine.
+
+## Proof of identity for purchases of medicine by proxy
+
+[Regulation on Supervision and Administration of the Use of Medical Security Funds](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm), State Council Order No. 735, promulgated 15 January 2021 and effective 1 May 2021, Article 17(1)–(2). `CnLaw.Semantics.MedicalProxyPurchase` covers medicine purchases by insured persons while this version applies. Medical visits and the right to request receipts fall outside its scope.
+
+| Provision | Check | Theorems |
+|---|---|---|
+| First sentence of each paragraph | Holding one’s own medical security credential, proactively presenting it for inspection and keeping it safe are separate inputs. Proxy identification cannot substitute for credential checks. | `credentialDuties_iff` |
+| Last sentence of paragraph 2 | Once special circumstances necessitating the delegation are confirmed, both parties may supply proof, either party’s proof may be missing, or both may be missing. Adding the daughter’s proof to the insured parent’s completes the pair. | `complete_iff`, `missing_iff`, `supply_agent` |
+| Scope of both paragraphs | Personal purchases bypass proxy checks. Unresolved identity or unconfirmed special need calls for review. Proof supplied cannot change an external finding of impersonation. | `scope_iff` |
+
+[Interim Measures on Designated Retail Pharmacies](https://www.nhsa.gov.cn/art/2021/1/8/art_173_10988.html), NHSA Order No. 3, effective 1 February 2021, Article 21 requires both identity cards for such purchases at designated retail pharmacies. The regulation uses the broader term “proof of identity”. The model takes the provision of applicable proof for each party as input without extending the pharmacy rule to all settings. Articles 25–26 of the [implementing rules](https://www.nhsa.gov.cn/art/2026/2/13/art_173_19681.html), NHSA Order No. 7, effective 1 April 2026, concern designated providers and staff inducing or assisting impersonation or fictitious visits or purchases. They grant no exemption for relatives. This rule check does not decide overall legality, fund payment or penalties.
+
+## Public institutions and probation on first employment
+
+[Articles 12 and 13 of the Regulations on Personnel Management in Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) · [Chinese excerpt](../../corpus/public_institution_personnel.md) · [Lean model](../../CnLaw/Semantics/InstitutionProbation.lean)
+
+`InstitutionProbation.assess` covers appointment contracts confirmed to fall under this edition. First employment must be established separately. Joining this institution for the first time is insufficient evidence. Enter the agreed term in whole months without converting days or rounding partial months. Zero months yields `none` for invalid input.
+
+| Term | Employment history | Result under Articles 12 and 13 |
+|---|---|---|
+| 1–35 months | Either | Below the general term in Article 12. Check the basis separately. No finding of invalidity follows. |
+| At least 36 months | Previously employed | The general term is met. Article 13 alone leaves probation undetermined. |
+| At least 36 months | First employment | The general term is met. Article 13 sets probation at 12 months. |
+
+`probation_iff` verifies both conditions and the unique duration. For first employment, `crossing_iff` verifies the transition from 35 to 36 months. Neither of the first two rows implies zero probation. Other rules require separate assessment under [Article 96 of the Labor Contract Law](../../corpus/labor_contract_law.md#L485).
+
+## Differential wage deposits for migrant workers in construction
+
+Article 32 of the Regulations on Ensuring Wage Payments to Migrant Workers authorizes implementing measures. `CnLaw/Semantics/WageGuarantee.lean` checks Articles 12–13 of the [Rules on Wage Deposits for Migrant Workers in Construction](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) (人社部发〔2021〕65号, issued 17 August 2021, effective 1 November 2021).
+
+| Established facts | Relative adjustment under Article 12 | Assumed base of 2% |
+|---|---|---|
+| Paragraph 1, two consecutive years without wage arrears on projects in the deposit administration area after depositing funds or submitting a bank guarantee | Cut the rate for new projects by at least 50% | At most 1% |
+| As above for three years, with both real-name workforce management and dedicated migrant wage accounts implemented as required | New projects may be exempt, otherwise the cut still applies | Exemption or at most 1% |
+| Paragraph 2, wage arrears on projects in that area in the two years before deposit or submission of a bank guarantee | Raise by at least 50% | At least 3% |
+| Listed for serious dishonesty due to migrant wage arrears | Raise by at least 100% | At least 4% |
+
+`relief` and `increase` check the paragraphs separately. Listing is an independent input, without inferring it from arrears or importing the preceding clause’s geographic and time limits. When both increases apply, doubling already meets the weaker floor. The competent authorities resolve overlaps between paragraphs, facts and calendar dates. `none` means the paragraph triggers no rate bound. `meets` cross-multiplies positive rates expressed with a common denominator and rejects zero. Exemption has its own outcome. `sharp_limits` proves all three thresholds and adjacent violations for any positive base.
+
+- Articles 2, 5, 27 and 29 delimit inputs. General contractors include specialist firms contracting directly with the project owner. The administering authority determines the relevant area. The rules cover new starts after commencement and ongoing works still awaiting deposit. Earlier deposits and guarantees under prior local policy remain valid, with prior rules governing routine management, use and return. Application by reference to other sectors, project guarantor guarantees and project guarantee insurance requires separate assessment.
+- Article 11 separately provides a general 1% to 3% range, possible caps for high-value contracts, a 0.5% floor for multi-project reductions in the same area and possible small-project exemptions. The latter require a contract below RMB 3 million (threshold adjustable under the rules) and no arrears on the contractor’s projects in the year before signing. These rules are outside the calculation. Under Article 13, provincial human resources and social security authorities consult their sector counterparts, set rates and adjustment methods, file them with the ministry and periodically adjust and publish rates. The table checks relative changes only.
+
+## Authority for each social insurance document request
+
+[Article 31 of the Regulations on Social Insurance Administration](../../corpus/social_insurance_administration_article_31.md) (State Council Order 765, effective 1 December 2023) concerns an administering agency asking an employer or individual for evidence in a social insurance matter. Check the matter, parties and date under [Articles 2, 60, 61 and 63](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693). A service agreement alone does not make a provider an administering agency. Voluntary submissions are outside the input. Identity documents are excluded from this particular check.
+
+Article 31 links laws, regulations and State Council decisions with 和 (and). Reading this as a list of authorities is consistent with the alternative wording 或者 (or) in [Article 44(1) of the Regulations on Optimizing the Business Environment](https://xzfg.moj.gov.cn/front/law/detail?LawID=447) (effective 1 January 2020). One applicable authority suffices per request. Regulations include administrative and local regulations. Departmental rules and internal checklists alone cannot supply the required authority. Classification, validity, territorial scope and specific authorization are verified externally.
+
+The [model](../../CnLaw/Semantics/SocialInsuranceProof.lean) records sources per request. One applicable basis establishes support. Without one, even with an empty source list, the result stays pending until review is complete. An empty request list yields no flags. Combining lists preserves order and repeated labels. For example, when special circumstances lead an individual to apply for manual reimbursement, Article 20(2) expressly lists a diagnostic certificate (A). Only B is flagged if it appears solely on an internal checklist and all other bases have been ruled out.
+
+Where Article 44 applies, paragraphs 2 and 3 also require checking necessity, alternative means and the published list of proof requirements. Documents outside that list may not be demanded. [Article 7 of the State Council Provisions on Online Government Services](https://xzfg.moj.gov.cn/front/law/detail?LawID=445) (effective 26 April 2019) bars separate requests for information obtainable through data sharing in online procedures. This model does not decide whether a repeat request is permissible, benefit eligibility or liability.
+
+## Security and applications for court enforcement of social insurance arrears
+
+`CnLaw.Semantics.SocialInsuranceArrears` covers [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html) Art. 63(2)–(3), as amended effective 29 December 2018. It considers employers after the payment deadline ordered under paragraph 1. Amounts in fen refer to the same liability at the same time. Under Art. 60, the amount due excludes lawful reductions, exemptions and deferrals still in effect. Payments include transfers already credited.
+
+- Paragraph 2, final sentence. If the account balance falls strictly below the outstanding amount, the collection agency may require security and enter into a deferred payment agreement. Equivalently, `security_iff` compares payments plus balance with the total due. This test alone does not determine whether security may be requested again.
+- Paragraph 3. `court_iff` requires a shortfall in payment and confirmed absence of security. The paragraph lists no further balance test. The agency may ask the people's court to seize, seal and auction property equivalent in value to the contributions due and apply the proceeds towards payment. Procedural requirements need separate review, including time limits and prior demand where [Administrative Compulsion Law Arts. 53–54](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html) apply. The model makes no prediction about court approval.
+
+`balance_boundary` covers a one-fen shortfall, equality and surplus. Full payment defeats both tests. While arrears remain, an unknown balance or security status yields `none` only for the corresponding test. Validity of security is assessed externally. [MOHRSS Order 13, Arts. 21–22](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html) distinguish approved force majeure deferral from secured deferral. Security alone establishes neither an agreement nor a late fee waiver. [Order 46](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml) repealed Order 20 on 22 December 2021.
 
 ## Who may inspect or value a vessel
 
