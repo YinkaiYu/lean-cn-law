@@ -1222,6 +1222,13 @@ def _check_isolated_generated_file(
                 )
 
 
+def _mapping_block(text: str, rel: str) -> str | None:
+    """Legacy mappings may predate both markers. A single marker is always invalid."""
+    if MAPPING_SHARDS_START not in text and MAPPING_SHARDS_END not in text:
+        return None
+    return split_block(text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
+
+
 def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     """Verify generated registries, AxiomAudit, sharded mappings, and dashboard snapshots in isolation.
 
@@ -1240,15 +1247,12 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     expected_audit = render_axiom_audit(root)
     if render_axiom_audit(root) != expected_audit:
         raise ValueError("Non-deterministic CnLaw/AxiomAudit.lean generation")
-    if (root / "CnLaw" / "AxiomAudit.lean").exists():
-        _check_isolated_generated_file(
-            root, "CnLaw/AxiomAudit.lean", expected_audit, base=base, fix_flag="--sync-audit"
-        )
+    _check_isolated_generated_file(
+        root, "CnLaw/AxiomAudit.lean", expected_audit, base=base, fix_flag="--sync-audit"
+    )
 
     for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
         mapping_path = root / rel
-        if not mapping_path.exists():
-            continue
         cur_text = mapping_path.read_text(encoding="utf-8").replace("\r\n", "\n")
         expected_mapping = render_legal_mapping(root, lang=lang)
         # Verify idempotence on the rendered mapping text (including when markers are auto-appended).
@@ -1256,17 +1260,16 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
             expected_mapping, assemble_mapping_shards(root, lang=lang), rel
         ) != expected_mapping:
             raise ValueError(f"Non-deterministic mapping assembly for {rel}")
-        if base and (MAPPING_SHARDS_START in cur_text or MAPPING_SHARDS_END in cur_text):
+        cur_block = _mapping_block(cur_text, rel)
+        if base and cur_block != _mapping_block(expected_mapping, rel):
+            # A full regeneration also repairs a malformed marker pair in base.
+            # Only a deferred refresh needs to match the previous block.
             prev_text = _git_show_optional(root, base, rel)
-            if prev_text is not None and MAPPING_SHARDS_START in prev_text and MAPPING_SHARDS_END in prev_text:
-                prev_norm = prev_text.replace("\r\n", "\n")
-                prev_block = split_block(prev_norm, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
-                cur_block = split_block(cur_text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
-                exp_block = split_block(expected_mapping, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
-                if cur_block != prev_block and cur_block != exp_block:
-                    raise ValueError(
-                        f"Restore base mapping-shards block in {rel} or regenerate with --sync-mapping"
-                    )
+            prev_block = _mapping_block((prev_text or "").replace("\r\n", "\n"), rel)
+            if cur_block != prev_block:
+                raise ValueError(
+                    f"Restore base mapping-shards block in {rel} or regenerate with --sync-mapping"
+                )
 
     metrics = collect_live_metrics(root)
     snapshots = render_snapshots(root, metrics, base=base)
@@ -1311,8 +1314,7 @@ def run_sync(
 
     if sync_mapping:
         for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
-            if (root / rel).exists():
-                ok &= sync_file(root / rel, render_legal_mapping(root, lang=lang), check=check)
+            ok &= sync_file(root / rel, render_legal_mapping(root, lang=lang), check=check)
 
     if sync_status:
         for rel, text in render_snapshots(root, collect_live_metrics(root)).items():
