@@ -35,6 +35,15 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionPrice
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementAdditions
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementChallenge
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementSameBrand
+import CnLaw.Semantics.Economic.MarketRegulation.TenderAmounts
+import CnLaw.Semantics.Economic.MarketRegulation.TenderComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.TenderConsortia
+import CnLaw.Semantics.Economic.MarketRegulation.TenderOpening
+import CnLaw.Semantics.Economic.MarketRegulation.TenderSecurityReturn
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -1607,6 +1616,15 @@ def main : IO Unit := do
   CnLaw.Semantics.BrokerRemuneration.demoOutput
   CnLaw.Semantics.PartnershipRecourse.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
+  CnLaw.Semantics.TenderAmounts.demoOutput
+  CnLaw.Semantics.TenderSecurityReturn.demoOutput
+  CnLaw.Semantics.TenderConsortia.demoOutput
+  CnLaw.Semantics.TenderOpening.demoOutput
+  CnLaw.Semantics.TenderComplaint.demoOutput
+  CnLaw.Semantics.ProcurementAdditions.demoOutput
+  CnLaw.Semantics.ProcurementSameBrand.demoOutput
+  CnLaw.Semantics.ProcurementChallenge.demoOutput
+  CnLaw.Semantics.ProcurementComplaint.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput
   CnLaw.Semantics.ParentalHomePurchase.demoOutput
