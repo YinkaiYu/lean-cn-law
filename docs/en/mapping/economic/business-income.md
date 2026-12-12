@@ -1,0 +1,6 @@
+## Five progressive brackets for business income
+
+[Individual Income Tax Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_901ca8faba104739bbf54e22483e6079.html) (2018 revision, effective 1 January 2019), Articles 3(2) and 6(1)(3), and [Schedule II](../../../../corpus/income_tax_law.md). [BusinessIncome](../../../../CnLaw/Semantics/Economic/Taxation/BusinessIncome.lean) takes assessed nonnegative annual taxable income in fen. Cost, expense and loss determinations and loss carryforwards are external. Results are exact hundredths of a fen, before relief, prepayments or rounding.
+
+- `scripts/tax_schedules.py` reconstructs the marginal slices from each row of Schedule II for Lean to check against `byBracket`. The theorem `tax_eq_byBracket` establishes equality with the quick formula `tax` for every input. The deductions follow from the thresholds and rates.
+- `one_fen` and `thresholds` cover the marginal tax on each extra fen, zero, the four thresholds of CNY 30,000, 90,000, 300,000 and 500,000, and one fen above each. `increase_bounds`, `tax_bounds` and `net_strict` bound the tax increase between 5% and 35% of any increase in the base and prove that the balance after this tax strictly increases.

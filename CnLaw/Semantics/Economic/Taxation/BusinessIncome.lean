@@ -79,4 +79,9 @@ theorem thresholds :
     tax 50_000_000 = 1_095_000_000 ∧ tax 50_000_001 = 1_095_000_035 := by
   decide
 
+/-- 以百分之一分显示结果，避免在税率切换点取整。 -/
+def demoOutput : IO Unit := do
+  let base := tax 9_000_000
+  IO.println s!"    - 经营所得应纳税所得额 9 万元，表二税额 {base} 个百分之一分，再增 1 分时增税 {tax 9_000_001 - base} 个百分之一分"
+
 end CnLaw.Semantics.BusinessIncome
